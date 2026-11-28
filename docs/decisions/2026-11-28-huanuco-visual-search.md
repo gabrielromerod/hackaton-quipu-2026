@@ -25,3 +25,7 @@ The [color contrast experiment](../color-contrast.md) lets the local viewer disp
 The [nested totals calculation](../nested-totals.md) uses documented groups and explicit hypothetical targets. Its upward sums and downward bounds remain attributable to these constraints. The viewer shows the recorded values and source references alongside discrepancies.
 
 The guided viewer opens the existing evidence modes directly and navigates published pairs by cord IDs. The [closure and ranking studies](../ranking-and-closure.md) retain separate outputs. Closure is a documented motif of the reference and a corpus experiment. The combined ranking has synthetic evaluation, with corpus windows shown as provisional evidence.
+
+The [documentary crosswalk](../documentary-crosswalk.md) links a structured selection of written lists and historical cases to source locators. Textual interpretations stay explicit and separate from rankings based on the cords.
+
+The [segmentation study](../segmentation-validation.md) joins observable features for boundary prediction, with catalog agreement tested on held-out QU units. The overlay preserves the recorded groups. A separate seriation test highlights a different organizing pattern and identifies its published context.

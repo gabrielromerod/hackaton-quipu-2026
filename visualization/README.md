@@ -246,3 +246,7 @@ Switch **Display colors** to **Minimum contrast palette** to see the smallest se
 Open **Totals and partials** to switch between ascending sums and descending constraints. The Huánuco examples show the reconstructed 3,880 and the proposed 4,000. Pachacamac shows the conditional 50 at one unavailable detail and the joint residual of 104 across two unavailable details. Puruchuco shows agreement and disagreement between two quipus. [Sources and calculations](../docs/nested-totals.md)
 
 Use the guided examples at the top to open the main cases directly. The Incahuasi panel lists paired recorded positions side by side and lets the user highlight either cord. The closure panel shows what changes when the ending rule is relaxed. The ranking panel reports simulated retrieval separately from the candidate evidence. [Controls and interpretation](../docs/ranking-and-closure.md)
+
+The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
+
+Add `python analysis/segmentation.py` after the primary analysis to open **Automatic segmentation and repeated blocks**. Compare the color and model overlays on a held-out record, inspect the proposed blocks, or highlight the repeated Puruchuco sequences. [Segmentation validation](../docs/segmentation-validation.md)

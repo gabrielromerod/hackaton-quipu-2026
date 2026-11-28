@@ -689,6 +689,30 @@ h3 {
   font-size: .85rem;
 }
 
+#segmentation-overlay-label, #segmentation-overlay-note {
+  margin-inline: 18px;
+  font-size: .85rem;
+}
+
+#segmentation-overlay-label:not([hidden]) {
+  display: inline-block;
+  margin-block: 5px;
+}
+
+.cord[data-boundary]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 12px;
+  border-left: 2px solid #176651;
+  pointer-events: none;
+}
+
+.cord[data-boundary="additional"]::before {
+  border-left: 2px dashed #8a5007;
+}
+
 .evidence-note {
   margin-block: 9px 5px;
 }

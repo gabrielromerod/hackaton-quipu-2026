@@ -12,6 +12,7 @@ from validate_patterns import monte_carlo
 
 
 VARIANTS = ('singleton_end', 'any_end_pair', 'last_four')
+FOLLOWUPS = ('near_end_top', 'interior_boundary')
 PERMUTATIONS = 999
 SEED = 1681
 
@@ -32,8 +33,14 @@ def comparisons(record):
     final_children = [i for i in range(max(2, len(cords) - 4), len(cords) - 1) if valid(i)]
     end = len(cords) - 2
     singletons = len(groups) >= 3 and all(g['size'] == 1 and not g['issues'] for g in groups[-2:])
+    top_pairs = [i for i in range(max(2, len(cords) - 8), len(cords) - 1)
+                 if valid(i) and any(c['okr_classification'] == 'T' for c in cords[i:i + 2])]
+    boundaries = {left['last_order'] for left, right in zip(groups, groups[1:])
+                  if not left['issues'] and not right['issues'] and left['last_order'] + 1 == right['first_order']}
+    interior = [i for i in range(2, len(cords) - 5) if valid(i) and cords[i]['recorded_order'] in boundaries]
     return cords, dict(singleton_end=[end] if singletons and end in final_children else [],
-                       any_end_pair=[end] if end in final_children else [], last_four=final_children)
+                       any_end_pair=[end] if end in final_children else [], last_four=final_children,
+                       near_end_top=top_pairs, interior_boundary=interior)
 
 
 def matched_edges(colors, endings):
@@ -67,15 +74,13 @@ def evidence(record, cords, endings):
     return status, examples
 
 
-def run():
-    raw = (OUTPUT / 'visual-search.json').read_bytes()
-    data = json.loads(raw)
-    records = [r for r in data['records'].values() if r['okr_id']]
-    states = {variant: Counter() for variant in VARIANTS}
-    hits = {variant: [] for variant in VARIANTS}
+def study(records, selected, seed):
+    states = {variant: Counter() for variant in selected}
+    hits = {variant: [] for variant in selected}
     inputs = []
     for record in records:
-        cords, variants = comparisons(record)
+        cords, candidates = comparisons(record)
+        variants = {v: candidates.get(v, []) for v in selected}
         if not any(variants.values()):
             continue
         for variant, endings in variants.items():
@@ -89,12 +94,12 @@ def run():
         usable = {v: [i for i in ends if colors[i] and colors[i + 1]] for v, ends in variants.items()}
         relevant = sorted({0, 1, *(j for ends in usable.values() for i in ends for j in (i, i + 1))})
         lookup = {index: slot for slot, index in enumerate(relevant)}
-        pairs = [[(lookup[i], lookup[i + 1]) for i in usable[variant]] for variant in VARIANTS]
+        pairs = [[(lookup[i], lookup[i + 1]) for i in usable[variant]] for variant in selected]
         inputs.append(([c for c in colors if c], len(relevant), pairs))
-    null = [[] for _ in VARIANTS]
-    rng = Random(SEED)
+    null = [[] for _ in selected]
+    rng = Random(seed)
     for _ in range(PERMUTATIONS):
-        totals = [0] * len(VARIANTS)
+        totals = [0] * len(selected)
         for palette, n, pairs in inputs:
             sample = rng.sample(palette, n)
             if sample[0] == sample[1]:
@@ -103,6 +108,20 @@ def run():
                 totals[i] += any(sample[a] == sample[0] and sample[b] == sample[1] for a, b in variant)
         for counts, total in zip(null, totals):
             counts.append(total)
+    results = {}
+    for variant, counts in zip(selected, null):
+        control = monte_carlo(states[variant]['match'], counts)
+        results[variant] = dict(states=states[variant], tested_shape=sum(states[variant].values()),
+                                matches=hits[variant], control=control,
+                                adjusted_p_upper=min(1, len(selected) * control['p_upper']))
+        print(variant, dict(states[variant]), control['null_mean'], control['p_upper'])
+    return results
+
+
+def run():
+    raw = (OUTPUT / 'visual-search.json').read_bytes()
+    data = json.loads(raw)
+    records = [r for r in data['records'].values() if r['okr_id']]
     reference_record = data['records'][data['reference_record']]
     cords, variants = comparisons(reference_record)
     _, found = evidence(reference_record, cords, variants['singleton_end'])
@@ -110,13 +129,8 @@ def run():
     assert reference['values'] == [400, 400, 500, 500]
     report = dict(schema_version=1, input_sha256=hashlib.sha256(raw).hexdigest(),
                   revision=data['parameters']['revision'], seed=SEED, permutations=PERMUTATIONS,
-                  records=len(records), reference=reference, variants={})
-    for variant, counts in zip(VARIANTS, null):
-        control = monte_carlo(states[variant]['match'], counts)
-        report['variants'][variant] = dict(states=states[variant], tested_shape=sum(states[variant].values()),
-                                           matches=hits[variant], control=control,
-                                           adjusted_p_upper=min(1, len(VARIANTS) * control['p_upper']))
-        print(variant, dict(states[variant]), control['null_mean'], control['p_upper'])
+                  records=len(records), reference=reference, variants=study(records, VARIANTS, SEED),
+                  followup_seed=SEED + 1, followups=study(records, FOLLOWUPS, SEED + 1))
     write_json(OUTPUT / 'closure-study.json', report, pretty=True)
 
 

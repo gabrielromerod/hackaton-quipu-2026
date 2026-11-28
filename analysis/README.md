@@ -59,3 +59,7 @@ The minimum palette study writes `color-contrast.json` for the optional display 
 The nested totals study uses the pair audit to identify the published Pachacamac grouping. It writes `nested-totals.json` with the Huánuco comparison, conditional values and ranges, and the published alignment checked against the pinned Puruchuco records. [Method and examples](../docs/nested-totals.md)
 
 The closure and ranking studies write `closure-study.json` and `rank-experiment.json`. The former compares opening and ending color motifs against within-record shuffles. The latter evaluates a fixed blend and a training-selected blend on held-out simulated matches. [Results and benchmark scope](../docs/ranking-and-closure.md)
+
+After building the recitation cache, run `python analysis/documentary_crosswalk.py` to produce the text-and-object comparison for the viewer. It stores recitation hashes and line locators, selected evidence on units and names, and portable archive statistics. [Documentary crosswalk](../docs/documentary-crosswalk.md)
+
+Run `python analysis/segmentation.py` after the primary corpus build to compare boundary detection methods and expose their held-out predictions. [Automatic segmentation validation](../docs/segmentation-validation.md)

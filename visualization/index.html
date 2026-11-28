@@ -14,6 +14,7 @@
     <section class="guided" id="guided" aria-labelledby="guided-heading" hidden>
       <h2 id="guided-heading">Explore an example</h2>
       <div class="guided-grid" id="guided-cases"></div>
+      <button type="button" class="detail-button" id="segmentation-jump" hidden>Open segmentation comparison</button>
     </section>
     <div class="browser">
       <aside class="sidebar panel" aria-label="Find a quipu">
@@ -49,6 +50,11 @@
             <select id="color-mode" aria-describedby="color-mode-description"><option value="recorded">Recorded expressions</option><option value="minimum">Minimum contrast palette</option></select>
           </label>
           <p class="minor" id="color-mode-description" hidden></p>
+          <label for="segmentation-overlay" id="segmentation-overlay-label" hidden>
+            Boundary overlay
+            <select id="segmentation-overlay"><option value="none">Catalog only</option><option value="baseline">Color changes</option><option value="model">Selected model</option></select>
+          </label>
+          <p id="segmentation-overlay-note" class="minor" hidden>Solid mark agrees with a catalog boundary. Dashed mark is an additional proposed cut.</p>
           <div class="legend" aria-label="Diagram legend"><span class="match-dot">Match</span><span class="unknown-dot">Incomplete window</span><span class="ruled-out-dot">Ruled out from known values</span><span class="value-dot">Value missing</span><span class="color-dot">Color missing or partial</span></div>
           <div id="diagram" class="diagram" tabindex="0" aria-label="Horizontally scrollable cord diagram"></div>
         </section>
@@ -68,6 +74,21 @@
         <details class="panel neighbors" id="closure-panel" hidden>
           <summary>Opening and closing cords</summary>
           <div id="closure-results"></div>
+        </details>
+        <details class="panel neighbors" id="crosswalk-panel" hidden>
+          <summary>Texts, names, and what each quipu may record</summary>
+          <div class="arithmetic-controls"><label>Evidence <select id="crosswalk-view">
+            <option value="chucuito">Chucuito · four accounts</option>
+            <option value="angaraes">Angaraes · settlements and principals</option>
+            <option value="cases">Named objects and interpretations</option>
+            <option value="archives">Compare cord catalogs across archives</option>
+          </select></label></div>
+          <div id="crosswalk-results"></div>
+        </details>
+        <details class="panel neighbors" id="segmentation-panel" hidden>
+          <summary>Automatic segmentation and repeated blocks</summary>
+          <div id="segmentation-results"></div>
+          <div id="segmentation-record"></div>
         </details>
         <details class="panel neighbors" id="nested-panel" hidden>
           <summary>Totals and partials</summary>

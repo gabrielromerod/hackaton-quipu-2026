@@ -127,6 +127,7 @@ function openRecord(key, rule) {
   renderDetails();
   renderNeighbors();
   renderUnplaced();
+  renderSegmentationRecord();
 }
 
 function threadFill(expression) {
@@ -139,6 +140,10 @@ function threadFill(expression) {
 
 function renderDiagram() {
   const box = byId('diagram');
+  const segmented = segmentationMode();
+  const boundaries = new Map((segmented?.cuts || []).map(cut => [cut.right, cut.catalog === 1 ? 'agrees' : 'additional']));
+  byId('segmentation-overlay-label').hidden = !data.segmentation?.records[record.key];
+  byId('segmentation-overlay-note').hidden = !segmented;
   const contrast = data.color_contrast?.[record.key];
   const minimized = contrast && byId('color-mode').value === 'minimum';
   const colorSummary = byId('color-mode-description');
@@ -174,11 +179,15 @@ function renderDiagram() {
     for (const id of group.cord_ids) {
       const cord = cords.get(id);
       const marker = button(null, 'cord', () => select({cord: id, group: group.index}));
+      const boundary = boundaries.get(id);
+      const boundaryLabel = boundary === 'agrees' ? ' · Proposed boundary agrees with catalog' :
+        boundary ? ' · Additional proposed boundary' : '';
       const displayClass = minimized && cord.color_status === 'complete' ? contrast.mapping[cord.color_pattern] : null;
       const displayLabel = displayClass == null ? '' : ` · display color ${displayClass + 1}`;
-      marker.title = `#${cord.recorded_order} · ${number(cord.total_value)} · ${cord.color_pattern || 'Color unavailable'}${displayLabel}`;
-      marker.setAttribute('aria-label', `Cord ${cord.recorded_order}, value ${number(cord.total_value)}, color ${cord.color_pattern || 'unavailable'}${displayLabel}`);
+      marker.title = `#${cord.recorded_order} · ${number(cord.total_value)} · ${cord.color_pattern || 'Color unavailable'}${displayLabel}${boundaryLabel}`;
+      marker.setAttribute('aria-label', `Cord ${cord.recorded_order}, value ${number(cord.total_value)}, color ${cord.color_pattern || 'unavailable'}${displayLabel}${boundaryLabel}`);
       marker.dataset.cord = id;
+      if (boundary) marker.dataset.boundary = boundary;
       const cordTop = cord.okr_classification === 'T';
       const strand = element('span', `strand${cordTop ? ' top' : ''}${cord.color_status === 'complete' ? '' : ' uncertain'}`);
       const fill = displayClass == null ? '#7d8079' :
@@ -730,16 +739,161 @@ function renderAlignment() {
     `${number(summary.observed)} ordered matches in the unweighted check. Shuffling whole groups gives ${number(summary.null_mean)} on average. Select a row to highlight it on either quipu.`), grid);
 }
 
-function showClosure(row) {
+function showClosure(row, interior = false) {
   showResearch(row.record, {ids: row.cord_ids, rows: [
     ['Opening', `#${row.orders[0]}–${row.orders[1]} · ${row.values.slice(0, 2).map(number).join(', ')} · ${row.colors.slice(0, 2).join(', ')}`],
-    ['Ending', `#${row.orders[2]}–${row.orders[3]} · ${row.values.slice(2).map(number).join(', ')} · ${row.colors.slice(2).join(', ')}`],
+    [interior ? 'Interior pair' : 'Ending', `#${row.orders[2]}–${row.orders[3]} · ${row.values.slice(2).map(number).join(', ')} · ${row.colors.slice(2).join(', ')}`],
     ['Numeric detail', row.paired_equality ? 'Both pairs contain two equal values' : 'Equal positive values within both pairs are unconfirmed'],
-  ], note: 'The comparison uses the ordered color expressions at both ends. The original numeric values remain visible.',
+  ], note: interior ? 'This pair repeats the opening inside the record. Its role remains unresolved.' :
+    'The comparison uses the ordered color expressions at both ends. The original numeric values remain visible.',
     source: row.kh ? null : {label: 'Reference fiche', url: data.parameters.reference_source}});
 }
 
+function segmentationMode() {
+  const entry = data.segmentation?.records[record.key];
+  const mode = byId('segmentation-overlay').value;
+  return mode === 'baseline' ? entry?.baseline : mode === 'model' ? entry : null;
+}
+
+function renderSegmentationRecord() {
+  const output = byId('segmentation-record');
+  if (!data.segmentation) return;
+  output.replaceChildren();
+  const entry = data.segmentation.records[record.key];
+  if (!entry) {
+    output.append(element('p', 'evidence-note minor', 'Open a held-out record to inspect its suggested cuts.'));
+    return;
+  }
+  const chosen = segmentationMode() || entry;
+  const confirmed = chosen.cuts.filter(c => c.catalog === 1).length;
+  const label = chosen === entry.baseline ? 'Color-change rule' : 'Selected model';
+  output.append(element('p', 'evidence-note', `${label} on ${title(record)} · ${chosen.cuts.length} suggested cuts · ${confirmed} coincide with catalog boundaries.`));
+  const items = element('div', 'window-list');
+  function openBlocks(blocks, rows) {
+    showResearch(record.key, {ids: blocks.flatMap(block => block.cord_ids), rows,
+      note: 'These blocks come from the shown segmentation. The original catalog groups remain visible.'});
+    byId('details-heading').scrollIntoView({block: 'nearest'});
+  }
+  for (const pair of chosen.pairs) {
+    const blocks = pair.blocks.map(i => chosen.blocks[i]);
+    items.append(button(`Huánuco-compatible ratio · ${blocks.map(b => b.orders.join('–')).join(' / ')}`, 'window-button',
+      () => openBlocks(blocks, [['Block totals', blocks.map(b => number(b.total)).join(' + ')],
+        ['First block share', percent(pair.share)], ['Result', 'Compatible ratio on proposed blocks']])));
+  }
+  for (const block of chosen.blocks) {
+    items.append(button(`#${block.orders.join('–')} · ${block.total == null ? 'Incomplete total' : number(block.total)}`, 'window-button',
+      () => openBlocks([block], [['Recorded orders', block.orders.join('–')], ['Complete total', number(block.total)],
+        ['Subtotal of known values', number(block.observed_sum)],
+        ['Recorded values', `${block.known} / ${block.cord_ids.length}`]])));
+  }
+  output.append(items);
+}
+
+function initializeSegmentation() {
+  const report = data.segmentation;
+  if (!report) return;
+  const panel = byId('segmentation-panel');
+  const output = byId('segmentation-results');
+  const overlay = byId('segmentation-overlay');
+  panel.hidden = false;
+  const jump = byId('segmentation-jump');
+  jump.hidden = false;
+  jump.addEventListener('click', () => {
+    panel.open = true;
+    panel.scrollIntoView({block: 'start'});
+  });
+  const names = {color_change: 'Color-change rule', color: 'Color expert', numbers: 'Numeric expert',
+    physical: 'Physical expert', order: 'Order and recurrence expert', stacked: 'Stacked experts', joint: 'Joint model'};
+  output.append(element('p', 'evidence-note minor',
+    `Held-out catalog comparison · ${report.test_records} records · ${number(report.coverage.test.edges)} adjacent pairs.`),
+    table(Object.entries(report.models).map(([key, result]) => [
+      names[key] + (key === report.selected ? ' · selected on validation' : ''),
+      `F1 ${percent(result.test.f1)} · Precision ${percent(result.test.precision)} · Recall ${percent(result.test.recall)}`,
+    ])));
+  const candidates = Object.entries(report.records).filter(([, entry]) => entry.split === 'test' && entry.cuts.length);
+  const example = candidates.find(([key]) => data.records[key].okr_id === 'KH0467') ||
+    candidates.find(([, entry]) => entry.pairs.length) || candidates[0];
+  if (example) output.append(button(`Open held-out example · ${title(data.records[example[0]])}`, 'detail-button', () => {
+    overlay.value = 'model';
+    openRecord(example[0], 'pair');
+    byId('diagram-heading').scrollIntoView({block: 'nearest'});
+  }));
+  for (const run of report.seriation.filter(item => item.blocks.length)) {
+    const label = `${run.alias} · ${run.colors.join(' / ')} × ${run.blocks.length}`;
+    output.append(button(label, 'detail-button', () => {
+      showResearch(run.record, {ids: run.blocks.flatMap(block => block.cord_ids),
+        rows: [['Repeating colors', run.colors.join(' → ')],
+          ['Blocks', run.blocks.map(block => `#${block.orders.join('–')}`).join(' · ')],
+          ['Longest span after shuffling', number(run.control.null_max)]],
+        note: 'An exact repeated sequence in a published Puruchuco example. The highlighted block phase is one way to display the repeating sequence.',
+        source: {label: 'Published description', url: 'https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/el-imperio-inka/302/'}});
+      byId('details-heading').scrollIntoView({block: 'nearest'});
+    }));
+  }
+  overlay.addEventListener('change', () => { renderDiagram(); renderSegmentationRecord(); });
+}
+
+function renderCrosswalk() {
+  const evidence = data.documentary_crosswalk;
+  const output = byId('crosswalk-results');
+  const mode = byId('crosswalk-view').value;
+  output.replaceChildren();
+  function link(label, href) {
+    const anchor = element('a', 'minor', label);
+    anchor.href = href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+  if (mode === 'chucuito') {
+    const {accounts, examples} = evidence.chucuito;
+    output.append(element('p', 'evidence-note', accounts[0].towns.map(town => town.name).join(' → ')),
+      element('p', 'minor', 'Four recitations list the same places in the same order with different measures.'));
+    for (const account of accounts) {
+      const section = element('details', 'evidence-note');
+      section.append(element('summary', '', account.measure),
+        link('See numbered Spanish lines', account.source),
+        table([['Keywords', account.keywords.join(' · ')],
+          ...account.towns.map(town => [town.name, `${town.spelling} · line ${town.line}`]),
+          ...examples.filter(row => row.account === account.id).map(row => [
+            `${row.town} · lines ${row.lines.join('–')}`,
+            row.groups.map(([group, measure]) => `${group} · ${measure}`).join(' / '),
+          ])]));
+      output.append(section);
+    }
+  } else if (mode === 'angaraes') {
+    const register = evidence.angaraes;
+    output.append(element('p', 'evidence-note', 'Two recorded fields recur within settlements under named principals.'),
+      element('p', 'minor', register.fields.join(' / ')),
+      table(register.rows.map(row => [`${row.place} · ${row.official}`, `${row.values.join(' / ')} · lines ${row.lines.join('–')}`])),
+      link('Open the Angaraes recitation', register.source));
+  } else if (mode === 'cases') {
+    for (const item of evidence.cases) {
+      const caseBlock = element('details', 'evidence-note');
+      caseBlock.append(element('summary', '', `${item.name} · ${item.subject}`),
+        element('p', 'minor', item.status), element('p', 'evidence-note', item.detail), link('Published source', item.source));
+      if (item.kh) caseBlock.append(button(`Open ${item.kh}`, 'detail-button', () => {
+        const found = recordList.find(row => row.okr_id === item.kh);
+        openRecord(found.key, 'pair');
+        showCase(item.name, item.detail, item.status);
+      }));
+      output.append(caseBlock);
+    }
+  } else {
+    output.append(element('p', 'evidence-note', 'Exact recorded colors are compared only on neighbors with complete labels.'),
+      table(evidence.archives.map(archive => [`${archive.label} · ${archive.records} records`,
+        `${percent(archive.equal_edges / archive.color_edges)} same-color edges · ${percent(archive.six_cords / archive.complete_colors)} of known-color pendants in runs of six`])),
+      element('p', 'minor evidence-note', 'These are properties of the selected objects and their catalog descriptions. Interpretations require local sources.'));
+  }
+}
+
 function renderSupplementaryEvidence() {
+  initializeSegmentation();
+  if (data.documentary_crosswalk) {
+    byId('crosswalk-panel').hidden = false;
+    byId('crosswalk-view').addEventListener('change', renderCrosswalk);
+    renderCrosswalk();
+  }
   if (data.archive_retrieval?.length) {
     byId('alignment-panel').hidden = false;
     const select = byId('alignment-pair');
@@ -751,12 +905,17 @@ function renderSupplementaryEvidence() {
     byId('closure-panel').hidden = false;
     const report = data.closure_study;
     const output = byId('closure-results');
-    const descriptions = {singleton_end: 'Two final singleton groups', any_end_pair: 'Any final pair', last_four: 'Adjacent pair in the last four'};
+    const descriptions = {singleton_end: 'Two final singleton groups', any_end_pair: 'Any final pair',
+      last_four: 'Adjacent pair in the last four', near_end_top: 'Near-end pair with a top cord',
+      interior_boundary: 'Pair at an interior group boundary'};
     output.append(button('Show the Huánuco closure', 'detail-button', () => showClosure(report.reference)),
-      table(Object.entries(report.variants).map(([key, result]) => [descriptions[key],
-        `${number(result.states.match || 0)} of ${number(result.tested_shape)} records meeting the shape rule · ${number(result.control.null_mean)} expected after shuffling`])));
+      table(Object.entries({...report.variants, ...report.followups}).map(([key, result]) => [descriptions[key],
+        `${number(result.states.match || 0)} of ${number(result.tested_shape)} records meeting the shape rule · ${number(result.states.opening_same || 0)} openings with identical colors · ${number(result.control.null_mean)} expected after shuffling`])));
     for (const match of report.variants.last_four.matches.slice(0, 6)) {
       output.append(button(`${match.kh} · #${match.orders[2]}–${match.orders[3]}`, 'detail-button', () => showClosure(match)));
+    }
+    for (const match of (report.followups?.interior_boundary.matches || []).filter(row => row.paired_equality)) {
+      output.append(button(`Interior repeat · ${match.kh}`, 'detail-button', () => showClosure(match, true)));
     }
   }
   if (data.rank_experiment) {

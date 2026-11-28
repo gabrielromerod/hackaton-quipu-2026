@@ -27,6 +27,8 @@ for name, script, subset in (
     ('archive_retrieval', 'archive_retrieval', 'pairs'),
     ('rank_experiment', 'rank_experiment', None),
     ('closure_study', 'closure_study', None),
+    ('documentary_crosswalk', 'documentary_crosswalk', None),
+    ('segmentation', 'segmentation', None),
 ):
     optional_source = PROCESSED / f'{name.replace("_", "-")}.json'
     if optional_source.is_file():

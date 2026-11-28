@@ -14,7 +14,9 @@ The test uses the first two consecutive, unambiguous pendants in the same valid 
 | Final two pendants in any catalog grouping | 462 | 10 | 13.99 | 0.901 |
 | An adjacent pair among the final four pendants | 464 | 33 | 41.27 | 0.937 |
 
-The strict test finds no matches under the stated criterion, as did the separately reported audit. Its reported denominator of 18 is different from ours. The external code and exact eligibility filters were unavailable for reconciliation. Neither relaxation produced more matches than the shuffled baseline. The relaxed color matches included zero cases with equal positive values within both pairs. These tests concern closure motifs based on two ordered neighboring pendants. They leave other closure structures open. The motif is useful for inspecting the modern model and has weak discrimination in this corpus.
+The strict test finds no matches under the stated criterion, as did the separately reported audit. Its reported denominator of 18 is different from ours. The external code and exact eligibility filters were unavailable for reconciliation. Both end-position relaxations produced fewer matches than the shuffled baseline. The relaxed color matches included zero cases with equal positive values within both pairs.
+
+Two follow-up checks use 999 shuffles at seed 1682 and a separate two-test correction. A pair including a recorded level-one `T` cord in the last eight positions has four shape-eligible records, all with identical opening colors. The interior check scans valid catalog group boundaries before the last four pendants. It finds 19 color matches among 359 shape-eligible records versus 55.37 on average after shuffling. One interior case, KH0570, repeats `MB, W` and the within-pair equality in `1, 1 → 3, 3` at #1–2 and #12–13. The repeated pair is internal. Its accounting role remains unresolved. These tests constrain the specified motifs and leave other closure structures open.
 
 ## What the plan contributes
 
