@@ -1,4 +1,4 @@
-import { LABEL, el, loadRecord, nf, pct, picker, recordName, setInk, settings, state, svg, swatches } from './lib.js';
+import { LABEL, el, featureText, loadRecord, nf, pct, picker, recordName, setInk, settings, state, svg, swatches } from './lib.js';
 
 const valueLabel = (cord) => (cord.total_value !== null ? String(cord.total_value) : cord.value_status === 'no_knots' ? '–' : '?');
 
@@ -111,6 +111,19 @@ export async function mount(container, key) {
     detail.replaceChildren(el('dl', {}, rows.flatMap(([label, dd]) => [el('dt', {}, label), dd])));
   }
 
+  const similar = el('section', { class: 'panel' },
+    el('div', { class: 'panel-head' }, el('h3', {}, 'Quipus parecidos a este')),
+    record.neighbors?.length
+      ? el('ul', { class: 'neighbors' }, record.neighbors.map((n) => {
+          const row = state.catalog.find((item) => item.key === n.record);
+          const link = el('a', { href: `#/patrones/${n.record}` }, row ? recordName(row) : n.record);
+          const compare = el('a', { href: `#/comparar/${record.key}/${n.record}` }, 'comparar lado a lado');
+          const why = n.terms.slice(0, 3).map(([feature]) => featureText(feature)).join(' · ');
+          return el('li', {}, link, el('span', { class: 'muted' }, ` · ${row?.provenance ?? 'procedencia desconocida'} · similitud ${nf(n.score, 2)} · `), compare, el('p', { class: 'muted small' }, `Se parecen en: ${why}.`));
+        }))
+      : el('p', { class: 'empty-note' }, 'No hay quipus parecidos calculados para este registro.'),
+    el('p', { class: 'muted small note-foot' }, 'Parecidos por la estructura de colores y de grupos de cada quipu, no por su significado. No hay etiquetas independientes que digan cuáles se parecen «de verdad».'));
+
   const facts = [['Cuerdas', record.pendants], ['Total con subsidiarias', record.cord_count], ['Grupos', record.group_count],
     ['Valores faltantes', record.missing_values, record.missing_values > 0], ['Colores inciertos', record.uncertain_colors, record.uncertain_colors > 0],
     ['Coincidencias de pares', record.pair_count]];
@@ -130,7 +143,8 @@ export async function mount(container, key) {
             el('li', {}, el('span', { class: 'key' }, '–'), ' sin nudos'),
             el('li', {}, el('span', { class: 'key key-sel' }), ' regla seleccionada')))),
         drawing),
-      el('section', { class: 'panel' }, el('div', { class: 'panel-head' }, el('h3', {}, 'Cuerda seleccionada')), detail)));
+      el('section', { class: 'panel' }, el('div', { class: 'panel-head' }, el('h3', {}, 'Cuerda seleccionada')), detail),
+      similar));
   drawEvidence();
   drawCords();
 }

@@ -1,5 +1,5 @@
 import { COPY, whyText } from './copy.js';
-import { LABEL, el, nf, state, svg } from './lib.js';
+import { LABEL, el, keyOfKh, nf, state, svg } from './lib.js';
 
 const WIDTH = 360;
 const PAD = 8;
@@ -51,7 +51,11 @@ function visual(e) {
   if (e.kind === 'benchmark_f1') return pairBars('F1 en límites de grupo', [['Azar (límite al azar)', e.base_rate, false], ['Solo color', e.color_f1, false], ['Mejor modelo', e.joint_f1, true]], 1);
   if (e.kind === 'null_comparison') return nullChart(e);
   if (e.kind === 'retrieval') return bars(e);
-  return el('p', { class: 'muted small' }, `${e.pairs.length} pares publicados`);
+  const link = (kh) => {
+    const key = keyOfKh(kh);
+    return key ? el('a', { href: `#/patrones/${key}` }, kh) : kh;
+  };
+  return el('ul', { class: 'pair-links' }, e.pairs.map((p) => { const a = keyOfKh(p.records[0]); const b = keyOfKh(p.records[1]); return el('li', {}, link(p.records[0]), ' y ', link(p.records[1]), ` · puestos ${p.numeric_ranks.join(' y ')} · `, a && b ? el('a', { href: `#/comparar/${a}/${b}` }, 'comparar') : ''); }));
 }
 
 export function experimentRow(e) {

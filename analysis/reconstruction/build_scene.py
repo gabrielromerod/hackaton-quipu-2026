@@ -267,7 +267,7 @@ def main(argv=None):
     scene = build_scene(args.quipu_id, args.okr_id)
     out = args.out or PROCESSED_DIR / "scenes" / f"{args.quipu_id}_{args.okr_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scene, indent=2, ensure_ascii=False))
+    out.write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"{out}  cords={len(scene['cords'])}  {scene['provenance_counts']}")
 
 

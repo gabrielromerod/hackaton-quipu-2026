@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from export_api import export, file_name, validate
+from export_metrics import build_comparisons
 
 SAMPLE = Path(__file__).parent / 'fixtures/visual-search-sample.json'
 
@@ -19,7 +20,7 @@ class ExportApiTests(unittest.TestCase):
         return json.loads((self.output / name).read_text(encoding='utf-8'))
 
     def test_exports_catalog_manifest_and_one_file_per_record(self):
-        self.assertEqual(self.result, dict(records=2, files=5))
+        self.assertEqual(self.result, dict(records=2, files=6))
         self.assertEqual([r['key'] for r in self.load('catalog.json')], ['QU0448:1', 'QU1001:1'])
         manifest = self.load('manifest.json')
         self.assertEqual((manifest['api_version'], manifest['reference_record']), (1, 'QU1001:1'))
@@ -89,6 +90,21 @@ class ExportApiTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not a previous export'):
             export(SAMPLE, other)
         self.assertTrue((other / 'keep.txt').exists())
+
+    def test_comparisons_keep_cord_pairs_and_skip_records_that_are_not_exported(self):
+        folder = Path(self.directory.name) / 'source'
+        folder.mkdir()
+        pair = dict(pair=['A', 'B'], records=['KH1', 'KH2'], record_keys=['QU1:1', 'QU2:1'],
+                    cord_ids=[['c1', 'd1'], ['c2', 'd2']], alignment=[[1, 1, 50], [2, 3, 60]],
+                    metrics=dict(numeric_jaccard=dict(ranks=[1, 1]), color_jaccard=dict(ranks=[4, 9])),
+                    lcs_order_control=dict(observed=2, null_mean=0.5, null_p975=1, p_upper=0.001))
+        (folder / 'archive-retrieval.json').write_text(json.dumps(dict(pairs=[pair, dict(pair, record_keys=['QU1:1', 'QU9:1'])])),
+                                                       encoding='utf-8')
+        result = build_comparisons(folder, {'QU1:1', 'QU2:1'})
+        self.assertEqual(len(result['pairs']), 1)
+        self.assertEqual(result['pairs'][0]['shared'][1], dict(cord_ids=['c2', 'd2'], value=60))
+        self.assertEqual(result['pairs'][0]['ranks'], dict(numeric=[1, 1], color=[4, 9]))
+        self.assertIsNone(build_comparisons(Path(self.directory.name) / 'missing', set()))
 
 
 if __name__ == '__main__':

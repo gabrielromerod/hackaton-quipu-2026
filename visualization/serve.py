@@ -2,7 +2,7 @@
 
     python visualization/serve.py            # then open http://127.0.0.1:8765/visualization/evidence-viewer/
 
-``GET /render3d?key=QU0448:1`` builds the quipu scene (``analysis/reconstruction/build_scene.py``),
+``GET /render3d?key=QU0448:1`` (add ``top=1`` to also draw the upward top cords) builds the quipu scene (``analysis/reconstruction/build_scene.py``),
 draws the 3D viewer page with ``quipu_renderer`` and highlights the cords of every rule match of
 that record. Results are cached in ``dataset/processed/renders/``. The server binds to 127.0.0.1
 only and serves the repository root, so use it on your own machine and never expose it.
@@ -51,7 +51,20 @@ def highlights(record):
     return sets
 
 
-def render(key, force=False):
+def without_top_cords(scene):
+    """Drop cords drawn upward (classification T or negative level) and everything attached to them."""
+    hidden = {c['cord_id'] for c in scene['cords'] if c.get('direction') == 'up'}
+    changed = True
+    while changed:
+        changed = False
+        for cord in scene['cords']:
+            if cord['cord_id'] not in hidden and cord.get('parent_cord_id') in hidden:
+                hidden.add(cord['cord_id'])
+                changed = True
+    return dict(scene, cords=[c for c in scene['cords'] if c['cord_id'] not in hidden]), len(hidden)
+
+
+def render(key, force=False, top=False):
     if not KEY.match(key):
         raise RenderError(HTTPStatus.BAD_REQUEST, 'Invalid record key.')
     record_file = API / 'records' / (key.replace(':', '_') + '.json')
@@ -63,7 +76,7 @@ def render(key, force=False):
     if record['cord_count'] > MAX_CORDS and not force:
         raise RenderError(HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
                           f'{record["cord_count"]} cords would produce a very large page. Add force=1 to try anyway.')
-    page = RENDERS / f'{record["quipu_id"]}_{record["okr_id"]}.html'
+    page = RENDERS / f'{record["quipu_id"]}_{record["okr_id"]}{"_top" if top else ""}.html'
     if not page.is_file():
         scene = SCENES / f'{record["quipu_id"]}_{record["okr_id"]}.json'
         if not scene.is_file():
@@ -72,7 +85,10 @@ def render(key, force=False):
             if done.returncode:
                 raise RenderError(HTTPStatus.INTERNAL_SERVER_ERROR, 'Scene build failed: ' + done.stderr.strip()[-300:])
         RENDERS.mkdir(parents=True, exist_ok=True)
-        Quipu(scene, quality='low').save(page, highlights=highlights(record))
+        source = json.loads(scene.read_text(encoding='utf-8'))
+        if not top:
+            source, _ = without_top_cords(source)
+        Quipu(source, quality='low').save(page, highlights=highlights(record))
     return page.read_bytes()
 
 
@@ -87,9 +103,11 @@ class Handler(SimpleHTTPRequestHandler):
             return super().do_GET()
         query = parse_qs(url.query)
         try:
-            body = render(query.get('key', [''])[0], force=query.get('force') == ['1'])
+            body = render(query.get('key', [''])[0], force=query.get('force') == ['1'], top=query.get('top') == ['1'])
             status, kind = HTTPStatus.OK, 'text/html; charset=utf-8'
-        except RenderError as error:
+        except Exception as error:  # a failed build must answer, not drop the connection
+            if not isinstance(error, RenderError):
+                error = RenderError(HTTPStatus.INTERNAL_SERVER_ERROR, f'{type(error).__name__}: {error}')
             body = json.dumps({'error': error.message}).encode('utf-8')
             status, kind = error.status, 'application/json; charset=utf-8'
         self.send_response(status)

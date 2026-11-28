@@ -15,7 +15,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from export_metrics import build_metrics
+from export_metrics import build_comparisons, build_metrics
 
 API_VERSION = 1
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +95,10 @@ def export(source, output, scenes=None):
     if findings.is_file():
         shutil.copyfile(findings, output / 'findings.json')
         written['findings.json'] = None
+    comparisons = build_comparisons(Path(source).parent, set(data['records']))
+    if comparisons is not None:
+        write_json(output / 'comparisons.json', comparisons)
+        written['comparisons.json'] = None
     metrics = build_metrics(Path(source).parent)
     if metrics:
         write_json(output / 'metrics.json', metrics)

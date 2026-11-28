@@ -138,3 +138,28 @@ def build_metrics(directory):
                                                  ordered_colors=methods['ordered_colors']['precision_at_20']),
                             verdict='partial'))
     return dict(api_version=1, verdict_rules=VERDICT_RULES, experiments=experiments)
+
+
+def build_comparisons(directory, record_keys):
+    """Published record pairs with the cord-by-cord alignment of their shared values.
+
+    Source: ``archive-retrieval.json``. A pair is kept only when both records are in the export.
+    Returns None when the source file is absent.
+    """
+    archive = read(Path(directory) / 'archive-retrieval.json')
+    if archive is None:
+        return None
+    pairs = []
+    for pair in archive['pairs']:
+        left, right = pair.get('record_keys', (None, None))
+        if left not in record_keys or right not in record_keys:
+            continue
+        control = pair['lcs_order_control']
+        pairs.append(dict(
+            records=[left, right], labels=pair['records'], source_codes=pair['pair'],
+            title='Incahuasi: pares publicados', method='numeric_sequence_alignment',
+            shared=[dict(cord_ids=ids, value=row[2]) for ids, row in zip(pair['cord_ids'], pair['alignment'])],
+            ranks=dict(numeric=pair['metrics']['numeric_jaccard']['ranks'], color=pair['metrics']['color_jaccard']['ranks']),
+            order_control=dict(observed=control['observed'], null_mean=control['null_mean'], null_high=control['null_p975'],
+                               p_upper=control['p_upper'])))
+    return dict(api_version=1, pairs=pairs)

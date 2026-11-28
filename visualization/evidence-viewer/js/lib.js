@@ -2,7 +2,7 @@
 export const API = new URLSearchParams(location.search).get('api') || '../../dataset/processed/api/v1';
 const SVG = 'http://www.w3.org/2000/svg';
 
-export const state = { manifest: null, catalog: [], metrics: null, records: new Map() };
+export const state = { manifest: null, catalog: [], metrics: null, comparisons: [], records: new Map() };
 
 // "Tinta" draws cords in grays (by luminance) to match the event's ink-on-paper look; "Color" shows the recorded colors.
 export const settings = { ink: localStorage.getItem('quipu-ink') !== '0' };
@@ -104,3 +104,23 @@ export function picker(currentKey, base) {
       count),
     list);
 }
+
+// Plain-Spanish reading of a similarity feature name from the retrieval study (for example `color-pair:W>AB`).
+export function featureText(feature) {
+  const [kind, value = ''] = feature.split(/:(.*)/s);
+  const chain = value.split('>').join(' → ');
+  const text = {
+    'color-pair': `colores seguidos ${chain}`,
+    'color-triplet': `tres colores seguidos ${chain}`,
+    color: `usa el color ${value}`,
+    'within-color': `repite color dentro de un grupo`,
+    'within-value': `repite valores dentro de un grupo`,
+    'value-decade': `valores de orden de magnitud parecido`,
+    'group-size': `grupos de tamaño parecido`,
+    'has-subsidiary': `tiene cuerdas subsidiarias`,
+    'top-cord': `tiene cuerda superior`,
+  };
+  return text[kind] ?? feature;
+}
+
+export const keyOfKh = (kh) => state.catalog.find((row) => row.okr_id === kh)?.key ?? null;

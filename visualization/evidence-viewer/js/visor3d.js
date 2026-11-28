@@ -1,8 +1,10 @@
 import { el, loadRecord, picker, recordName, state } from './lib.js';
 
 // The 3D page is built on demand by visualization/serve.py (GET /render3d) and shown in a frame.
-async function fetchPage(key, force) {
-  const response = await fetch(`/render3d?key=${encodeURIComponent(key)}${force ? '&force=1' : ''}`);
+const pageUrl = (key, force, top) => `/render3d?key=${encodeURIComponent(key)}${force ? '&force=1' : ''}${top ? '&top=1' : ''}`;
+
+async function fetchPage(key, force, top) {
+  const response = await fetch(pageUrl(key, force, top));
   if (!response.ok) {
     const type = response.headers.get('content-type') ?? '';
     const detail = type.includes('json') ? (await response.json()).error : `HTTP ${response.status}`;
@@ -24,6 +26,8 @@ export async function mount(container, key) {
   }
   const record = await loadRecord(key);
   const matches = record.evidence.filter((e) => e.status === 'match');
+  const topToggle = el('input', { type: 'checkbox' });
+  let forced = false;
   const status = el('p', { class: 'muted', 'aria-live': 'polite' }, 'Generando el modelo 3D…');
   const frameBox = el('div', { class: 'frame-box' }, el('div', { class: 'skeleton tall' }));
   content.append(
@@ -33,14 +37,16 @@ export async function mount(container, key) {
       matches.length
         ? el('p', {}, `Resaltado: ${matches.length} coincidencia(s) de reglas. `, el('a', { href: `#/patrones/${key}` }, 'Ver la evidencia'))
         : el('p', { class: 'muted' }, 'Este quipu no tiene coincidencias de reglas; se muestra sin resaltado.')),
+    el('label', { class: 'check' }, topToggle, ' Mostrar también las cuerdas superiores (las que suben, marcadas T en el registro)'),
     status, frameBox,
     el('p', { class: 'muted small' }, 'Rueda del ratón: acercar. Arrastrar con el botón derecho o con Mayús: mover. Clic en una cuerda: ver su registro. El visor carga Three.js desde internet.'));
 
   async function show(force) {
+    forced = force || forced;
     status.textContent = 'Generando el modelo 3D…';
     try {
-      await fetchPage(key, force);
-      const url = `/render3d?key=${encodeURIComponent(key)}${force ? '&force=1' : ''}`;
+      await fetchPage(key, forced, topToggle.checked);
+      const url = pageUrl(key, forced, topToggle.checked);
       frameBox.replaceChildren(el('iframe', { title: `Modelo 3D de ${recordName(record)}`, src: url }));
       status.textContent = 'Modelo 3D listo.';
     } catch (error) {
@@ -59,5 +65,6 @@ export async function mount(container, key) {
       frameBox.replaceChildren(box);
     }
   }
+  topToggle.addEventListener('input', () => show(false));
   show(false);
 }

@@ -6,8 +6,9 @@ const VIEWS = {
   patrones: () => import('./patrones.js'),
   '3d': () => import('./visor3d.js'),
   metricas: () => import('./metricas.js'),
+  comparar: () => import('./comparar.js'),
 };
-const NAV = [['resumen', 'Resumen'], ['patrones', 'Patrones'], ['3d', 'Quipu 3D'], ['metricas', 'Métricas']];
+const NAV = [['resumen', 'Resumen'], ['patrones', 'Patrones'], ['3d', 'Quipu 3D'], ['comparar', 'Comparar'], ['metricas', 'Métricas']];
 const $ = (id) => document.getElementById(id);
 
 function fail(error) {
@@ -37,6 +38,7 @@ async function init() {
     const [manifest, catalog] = await Promise.all([load('manifest.json'), load('catalog.json')]);
     Object.assign(state, { manifest, catalog });
     state.metrics = await load('metrics.json').catch(() => null);
+    state.comparisons = (await load('comparisons.json').catch(() => ({ pairs: [] }))).pairs;
   } catch (error) {
     return fail(error);
   }

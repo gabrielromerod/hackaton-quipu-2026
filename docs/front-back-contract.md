@@ -79,7 +79,7 @@ Produced by `analysis/export_metrics.py` from `findings.json` and, when present,
 
 ## 3D pages
 
-Not a file of the export. `visualization/serve.py` answers `GET /render3d?key=<QU:n>` with a standalone HTML page, highlighting the cords of the record's matching windows (`evidence[]`, `group_indexes` converted to recorded-order ranges). Status codes: 400 invalid key, 404 record not exported, 413 more than 1,200 cords (add `force=1`), 422 record without a KH identifier, 500 scene build failure. A front end hosted without this server cannot show 3D.
+Not a file of the export. Upward cords (`direction: up`) are omitted unless `top=1` is added. `visualization/serve.py` answers `GET /render3d?key=<QU:n>` with a standalone HTML page, highlighting the cords of the record's matching windows (`evidence[]`, `group_indexes` converted to recorded-order ranges). Status codes: 400 invalid key, 404 record not exported, 413 more than 1,200 cords (add `force=1`), 422 record without a KH identifier, 500 scene build failure. A front end hosted without this server cannot show 3D.
 
 ## Semantics the front end must keep
 
