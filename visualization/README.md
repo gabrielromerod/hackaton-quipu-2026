@@ -20,6 +20,31 @@ npm run format:check   # verify only, for CI and before committing
 
 Configuration: the root `.prettierrc` (defaults except `printWidth: 120`) and `.prettierignore`. Editors with a Prettier plugin pick up the local version. The viewer template's placeholders survive formatting.
 
+## Evidence viewer (`evidence-viewer/`)
+
+A dependency-free web interface in Spanish (HTML, CSS and ES modules; no build step) that reads the files in `dataset/processed/api/v1/` described in the [front-end and back-end contract](../docs/front-back-contract.md). It computes nothing. Spanish is a deliberate exception to the English-only rule for UI text; see the [decision](../docs/decisions/2026-11-28-spanish-evidence-viewer.md).
+
+| Module (route) | What it shows |
+| --- | --- |
+| Resumen (`#/resumen`) | What was searched, a verdict per test (worked, partly, did not work, cannot be evaluated) with the reason, and what cannot be claimed |
+| Patrones (`#/patrones/<QU:n>`) | The 606 records with filters; the cords of a record in recorded order with groups; the rule windows that match, with missing values as `?`; the source record of each cord |
+| Quipu 3D (`#/3d/<QU:n>`) | The 3D model of a record with the cords of every rule match highlighted, built on demand |
+| Métricas (`#/metricas`) | Each rule against its shuffled-data control (observed value, chance band, verdict), plus the placebo controls |
+
+Run it from the repository root:
+
+```sh
+python3 analysis/export_api.py                  # needs the analysis outputs in dataset/processed/
+python3 visualization/serve.py                  # static files plus /render3d, bound to 127.0.0.1
+# open http://127.0.0.1:8765/visualization/evidence-viewer/
+```
+
+`serve.py` builds a record's 3D page when it is first requested (`GET /render3d?key=QU0448:1`): it runs `analysis/reconstruction/build_scene.py`, draws the page with `quipu_renderer` at `low` quality and caches it in `dataset/processed/renders/`. Records with more than 1,200 cords ask for confirmation (`force=1`) because their pages exceed 100 MB. The 3D page itself is the renderer's viewer, in English, and loads Three.js from a CDN. Serving the repository root exposes `dataset/raw/` to the local machine only; do not expose the server.
+
+Visual style: ink on paper, taken from the event page (read 2026-11-28): paper `#fff`, ink `#111`, gray `#6e6e6e`, square corners, IM Fell English for text and UnifrakturMaguntia for section titles (loaded from Google Fonts, with Times New Roman as fallback). States are told apart by fill and stroke (solid, double border, struck through, dashed), not by hue; the clay tone `#aa4935` only flags missing data. Cords are drawn in grays by default ("Tinta") and in their recorded colors with the "Color real" switch.
+
+Use `?api=<path>` to point the viewer at another export. A plain `python -m http.server` shows every module except 3D. Checked on 2026-11-28 in the in-app browser (desktop width) for the four modules, `QU0448:1` and `QU1001:1`, with the 3D page rendering for `QU0448:1`; the phone layout was only checked for the earlier single-page version. The only console message was one HTTP 404 (not identified; probably the favicon request). Subsidiary cords are not drawn in Patrones.
+
 ## Quipu renderer (`quipu_renderer/`)
 
 A small Python package (3.10 or later, standard library only) that draws a `quipu-scene/0.1` file (see the [data contract](../docs/data-contract.md)). It performs no scientific inference: it draws only what the scene states, and every recorded or inferred distinction comes from the scene's `*_source` fields. The directory uses an underscore, not kebab-case, because it is an importable Python package.

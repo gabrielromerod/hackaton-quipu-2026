@@ -1,0 +1,187 @@
+{
+ "schema_version": 1,
+ "pair_status": {
+  "incomplete": 2495,
+  "outside_tolerance": 628,
+  "match": 344,
+  "ruled_out_incomplete": 221,
+  "below_minimum": 68
+ },
+ "numeric": {
+  "eligibility": {
+   "pair_windows": 3756,
+   "full_windows": 51,
+   "pair_records": 458,
+   "full_records": 23,
+   "complete_pair_windows": 1040,
+   "complete_full_windows": 4,
+   "complete_pair_records": 252,
+   "complete_full_records": 2
+  },
+  "evaluable_windows": 972,
+  "evaluable_records": 241,
+  "comparisons": {
+   "pair_0.02_windows": {
+    "observed": 183,
+    "null_mean": 137.33633633633633,
+    "null_min": 104,
+    "null_max": 176,
+    "null_p025": 116,
+    "null_p975": 159,
+    "p_upper": 0.001,
+    "p_lower": 1.0
+   },
+   "pair_0.02_records": {
+    "observed": 101,
+    "null_mean": 84.81681681681681,
+    "null_min": 68,
+    "null_max": 107,
+    "null_p025": 73,
+    "null_p975": 98,
+    "p_upper": 0.01,
+    "p_lower": 0.993
+   },
+   "pair_0.04_windows": {
+    "observed": 344,
+    "null_mean": 226.73973973973975,
+    "null_min": 190,
+    "null_max": 265,
+    "null_p025": 203,
+    "null_p975": 251,
+    "p_upper": 0.001,
+    "p_lower": 1.0
+   },
+   "pair_0.04_records": {
+    "observed": 130,
+    "null_mean": 114.53153153153153,
+    "null_min": 97,
+    "null_max": 135,
+    "null_p025": 103,
+    "null_p975": 126,
+    "p_upper": 0.01,
+    "p_lower": 0.994
+   },
+   "pair_0.06_windows": {
+    "observed": 413,
+    "null_mean": 292.6226226226226,
+    "null_min": 249,
+    "null_max": 339,
+    "null_p025": 266,
+    "null_p975": 317,
+    "p_upper": 0.001,
+    "p_lower": 1.0
+   },
+   "pair_0.06_records": {
+    "observed": 144,
+    "null_mean": 132.31631631631632,
+    "null_min": 113,
+    "null_max": 151,
+    "null_p025": 120,
+    "null_p975": 143,
+    "p_upper": 0.026,
+    "p_lower": 0.982
+   },
+   "full_windows": {
+    "observed": 0,
+    "null_mean": 0.001001001001001001,
+    "null_min": 0,
+    "null_max": 1,
+    "null_p025": 0,
+    "null_p975": 0,
+    "p_upper": 1.0,
+    "p_lower": 0.999
+   },
+   "full_records": {
+    "observed": 0,
+    "null_mean": 0.001001001001001001,
+    "null_min": 0,
+    "null_max": 1,
+    "null_p025": 0,
+    "null_p975": 0,
+    "p_upper": 1.0,
+    "p_lower": 0.999
+   },
+   "balanced_50_windows": {
+    "observed": 396,
+    "null_mean": 242.12412412412414,
+    "null_min": 194,
+    "null_max": 293,
+    "null_p025": 219,
+    "null_p975": 267,
+    "p_upper": 0.001,
+    "p_lower": 1.0
+   },
+   "balanced_50_records": {
+    "observed": 132,
+    "null_mean": 115.97597597597597,
+    "null_min": 94,
+    "null_max": 137,
+    "null_p025": 104,
+    "null_p975": 128,
+    "p_upper": 0.007,
+    "p_lower": 0.996
+   },
+   "asymmetric_70_windows": {
+    "observed": 110,
+    "null_mean": 131.21621621621622,
+    "null_min": 102,
+    "null_max": 165,
+    "null_p025": 112,
+    "null_p975": 150,
+    "p_upper": 0.984,
+    "p_lower": 0.019
+   },
+   "asymmetric_70_records": {
+    "observed": 80,
+    "null_mean": 89.28228228228228,
+    "null_min": 71,
+    "null_max": 112,
+    "null_p025": 76,
+    "null_p975": 101,
+    "p_upper": 0.941,
+    "p_lower": 0.085
+   }
+  }
+ },
+ "associations": {
+  "color_edges": {
+   "within_edges": 30041,
+   "within_same": 16115,
+   "equal_color_known_values": 9311,
+   "equal_color_equal_values": 1483,
+   "boundary_edges": 5226,
+   "boundary_same": 1357,
+   "different_color_known_values": 8006,
+   "different_color_equal_values": 924
+  },
+  "color_within_minus_boundary": {
+   "observed": 0.2767703184777462,
+   "null_mean": -0.028601025989586668,
+   "null_min": -0.04812348369462105,
+   "null_max": -0.009626708277358342,
+   "null_p025": -0.040602164412807284,
+   "null_p975": -0.017132141628663056,
+   "p_upper": 0.001,
+   "p_lower": 1.0
+  }
+ },
+ "retrieval": {
+  "numeric_benchmark": {
+   "eligible": 241,
+   "positives": 130,
+   "prevalence": 0.5394190871369294,
+   "methods": {
+    "color_unigrams": {
+     "scored_eligible": 219,
+     "precision_at_20": 0.55,
+     "average_precision": 0.5545451669994643
+    },
+    "ordered_colors": {
+     "scored_eligible": 219,
+     "precision_at_20": 0.7,
+     "average_precision": 0.580948294357559
+    }
+   }
+  }
+ }
+}

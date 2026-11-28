@@ -29,3 +29,12 @@ python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 | `experiments.py`         | Deterministic validation of layout and imputation rules                                                                               |
 | `build_scene.py`         | Record-to-scene producer                                                                                                              |
 | `test_reconstruction.py` | Regression tests against the organizers' KH0002 example                                                                               |
+
+## API export (`export_api.py`)
+
+Also writes `metrics.json` through `export_metrics.py`. Splits `dataset/processed/visual-search.json` into the small versioned files the front end reads (`dataset/processed/api/v1/`). It copies results and applies no rule. Contract: [front-back-contract.md](../docs/front-back-contract.md).
+
+```sh
+python3 analysis/export_api.py
+python3 -m unittest discover -s analysis -p 'test_export_api.py'
+```

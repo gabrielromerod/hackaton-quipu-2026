@@ -1,0 +1,126 @@
+{
+ "records": 29,
+ "permutations": 999,
+ "pairs": [
+  {
+   "pair": [
+    "UR255",
+    "UR267A"
+   ],
+   "records": [
+    "KH0491",
+    "KH0503"
+   ],
+   "metrics": {
+    "color_jaccard": {
+     "score": 0.13159565959977065,
+     "ranks": [
+      13,
+      17
+     ]
+    },
+    "numeric_jaccard": {
+     "score": 0.5880181366966024,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "numeric_bigram_jaccard": {
+     "score": 0.06500672462590013,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "weighted_alignment": {
+     "score": 0.7486002972543021,
+     "ranks": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "pair": [
+    "UR256",
+    "UR267B"
+   ],
+   "records": [
+    "KH0492",
+    "KH0504"
+   ],
+   "metrics": {
+    "color_jaccard": {
+     "score": 0.14386570190242387,
+     "ranks": [
+      8,
+      17
+     ]
+    },
+    "numeric_jaccard": {
+     "score": 0.3413376526247635,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "numeric_bigram_jaccard": {
+     "score": 0.033865728573996924,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "weighted_alignment": {
+     "score": 0.41798195419328327,
+     "ranks": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "pair": [
+    "UR266",
+    "UR275"
+   ],
+   "records": [
+    "KH0502",
+    "KH0514"
+   ],
+   "metrics": {
+    "color_jaccard": {
+     "score": 0.1090703118310855,
+     "ranks": [
+      5,
+      18
+     ]
+    },
+    "numeric_jaccard": {
+     "score": 0.28583877922925577,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "numeric_bigram_jaccard": {
+     "score": 0.0576589443524309,
+     "ranks": [
+      1,
+      1
+     ]
+    },
+    "weighted_alignment": {
+     "score": 0.4518183008984174,
+     "ranks": [
+      1,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}
