@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local source data and generated artifacts; do not redistribute
+/dataset/*
+!/dataset/README.md
+
+# Operating system and frontend build artifacts
+.DS_Store
+node_modules/
+.next/
+.vite/
