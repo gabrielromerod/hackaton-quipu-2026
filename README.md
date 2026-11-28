@@ -1,49 +1,224 @@
-# Global Quipu Hackathon 2026
+<div align="center">
 
-A research monorepo for comparing archaeological quipu records with the Huánuco ethnohistorical model. Analysis and visualization are separate workspaces sharing documented data contracts.
+# Quipu · Patterns in the knots
 
-**Current status:** source data and reference documents are available locally. No analysis pipeline or visualization application has been implemented yet.
+### Ancient records. Modern analysis. Evidence you can trace.
 
-## Start here
+**Global Quipu Hackathon 2026**<br>
+November 27–29 · Cusco, Peru & online
 
-1. Read [AGENTS.md](AGENTS.md) for the working conventions.
-2. Review the [documentation index](docs/README.md), [event rules](docs/reference/event-rules.md), and [resources](docs/reference/resources.md).
-3. Choose the research question and record a short plan before implementation.
-4. Work in [analysis/](analysis/README.md) or [visualization/](visualization/README.md).
+[![Event](https://img.shields.io/badge/Hackathon-Quipu_2026-A8481A?style=flat-square)](https://hackatonquipu.com/)
+[![Corpus](https://img.shields.io/badge/Corpus-Open_Quipu-2F5D46?style=flat-square)](dataset/README.md)
+[![Data](https://img.shields.io/badge/Data-SQLite_%2B_CSV-365D73?style=flat-square)](#the-corpus)
+[![Status](https://img.shields.io/badge/Status-Research_setup-C38A36?style=flat-square)](#project-status)
+[![License](https://img.shields.io/badge/Code_license-MIT-2F5D46?style=flat-square)](LICENSE)
 
-## Repository map
+**Exploring structural, numerical, and color patterns in archaeological quipus through the Huánuco ethnohistorical model.**
 
-| Path | Responsibility |
+A research workspace connecting source records, reproducible analysis, and visual explanation. Every candidate should come with evidence; every conclusion should make its limits clear.
+
+**[The challenge](#the-challenge)** · **[Research approach](#research-approach)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
+
+</div>
+
+---
+
+## The challenge
+
+The hackathon asks teams to investigate how archaeological quipus compare with an ethnohistorical reference model developed by **Alejo Rojas**. The task is to identify compatible patterns, explain the strongest candidates, and test whether the observed similarities could arise by chance.
+
+This repository brings the corpus and reference material into one organized workspace, with separate areas for **analysis** and **visualization**.
+
+| Guiding question | What the evidence should show |
 | --- | --- |
-| `analysis/` | Reproducible data preparation, scoring, validation, and research notebooks |
-| `visualization/` | Exploratory views, charts, and the demonstration interface |
-| `docs/` | Current documentation, reference translations, decisions, and data contracts |
-| `dataset/raw/open-quipu/` | Unmodified Small, Medium, and Large source editions; local only |
-| `dataset/sources/guides/` | Original Spanish PDFs and page images; local only |
-| `dataset/processed/` | Reproducible analysis outputs; local only |
+| **Recognize patterns** | Which records have structures, values, and color sequences compatible with the model? |
+| **Find representative candidates** | Which five quipus best represent the model's genre, and why do they rank above the alternatives? |
+| **Test the finding** | Does the pattern survive validation and comparison with appropriate controls? |
 
-See the [dataset guide](dataset/README.md) for local files and provenance. Downloaded data, original PDFs, and generated artifacts are excluded from Git. A fresh clone needs the authorized source files before those links work.
+The team's primary question is still to be selected. See the [event rules](docs/reference/event-rules.md) for the full challenge and evaluation criteria.
 
-## Data and reproducibility
+### The Huánuco reference
 
-The local Open Quipu snapshot is commit `00f56d77fd021ead55177dd046c34340638c2609`, based on Open Khipu Repository 2.1.0. Small contains 37,526 cords; Medium contains 600 inventory entries and 52,706 cords. Preserve missing values and distinguish QU inventory identifiers from KH source records.
+The reference is based on a 1549 account of labor services provided by the Chupaychos of Huánuco. The modern reconstruction describes two service blocks:
 
-Verify the downloaded snapshot from the repository root:
+| Block | Recorded reconstruction |
+| --- | --- |
+| **State services** | `(800 + 700) + 500 = 2,000` |
+| **Local services** | `(800 + 580) + 500 = 1,880` |
+
+That difference matters. The hypothesis proposes two blocks of 2,000, but the modern record preserves a local subtotal of 1,880. Our analysis must preserve the evidence and account for uncertainty.
+
+**A structural match is evidence of compatibility, not a translation of a quipu's historical meaning.**
+
+Read the [model guide](docs/reference/huanuco-model.md) and the [Huánuco presentation](docs/reference/huanuco-quipu.md).
+
+## Research approach
+
+The intended workflow connects the two workspaces through a documented data contract. The analytical pipeline and interface have not yet been implemented.
+
+```mermaid
+flowchart LR
+    S[("Open Quipu<br/>SQLite + CSV")]
+    M["Huánuco<br/>reference model"]
+    A["Analysis<br/>Patterns · candidates · controls"]
+    R["Documented results<br/>Provenance · uncertainty"]
+    V["Visualization<br/>Inspect · compare · explain"]
+
+    S --> A
+    M --> A
+    A --> R
+    R --> V
+
+    classDef source fill:#F5EBDD,stroke:#A8481A,color:#30261F;
+    classDef research fill:#E3EDD9,stroke:#2F5D46,color:#14271F;
+    classDef display fill:#E5EEF3,stroke:#365D73,color:#182D39;
+    class S,M source;
+    class A,R research;
+    class V display;
+```
+
+1. **Read the records.** Preserve source identifiers, cord order, hierarchy, color codes, and missing values.
+2. **Define the comparison.** Document similarity rules and thresholds before ranking candidates.
+3. **Validate the result.** Compare findings against controls, record uncertainty, and report unevaluable cases.
+4. **Make the evidence visible.** Show the cords, values, and assumptions behind each result.
+
+| Workspace | Responsibility |
+| --- | --- |
+| [Analysis](analysis/README.md) | Data preparation, model comparison, candidate ranking, and validation |
+| [Visualization](visualization/README.md) | Quipu drawings, comparisons, charts, and the demonstration interface |
+| [Data contract](docs/data-contract.md) | The documented boundary between analytical outputs and visual presentation |
+
+## The corpus
+
+Three editions of **Open Quipu**, based on **Open Khipu Repository 2.1.0**, provide different levels of detail.
+
+| Edition | Contents | Best suited to |
+| --- | --- | --- |
+| **Small** | 37,526 level-one cords | First queries and sequence comparisons |
+| **Medium** | 600 inventory entries and 52,706 cords | Cord hierarchies, subsidiary relationships, and reconstruction |
+| **Large** | Medium plus original source tables and the KH registry | Measurements, source inspection, and cross-checking |
+
+**Pinned source revision:** `00f56d77fd021ead55177dd046c34340638c2609`
+
+Preserve these distinctions throughout the work:
+
+- **Missing is not zero.** Empty values remain unknown.
+- **QU and KH identify different things.** Inventory entries and source records must remain traceable.
+- **Spacing belongs to a group.** Read `group_spacing_cm` once per group, even when repeated across cords.
+- **The model is a separate reference.** The modern Huánuco reproduction is independent of the archaeological corpus.
+
+[Dataset guide](dataset/README.md) · [Resources and local files](docs/reference/resources.md) · [Upstream repository](https://github.com/open-quipu/quipus) · [OKR source DOI](https://doi.org/10.5281/zenodo.18025748)
+
+## Project status
+
+**Research setup · November 27, 2026**
+
+| Area | Current state |
+| --- | --- |
+| Corpus | Three editions organized locally; upstream checksums and SQLite integrity verified during setup |
+| Reference library | Event rules, model notes, and English translations of both PDF guides |
+| Repository | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions |
+| Analysis pipeline | Not implemented yet |
+| Visualization application | Not implemented yet |
+| Results and demo | Pending implementation and validation |
+
+## Get started
+
+### 1. Read the project context
+
+Start with the [documentation index](docs/README.md), [reference model](docs/reference/huanuco-model.md), and [working instructions](AGENTS.md). Select the primary research question and record a short plan before implementation.
+
+### 2. Prepare the local corpus
+
+Follow the [dataset guide](dataset/README.md) to place the authorized snapshot under `dataset/raw/open-quipu/`. Downloaded corpus files, original PDFs, page images, and generated results are excluded from Git and are not included in a fresh clone.
+
+With the corpus restored, verify its files from the repository root:
 
 ```sh
 (cd dataset/raw/open-quipu && shasum -a 256 -c SHA256SUMS)
 ```
 
-No runtime or package manager has been selected. Add installation, execution, and validation commands here when an implementation is introduced; do not document nonexistent commands.
+### 3. Explore a record
 
-## Language and sources
+With the SQLite CLI installed:
 
-Project documentation, code comments, identifiers, and interface copy use English. Reference Markdown files are unofficial English translations. Original PDFs, historical names, dataset values, identifiers, and licenses retain their source content for traceability.
+```sh
+sqlite3 dataset/raw/open-quipu/small/quipus.sqlite
+```
 
-## AI assistance
+Then inspect the first eight cords of QU0291 / KH0304:
 
-OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, and contributor guidance. Update this declaration as AI tools are used for analysis or implementation.
+```sql
+SELECT recorded_order, color_pattern, total_value,
+       okr_group_id, group_spacing_cm
+FROM cord
+WHERE quipu_id = 'QU0291' AND okr_id = 'KH0304'
+ORDER BY recorded_order, cord_id
+LIMIT 8;
+```
 
-## License and event conditions
+This is a reading example, not a validated match for Huánuco. For parent and subsidiary relationships, continue with [How to reconstruct a quipu](docs/reference/reconstructing-a-quipu.md).
 
-Project code is covered by [MIT](LICENSE). Source data retains its own licenses in `dataset/raw/open-quipu/`. The event's additional conditions are recorded in [section 8 of the rules](docs/reference/event-rules.md#8-intellectual-property-data-and-openness); do not assume the project's license grants redistribution rights to every source artifact.
+### 4. Choose a workspace
+
+Use `analysis/` for research logic and `visualization/` for presentation. Runtime and package-manager choices remain open; setup and execution commands will be added with the first implementation.
+
+## Repository map
+
+```text
+hackaton-quipu-2026/
+├── README.md                      Project overview
+├── AGENTS.md                      Working conventions
+├── analysis/                      Research and validation workspace
+├── visualization/                 Charts and interface workspace
+├── docs/
+│   ├── README.md                  Documentation index
+│   ├── data-contract.md           Analysis-to-visualization boundary
+│   ├── reference/                 Rules, model, resources, and guides
+│   └── decisions/                 Dated project decisions
+└── dataset/
+    ├── README.md                  Provenance and local setup
+    ├── raw/open-quipu/             Original corpus · local only
+    ├── sources/guides/             Source PDFs and images · local only
+    └── processed/                 Generated outputs · local only
+```
+
+## Team
+
+| Member | Connect |
+| --- | --- |
+| **Renzo Josimar Felix Aponte** | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) |
+| **Christian Maxim Ricardo Frisancho Mayorga** | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) |
+| **Gabriel Eduardo Romero Diez** | [LinkedIn](https://www.linkedin.com/in/gabriel-eduardo-romero-diez) · [GitHub](https://github.com/gabrielromerod) |
+| **Juan Aquino Espinoza** | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) |
+
+## Documentation
+
+| Read this | To understand |
+| --- | --- |
+| [Event rules](docs/reference/event-rules.md) | Research questions, deliverables, scoring, and participation conditions |
+| [Huánuco model](docs/reference/huanuco-model.md) | The historical reference, reconstruction, and limits |
+| [Resources](docs/reference/resources.md) | Corpus editions, local files, guides, and supplementary references |
+| [Reconstruction guide](docs/reference/reconstructing-a-quipu.md) | Cord order, branches, groups, and SQL examples |
+| [Huánuco presentation](docs/reference/huanuco-quipu.md) | An English rendering of Alejo Rojas's eight-slide presentation |
+| [Working instructions](AGENTS.md) | Monorepo conventions, planning, validation, and documentation updates |
+
+Project documentation is written in English. Translated references are unofficial working copies; original documents, names, identifiers, and research values retain their source content.
+
+## Acknowledgments and responsible use
+
+This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
+
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. This declaration will be updated as assistance extends to analysis or implementation.
+
+Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
+
+---
+
+<div align="center">
+
+**Follow the cords. Show the evidence.**
+
+<sub>Global Quipu Hackathon 2026 · Cusco & online</sub>
+
+</div>
