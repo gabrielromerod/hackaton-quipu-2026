@@ -59,34 +59,34 @@ Question: They were asked what service this province of the Chupachos continuall
 
 English rendering of the service labels and values. Grouped totals in the slide are reported separately to avoid implying that every adjacent row contributes to them.
 
-| Service | Value |
-| --- | --- |
-| Masons | 400 |
-| Farmers | 400 |
-| Yanaconas of Huayna Capac | 150 |
-| Yanaconas of Tupac Inca Yupanqui | 150 |
-| Yanaconas of Tupac Inca Yupanqui, additional row | 10 |
-| Mitmas to Chachapoyas | 200 |
-| Mitmas to Quito | 200 |
-| Yanaconas of Huayna Capac, additional row | 20 |
-| Gold miners | 120 |
-| Silver miners | 60 |
-| Feather collectors | 120 |
-| Honey collectors | 60 |
-| Weavers | 400 |
-| Dyers | 40 |
-| Livestock guards | 240 |
-| Maize guards | 40 |
-| Chili pepper guards | 40 |
-| Salt guards | 40 |
-| Coca guards | 60 |
-| Deer hunters | 40 |
-| Shoemakers | 40 |
-| Carpenters | 40 |
-| Potters | 40 |
-| Tambo guards | 68 |
-| Tambo porters | 80 |
-| Guards of the Inca's virgins | 40 |
+| Service                                          | Value |
+| ------------------------------------------------ | ----- |
+| Masons                                           | 400   |
+| Farmers                                          | 400   |
+| Yanaconas of Huayna Capac                        | 150   |
+| Yanaconas of Tupac Inca Yupanqui                 | 150   |
+| Yanaconas of Tupac Inca Yupanqui, additional row | 10    |
+| Mitmas to Chachapoyas                            | 200   |
+| Mitmas to Quito                                  | 200   |
+| Yanaconas of Huayna Capac, additional row        | 20    |
+| Gold miners                                      | 120   |
+| Silver miners                                    | 60    |
+| Feather collectors                               | 120   |
+| Honey collectors                                 | 60    |
+| Weavers                                          | 400   |
+| Dyers                                            | 40    |
+| Livestock guards                                 | 240   |
+| Maize guards                                     | 40    |
+| Chili pepper guards                              | 40    |
+| Salt guards                                      | 40    |
+| Coca guards                                      | 60    |
+| Deer hunters                                     | 40    |
+| Shoemakers                                       | 40    |
+| Carpenters                                       | 40    |
+| Potters                                          | 40    |
+| Tambo guards                                     | 68    |
+| Tambo porters                                    | 80    |
+| Guards of the Inca's virgins                     | 40    |
 
 The state section displays subtotals 800, 300, and 400 and total 1,500. The categorized section displays extractors 360, weavers 440, and a combined 800; herders 240, producers 180, hunters 40, artisans 120, and a displayed total 700. The final category is “Local (other).” These are displayed figures, not recalculated totals; the four listed category subtotals add to 580 rather than 700.
 
@@ -100,31 +100,31 @@ The PDF extraction contains no text for this slide. Consult the original image f
 
 ## Page 7: Proposed totals
 
-| Service | Value |
-| --- | --- |
-| Masons | 400 |
-| Farmers | 400 |
-| Yanaconas of Huayna Capac | 150 |
-| Yanaconas of Tupac Inca Yupanqui | 150 |
-| Mitmas to Chachapoyas | 200 |
-| Mitmas to Quito | 200 |
-| Gold miners | 120 |
-| Silver miners | 60 |
-| Feather collectors | 120 |
-| Honey collectors | 60 |
-| Weavers | 400 |
-| Dyers | 40 |
-| Livestock guards | 240 |
-| Maize guards | 40 |
-| Chili pepper guards | 40 |
-| Salt guards | 40 |
-| Coca guards | 60 |
-| Deer hunters | 40 |
-| Shoemakers | 40 |
-| Carpenters | 40 |
-| Potters | 40 |
-| Soldiers and hammock carriers, state | 500 |
-| Farmers and other services, local | 500 |
+| Service                              | Value |
+| ------------------------------------ | ----- |
+| Masons                               | 400   |
+| Farmers                              | 400   |
+| Yanaconas of Huayna Capac            | 150   |
+| Yanaconas of Tupac Inca Yupanqui     | 150   |
+| Mitmas to Chachapoyas                | 200   |
+| Mitmas to Quito                      | 200   |
+| Gold miners                          | 120   |
+| Silver miners                        | 60    |
+| Feather collectors                   | 120   |
+| Honey collectors                     | 60    |
+| Weavers                              | 400   |
+| Dyers                                | 40    |
+| Livestock guards                     | 240   |
+| Maize guards                         | 40    |
+| Chili pepper guards                  | 40    |
+| Salt guards                          | 40    |
+| Coca guards                          | 60    |
+| Deer hunters                         | 40    |
+| Shoemakers                           | 40    |
+| Carpenters                           | 40    |
+| Potters                              | 40    |
+| Soldiers and hammock carriers, state | 500   |
+| Farmers and other services, local    | 500   |
 
 The slide shows state subtotals 800, 300, and 400, totaling 1,500. Categories 1–6 are extractors (360), weavers (440), herders (240), producers (180), hunters (40), and artisans (120). The displayed aggregate for this categorized segment is 1,500. Two additional service rows of 500 each total 1,000. The proposed higher-level totals are 2,000 and 2,000, with a grand total of 4,000. Preserve the distinction between this proposal and the 2,000/1,880 modern record described on the event page.
 

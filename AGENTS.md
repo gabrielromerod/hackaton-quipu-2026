@@ -6,9 +6,9 @@ These instructions apply throughout this repository. Read any more specific `AGE
 
 1. Read the root README, `docs/README.md`, the relevant workspace README, and the latest applicable decision or research note.
 2. Inspect the current files and Git status. Preserve unrelated user changes.
-3. Identify the problem, evidence, assumptions, affected paths, data dependencies, and acceptance criteria. State a short ordered plan before nontrivial work. Resolve routine choices within the user's authorized scope; ask only about material missing requirements.
-4. Verify current primary documentation before using a new dependency, API, or version-sensitive behavior. Record the URL, version, and date checked. Do not treat an old note as current without checking the implementation and source.
-5. Implement the smallest coherent change, validate it, and update affected documentation in the same change.
+3. Identify the problem, supporting evidence, affected components, dependencies, constraints, and acceptance criteria before implementation. Plan nontrivial work, execute authorized tasks autonomously, and resolve routine decisions independently. Request clarification only when material ambiguity or risk prevents progress.
+4. Verify version-sensitive APIs, dependencies, and technical assumptions against current official documentation and the installed implementation. Record source URLs, versions, and verification dates for significant technical decisions.
+5. Implement the simplest complete solution that satisfies all acceptance criteria. Address root causes, reuse existing implementations, avoid speculative abstractions and temporary workarounds, and update affected tests and documentation within the same change.
 
 ## Navigate the monorepo
 
@@ -33,6 +33,7 @@ Keep research logic in analysis and rendering logic in visualization. Visualizat
 - Resolve data paths from documented configuration or the repository root; never hard-code a developer's home directory.
 - Track the pinned corpus, original guides, and source images under `dataset/raw/` and `dataset/sources/`, preserving their licenses and bytes. Keep secrets, caches, builds, and generated results out of Git. Review staged files before committing.
 - Do not commit, push, publish, or deploy unless requested or already authorized.
+- Use descriptive, task-specific names for branches and worktrees, avoiding generic agent prefixes such as `codex/`, `claude/`, or `agent/`. For monorepo tasks such as `visualization/feature` or `analysis/debug`, use only the task name (`feature` or `debug`) as the branch name and create the worktree within the corresponding directory. Verify local and remote branches before creation to avoid naming conflicts, and never reuse or overwrite another user's branch or worktree without explicit authorization.
 
 ## Scientific integrity
 
@@ -49,4 +50,4 @@ Preserve source hashes, revision, edition, QU and KH identifiers, cord hierarchy
 
 ## Validation before completion
 
-Run checks appropriate to the changed workspace. For documentation-only work, validate local links and paths; for corpus moves, verify upstream checksums; for schema changes, validate producer and consumer compatibility. Add meaningful tests when runtime behavior warrants them. Report the outcome, remaining limitations, and documentation changes. There is no application test command until an actual toolchain is introduced.
+Validate all changes using workspace-specific tests and checks, including documentation links, source checksums, schema compatibility, and integration behavior where applicable. Add regression tests for behavioral changes and defect fixes. Never bypass failing checks or weaken validation to achieve a passing result. Review the final diff and report executed checks, actual outcomes, unmet acceptance criteria, and remaining limitations. Do not declare completion while mandatory requirements remain unresolved.

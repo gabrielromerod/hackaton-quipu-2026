@@ -1,0 +1,95 @@
+<meta charset="utf-8" />
+<title>__TITLE__ · 3D quipu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+<!-- Page template. Quipu.html() inlines viewer.css and viewer.js and fills in the title and the model data.
+     Library: three.js r147 UMD build plus examples/js GLTFLoader and OrbitControls from jsDelivr,
+     https://cdn.jsdelivr.net/npm/three@0.147.0/ (checked 2026-11-27). r147 is the last line that ships
+     these as non-module scripts. -->
+<style>
+  __CSS__
+</style>
+<div class="wrap">
+  <h1>__TITLE__</h1>
+  <p class="sub">
+    <span id="layout-note"></span> Cord lengths and knot distances are in centimetres along each cord; the cord record
+    says which are measured and which are imputed or inferred. Drag to rotate, right-drag or Shift-drag to pan, scroll
+    to zoom toward the pointer, and click a cord to see its record.
+  </p>
+  <div class="main">
+    <div class="stage">
+      <div class="bar">
+        <label class="inline"
+          >Color
+          <select id="mode">
+            <option value="recorded">Recorded colors</option>
+            <option value="group">By group</option>
+            <option value="inferred">Inferred data</option>
+            <option value="sets">Similarity sets</option>
+          </select>
+        </label>
+        <button id="labels" aria-pressed="true">Labels</button>
+        <span class="sep"></span>
+        <button id="fit">Fit all</button>
+        <button id="front">Front</button>
+        <button id="oblique">Oblique</button>
+      </div>
+      <canvas id="view" aria-label="Interactive 3D quipu model"></canvas>
+      <div class="status" id="status">Loading the 3D model…</div>
+      <div class="zoom">
+        <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+      </div>
+      <span class="hint"
+        >Dark labels: cord order (2.1 = subsidiary 1 of cord 2). Light labels at the tips: value; ? = unknown, – = no
+        knots.</span
+      >
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <section class="panel">
+        <span class="eyebrow">Similarity sets</span>
+        <p class="foot">
+          One set per line: <code>Name: cords</code>. Use cord orders, ranges, and subsidiary labels, e.g.
+          <code>Block A: 1-6, 9</code> or <code>Pair: 2.1, 9.1</code>.
+        </p>
+        <textarea
+          id="sets"
+          spellcheck="false"
+          aria-label="Similarity sets"
+          placeholder="Block A: 1-6&#10;Block B: 8-13&#10;Pair: 2.1, 9.1"
+        ></textarea>
+        <div class="row">
+          <button id="apply">Color sets</button>
+          <label class="inline"><input type="checkbox" id="subs" checked /> include subsidiaries</label>
+        </div>
+        <p class="warn" id="setmsg" hidden></p>
+      </section>
+      <aside class="panel" id="panel" aria-live="polite">
+        <span class="eyebrow">Cord record</span>
+        <h2>Click a cord</h2>
+        <p class="foot">
+          The panel shows the cord's value, color, and position, and whether each one was measured or inferred.
+        </p>
+      </aside>
+    </div>
+  </div>
+  <p class="foot">
+    Structural reconstruction from Open Quipu (OKR 2.1.0), not a translation. Recorded colors are approximate ISCC-NBS
+    display values; grey means a color code missing from the palette (lighter grey: no color recorded). Translucent
+    cords have an imputed length; translucent knots have an inferred position. Cord thickness is constant because the
+    corpus records it for few cords and with no consistent unit.
+  </p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+  const QUIPU = __DATA__;
+</script>
+<script>
+  __JS__;
+</script>

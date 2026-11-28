@@ -1,0 +1,4 @@
+node_modules
+package-lock.json
+# Immutable corpus, source documents and generated outputs
+dataset/

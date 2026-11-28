@@ -29,11 +29,11 @@ The hackathon asks teams to investigate how archaeological quipus compare with a
 
 This repository brings the corpus and reference material into one organized workspace, with separate areas for **analysis** and **visualization**.
 
-| Guiding question | What the evidence should show |
-| --- | --- |
-| **Recognize patterns** | Which records have structures, values, and color sequences compatible with the model? |
+| Guiding question                   | What the evidence should show                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Recognize patterns**             | Which records have structures, values, and color sequences compatible with the model?            |
 | **Find representative candidates** | Which five quipus best represent the model's genre, and why do they rank above the alternatives? |
-| **Test the finding** | Does the pattern survive validation and comparison with appropriate controls? |
+| **Test the finding**               | Does the pattern survive validation and comparison with appropriate controls?                    |
 
 The team's primary question is still to be selected. See the [event rules](docs/reference/event-rules.md) for the full challenge and evaluation criteria.
 
@@ -41,8 +41,8 @@ The team's primary question is still to be selected. See the [event rules](docs/
 
 The reference is based on a 1549 account of labor services provided by the Chupaychos of Huánuco. The modern reconstruction describes two service blocks:
 
-| Block | Recorded reconstruction |
-| --- | --- |
+| Block              | Recorded reconstruction     |
+| ------------------ | --------------------------- |
 | **State services** | `(800 + 700) + 500 = 2,000` |
 | **Local services** | `(800 + 580) + 500 = 1,880` |
 
@@ -82,21 +82,21 @@ flowchart LR
 3. **Validate the result.** Compare findings against controls, record uncertainty, and report unevaluable cases.
 4. **Make the evidence visible.** Show the cords, values, and assumptions behind each result.
 
-| Workspace | Responsibility |
-| --- | --- |
-| [Analysis](analysis/README.md) | Data preparation, model comparison, candidate ranking, and validation |
-| [Visualization](visualization/README.md) | Quipu drawings, comparisons, charts, and the demonstration interface |
-| [Data contract](docs/data-contract.md) | The documented boundary between analytical outputs and visual presentation |
+| Workspace                                | Responsibility                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| [Analysis](analysis/README.md)           | Data preparation, model comparison, candidate ranking, and validation      |
+| [Visualization](visualization/README.md) | Quipu drawings, comparisons, charts, and the demonstration interface       |
+| [Data contract](docs/data-contract.md)   | The documented boundary between analytical outputs and visual presentation |
 
 ## The corpus
 
 Three editions of **Open Quipu**, based on **Open Khipu Repository 2.1.0**, provide different levels of detail.
 
-| Edition | Contents | Best suited to |
-| --- | --- | --- |
-| **Small** | 37,526 level-one cords | First queries and sequence comparisons |
-| **Medium** | 600 inventory entries and 52,706 cords | Cord hierarchies, subsidiary relationships, and reconstruction |
-| **Large** | Medium plus original source tables and the KH registry | Measurements, source inspection, and cross-checking |
+| Edition    | Contents                                               | Best suited to                                                 |
+| ---------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| **Small**  | 37,526 level-one cords                                 | First queries and sequence comparisons                         |
+| **Medium** | 600 inventory entries and 52,706 cords                 | Cord hierarchies, subsidiary relationships, and reconstruction |
+| **Large**  | Medium plus original source tables and the KH registry | Measurements, source inspection, and cross-checking            |
 
 **Pinned source revision:** `00f56d77fd021ead55177dd046c34340638c2609`
 
@@ -113,14 +113,15 @@ Preserve these distinctions throughout the work:
 
 **Research setup · November 27, 2026**
 
-| Area | Current state |
-| --- | --- |
-| Corpus | Three editions organized locally; upstream checksums and SQLite integrity verified during setup |
-| Reference library | Event rules, model notes, and English translations of both PDF guides |
-| Repository | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions |
-| Analysis pipeline | Not implemented yet |
-| Visualization application | Not implemented yet |
-| Results and demo | Pending implementation and validation |
+| Area                         | Current state                                                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Corpus                       | Three editions organized locally; upstream checksums and SQLite integrity verified during setup                                                                                                                    |
+| Reference library            | Event rules, model notes, and English translations of both PDF guides                                                                                                                                              |
+| Repository                   | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions                                                                                                                |
+| Visual reconstruction        | Provenance-labeled scene builder and SVG renderer for all 588 QU/KH records; see the [research note](docs/research/2026-11-27-quipu-visual-reconstruction.md)                                                      |
+| Model comparison and ranking | Not implemented yet                                                                                                                                                                                                |
+| Visualization application    | `quipu_renderer` package: SVG and PNG drawings (measured, schematic, printable and illustrated layouts), glTF 3D export and a standalone Three.js viewer with similarity sets; full demo interface not implemented |
+| Results and demo             | Pending implementation and validation                                                                                                                                                                              |
 
 ## Get started
 
@@ -159,9 +160,31 @@ LIMIT 8;
 
 This is a reading example, not a validated match for Huánuco. For parent and subsidiary relationships, continue with [How to reconstruct a quipu](docs/reference/reconstructing-a-quipu.md).
 
-### 4. Choose a workspace
+### 4. Reconstruct and draw a quipu
 
-Use `analysis/` for research logic and `visualization/` for presentation. Runtime and package-manager choices remain open; setup and execution commands will be added with the first implementation.
+With Python 3.10 or later (standard library only), from the repository root:
+
+```sh
+python3 analysis/reconstruction/build_scene.py QU0001 KH0002
+python3 visualization/quipu_renderer dataset/processed/reconstruction/scenes/QU0001_KH0002.json \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_3d.html
+python3 visualization/quipu_renderer dataset/processed/reconstruction/scenes/QU0001_KH0002.json \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_spaced.svg --layout spaced
+python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
+```
+
+The first command writes a provenance-labeled scene; the next two draw it as a 3D viewer page and a printable drawing. See the [analysis README](analysis/README.md) and the [visualization README](visualization/README.md) for every layout and option.
+
+### 5. Format before committing
+
+Prettier formats Markdown, HTML, CSS, JavaScript and JSON (Node.js and npm required):
+
+```sh
+npm ci
+npm run format:check
+```
+
+Use `analysis/` for research logic and `visualization/` for presentation.
 
 ## Repository map
 
@@ -169,39 +192,43 @@ Use `analysis/` for research logic and `visualization/` for presentation. Runtim
 hackaton-quipu-2026/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working conventions
-├── analysis/                      Research and validation workspace
-├── visualization/                 Charts and interface workspace
+├── package.json                   Prettier formatting (with .prettierrc, .prettierignore)
+├── analysis/
+│   └── reconstruction/            Corpus profile, experiments, scene builder, tests
+├── visualization/
+│   └── quipu_renderer/            SVG, PNG, glTF renderer · web/ holds the 3D viewer
 ├── docs/
 │   ├── README.md                  Documentation index
 │   ├── data-contract.md           Analysis-to-visualization boundary
 │   ├── reference/                 Rules, model, resources, and guides
+│   ├── research/                  Dated research notes
 │   └── decisions/                 Dated project decisions
 └── dataset/
     ├── README.md                  Provenance and local setup
-    ├── raw/open-quipu/             Original corpus · tracked
-    ├── sources/guides/             Source PDFs and images · tracked
+    ├── raw/open-quipu/            Original corpus · tracked
+    ├── sources/guides/            Source PDFs and images · tracked
     └── processed/                 Generated outputs · local only
 ```
 
 ## Team
 
-| Member | Connect |
-| --- | --- |
-| **Renzo Josimar Felix Aponte** | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) · [GitHub](https://github.com/RenzoFelixAponte) |
-| **Christian Maxim Ricardo Frisancho Mayorga** | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) · [GitHub](https://github.com/ChristianFrisancho) |
-| **Gabriel Eduardo Romero Diez** | [LinkedIn](https://www.linkedin.com/in/gabriel-eduardo-romero-diez) · [GitHub](https://github.com/gabrielromerod) |
-| **Juan Aquino Espinoza** | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) · [GitHub](https://github.com/Lavacacharles) |
+| Member                                        | Connect                                                                                                                     |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Renzo Josimar Felix Aponte**                | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) · [GitHub](https://github.com/RenzoFelixAponte) |
+| **Christian Maxim Ricardo Frisancho Mayorga** | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) · [GitHub](https://github.com/ChristianFrisancho)      |
+| **Gabriel Eduardo Romero Diez**               | [LinkedIn](https://www.linkedin.com/in/gabriel-eduardo-romero-diez) · [GitHub](https://github.com/gabrielromerod)           |
+| **Juan Aquino Espinoza**                      | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) · [GitHub](https://github.com/Lavacacharles)          |
 
 ## Documentation
 
-| Read this | To understand |
-| --- | --- |
-| [Event rules](docs/reference/event-rules.md) | Research questions, deliverables, scoring, and participation conditions |
-| [Huánuco model](docs/reference/huanuco-model.md) | The historical reference, reconstruction, and limits |
-| [Resources](docs/reference/resources.md) | Corpus editions, local files, guides, and supplementary references |
-| [Reconstruction guide](docs/reference/reconstructing-a-quipu.md) | Cord order, branches, groups, and SQL examples |
-| [Huánuco presentation](docs/reference/huanuco-quipu.md) | An English rendering of Alejo Rojas's eight-slide presentation |
-| [Working instructions](AGENTS.md) | Monorepo conventions, planning, validation, and documentation updates |
+| Read this                                                        | To understand                                                           |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Event rules](docs/reference/event-rules.md)                     | Research questions, deliverables, scoring, and participation conditions |
+| [Huánuco model](docs/reference/huanuco-model.md)                 | The historical reference, reconstruction, and limits                    |
+| [Resources](docs/reference/resources.md)                         | Corpus editions, local files, guides, and supplementary references      |
+| [Reconstruction guide](docs/reference/reconstructing-a-quipu.md) | Cord order, branches, groups, and SQL examples                          |
+| [Huánuco presentation](docs/reference/huanuco-quipu.md)          | An English rendering of Alejo Rojas's eight-slide presentation          |
+| [Working instructions](AGENTS.md)                                | Monorepo conventions, planning, validation, and documentation updates   |
 
 Project documentation is written in English. Translated references are unofficial working copies; original documents, names, identifiers, and research values retain their source content.
 
@@ -209,7 +236,7 @@ Project documentation is written in English. Translated references are unofficia
 
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
-**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. This declaration will be updated as assistance extends to analysis or implementation.
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer, Prettier formatting setup, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, and `docs/research/`. The team is responsible for reviewing and explaining these modules.
 
 Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
 
