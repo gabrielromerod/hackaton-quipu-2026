@@ -118,8 +118,9 @@ Preserve these distinctions throughout the work:
 | Corpus | Three editions organized locally; upstream checksums and SQLite integrity verified during setup |
 | Reference library | Event rules, model notes, and English translations of both PDF guides |
 | Repository | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions |
-| Analysis pipeline | Not implemented yet |
-| Visualization application | Not implemented yet |
+| Visual reconstruction | Provenance-labeled scene builder and SVG renderer for all 588 QU/KH records; see the [research note](docs/research/2026-11-27-quipu-visual-reconstruction.md) |
+| Model comparison and ranking | Not implemented yet |
+| Visualization application | Static SVG renderer only; interactive interface not implemented |
 | Results and demo | Pending implementation and validation |
 
 ## Get started
@@ -175,6 +176,7 @@ hackaton-quipu-2026/
 │   ├── README.md                  Documentation index
 │   ├── data-contract.md           Analysis-to-visualization boundary
 │   ├── reference/                 Rules, model, resources, and guides
+│   ├── research/                  Dated research notes
 │   └── decisions/                 Dated project decisions
 └── dataset/
     ├── README.md                  Provenance and local setup
@@ -209,7 +211,7 @@ Project documentation is written in English. Translated references are unofficia
 
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
-**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. This declaration will be updated as assistance extends to analysis or implementation.
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG renderer, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu-renderer/`, and `docs/research/`. The team is responsible for reviewing and explaining these modules.
 
 Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
 
