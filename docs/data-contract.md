@@ -1,10 +1,42 @@
 # Analysis-to-visualization data contract
 
-Status: one schema implemented (`quipu-scene/0.1`, below); other outputs follow the conventions in this section.
+The workspace supports visual search and reconstruction scenes. Analysis produces the evidence and visualization consumes the documented schemas.
 
-Analysis owns the derivation of results. Visualization owns their presentation. Before connecting them, document each output's filename, format, schema version, field names and types, null semantics, units, identifier relationships, and ordering.
+## Visual search
 
-Every reproducible result must identify its source edition and revision, research question, filtering and scoring parameters, random seed when applicable, and generation command. Keep original QU identifiers, KH record identifiers, and cord identifiers where relevant. Explicitly describe record boundaries and hierarchical relationships.
+Version 1. The producer is `python analysis/run.py`. The consumer is `python visualization/build.py`, which embeds `visual-search.json` into `visual-search.html` for offline use. Both files live under `dataset/processed/`. All JSON is UTF-8 and uses JSON `null` for unavailable fields.
+
+| Output | Contents |
+| --- | --- |
+| `visual-search.json` | Parameters, source color dictionary, record catalog and cord-level evidence |
+| `findings.json` | Edition checksums, data diagnostics, test denominators, observed and randomized results, similarity results and demo selections |
+| `pair-audit.json` | Optional narrower research output. Contains explicit alternating-family and subtotal-audit windows. `input_sha256` identifies the exact `visual-search.json` paired with the audit. |
+| `branch-similarity.json` | Optional branch comparison and subtotal examples linked by cord IDs. Stores reference fractions, numeric deviations, availability counts, and permutation summaries. `input_sha256` identifies the paired visual-search data. |
+| `documentary-patterns.json` | Optional evidence on Santa and Huánuco, a provenance benchmark, and source locators. `input_sha256` identifies the paired visual-search data. |
+| `paper-khipus.json` | Standalone audit of the public documentary index and its recitations. Contains source URLs, document hashes, lexical counts, and targeted anchor checks. |
+| `visual-search.html` | Self-contained local interface built from the visual-search data and the source files in `visualization/` |
+
+The root `schema_version` is an integer. `parameters` records the edition, source revision, OKR version, reference URL, seed, repetitions, thresholds and reproduction command. `records` is an object keyed by `QU:record_index`. `quipu_id`, `okr_id`, `record_index`, and `source` preserve the source boundary. A QU can have more than one record. The modern reference has key `QU1001:1`, `okr_id: null`, and `source: event-reference`. `default_record` and `reference_record` are record keys. `palette` maps Ascher codes to individual color names and RGB hex values. `demo_candidates` holds preferred examples and their demonstrated window, selected by presentation criteria.
+
+| Field | Meaning |
+| --- | --- |
+| `cords` | Array of source rows. `recorded_order` is local to the primary cord or to a subsidiary's parent. `parent_cord_id` is nullable. `total_value` is numeric or null, with the original `value_status`. `color_pattern` and `color_status` preserve the source expression and coverage. The array itself carries no spatial order. |
+| `cord_count`, `pendants`, `missing_values`, `uncertain_colors` | Total cord count, level-one count, unavailable numeric values at level one, and absent or partial color at level one, respectively. |
+| `source_measurement` | Optional `length_cm` and `attachment_cm` from a namespace- and record-scoped Large join for level-one archaeological cords. Source zeros remain zero, with no imputation or use in the diagram geometry. |
+| `groups` | Ordered contiguous level-one runs. `index` is zero-based, `number` is a one-based display index, `source_group_id` is the source group identifier, and `cord_ids` is the authoritative list in recorded order, then by ID for ties. Missing source IDs represent ungrouped stretches. |
+| `groups[].issues` | Positional ambiguity or incomplete grouping. `missing_group`, `fragmented_group`, `tied_order` and `order_gap_inside_group` exclude a run from tested windows. |
+| `groups[].total`, `observed_sum`, `known_values`, `size` | Complete sum, sum over known values (null when none), count of known numeric values and total cords respectively. `total` is null if any cord lacks a value. |
+| `groups[].spacing_cm`, `spacing_status` | Group-level spacing after the group, read once. Statuses are `available`, `unavailable`, `conflict`, `illustrative`, or `not_applicable`. A final archaeological group may have a spacing value with no following group. |
+| `pair_windows`, `full_windows` | Structurally eligible windows. `groups` contains indexes into the record's group array. `totals` uses null for incomplete groups. `status` is `match`, `incomplete`, `outside_tolerance`, or `below_minimum` (pairs only). `profiles` gives the target names supported by an evaluated match. |
+| Pair evidence | `first_share` and `error` are fractions. `boundary_color_change` is true or false when both edge cords have complete expressions, otherwise null. With exactly one incomplete group, `share_bound` can give conservative `minimum` and `maximum` share fractions assuming nonnegative missing values. Disjoint bounds give `ruled_out_incomplete`. The sums and exact share remain null where unavailable. |
+| Full evidence | `state_total`, `local_total`, and `profile_errors` are null when incomplete. The error pair contains maximum absolute group-share deviation and state-share deviation, as fractions. |
+| `neighbors` | Up to five mixed-feature cosine results. Each contains a record key, score and the largest individual feature contributions to the score. |
+
+The visualization uses these derived statuses directly and draws schematic cord lengths and gaps. Complete expressions remain inspectable even when an individual swatch is unavailable. The generated HTML embeds corpus rows. Keep it local under the [event rules](reference/event-rules.md#8-intellectual-property-data-and-openness).
+
+The audit's `families` entries have a record key, two ordered palettes, window rows, and exact-test results. Rows carry group indices, ordinal spans, ordered values, and the summed absolute difference, which is null if any component is missing. The strongest family also includes a Large source record marker, segment-stratified tests, and the Ascher summary-to-detail reconciliation. That reconciliation carries source-linked observed and conditional residuals with their missing cord orders. The `subtotals.windows` object contains groups and head/remainder arithmetic, with one Boolean flag per group. Audit windows keep the existing record and group indexing. The optional audit is produced by `python analysis/audit_pair_matches.py`.
+
+The documentary output lists Santa records in `santa.santa`. Each `runs` entry contains parallel `cord_ids`, `orders`, `values`, and `sides` arrays for a maximal run of six cords. `color` preserves the recorded expression, and `recorded_group` indicates exact equality with a valid catalog group. `huanuco.reference` and `huanuco.matches.extractors` carry their respective record keys, cord IDs, orders, and values. The numbers describe an exact proportional match. The producer and procedures are documented in [documentary research](documentary-research.md).
 
 Schema changes must update the producer, consumer, examples, validation, and this document together. Keep generated data in `dataset/processed/`; do not commit restricted source data through a derived output. Introduce only the fields actually needed by the implementation.
 

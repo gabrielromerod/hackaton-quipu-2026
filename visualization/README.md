@@ -2,6 +2,8 @@
 
 Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library quipu renderer (`quipu_renderer/`) draws SVG, glTF 3D models and a standalone 3D viewer. No frontend framework has been selected; web and Markdown files are formatted with Prettier from the repository root (see [Formatting](#formatting)).
 
+The local visual search draws level-one cords in recorded order and links directly to group and cord evidence. Color expresses source Ascher codes where a palette value is available. A dashed numeric marker indicates a missing value. Group backgrounds identify rule matches and incomplete windows. The selected cord panel exposes subsidiary links and source fields.
+
 Consume analysis outputs through the [data contract](../docs/data-contract.md). Keep scoring and scientific transformations in [analysis](../analysis/README.md); label missing values, assumptions, and uncertainty in the interface. Never present a compatible structural pattern as a decoded historical meaning.
 
 Use English interface copy and accessible labels. Preserve QU and KH identifiers so users can trace results to source records. Avoid exposing restricted corpus files through public bundles or deployment assets.
@@ -213,3 +215,23 @@ On 2026-11-27 (measured layout) and 2026-11-28 (both layouts):
   - each page now embeds one layout, so the KH0002 page went from 4.6 MB to 2.7 MB.
 
   It was checked in the browser for both layouts: it loads with no console errors, and the color modes, similarity sets, labels, zoom buttons and cord selection work.
+
+## Offline visual search
+
+Build from the repository root. Python 3.11 or later is sufficient, and an ordinary browser opens the generated HTML directly.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html`. For a quick demo, start with QU0448 / KH0463 and its highlighted 70 + 61 pair, then open its incomplete G1–G2 window and inspect cord #1. Open the modern reference and inspect the six highlighted groups. The [results and demo script](../docs/visual-search-findings.md) lists the exact demonstration path and the empirical controls.
+
+The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal audit** open the two [follow-up cases](../docs/pair-rule-audit.md) with their corresponding visual rules selected.
+
+Search **KH0009** and select the ruled-out window covering #78–81 and #82–85. The selected evidence shows its first-share bound alongside the missing-value markers.
+
+Open **Compare documents and cord patterns**, expand **KH0327**, and select the first six-cord run. The selection highlights the exact cord IDs and displays the recorded values, attachment codes, and position of the unique maximum. The panel includes the modern Huánuco reference segment and the archaeological windows with the same extractor proportions. See [documentary research](../docs/documentary-research.md) for the sources and tests.

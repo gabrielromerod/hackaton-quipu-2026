@@ -1,6 +1,6 @@
 # Analysis workspace
 
-Own data preparation, model comparison, candidate ranking, and validation here. The first implemented module is visual reconstruction; model comparison and ranking are not implemented yet.
+This workspace audits the three Open Quipu editions, evaluates Huánuco rules on Medium, compares documentary evidence with recorded cords, and produces reconstruction scenes and visual search data.
 
 Before implementing an experiment, identify its primary research question, input revision, expected output, assumptions, and validation procedure. Consult the [reference model](../docs/reference/huanuco-model.md) and [dataset guide](../dataset/README.md).
 
@@ -29,3 +29,23 @@ python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 | `experiments.py`         | Deterministic validation of layout and imputation rules                                                                               |
 | `build_scene.py`         | Record-to-scene producer                                                                                                              |
 | `test_reconstruction.py` | Regression tests against the organizers' KH0002 example                                                                               |
+
+## Huánuco visual search
+
+Run from the repository root with Python 3.11 or later. The analysis and visualization build use the standard library. The completed run used Python 3.14.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/archive_retrieval.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python -m unittest discover -s analysis -v
+python visualization/build.py
+```
+
+The first command writes `dataset/processed/findings.json` and `dataset/processed/visual-search.json`. The audit writes `pair-audit.json` with the two follow-up cases. The final command builds an offline HTML file. Read the [results and demo script](../docs/visual-search-findings.md), [pair-rule audit](../docs/pair-rule-audit.md), and [data contract](../docs/data-contract.md).
+
+The archive benchmark writes ranked published pairs and their cord alignments to `archive-retrieval.json`. See the [Incahuasi validation](../docs/incahuasi-sequence-validation.md).
+
+The documentary comparison writes `documentary-patterns.json`. To audit the public paper recitations, run `python analysis/paper_khipus.py dataset/processed/recitation-cache --download` once and repeat without `--download` to reproduce from the cache. The [documentary research report](../docs/documentary-research.md) describes provenance, comparisons, and controls.
