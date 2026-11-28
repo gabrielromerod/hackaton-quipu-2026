@@ -1,0 +1,9 @@
+﻿TYPE_CODE,TYPE_DESCR,NOTES,CODE_ORDER
+L,long,,1
+E,figure eight,,2
+S,single,,3
+EE,double figure 8,,4
+LL,double long ,found in Dahlsberg khipu; appears something like a long knot with two axes.  Aschers give it a value of 3.,5
+BL,belted long knot,found on UR035; long knot with an extra wrap around the outside,6
+SP,Spiral Knot,Value like a long knot,7
+TF,turfted knot,value = 1,8

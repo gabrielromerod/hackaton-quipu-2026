@@ -1,6 +1,6 @@
 # Dataset
 
-Local research inputs and generated outputs. Only this README is intended for version control; other contents are ignored.
+Research inputs are included in version control: the pinned corpus, original PDFs, and rendered guide images. Generated outputs under `processed/` remain ignored.
 
 ```text
 dataset/
@@ -27,7 +27,7 @@ dataset/
 
 Source: [Open Quipu](https://github.com/open-quipu/quipus), commit `00f56d77fd021ead55177dd046c34340638c2609`, based on [Open Khipu Repository 2.1.0](https://doi.org/10.5281/zenodo.18025748). The upstream README and licenses remain unchanged.
 
-The downloaded `quipus-main.zip` was extracted locally and renamed to `raw/open-quipu/`. Restore that same revision into this path on a fresh checkout. Original PDFs are available from the links in the [resource index](../docs/reference/resources.md).
+The downloaded `quipus-main.zip` was extracted locally and renamed to `raw/open-quipu/`. That snapshot is included in a fresh checkout, together with the original PDFs and guide images. The [resource index](../docs/reference/resources.md) links to both tracked files and upstream sources.
 
 From the repository root:
 
@@ -41,4 +41,4 @@ Missing values are not zero. Read `group_spacing_cm` once per group. CSV files u
 
 English translations live in [docs/reference](../docs/README.md). Original Spanish PDFs and page images remain in `sources/guides/` for traceability. Store reproducible results in `processed/`, with the provenance required by the [data contract](../docs/data-contract.md).
 
-Respect [section 8 of the event rules](../docs/reference/event-rules.md#8-intellectual-property-data-and-openness). Do not redistribute event materials outside the event without written authorization. Local links are unavailable in a fresh clone until the source files are restored.
+Respect [section 8 of the event rules](../docs/reference/event-rules.md#8-intellectual-property-data-and-openness). Do not redistribute event materials outside the event without written authorization. Links to the included corpus and guides work directly after cloning.

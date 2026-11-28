@@ -222,9 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local source data and generated artifacts; do not redistribute
-/dataset/*
-!/dataset/README.md
+# Generated research outputs; original datasets and guides are tracked
+/dataset/processed/
 
 # Operating system and frontend build artifacts
 .DS_Store

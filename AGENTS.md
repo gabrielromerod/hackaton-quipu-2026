@@ -31,7 +31,7 @@ Keep research logic in analysis and rendering logic in visualization. Visualizat
 - Keep original data, licenses, and source PDFs unchanged. Translate their content in separate labeled documents; never alter research values to translate them.
 - Keep dependencies scoped to the workspace that needs them. Document tool versions and commit appropriate lockfiles when a toolchain is selected. Avoid duplicate dependencies and competing lockfiles for the same environment.
 - Resolve data paths from documented configuration or the repository root; never hard-code a developer's home directory.
-- Keep secrets, downloaded corpus files, original materials, caches, builds, and generated results out of Git. Review staged files before committing.
+- Track the pinned corpus, original guides, and source images under `dataset/raw/` and `dataset/sources/`, preserving their licenses and bytes. Keep secrets, caches, builds, and generated results out of Git. Review staged files before committing.
 - Do not commit, push, publish, or deploy unless requested or already authorized.
 
 ## Scientific integrity

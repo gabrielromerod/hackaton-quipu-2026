@@ -1,0 +1,601 @@
+﻿quipu_id,alias,museum,provenance,okr_ids,image_url
+QU0001,AS001,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0002""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0002/images/khipu/KH0002.jpg
+QU0002,AS002,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0003""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0003/images/khipu/KH0003.jpg
+QU0003,AS003,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0004""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0004/images/khipu/KH0004.jpg
+QU0004,AS004,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0005""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0005/images/khipu/KH0005.jpg
+QU0005,AS005,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0006""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0006/images/khipu/KH0006.jpg
+QU0006,AS006,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0007""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0007/images/khipu/KH0007.jpg
+QU0007,AS007,"National Museum of the American Indian, New York, NY; Washington D.C., USA",,"[""KH0008""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0008/images/thumbnail/KH0008.jpg
+QU0008,AS008,"Pitt Rivers Museum, University of Oxford, Oxford, England",,"[""KH0009""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0009/images/thumbnail/KH0009.jpg
+QU0009,AS009,"Pitt Rivers Museum, University of Oxford, Oxford, England",,"[""KH0010""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0010/images/khipu/KH0010.jpg
+QU0010,AS010,"Niedersächsisches Landesmuseum, Hannover, Germany",,"[""KH0011""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0011/images/khipu/KH0011.jpg
+QU0011,AS011,"Niedersächsisches Landesmuseum, Hannover, Germany",,"[""KH0012""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0012/images/khipu/KH0012.jpg
+QU0012,AS012,"Niedersächsisches Landesmuseum, Hannover, Germany",,"[""KH0013""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0013/images/khipu/KH0013.jpg
+QU0013,AS013,"Niedersächsisches Landesmuseum, Hannover, Germany",,"[""KH0014""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0014/images/khipu/KH0014.jpg
+QU0014,AS014,"British Museum, London, England",,"[""KH0015""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0015/images/khipu/KH0015.jpg
+QU0015,AS015,"Penn Museum, Philadelphia, PA, USA",,"[""KH0016""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0016/images/khipu/KH0016.jpg
+QU0016,AS016,"Penn Museum, Philadelphia, PA, USA",,"[""KH0017""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0017/images/khipu/KH0017.jpg
+QU0017,AS017,"Penn Museum, Philadelphia, PA, USA",,"[""KH0018""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0018/images/khipu/KH0018.jpg
+QU0018,AS018,"Penn Museum, Philadelphia, PA, USA",,"[""KH0019""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0019/images/khipu/KH0019.jpg
+QU0019,AS019,"Penn Museum, Philadelphia, PA, USA",,"[""KH0020""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0020/images/khipu/KH0020.jpg
+QU0020,AS020,"Penn Museum, Philadelphia, PA, USA",,"[""KH0021""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0021/images/khipu/KH0021.jpg
+QU0021,AS021,"Penn Museum, Philadelphia, PA, USA",,"[""KH0022""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0022/images/khipu/KH0022.jpg
+QU0022,AS022,"Penn Museum, Philadelphia, PA, USA",,"[""KH0023""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0023/images/khipu/KH0023.jpg
+QU0023,AS023,"Penn Museum, Philadelphia, PA, USA",,"[""KH0024""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0024/images/khipu/KH0024.jpg
+QU0024,AS024,"Penn Museum, Philadelphia, PA, USA",,"[""KH0025""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0025/images/khipu/KH0025.jpg
+QU0025,AS025,"Penn Museum, Philadelphia, PA, USA",,"[""KH0026""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0026/images/khipu/KH0026.jpg
+QU0026,AS026A,"Penn Museum, Philadelphia, PA, USA",,"[""KH0027""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0027/images/khipu/KH0027.jpg
+QU0027,AS026B,"Penn Museum, Philadelphia, PA, USA",,"[""KH0028""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0028/images/thumbnail/KH0028.jpg
+QU0028,AS027,"Penn Museum, Philadelphia, PA, USA",,"[""KH0029""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0029/images/khipu/KH0029.jpg
+QU0029,AS028,"Penn Museum, Philadelphia, PA, USA",,"[""KH0030""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0030/images/khipu/KH0030.jpg
+QU0030,AS029,"Wereldmuseum, Rotterdam, Netherlands",Aankoop,"[""KH0031""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0031/images/khipu/KH0031.jpg
+QU0031,AS030;UR043,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA","La puntilla, between Paracas and Pisco","[""KH0032""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0032/images/khipu/KH0032.jpg
+QU0032,AS031;UR1031;UR044,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0033""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0033/images/khipu/KH0033.jpg
+QU0033,UR1032;AS032,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",Nazca,"[""KH0034""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0034/images/thumbnail/KH0034.jpg
+QU0034,UR1033A;AS033A,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0035""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0035/images/khipu/KH0035.jpg
+QU0035,UR1033B;AS033B,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0036""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0036/images/khipu/KH0036.jpg
+QU0036,UR1033C;AS033C,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0037""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0037/images/khipu/KH0037.jpg
+QU0037,UR1033D;AS033D,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0038""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0038/images/khipu/KH0038.jpg
+QU0038,UR1033E;AS033E,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0039""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0039/images/khipu/KH0039.jpg
+QU0039,UR1033F;AS033F,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0040""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0040/images/khipu/KH0040.jpg
+QU0040,UR1033G;AS033G,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0041""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0041/images/khipu/KH0041.jpg
+QU0041,UR1034;AS034,"Smithsonian National Museum of Natural History, Washington D.C., USA",Pachacamac,"[""KH0042""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0042/images/khipu/KH0042.jpg
+QU0042,AS035A,"Brooklyn Museum, Brooklyn, NY, USA",,"[""KH0043""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0043/images/khipu/KH0043.jpg
+QU0043,AS035B,"Brooklyn Museum, Brooklyn, NY, USA",,"[""KH0044""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0044/images/khipu/KH0044.jpg
+QU0044,AS035C,"Brooklyn Museum, Brooklyn, NY, USA",,"[""KH0045""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0045/images/khipu/KH0045.jpg
+QU0045,AS035D,"Brooklyn Museum, Brooklyn, NY, USA",,"[""KH0046""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0046/images/khipu/KH0046.jpg
+QU0046,AS036,"Museo Jacinto Jijón y Caamaño, Quito, Ecuador","Maranga, Huaca 1","[""KH0047""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0047/images/khipu/KH0047.jpg
+QU0047,AS037,"Museo Jacinto Jijón y Caamaño, Quito, Ecuador",,"[""KH0048""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0048/images/khipu/KH0048.jpg
+QU0048,AS038;PE036,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",Costa Sur,"[""KH0049""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0049/images/thumbnail/KH0049.jpg
+QU0049,AS039,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0050""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0050/images/khipu/KH0050.jpg
+QU0050,UR1040;AS040,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0051""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0051/images/khipu/KH0051.jpg
+QU0051,AS041,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0052""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0052/images/khipu/KH0052.jpg
+QU0052,AS042,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0053""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0053/images/khipu/KH0053.jpg
+QU0053,AS043,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0054""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0054/images/khipu/KH0054.jpg
+QU0054,AS044,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0055""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0055/images/khipu/KH0055.jpg
+QU0055,AS045,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0056""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0056/images/khipu/KH0056.jpg
+QU0056,AS046;PE041,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0057""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0057/images/khipu/KH0057.jpg
+QU0057,AS047;PE035,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0058""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0058/images/khipu/KH0058.jpg
+QU0058,AS048,"Museo Amano, Lima, Peru",,"[""KH0059""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0059/images/khipu/KH0059.jpg
+QU0059,UR1049;AS049,"Museo Amano, Lima, Peru",,"[""KH0060""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0060/images/khipu/KH0060.jpg
+QU0060,AS050,"Ana Maria Soldi, Lima, Peru",,"[""KH0061""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0061/images/thumbnail/KH0061.jpg
+QU0061,UR1051;AS051,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",Hacienda Ullujalla y Callengo,"[""KH0062""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0062/images/khipu/KH0062.jpg
+QU0062,UR1052;AS052,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0063""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0063/images/khipu/KH0063.jpg
+QU0063,UR1053;AS053,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0064""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0064/images/khipu/KH0064.jpg
+QU0064,AS054,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0065""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0065/images/khipu/KH0065.jpg
+QU0065,AS055,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0066""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0066/images/khipu/KH0066.jpg
+QU0066,AS056;UR163,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0067""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0067/images/khipu/KH0067.jpg
+QU0067,UR1057;AS057,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0068""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0068/images/thumbnail/KH0068.jpg
+QU0068,UR1058;AS058,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0069""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0069/images/khipu/KH0069.jpg
+QU0069,AS059,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0070""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0070/images/khipu/KH0070.jpg
+QU0070,AS060,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0071""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0071/images/khipu/KH0071.jpg
+QU0071,AS061,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0072""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0072/images/khipu/KH0072.jpg
+QU0072,AS062,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0073""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0073/images/khipu/KH0073.jpg
+QU0073,AS063,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0074"",""KH0075""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0074/images/khipu/KH0074.jpg
+QU0074,AS064,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0076""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0076/images/khipu/KH0076.jpg
+QU0075,AS065,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0077"",""KH0078""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0077/images/khipu/KH0077.jpg
+QU0076,AS066,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0079""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0079/images/thumbnail/KH0079.jpg
+QU0077,AS067,"Óscar Núñez del Prado, Cuzco, Peru",,"[""KH0080""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0080/images/khipu/KH0080.jpg
+QU0078,AS068;UR281,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Monte de Cacatilla, Valle de Nazca","[""KH0081""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0081/images/thumbnail/KH0081.jpg
+QU0079,AS069,"Percy Dauelsberg, Arica, Chile",Lluta Valley,"[""KH0082""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0082/images/thumbnail/KH0082.jpg
+QU0080,AS070;UR035,"Percy Dauelsberg, Arica, Chile",Mollepampa,"[""KH0083""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0083/images/thumbnail/KH0083.jpg
+QU0081,AS071,"Percy Dauelsberg, Arica, Chile",,"[""KH0084""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0084/images/thumbnail/KH0084.jpg
+QU0082,AS072,"Rancho San Juan, Ica, Peru","Rancho San Juan, Ica Valley","[""KH0085""]",
+QU0083,AS073,"Rancho San Juan, Ica, Peru","Rancho San Juan, Ica Valley","[""KH0086""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0086/images/khipu/KH0086.jpg
+QU0084,AS074,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0087""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0087/images/khipu/KH0087.jpg
+QU0085,AS075,"Musée du quai Branly - Jacques Chirac, Paris, France",Pachacamac,"[""KH0088""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0088/images/thumbnail/KH0088.jpg
+QU0086,AS076,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0089""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0089/images/khipu/KH0089.jpg
+QU0087,AS077,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0090""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0090/images/khipu/KH0090.jpg
+QU0088,AS078,"Musée du quai Branly - Jacques Chirac, Paris, France","Hacienda Copara, Nazca","[""KH0091""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0091/images/khipu/KH0091.jpg
+QU0089,AS079,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0092""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0092/images/khipu/KH0092.jpg
+QU0090,AS080,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0093""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0093/images/khipu/KH0093.jpg
+QU0091,AS081,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0094""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0094/images/khipu/KH0094.jpg
+QU0092,AS082,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0095""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0095/images/khipu/KH0095.jpg
+QU0093,AS083,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0096""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0096/images/khipu/KH0096.jpg
+QU0094,UR1084;AS084,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0097""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0097/images/thumbnail/KH0097.jpg
+QU0095,AS085,"Musée d’ethnographie de Genève, Geneva, Switzerland",,"[""KH0098""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0098/images/khipu/KH0098.jpg
+QU0096,AS086;MM1086,"Museum der Kulturen, Basel, Switzerland",Huacho,"[""KH0099""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0099/images/khipu/KH0099.jpg
+QU0097,UR1087;AS087;N003,"Museum Fünf Kontinente, Munich, Germany",Peru,"[""KH0100""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0100/images/khipu/KH0100.jpg
+QU0098,UR1088;AS088;N006,"Museum Fünf Kontinente, Munich, Germany",Huacho,"[""KH0101""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0101/images/khipu/KH0101.jpg
+QU0099,AS089,"Museum Fünf Kontinente, Munich, Germany",Peru,"[""KH0102""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0102/images/khipu/KH0102.jpg
+QU0100,AS090;N002,"Museum Fünf Kontinente, Munich, Germany",Peru,"[""KH0103""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0103/images/khipu/KH0103.jpg
+QU0101,UR1091;AS091,"Museum Fünf Kontinente, Munich, Germany",,"[""KH0104""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0104/images/khipu/KH0104.jpg
+QU0102,AS092,"Museum Fünf Kontinente, Munich, Germany",Peru,"[""KH0105""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0105/images/khipu/KH0105.jpg
+QU0103,AS093,"Museum Fünf Kontinente, Munich, Germany",,"[""KH0106""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0106/images/khipu/KH0106.jpg
+QU0104,AS094,"Museum Fünf Kontinente, Munich, Germany",Peru,"[""KH0107""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0107/images/khipu/KH0107.jpg
+QU0105,UR1095;AS095;N004,"Museum Fünf Kontinente, Munich, Germany",Pachacamac,"[""KH0108""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0108/images/thumbnail/KH0108.jpg
+QU0106,UR1096;AS096,"Museum Fünf Kontinente, Munich, Germany",Pachacamac,"[""KH0109""]",
+QU0107,UR1097;AS097,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0110""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0110/images/khipu/KH0110.jpg
+QU0108,UR1098;AS098,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0111""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0111/images/thumbnail/KH0111.jpg
+QU0109,UR1099;AS099,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0112""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0112/images/khipu/KH0112.jpg
+QU0110,UR1100;AS100,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0113""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0113/images/khipu/KH0113.jpg
+QU0111,AS101-PART1,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0114""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0114/images/khipu/KH0114.jpg
+QU0112,AS101-PART2,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0115""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0115/images/khipu/KH0115.jpg
+QU0113,UR1102;AS102,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0116""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0116/images/khipu/KH0116.jpg
+QU0114,UR1103;AS103;N012,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0117""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0117/images/khipu/KH0117.jpg
+QU0115,UR1104;AS104;UR224,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0118""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0118/images/khipu/KH0118.jpg
+QU0116,UR1105;AS105;N016,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0119""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0119/images/khipu/KH0119.jpg
+QU0117,UR1106;AS106,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0120""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0120/images/khipu/KH0120.jpg
+QU0118,UR1107;AS107,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0121""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0121/images/khipu/KH0121.jpg
+QU0119,UR1108;AS108,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0122""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0122/images/khipu/KH0122.jpg
+QU0120,UR1109;AS109,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0123""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0123/images/thumbnail/KH0123.jpg
+QU0121,AS110,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0124""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0124/images/khipu/KH0124.jpg
+QU0122,AS111,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0125""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0125/images/khipu/KH0125.jpg
+QU0123,AS112,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0126""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0126/images/khipu/KH0126.jpg
+QU0124,UR1113;AS113,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0127""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0127/images/khipu/KH0127.jpg
+QU0125,UR1114;AS114,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0128""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0128/images/thumbnail/KH0128.jpg
+QU0126,AS115,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0129""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0129/images/thumbnail/KH0129.jpg
+QU0127,UR1116;AS116,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0130""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0130/images/khipu/KH0130.jpg
+QU0128,UR1117;AS117,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0131""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0131/images/khipu/KH0131.jpg
+QU0129,UR1118;AS118,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0132""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0132/images/khipu/KH0132.jpg
+QU0130,UR1119;AS119,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0133""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0133/images/khipu/KH0133.jpg
+QU0131,UR1120;AS120,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0134""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0134/images/khipu/KH0134.jpg
+QU0132,UR1121;AS121,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0135""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0135/images/thumbnail/KH0135.jpg
+QU0133,AS122,"Ethnologisches Museum, Berlin, Germany",Lima,"[""KH0136""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0136/images/khipu/KH0136.jpg
+QU0134,UR1123;AS123,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0137""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0137/images/khipu/KH0137.jpg
+QU0135,UR1124;AS124,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0138""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0138/images/khipu/KH0138.jpg
+QU0136,UR1124DETAIL1;AS124DETAIL1,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0139""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0139/images/khipu/KH0139.jpg
+QU0137,AS125,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0140""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0140/images/khipu/KH0140.jpg
+QU0138,UR1126;AS126,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0141""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0141/images/khipu/KH0141.jpg
+QU0139,AS127;UR1127,"Ethnologisches Museum, Berlin, Germany",Nazca,"[""KH0142""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0142/images/khipu/KH0142.jpg
+QU0140,AS128,"Ethnologisches Museum, Berlin, Germany",Nazca,"[""KH0143""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0143/images/thumbnail/KH0143.jpg
+QU0141,AS129,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0144""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0144/images/khipu/KH0144.jpg
+QU0142,UR1130;AS130,"Ethnologisches Museum, Berlin, Germany",near Lima,"[""KH0145""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0145/images/khipu/KH0145.jpg
+QU0143,UR1131;AS131,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0147""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0147/images/thumbnail/KH0147.jpg
+QU0144,AS132,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0148""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0148/images/khipu/KH0148.jpg
+QU0145,AS133,"Ethnologisches Museum, Berlin, Germany",Marquez,"[""KH0149""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0149/images/khipu/KH0149.jpg
+QU0146,AS134,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0150""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0150/images/khipu/KH0150.jpg
+QU0147,UR1135;AS135,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0151""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0151/images/khipu/KH0151.jpg
+QU0148,UR1136;AS136,"Ethnologisches Museum, Berlin, Germany",Nazca,"[""KH0152""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0152/images/thumbnail/KH0152.jpg
+QU0149,AS137,"Ethnologisches Museum, Berlin, Germany",Chuquitanta,"[""KH0153""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0153/images/khipu/KH0153.jpg
+QU0150,UR1138;AS138,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0154""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0154/images/khipu/KH0154.jpg
+QU0151,AS139,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0155""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0155/images/khipu/KH0155.jpg
+QU0152,UR1140;AS140;N009,"Ethnologisches Museum, Berlin, Germany",Nazca,"[""KH0156""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0156/images/thumbnail/KH0156.jpg
+QU0153,UR1141;AS141,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0157""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0157/images/khipu/KH0157.jpg
+QU0154,AS142,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0158""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0158/images/khipu/KH0158.jpg
+QU0155,UR1143;AS143,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0159""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0159/images/thumbnail/KH0159.jpg
+QU0156,UR1144;AS144,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0160""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0160/images/khipu/KH0160.jpg
+QU0157,UR1145;AS145,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0161""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0161/images/khipu/KH0161.jpg
+QU0158,UR1146;AS146;N010,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0162""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0162/images/khipu/KH0162.jpg
+QU0159,UR1147;AS147,"Ethnologisches Museum, Berlin, Germany",Ocucaje,"[""KH0163""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0163/images/khipu/KH0163.jpg
+QU0160,UR1148;AS148,"Ethnologisches Museum, Berlin, Germany",Ocucaje,"[""KH0164""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0164/images/khipu/KH0164.jpg
+QU0161,UR1149;AS149,"Ethnologisches Museum, Berlin, Germany",Ocucaje,"[""KH0165""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0165/images/khipu/KH0165.jpg
+QU0162,UR1150;AS150,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0166""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0166/images/khipu/KH0166.jpg
+QU0163,UR1151;AS151,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0167""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0167/images/khipu/KH0167.jpg
+QU0164,UR1152;AS152,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0168""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0168/images/khipu/KH0168.jpg
+QU0165,AS153,"Ethnologisches Museum, Berlin, Germany",,"[""KH0169""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0169/images/khipu/KH0169.jpg
+QU0166,UR1154;AS154,"Ethnologisches Museum, Berlin, Germany",near Lima,"[""KH0170""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0170/images/khipu/KH0170.jpg
+QU0167,AS155,"Ethnologisches Museum, Berlin, Germany",near Lima,"[""KH0171""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0171/images/khipu/KH0171.jpg
+QU0168,AS156,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0172""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0172/images/khipu/KH0172.jpg
+QU0169,AS157,"Ethnologisches Museum, Berlin, Germany",,"[""KH0173""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0173/images/khipu/KH0173.jpg
+QU0170,AS158,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0174""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0174/images/khipu/KH0174.jpg
+QU0171,AS159,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0175""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0175/images/khipu/KH0175.jpg
+QU0172,AS160,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0176""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0176/images/khipu/KH0176.jpg
+QU0173,UR1161;AS161,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0177""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0177/images/khipu/KH0177.jpg
+QU0174,UR1162A;AS162,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0178"",""KH0179""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0178/images/khipu/KH0178.jpg
+QU0175,UR1163;AS163,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0180""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0180/images/khipu/KH0180.jpg
+QU0176,AS164,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0181""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0181/images/khipu/KH0181.jpg
+QU0177,UR1165;AS165,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0182""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0182/images/khipu/KH0182.jpg
+QU0178,UR1166;AS166,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0183""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0183/images/thumbnail/KH0183.jpg
+QU0179,UR1167;AS167;N015,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0184""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0184/images/khipu/KH0184.jpg
+QU0180,AS168,"Ethnologisches Museum, Berlin, Germany",,"[""KH0185""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0185/images/khipu/KH0185.jpg
+QU0181,AS169,"Ethnologisches Museum, Berlin, Germany",,"[""KH0186""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0186/images/khipu/KH0186.jpg
+QU0182,AS170,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0187""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0187/images/khipu/KH0187.jpg
+QU0183,AS171,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0188""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0188/images/khipu/KH0188.jpg
+QU0184,AS172,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0189""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0189/images/khipu/KH0189.jpg
+QU0185,AS173,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0190""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0190/images/khipu/KH0190.jpg
+QU0186,AS174,"Ethnologisches Museum, Berlin, Germany",Between Ica and Pisco,"[""KH0191""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0191/images/khipu/KH0191.jpg
+QU0187,UR1175;AS175,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0192""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0192/images/thumbnail/KH0192.jpg
+QU0188,UR1176;AS176,"Ethnologisches Museum, Berlin, Germany",Nazca,"[""KH0193""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0193/images/thumbnail/KH0193.jpg
+QU0189,AS177,"Ethnologisches Museum, Berlin, Germany",near Lima,"[""KH0194""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0194/images/khipu/KH0194.jpg
+QU0190,AS178,"Ethnologisches Museum, Berlin, Germany",near Lima,"[""KH0195""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0195/images/khipu/KH0195.jpg
+QU0191,UR1179;AS179,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0196""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0196/images/khipu/KH0196.jpg
+QU0192,UR1180;AS180,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0197""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0197/images/khipu/KH0197.jpg
+QU0193,AS181;UR236,"Ethnologisches Museum, Berlin, Germany",,"[""KH0198""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0198/images/khipu/KH0198.jpg
+QU0194,AS182,"Ethnologisches Museum, Berlin, Germany",,"[""KH0199"",""KH0200""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0199/images/khipu/KH0199.jpg
+QU0195,AS183,"Ethnologisches Museum, Berlin, Germany",,"[""KH0201""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0201/images/khipu/KH0201.jpg
+QU0196,AS184,"Ethnologisches Museum, Berlin, Germany",,"[""KH0202""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0202/images/khipu/KH0202.jpg
+QU0197,AS185,"Ethnologisches Museum, Berlin, Germany",,"[""KH0203""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0203/images/khipu/KH0203.jpg
+QU0198,AS186,"Ethnologisches Museum, Berlin, Germany",,"[""KH0204""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0204/images/khipu/KH0204.jpg
+QU0199,AS187,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0205""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0205/images/khipu/KH0205.jpg
+QU0200,AS188,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0206""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0206/images/khipu/KH0206.jpg
+QU0201,AS189,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0207""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0207/images/khipu/KH0207.jpg
+QU0202,AS190,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0208""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0208/images/khipu/KH0208.jpg
+QU0203,AS191,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0209""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0209/images/khipu/KH0209.jpg
+QU0204,AS192,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0210""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0210/images/khipu/KH0210.jpg
+QU0205,AS193,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0211""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0211/images/khipu/KH0211.jpg
+QU0206,AS194,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0212""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0212/images/khipu/KH0212.jpg
+QU0207,AS195,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0213""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0213/images/khipu/KH0213.jpg
+QU0208,AS196,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0214""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0214/images/khipu/KH0214.jpg
+QU0209,AS197,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0215""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0215/images/khipu/KH0215.jpg
+QU0210,AS198,"American Museum of Natural History, New York, NY, USA",,"[""KH0216""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0216/images/khipu/KH0216.jpg
+QU0211,AS199,"American Museum of Natural History, New York, NY, USA",,"[""KH0217""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0217/images/khipu/KH0217.jpg
+QU0212,AS200,"American Museum of Natural History, New York, NY, USA",probably Central Coast Late Period,"[""KH0218""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0218/images/khipu/KH0218.jpg
+QU0213,AS201,"Phoebe A. Hearst Museum of Anthropology, Berkeley, CA, USA",Ica,"[""KH0219""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0219/images/khipu/KH0219.jpg
+QU0214,AS202,"Phoebe A. Hearst Museum of Anthropology, Berkeley, CA, USA",,"[""KH0220""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0220/images/khipu/KH0220.jpg
+QU0215,AS203,"Phoebe A. Hearst Museum of Anthropology, Berkeley, CA, USA",,"[""KH0221""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0221/images/khipu/KH0221.jpg
+QU0216,AS204,"Phoebe A. Hearst Museum of Anthropology, Berkeley, CA, USA",Ica,"[""KH0222""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0222/images/khipu/KH0222.jpg
+QU0217,AS205,"Phoebe A. Hearst Museum of Anthropology, Berkeley, CA, USA",,"[""KH0223""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0223/images/khipu/KH0223.jpg
+QU0218,AS206,"Fowler Museum, UCLA, Los Angeles, CA, USA",,"[""KH0224""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0224/images/khipu/KH0224.jpg
+QU0219,AS207A,"Museum of Science, Buffalo, NY, USA",,"[""KH0225""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0225/images/thumbnail/KH0225.jpg
+QU0220,AS207B,"Museum of Science, Buffalo, NY, USA",,"[""KH0226""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0226/images/khipu/KH0226.jpg
+QU0221,AS207C,"Museum of Science, Buffalo, NY, USA",,"[""KH0227""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0227/images/khipu/KH0227.jpg
+QU0222,AS208;UR083,"Weltmuseum Wien, Vienna, Austria","Huaura Valley, near Lima, on Santa Rosalia Hacienda","[""KH0228""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0228/images/thumbnail/KH0228.jpg
+QU0223,AS209,"Royal Ontario Museum, Toronto, Ontario, Canada",,"[""KH0229""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0229/images/khipu/KH0229.jpg
+QU0224,AS210,"Field Museum, Chicago, IL, USA",,"[""KH0230""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0230/images/khipu/KH0230.jpg
+QU0225,AS211,"Náprstek Museum, Prague, Czech Republic",,"[""KH0231""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0231/images/khipu/KH0231.jpg
+QU0226,AS212,"Joslyn Art Museum, Omaha, NE, USA",,"[""KH0232""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0232/images/khipu/KH0232.jpg
+QU0227,AS213,"Leo J. Harris, St. Paul, MN, USA",,"[""KH0233""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0233/images/khipu/KH0233.jpg
+QU0228,AS214,"Hood Museum of Art, Hanover, NH, USA",,"[""KH0234""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0234/images/khipu/KH0234.jpg
+QU0229,AS215,"Hood Museum of Art, Hanover, NH, USA",Nazca,"[""KH0235"",""KH0236""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0235/images/khipu/KH0235.jpg
+QU0230,UR001,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0237""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0237/images/thumbnail/KH0237.jpg
+QU0231,UR002,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0238""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0238/images/khipu/KH0238.jpg
+QU0232,UR003,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0239""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0239/images/thumbnail/KH0239.jpg
+QU0233,UR004,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0240""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0240/images/thumbnail/KH0240.jpg
+QU0234,UR005,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0241""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0241/images/khipu/KH0241.jpg
+QU0235,UR006,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0242""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0242/images/thumbnail/KH0242.jpg
+QU0236,UR007,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0243""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0243/images/khipu/KH0243.jpg
+QU0237,UR008,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0244""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0244/images/khipu/KH0244.jpg
+QU0238,UR009,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0245""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0245/images/khipu/KH0245.jpg
+QU0239,UR010,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0246""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0246/images/thumbnail/KH0246.jpg
+QU0240,UR011,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0247""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0247/images/thumbnail/KH0247.jpg
+QU0241,UR012,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0248""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0248/images/khipu/KH0248.jpg
+QU0242,UR013,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0249""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0249/images/khipu/KH0249.jpg
+QU0243,UR014,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0250""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0250/images/khipu/KH0250.jpg
+QU0244,UR015,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0251""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0251/images/khipu/KH0251.jpg
+QU0245,UR016,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0252""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0252/images/thumbnail/KH0252.jpg
+QU0246,UR017,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0253""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0253/images/khipu/KH0253.jpg
+QU0247,UR018,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0254""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0254/images/khipu/KH0254.jpg
+QU0248,UR019,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0255""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0255/images/khipu/KH0255.jpg
+QU0249,UR020,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0256""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0256/images/khipu/KH0256.jpg
+QU0250,UR021,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0257""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0257/images/thumbnail/KH0257.jpg
+QU0251,UR022,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",Leymebamba,"[""KH0258""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0258/images/thumbnail/KH0258.jpg
+QU0252,UR023,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0259""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0259/images/khipu/KH0259.jpg
+QU0253,UR024,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0260""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0260/images/khipu/KH0260.jpg
+QU0254,UR026,"Museum Fünf Kontinente, Munich, Germany",,"[""KH0261""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0261/images/khipu/KH0261.jpg
+QU0255,UR027,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0262""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0262/images/khipu/KH0262.jpg
+QU0256,UR028,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0263""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0263/images/khipu/KH0263.jpg
+QU0257,UR029,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0264""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0264/images/khipu/KH0264.jpg
+QU0258,UR032,"Phoebe Hearst Museum of Anthropology, Berkeley, CA, USA",,"[""KH0265""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0265/images/khipu/KH0265.jpg
+QU0259,UR033,"Phoebe Hearst Museum of Anthropology, Berkeley, CA, USA",,"[""KH0266""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0266/images/khipu/KH0266.jpg
+QU0260,UR034,"Museo de la Nación, Lima, Peru",,"[""KH0267""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0267/images/khipu/KH0267.jpg
+QU0261,UR036;UR133,"Museo Chileno de Arte Precolombino, Santiago, Chile","Playa Miller #6, Arica, Chile","[""KH0268""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0268/images/khipu/KH0268.jpg
+QU0262,UR037,"Museo Amano, Lima, Peru",,"[""KH0269""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0269/images/khipu/KH0269.jpg
+QU0263,UR038,"Museo Amano, Lima, Peru",,"[""KH0270""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0270/images/khipu/KH0270.jpg
+QU0264,UR040,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",Nazca,"[""KH0272""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0272/images/khipu/KH0272.jpg
+QU0265,UR041,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0273""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0273/images/khipu/KH0273.jpg
+QU0266,UR042,"Peabody Museum of Archaeology and Ethnology, Cambridge, MA, USA",,"[""KH0274""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0274/images/khipu/KH0274.jpg
+QU0267,UR045,"Museo Larco, Lima, Peru",,"[""KH0275""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0275/images/thumbnail/KH0275.jpg
+QU0268,UR046,"Museo Larco, Lima, Peru","Pueblo Libre, Lima, Peru","[""KH0276""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0276/images/khipu/KH0276.jpg
+QU0269,UR047,"Museo Larco, Lima, Peru","Pueblo Libre, Lima, Peru","[""KH0277""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0277/images/khipu/KH0277.jpg
+QU0270,UR048,"Museo Larco, Lima, Peru","Pueblo Libre, Lima, Peru","[""KH0278""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0278/images/khipu/KH0278.jpg
+QU0271,UR049,"Museo Larco, Lima, Peru",,"[""KH0279""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0279/images/thumbnail/KH0279.jpg
+QU0272,UR053A,"Banco Central de Reserva del Perú, Lima, Peru",,"[""KH0283""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0283/images/khipu/KH0283.jpg
+QU0273,UR053B,"Banco Central de Reserva del Perú, Lima, Peru",,"[""KH0284""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0284/images/khipu/KH0284.jpg
+QU0274,UR053C,"Banco Central de Reserva del Perú, Lima, Peru",,"[""KH0285""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0285/images/khipu/KH0285.jpg
+QU0275,UR053D,"Banco Central de Reserva del Perú, Lima, Peru",,"[""KH0286""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0286/images/khipu/KH0286.jpg
+QU0276,UR053E,"Banco Central de Reserva del Perú, Lima, Peru",,"[""KH0287""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0287/images/khipu/KH0287.jpg
+QU0277,UR056A,"Rijksmuseum voor Volkenkunde, Leiden, Netherlands",,"[""KH0290""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0290/images/khipu/KH0290.jpg
+QU0278,UR056B,"Rijksmuseum voor Volkenkunde, Leiden, Netherlands",,"[""KH0291""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0291/images/khipu/KH0291.jpg
+QU0279,UR056C,"Rijksmuseum voor Volkenkunde, Leiden, Netherlands",,"[""KH0292""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0292/images/khipu/KH0292.jpg
+QU0280,UR057,"Museum Fünf Kontinente, Munich, Germany",Atarco,"[""KH0293""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0293/images/khipu/KH0293.jpg
+QU0281,UR058A,"Museo Arqueológico San Miguel de Azapa, Arica, Chile","Playa Miller #6, Arica, Chile","[""KH0294""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0294/images/thumbnail/KH0294.jpg
+QU0282,UR058B,"Museo Arqueológico San Miguel de Azapa, Arica, Chile",,"[""KH0295""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0295/images/thumbnail/KH0295.jpg
+QU0283,UR059,"Lowe Art Museum, Miami, FL, USA",,"[""KH0296""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0296/images/khipu/KH0296.jpg
+QU0284,UR060,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0297""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0297/images/khipu/KH0297.jpg
+QU0285,UR061,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0298""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0298/images/khipu/KH0298.jpg
+QU0286,UR062,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0299""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0299/images/khipu/KH0299.jpg
+QU0287,UR063,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Puruchuco,"[""KH0300""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0300/images/khipu/KH0300.jpg
+QU0288,UR064,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0301""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0301/images/khipu/KH0301.jpg
+QU0289,UR065,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0302""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0302/images/khipu/KH0302.jpg
+QU0290,UR066,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0303""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0303/images/khipu/KH0303.jpg
+QU0291,UR067,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0304""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0304/images/khipu/KH0304.jpg
+QU0292,UR068,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Puruchuco,"[""KH0305""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0305/images/khipu/KH0305.jpg
+QU0293,UR069,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0306""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0306/images/khipu/KH0306.jpg
+QU0294,UR070,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0307""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0307/images/khipu/KH0307.jpg
+QU0295,UR071,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0308""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0308/images/khipu/KH0308.jpg
+QU0296,UR072,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0309""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0309/images/khipu/KH0309.jpg
+QU0297,UR073,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Puruchuco,"[""KH0310""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0310/images/khipu/KH0310.jpg
+QU0298,UR074,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0311""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0311/images/khipu/KH0311.jpg
+QU0299,UR075,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0312""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0312/images/khipu/KH0312.jpg
+QU0300,UR076,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0313""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0313/images/khipu/KH0313.jpg
+QU0301,UR077,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Puruchuco,"[""KH0314""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0314/images/khipu/KH0314.jpg
+QU0302,UR078,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0315""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0315/images/khipu/KH0315.jpg
+QU0303,UR079,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0316""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0316/images/khipu/KH0316.jpg
+QU0304,UR080,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0317""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0317/images/khipu/KH0317.jpg
+QU0305,UR081,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0318""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0318/images/khipu/KH0318.jpg
+QU0306,UR082,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",Huaquerones,"[""KH0319""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0319/images/khipu/KH0319.jpg
+QU0307,UR084,"Museo Chileno de Arte Precolombino, Santiago, Chile","Playa Miller #6, Arica, Chile","[""KH0320""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0320/images/khipu/KH0320.jpg
+QU0308,UR085,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0321""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0321/images/thumbnail/KH0321.jpg
+QU0309,UR086,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0322""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0322/images/khipu/KH0322.jpg
+QU0310,UR087,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0323""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0323/images/thumbnail/KH0323.jpg
+QU0311,UR088,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0324""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0324/images/khipu/KH0324.jpg
+QU0312,UR089,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0325""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0325/images/thumbnail/KH0325.jpg
+QU0313,UR090,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0326""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0326/images/khipu/KH0326.jpg
+QU0314,UR091,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0327""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0327/images/khipu/KH0327.jpg
+QU0315,UR092,"Biblioteca Museo Temple Radicati, Lima, Peru",Santa,"[""KH0328""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0328/images/khipu/KH0328.jpg
+QU0316,UR093,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0329""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0329/images/thumbnail/KH0329.jpg
+QU0317,UR094,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0330""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0330/images/khipu/KH0330.jpg
+QU0318,UR095,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0331""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0331/images/khipu/KH0331.jpg
+QU0319,UR096,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0332""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0332/images/khipu/KH0332.jpg
+QU0320,UR097,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0333""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0333/images/khipu/KH0333.jpg
+QU0321,UR098,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0334""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0334/images/khipu/KH0334.jpg
+QU0322,UR099,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0335""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0335/images/khipu/KH0335.jpg
+QU0323,UR100,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0336""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0336/images/khipu/KH0336.jpg
+QU0324,UR101,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0337""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0337/images/khipu/KH0337.jpg
+QU0325,UR102,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0338""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0338/images/khipu/KH0338.jpg
+QU0326,UR104,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0340""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0340/images/khipu/KH0340.jpg
+QU0327,UR105,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0341""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0341/images/khipu/KH0341.jpg
+QU0328,UR106,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0342""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0342/images/khipu/KH0342.jpg
+QU0329,UR107,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0343""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0343/images/khipu/KH0343.jpg
+QU0330,UR108,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0344""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0344/images/khipu/KH0344.jpg
+QU0331,UR109,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0345""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0345/images/khipu/KH0345.jpg
+QU0332,UR111,"Biblioteca Museo Temple Radicati, Lima, Peru",,"[""KH0347""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0347/images/khipu/KH0347.jpg
+QU0333,UR113,"Världskulturmuseet, Gothenburg, Sweden",Nazca,"[""KH0349""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0349/images/thumbnail/KH0349.jpg
+QU0334,UR114,"Världskulturmuseet, Gothenburg, Sweden",Nazca,"[""KH0350""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0350/images/khipu/KH0350.jpg
+QU0335,UR115;UR126,"Världskulturmuseet, Gothenburg, Sweden",Pachacamac,"[""KH0351""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0351/images/khipu/KH0351.jpg
+QU0336,UR116A,"Världskulturmuseet, Gothenburg, Sweden",,"[""KH0352""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0352/images/khipu/KH0352.jpg
+QU0337,UR116B,"Världskulturmuseet, Gothenburg, Sweden",,"[""KH0353""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0353/images/khipu/KH0353.jpg
+QU0338,UR117A,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0354""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0354/images/khipu/KH0354.jpg
+QU0339,UR117B,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0355""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0355/images/khipu/KH0355.jpg
+QU0340,UR117C,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0356""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0356/images/khipu/KH0356.jpg
+QU0341,UR117D,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0357""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0357/images/khipu/KH0357.jpg
+QU0342,UR118,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0358""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0358/images/thumbnail/KH0358.jpg
+QU0343,UR119,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0359""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0359/images/thumbnail/KH0359.jpg
+QU0344,UR120,"Världskulturmuseet, Gothenburg, Sweden",Huacho,"[""KH0360""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0360/images/khipu/KH0360.jpg
+QU0345,UR121,"Världskulturmuseet, Gothenburg, Sweden",Nazca,"[""KH0361""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0361/images/khipu/KH0361.jpg
+QU0346,UR122,"Världskulturmuseet, Gothenburg, Sweden",Nazca,"[""KH0362""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0362/images/khipu/KH0362.jpg
+QU0347,UR123,"Världskulturmuseet, Gothenburg, Sweden",Pachacamac,"[""KH0363""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0363/images/khipu/KH0363.jpg
+QU0348,UR124,"Världskulturmuseet, Gothenburg, Sweden",Pachacamac,"[""KH0364""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0364/images/khipu/KH0364.jpg
+QU0349,UR125,"Världskulturmuseet, Gothenburg, Sweden",Paracas,"[""KH0365""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0365/images/khipu/KH0365.jpg
+QU0350,UR127,"Världskulturmuseet, Gothenburg, Sweden",,"[""KH0366""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0366/images/khipu/KH0366.jpg
+QU0351,UR128,"Världskulturmuseet, Gothenburg, Sweden",,"[""KH0367""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0367/images/khipu/KH0367.jpg
+QU0352,UR129,"Världskulturmuseet, Gothenburg, Sweden",,"[""KH0368""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0368/images/khipu/KH0368.jpg
+QU0353,UR130,"Museo Chileno de Arte Precolombino, Santiago, Chile","Playa Miller #6, Arica, Chile","[""KH0369""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0369/images/khipu/KH0369.jpg
+QU0354,UR131A,"Museo Chileno de Arte Precolombino, Santiago, Chile",Lluta Valley,"[""KH0370""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0370/images/khipu/KH0370.jpg
+QU0355,UR131B,"Museo Chileno de Arte Precolombino, Santiago, Chile",Lluta Valley,"[""KH0371""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0371/images/khipu/KH0371.jpg
+QU0356,UR131C,"Museo Chileno de Arte Precolombino, Santiago, Chile",Lluta Valley,"[""KH0372""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0372/images/khipu/KH0372.jpg
+QU0357,UR132,"Museo Chileno de Arte Precolombino, Santiago, Chile","Playa Miller #6, Arica, Chile","[""KH0373""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0373/images/khipu/KH0373.jpg
+QU0358,UR134,"Lowe Art Museum, Miami, FL, USA","Chancay, Central Coast","[""KH0374""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0374/images/khipu/KH0374.jpg
+QU0359,UR135,"Lowe Art Museum, Miami, FL, USA","Chancay, Central Coast","[""KH0375""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0375/images/khipu/KH0375.jpg
+QU0360,UR136,"Lowe Art Museum, Miami, FL, USA","Chancay, Central Coast","[""KH0376""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0376/images/khipu/KH0376.jpg
+QU0361,UR137,"Lowe Art Museum, Miami, FL, USA","Chancay, Central Coast","[""KH0377""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0377/images/khipu/KH0377.jpg
+QU0362,UR138,"Lowe Art Museum, Miami, FL, USA",Cuzco,"[""KH0378""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0378/images/khipu/KH0378.jpg
+QU0363,UR139,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0379""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0379/images/khipu/KH0379.jpg
+QU0364,UR140,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0380""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0380/images/khipu/KH0380.jpg
+QU0365,UR141,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0381""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0381/images/khipu/KH0381.jpg
+QU0366,UR142,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0382""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0382/images/khipu/KH0382.jpg
+QU0367,UR143,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0383""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0383/images/khipu/KH0383.jpg
+QU0368,UR144,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Pisco,"[""KH0384""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0384/images/thumbnail/KH0384.jpg
+QU0369,UR145,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Acari,"[""KH0385""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0385/images/khipu/KH0385.jpg
+QU0370,UR146,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Donation from the collection Belli,"[""KH0386""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0386/images/khipu/KH0386.jpg
+QU0371,UR147,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0387""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0387/images/khipu/KH0387.jpg
+QU0372,UR148,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0388""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0388/images/khipu/KH0388.jpg
+QU0373,UR149,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0389""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0389/images/thumbnail/KH0389.jpg
+QU0374,UR150,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0390""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0390/images/khipu/KH0390.jpg
+QU0375,UR151,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0391""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0391/images/khipu/KH0391.jpg
+QU0376,UR152,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Hacienda Ullujalla y Callengo,"[""KH0392""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0392/images/khipu/KH0392.jpg
+QU0377,UR153,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0393""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0393/images/khipu/KH0393.jpg
+QU0378,UR154,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0394""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0394/images/khipu/KH0394.jpg
+QU0379,UR155,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0395""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0395/images/khipu/KH0395.jpg
+QU0380,UR156,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Tambo Colorado,"[""KH0396""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0396/images/khipu/KH0396.jpg
+QU0381,UR157,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Tambo Colorado,"[""KH0397""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0397/images/khipu/KH0397.jpg
+QU0382,UR158,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Tambo Colorado,"[""KH0398""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0398/images/khipu/KH0398.jpg
+QU0383,UR159,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Tambo Colorado,"[""KH0399""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0399/images/khipu/KH0399.jpg
+QU0384,UR160,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0400""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0400/images/khipu/KH0400.jpg
+QU0385,UR161,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0401""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0401/images/khipu/KH0401.jpg
+QU0386,UR162,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",Valle de Ica Hacienda Callango Ocucaje,"[""KH0402""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0402/images/khipu/KH0402.jpg
+QU0387,UR164,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",,"[""KH0403""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0403/images/khipu/KH0403.jpg
+QU0388,UR165,"Museo de Sitio Arturo Jiménez Borja – Puruchuco, Lima, Peru",La Molina,"[""KH0404""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0404/images/thumbnail/KH0404.jpg
+QU0389,UR166,"American Museum of Natural History, New York, NY, USA","Huando, Chancay, Peru (Gaffron Collection)","[""KH0405""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0405/images/khipu/KH0405.jpg
+QU0390,UR167,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0406""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0406/images/khipu/KH0406.jpg
+QU0391,UR168,"American Museum of Natural History, New York, NY, USA",Ica,"[""KH0407""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0407/images/khipu/KH0407.jpg
+QU0392,UR169,"American Museum of Natural History, New York, NY, USA","Ica Valley, near Callango","[""KH0408""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0408/images/khipu/KH0408.jpg
+QU0393,UR170,"American Museum of Natural History, New York, NY, USA",,"[""KH0409""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0409/images/khipu/KH0409.jpg
+QU0394,UR171,"American Museum of Natural History, New York, NY, USA",,"[""KH0410""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0410/images/khipu/KH0410.jpg
+QU0395,UR172,"American Museum of Natural History, New York, NY, USA",,"[""KH0411""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0411/images/khipu/KH0411.jpg
+QU0396,UR173,"American Museum of Natural History, New York, NY, USA",,"[""KH0412""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0412/images/khipu/KH0412.jpg
+QU0397,UR174,"American Museum of Natural History, New York, NY, USA",,"[""KH0413""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0413/images/khipu/KH0413.jpg
+QU0398,UR175,"American Museum of Natural History, New York, NY, USA",,"[""KH0414""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0414/images/khipu/KH0414.jpg
+QU0399,UR176,"American Museum of Natural History, New York, NY, USA",Chuquitanta,"[""KH0001""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0001/images/khipu/KH0001.jpg
+QU0400,UR177,"American Museum of Natural History, New York, NY, USA",Chuquitanta,"[""KH0415""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0415/images/khipu/KH0415.jpg
+QU0401,UR178,"American Museum of Natural History, New York, NY, USA",Cajamarquilla,"[""KH0416""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0416/images/khipu/KH0416.jpg
+QU0402,UR179,"American Museum of Natural History, New York, NY, USA",Cajamarquilla,"[""KH0417""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0417/images/khipu/KH0417.jpg
+QU0403,UR180,"American Museum of Natural History, New York, NY, USA",Cajamarquilla,"[""KH0418""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0418/images/khipu/KH0418.jpg
+QU0404,UR181,"American Museum of Natural History, New York, NY, USA",Cajamarquilla,"[""KH0419""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0419/images/khipu/KH0419.jpg
+QU0405,UR182,"American Museum of Natural History, New York, NY, USA",Chuquitanta,"[""KH0420""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0420/images/khipu/KH0420.jpg
+QU0406,UR183,"American Museum of Natural History, New York, NY, USA","Chancay, Central Coast","[""KH0421""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0421/images/khipu/KH0421.jpg
+QU0407,UR184,"American Museum of Natural History, New York, NY, USA",,"[""KH0422""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0422/images/khipu/KH0422.jpg
+QU0408,UR185,"American Museum of Natural History, New York, NY, USA",,"[""KH0423""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0423/images/khipu/KH0423.jpg
+QU0409,UR186,"American Museum of Natural History, New York, NY, USA","Hda. Huando, Chancay","[""KH0424""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0424/images/khipu/KH0424.jpg
+QU0410,UR187,"American Museum of Natural History, New York, NY, USA","Ica Valley, near Callango","[""KH0425""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0425/images/khipu/KH0425.jpg
+QU0411,UR188,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0426""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0426/images/khipu/KH0426.jpg
+QU0412,UR189,"Musée du quai Branly - Jacques Chirac, Paris, France",,"[""KH0427""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0427/images/khipu/KH0427.jpg
+QU0413,UR190,"Musée du quai Branly - Jacques Chirac, Paris, France","Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)","[""KH0428""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0428/images/thumbnail/KH0428.jpg
+QU0414,UR191,"Musée du quai Branly - Jacques Chirac, Paris, France","Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)","[""KH0429""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0429/images/khipu/KH0429.jpg
+QU0415,UR192,"Musée du quai Branly - Jacques Chirac, Paris, France","Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)","[""KH0430""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0430/images/khipu/KH0430.jpg
+QU0416,UR193,"Ethnologisches Museum, Berlin, Germany","Peru, Fundort: Pachacmac","[""KH0431""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0431/images/khipu/KH0431.jpg
+QU0417,UR194,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0432""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0432/images/khipu/KH0432.jpg
+QU0418,UR195,"Ethnologisches Museum, Berlin, Germany",Huacho,"[""KH0433""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0433/images/thumbnail/KH0433.jpg
+QU0419,UR196,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0434""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0434/images/khipu/KH0434.jpg
+QU0420,UR197,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0435""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0435/images/thumbnail/KH0435.jpg
+QU0421,UR198,"Ethnologisches Museum, Berlin, Germany","Santa Clara, Nazca","[""KH0436""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0436/images/thumbnail/KH0436.jpg
+QU0422,UR199,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0437""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0437/images/khipu/KH0437.jpg
+QU0423,UR200,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0438""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0438/images/khipu/KH0438.jpg
+QU0424,UR201,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0439""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0439/images/khipu/KH0439.jpg
+QU0425,UR202,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0440""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0440/images/khipu/KH0440.jpg
+QU0426,UR203,"Ethnologisches Museum, Berlin, Germany",,"[""KH0441""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0441/images/khipu/KH0441.jpg
+QU0427,UR204,"Ethnologisches Museum, Berlin, Germany",,"[""KH0442""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0442/images/khipu/KH0442.jpg
+QU0428,UR205,"Ethnologisches Museum, Berlin, Germany",,"[""KH0443""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0443/images/khipu/KH0443.jpg
+QU0429,UR206,"Ethnologisches Museum, Berlin, Germany",,"[""KH0444""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0444/images/khipu/KH0444.jpg
+QU0430,UR207,"Ethnologisches Museum, Berlin, Germany",,"[""KH0445""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0445/images/khipu/KH0445.jpg
+QU0431,UR208,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0446""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0446/images/thumbnail/KH0446.jpg
+QU0432,UR209,"Ethnologisches Museum, Berlin, Germany",Pisco,"[""KH0447""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0447/images/khipu/KH0447.jpg
+QU0433,UR210,"Ethnologisches Museum, Berlin, Germany",Ica/Pisco,"[""KH0448""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0448/images/khipu/KH0448.jpg
+QU0434,UR211,"Ethnologisches Museum, Berlin, Germany",Ica/Pisco,"[""KH0449""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0449/images/khipu/KH0449.jpg
+QU0435,UR212,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0450""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0450/images/khipu/KH0450.jpg
+QU0436,UR213,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0451""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0451/images/khipu/KH0451.jpg
+QU0437,UR214,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0452""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0452/images/khipu/KH0452.jpg
+QU0438,UR215,"Ethnologisches Museum, Berlin, Germany",,"[""KH0453""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0453/images/thumbnail/KH0453.jpg
+QU0439,UR216,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0454""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0454/images/khipu/KH0454.jpg
+QU0440,UR217,"Ethnologisches Museum, Berlin, Germany",Ocucaje,"[""KH0455""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0455/images/khipu/KH0455.jpg
+QU0441,UR218,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0456""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0456/images/khipu/KH0456.jpg
+QU0442,UR219,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0457""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0457/images/khipu/KH0457.jpg
+QU0443,UR220,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0458""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0458/images/khipu/KH0458.jpg
+QU0444,UR221,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0459""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0459/images/khipu/KH0459.jpg
+QU0445,UR222,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0460""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0460/images/khipu/KH0460.jpg
+QU0446,UR223,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0461""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0461/images/khipu/KH0461.jpg
+QU0447,UR225,"Ethnologisches Museum, Berlin, Germany",,"[""KH0462""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0462/images/khipu/KH0462.jpg
+QU0448,UR226,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0463""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0463/images/khipu/KH0463.jpg
+QU0449,UR227,"Ethnologisches Museum, Berlin, Germany",Pisco,"[""KH0464""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0464/images/khipu/KH0464.jpg
+QU0450,UR228,"Ethnologisches Museum, Berlin, Germany",Pisco,"[""KH0465""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0465/images/khipu/KH0465.jpg
+QU0451,UR229,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0466""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0466/images/khipu/KH0466.jpg
+QU0452,UR230,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0467""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0467/images/khipu/KH0467.jpg
+QU0453,UR231,"Ethnologisches Museum, Berlin, Germany",Ica/Pisco,"[""KH0468""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0468/images/thumbnail/KH0468.jpg
+QU0454,UR232,"Ethnologisches Museum, Berlin, Germany",Huacho,"[""KH0469""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0469/images/khipu/KH0469.jpg
+QU0455,UR233,"Ethnologisches Museum, Berlin, Germany",Huacho,"[""KH0470""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0470/images/khipu/KH0470.jpg
+QU0456,UR234,"Ethnologisches Museum, Berlin, Germany",,"[""KH0471""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0471/images/khipu/KH0471.jpg
+QU0457,UR235,"Ethnologisches Museum, Berlin, Germany",,"[""KH0472""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0472/images/khipu/KH0472.jpg
+QU0458,UR237,"Ethnologisches Museum, Berlin, Germany",,"[""KH0473""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0473/images/khipu/KH0473.jpg
+QU0459,UR238,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0474""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0474/images/khipu/KH0474.jpg
+QU0460,UR239,"Ethnologisches Museum, Berlin, Germany",,"[""KH0475""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0475/images/khipu/KH0475.jpg
+QU0461,UR240,"Ethnologisches Museum, Berlin, Germany",,"[""KH0476""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0476/images/khipu/KH0476.jpg
+QU0462,UR241,"Ethnologisches Museum, Berlin, Germany",,"[""KH0477""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0477/images/khipu/KH0477.jpg
+QU0463,UR242,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0478""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0478/images/thumbnail/KH0478.jpg
+QU0464,UR243,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0479""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0479/images/khipu/KH0479.jpg
+QU0465,UR244,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0480""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0480/images/khipu/KH0480.jpg
+QU0466,UR245,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0481""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0481/images/khipu/KH0481.jpg
+QU0467,UR246,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0482""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0482/images/khipu/KH0482.jpg
+QU0468,UR247,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0483""]",
+QU0469,UR248,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0484""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0484/images/khipu/KH0484.jpg
+QU0470,UR249,"Ethnologisches Museum, Berlin, Germany",Pachacamac,"[""KH0485""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0485/images/khipu/KH0485.jpg
+QU0471,UR250,"Ethnologisches Museum, Berlin, Germany",Ica,"[""KH0486""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0486/images/khipu/KH0486.jpg
+QU0472,UR251,"GRASSI Museum für Völkerkunde, Leipzig, Germany",,"[""KH0487""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0487/images/khipu/KH0487.jpg
+QU0473,UR252,"GRASSI Museum für Völkerkunde, Leipzig, Germany",,"[""KH0488""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0488/images/khipu/KH0488.jpg
+QU0474,UR253,"GRASSI Museum für Völkerkunde, Leipzig, Germany",Pachacamac,"[""KH0489""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0489/images/khipu/KH0489.jpg
+QU0475,UR254,"GRASSI Museum für Völkerkunde, Leipzig, Germany",Pachacamac,"[""KH0490""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0490/images/khipu/KH0490.jpg
+QU0476,UR255,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0491""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0491/images/khipu/KH0491.jpg
+QU0477,UR256,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0492""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0492/images/khipu/KH0492.jpg
+QU0478,UR257,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0493""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0493/images/khipu/KH0493.jpg
+QU0479,UR258,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0494""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0494/images/khipu/KH0494.jpg
+QU0480,UR259,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0495""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0495/images/khipu/KH0495.jpg
+QU0481,UR260,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0496""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0496/images/khipu/KH0496.jpg
+QU0482,UR261,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0497""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0497/images/khipu/KH0497.jpg
+QU0483,UR262,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0498""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0498/images/thumbnail/KH0498.jpg
+QU0484,UR263,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0499""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0499/images/thumbnail/KH0499.jpg
+QU0485,UR264,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0500""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0500/images/thumbnail/KH0500.jpg
+QU0486,UR265,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0501""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0501/images/khipu/KH0501.jpg
+QU0487,UR266,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0502""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0502/images/thumbnail/KH0502.jpg
+QU0488,UR267A,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0503""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0503/images/khipu/KH0503.jpg
+QU0489,UR267B,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0504""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0504/images/khipu/KH0504.jpg
+QU0490,UR268,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0505""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0505/images/thumbnail/KH0505.jpg
+QU0491,UR269,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0506""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0506/images/thumbnail/KH0506.jpg
+QU0492,UR270,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0507""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0507/images/thumbnail/KH0507.jpg
+QU0493,UR271,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0508""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0508/images/khipu/KH0508.jpg
+QU0494,UR272,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0509""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0509/images/thumbnail/KH0509.jpg
+QU0495,UR273A,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0510""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0510/images/khipu/KH0510.jpg
+QU0496,UR273B,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0511""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0511/images/khipu/KH0511.jpg
+QU0497,UR274A,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0512""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0512/images/khipu/KH0512.jpg
+QU0498,UR274B,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0513""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0513/images/khipu/KH0513.jpg
+QU0499,UR275,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0514""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0514/images/khipu/KH0514.jpg
+QU0500,UR276,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0515""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0515/images/khipu/KH0515.jpg
+QU0501,UR277,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0516""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0516/images/thumbnail/KH0516.jpg
+QU0502,UR278,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0517""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0517/images/thumbnail/KH0517.jpg
+QU0503,UR279,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0518""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0518/images/khipu/KH0518.jpg
+QU0504,UR280,"Complejo arqueológico Inkawasi, Cañete, Lima, Peru",Incahuasi,"[""KH0519""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0519/images/khipu/KH0519.jpg
+QU0505,UR282,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Huaca San Pedro, Armatambo","[""KH0520""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0520/images/khipu/KH0520.jpg
+QU0506,UR283,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Huaca San Pedro, Armatambo","[""KH0521""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0521/images/khipu/KH0521.jpg
+QU0507,UR284,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0522""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0522/images/khipu/KH0522.jpg
+QU0508,UR285,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0523""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0523/images/khipu/KH0523.jpg
+QU0509,UR286,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0524""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0524/images/khipu/KH0524.jpg
+QU0510,UR287,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0525""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0525/images/khipu/KH0525.jpg
+QU0511,UR288,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0526""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0526/images/khipu/KH0526.jpg
+QU0512,UR289,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0527""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0527/images/khipu/KH0527.jpg
+QU0513,UR290,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0528""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0528/images/khipu/KH0528.jpg
+QU0514,UR291A,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0529""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0529/images/thumbnail/KH0529.jpg
+QU0515,UR292A,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0530""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0530/images/khipu/KH0530.jpg
+QU0516,UR293,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0531""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0531/images/khipu/KH0531.jpg
+QU0517,UR294,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Huaca San Pedro","[""KH0532""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0532/images/khipu/KH0532.jpg
+QU0518,PE001,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0533""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0533/images/khipu/KH0533.jpg
+QU0519,PE002,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0534""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0534/images/khipu/KH0534.jpg
+QU0520,PE003,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0535""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0535/images/khipu/KH0535.jpg
+QU0521,PE004,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0536""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0536/images/khipu/KH0536.jpg
+QU0522,PE005,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0537""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0537/images/khipu/KH0537.jpg
+QU0523,PE006,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0538""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0538/images/khipu/KH0538.jpg
+QU0524,PE007,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0539""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0539/images/khipu/KH0539.jpg
+QU0525,PE008,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0540""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0540/images/khipu/KH0540.jpg
+QU0526,PE009,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0541""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0541/images/khipu/KH0541.jpg
+QU0527,PE010,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0542""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0542/images/khipu/KH0542.jpg
+QU0528,PE011,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0543""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0543/images/khipu/KH0543.jpg
+QU0529,PE012,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0544""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0544/images/khipu/KH0544.jpg
+QU0530,PE013,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0545""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0545/images/khipu/KH0545.jpg
+QU0531,PE014,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0546""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0546/images/khipu/KH0546.jpg
+QU0532,PE015,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru","Cieneguilla, Valle de Lurin","[""KH0547""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0547/images/khipu/KH0547.jpg
+QU0533,PE016,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru","Cieneguilla, Valle de Lurin","[""KH0548""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0548/images/khipu/KH0548.jpg
+QU0534,PE017,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0549""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0549/images/khipu/KH0549.jpg
+QU0535,PE018,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0550""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0550/images/khipu/KH0550.jpg
+QU0536,PE019,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0551""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0551/images/khipu/KH0551.jpg
+QU0537,PE020,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0552""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0552/images/khipu/KH0552.jpg
+QU0538,PE021,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0553""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0553/images/khipu/KH0553.jpg
+QU0539,PE022,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0554""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0554/images/khipu/KH0554.jpg
+QU0540,PE023,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0555""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0555/images/khipu/KH0555.jpg
+QU0541,PE024,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0556""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0556/images/khipu/KH0556.jpg
+QU0542,PE025,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0557""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0557/images/khipu/KH0557.jpg
+QU0543,PE026,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0558""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0558/images/khipu/KH0558.jpg
+QU0544,PE027,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0559""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0559/images/khipu/KH0559.jpg
+QU0545,PE028,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0560""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0560/images/khipu/KH0560.jpg
+QU0546,PE029,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0561""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0561/images/khipu/KH0561.jpg
+QU0547,PE030,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0562""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0562/images/khipu/KH0562.jpg
+QU0548,PE031,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0563""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0563/images/khipu/KH0563.jpg
+QU0549,PE032,"Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",Pachacamac,"[""KH0564""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0564/images/khipu/KH0564.jpg
+QU0550,PE033,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Ullujaya, Ocucaje, Ica","[""KH0565""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0565/images/khipu/KH0565.jpg
+QU0551,PE034,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Ullujaya, Ocucaje, Ica","[""KH0566""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0566/images/khipu/KH0566.jpg
+QU0552,PE037,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Costa Central, Huacho","[""KH0567""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0567/images/khipu/KH0567.jpg
+QU0553,PE038,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0568""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0568/images/thumbnail/KH0568.jpg
+QU0554,PE039,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",Costa Sur,"[""KH0569""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0569/images/khipu/KH0569.jpg
+QU0555,PE040,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0570""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0570/images/khipu/KH0570.jpg
+QU0556,PE042,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0571""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0571/images/khipu/KH0571.jpg
+QU0557,PE043,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0572""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0572/images/khipu/KH0572.jpg
+QU0558,PE044,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0573""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0573/images/khipu/KH0573.jpg
+QU0559,PE045,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Región Sur, Quillagua, Valle de Loa","[""KH0574""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0574/images/khipu/KH0574.jpg
+QU0560,PE046A,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0575""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0575/images/khipu/KH0575.jpg
+QU0561,PE046B,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0576""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0576/images/khipu/KH0576.jpg
+QU0562,PE047,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru","Armatambo, Lima, Central Coast","[""KH0577""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0577/images/khipu/KH0577.jpg
+QU0563,PE048,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0578""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0578/images/khipu/KH0578.jpg
+QU0564,PE049,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0579""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0579/images/khipu/KH0579.jpg
+QU0565,PE050,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",foothills of Cerro Solar,"[""KH0580""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0580/images/khipu/KH0580.jpg
+QU0566,PE051A,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0581""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0581/images/khipu/KH0581.jpg
+QU0567,PE051B,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0582""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0582/images/khipu/KH0582.jpg
+QU0568,PE052,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0583""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0583/images/khipu/KH0583.jpg
+QU0569,PE053,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0584""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0584/images/khipu/KH0584.jpg
+QU0570,PE054,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0585""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0585/images/khipu/KH0585.jpg
+QU0571,PE055,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0586""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0586/images/thumbnail/KH0586.jpg
+QU0572,PE056,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0587""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0587/images/khipu/KH0587.jpg
+QU0573,PE057,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",,"[""KH0588""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0588/images/khipu/KH0588.jpg
+QU0574,QU001,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0589""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0589/images/khipu/KH0589.jpg
+QU0575,QU002,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0590""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0590/images/khipu/KH0590.jpg
+QU0576,QU003,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0591""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0591/images/khipu/KH0591.jpg
+QU0577,QU004,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0592""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0592/images/khipu/KH0592.jpg
+QU0578,QU005,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0593""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0593/images/khipu/KH0593.jpg
+QU0579,QU006,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0594""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0594/images/khipu/KH0594.jpg
+QU0580,QU007,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0595""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0595/images/khipu/KH0595.jpg
+QU0581,QU008,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0596""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0596/images/khipu/KH0596.jpg
+QU0582,QU009,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0597""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0597/images/khipu/KH0597.jpg
+QU0583,QU010,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0598""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0598/images/khipu/KH0598.jpg
+QU0584,QU011,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0599""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0599/images/khipu/KH0599.jpg
+QU0585,QU012,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0600""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0600/images/thumbnail/KH0600.jpg
+QU0586,QU013,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0601""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0601/images/thumbnail/KH0601.jpg
+QU0587,QU014,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0602""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0602/images/thumbnail/KH0602.jpg
+QU0588,QU015,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0603""]",https://www.khipufieldguide.com/sketchbook/khipus/KH0603/images/khipu/KH0603.jpg
+QU0589,QU016A;QU016,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0604""]",
+QU0590,QU016B;QU016,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0604""]",
+QU0591,QU017A;QU017,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0605""]",
+QU0592,QU017B;QU017,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0605""]",
+QU0593,QU017C;QU017,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0605""]",
+QU0594,QU018A;QU018,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0606""]",
+QU0595,QU018B;QU018,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0606""]",
+QU0596,QU018C;QU018,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0606""]",
+QU0597,QU019A;QU019,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0607""]",
+QU0598,QU019B;QU019,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0607""]",
+QU0599,QU019C;QU019,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0607""]",
+QU0600,QU019D;QU019,"Dallas Museum of Art, Dallas, TX, USA",,"[""KH0607""]",

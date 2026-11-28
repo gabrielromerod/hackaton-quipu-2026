@@ -130,9 +130,9 @@ Start with the [documentation index](docs/README.md), [reference model](docs/ref
 
 ### 2. Prepare the local corpus
 
-Follow the [dataset guide](dataset/README.md) to place the authorized snapshot under `dataset/raw/open-quipu/`. Downloaded corpus files, original PDFs, page images, and generated results are excluded from Git and are not included in a fresh clone.
+A fresh clone includes the pinned corpus under `dataset/raw/open-quipu/`, original PDFs, and guide images. See the [dataset guide](dataset/README.md) for provenance and usage conditions. Generated analysis outputs under `dataset/processed/` remain excluded from Git.
 
-With the corpus restored, verify its files from the repository root:
+Verify the included corpus from the repository root:
 
 ```sh
 (cd dataset/raw/open-quipu && shasum -a 256 -c SHA256SUMS)
@@ -178,8 +178,8 @@ hackaton-quipu-2026/
 │   └── decisions/                 Dated project decisions
 └── dataset/
     ├── README.md                  Provenance and local setup
-    ├── raw/open-quipu/             Original corpus · local only
-    ├── sources/guides/             Source PDFs and images · local only
+    ├── raw/open-quipu/             Original corpus · tracked
+    ├── sources/guides/             Source PDFs and images · tracked
     └── processed/                 Generated outputs · local only
 ```
 
@@ -187,10 +187,10 @@ hackaton-quipu-2026/
 
 | Member | Connect |
 | --- | --- |
-| **Renzo Josimar Felix Aponte** | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) |
-| **Christian Maxim Ricardo Frisancho Mayorga** | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) |
+| **Renzo Josimar Felix Aponte** | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) · [GitHub](https://github.com/RenzoFelixAponte) |
+| **Christian Maxim Ricardo Frisancho Mayorga** | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) · [GitHub](https://github.com/ChristianFrisancho) |
 | **Gabriel Eduardo Romero Diez** | [LinkedIn](https://www.linkedin.com/in/gabriel-eduardo-romero-diez) · [GitHub](https://github.com/gabrielromerod) |
-| **Juan Aquino Espinoza** | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) |
+| **Juan Aquino Espinoza** | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) · [GitHub](https://github.com/Lavacacharles) |
 
 ## Documentation
 

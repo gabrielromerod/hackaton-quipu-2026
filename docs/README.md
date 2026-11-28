@@ -10,6 +10,7 @@ Last updated: 2026-11-27.
 - [Dataset layout and provenance](../dataset/README.md)
 - [Analysis-to-visualization contract](data-contract.md)
 - [Repository organization decision](decisions/2026-11-27-repository-organization.md)
+- [Dataset inclusion decision](decisions/2026-11-27-dataset-in-version-control.md)
 
 ## Reference library
 
@@ -19,4 +20,4 @@ Last updated: 2026-11-27.
 - [Reconstructing a quipu: English translation](reference/reconstructing-a-quipu.md)
 - [Huánuco presentation: English translation](reference/huanuco-quipu.md)
 
-Translations are working references, not official replacements for the organizers' source documents. Original source artifacts remain in the ignored dataset directory. Conflicting pitch timings and schedules in the supplied rules are preserved and flagged in the rules document.
+Translations are working references, not official replacements for the organizers' source documents. Original source artifacts are tracked under `dataset/raw/` and `dataset/sources/`; generated outputs remain ignored. Conflicting pitch timings and schedules in the supplied rules are preserved and flagged in the rules document.

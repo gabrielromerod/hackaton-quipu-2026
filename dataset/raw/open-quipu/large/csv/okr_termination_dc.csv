@@ -1,0 +1,8 @@
+﻿TERM_CD,TERMINATION_DESCR,NOTES
+B,broken,cord has been broken
+C,cut,cord has been cut (sharper end than broken)
+R,ravelled,plies are coming apart
+K,knotted,cord ends with a knot near the bottom
+D,doubled,end of cord is doubled over
+U,unfinished,not knotted; not broken; not cut... just ends
+TT,canutito,end of cord is wrapped with colored thread

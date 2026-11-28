@@ -1,0 +1,634 @@
+﻿KHIPU_ID,PCORD_ID,STRUCTURE,THICKNESS,ATTACHED_TO_ID,PCORD_LENGTH,FIBER,TERMINATION,BEGINNING,CREATED_BY,CREATED_DATE,CHANGED_BY,CHANGED_DATE,TWIST,NOTES,plainnotes,quipu_id
+1000000,1000000,P,0.0,,26.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0248
+1000001,1000001,P,0.0,,16.5,CN,K,T,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,nudo de comienzo entre 0.0 - 0.5 cm,nudo de comienzo entre 0.0 - 0.5 cm,QU0237
+1000002,1000002,P,0.0,,10.5,CL,,,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,solamente existe cordon principal entre: 0.0-5.0 y 5.5-9.0 cm,solamente existe cordon principal entre: 0.0-5.0 y 5.5-9.0 cm,QU0249
+1000003,1000003,P,0.0,,98.0,CN,K,K,cbrezine,2011-11-24 03:42:40,cbrezine,2003-05-29 16:40:36,S,4.0 cm: nudo que une khipu 109B con up Top Cord del khipu 109A.,4.0 cm: nudo que une khipu 109B con up Top Cord del khipu 109A.,QU0247
+1000004,1000004,P,0.0,,65.5,CN,K,T,cbrezine,2011-11-24 03:42:40,cbrezine,2004-03-03 20:05:20,S,65.5 cm: una prolongacion del cordon principal /o pen. 157,65.5 cm: una prolongacion del cordon principal /o pen. 157,QU0239
+1000005,1000005,P,0.0,,23.5,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,At 7.0 cm there is a knot which appears to unite two khipu,At 7.0 cm there is a knot which appears to unite two khipu,QU0234
+1000006,1000006,P,0.0,,29.0,CN,,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0236
+1000007,1000007,P,0.0,,132.0,CN,K,,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0240
+1000008,1000008,P,0.0,,46.0,CN,K,K,cbrezine,2011-11-24 03:42:40,cbrezine,2003-06-05 15:57:20,S,The beginning knot joins this khipu to UR12 and UR15. The knot around 22.5 joins it with UR14. ,The beginning knot joins this khipu to UR12 and UR15. The knot around 22.5 joins it with UR14. ,QU0242
+1000009,1000009,P,0.0,1000008.0,49.0,CN,K,,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,This khipu is attached to 257E/UR14 and to 257D/UR13,This khipu is attached to 257E/UR14 and to 257D/UR13,QU0241
+1000010,1000010,P,0.0,1000009.0,56.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0244
+1000010,1000010,P,0.0,1000008.0,56.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0244
+1000011,1000011,P,0.0,1000008.0,77.5,CN,K,,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0243
+1000012,1000012,P,0.0,,39.5,CN,D,T,cbrezine,2011-11-24 03:42:40,gurton,2007-12-12 20:49:49,S,,,QU0231
+1000013,1000013,,0.0,,30.0,,K,B,katie,2011-11-24 03:42:40,katie,2003-06-11 16:20:32,U,,,QU0214
+1000014,1000014,,0.0,,77.0,,K,T,katie,2011-11-24 03:42:40,katie,2003-06-25 14:58:04,U,,,QU0215
+1000015,1000015,,0.0,,16.5,,B,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,"The primary cord is actually broken into two pieces.  The ""marker"" at 12.0 cm is actually a break between separate pieces of the quipu which were not necessarily connected at that point.","The primary cord is actually broken into two pieces.  The ""marker"" at 12.0 cm is actually a break between separate pieces of the quipu which were not necessarily connected at that point.",QU0218
+1000017,1000017,,0.0,,81.0,CN,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0224
+1000018,1000018,P,0.0,,100.0,CN,K,,katie,2011-11-24 03:42:40,cbrezine,2004-03-03 19:25:50,Z,,,QU0245
+1000019,1000019,P,0.0,,90.0,CN,D,K,katie,2011-11-24 03:42:40,gurton,2010-04-07 14:25:52,S,,,QU0238
+1000020,1000020,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,1. (Beginning:) $ Nudo de comienzo (cordon doblado),,QU0232
+1000021,1000021,P,0.0,,75.5,CN,K,K,katie,2011-11-24 03:42:40,katie,2003-06-25 14:49:30,S,,,QU0246
+1000022,1000022,P,0.0,,132.0,CN,K,,katie,2011-11-24 03:42:40,katie,2003-06-19 13:30:25,S,"AT 117.0 cm, nudo final; prolongacion del c.p. por medio de un hilo atado como pendiente.","AT 117.0 cm, nudo final; prolongacion del c.p. por medio de un hilo atado como pendiente.",QU0250
+1000023,1000025,P,0.0,,147.0,CN,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0230
+1000024,1000023,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Total length calculated from last measurement (123.0) plus space (72.0) and an additional 2.0 to account for the group of 9 pendants.,,QU0233
+1000025,1000024,P,0.0,,220.0,CN,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0235
+1000026,1000026,,0.0,,17.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0213
+1000027,1000027,,0.0,,29.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0216
+1000028,1000028,,0.0,,55.0,,B,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0217
+1000029,1000029,,0.0,,97.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-06-26 21:11:20,U,AS207B and AS207C are attached to the primary cord in the gap of 40.5-43.5 cm (as indicated by the knots).,AS207B and AS207C are attached to the primary cord in the gap of 40.5-43.5 cm (as indicated by the knots).,QU0219
+1000030,1000031,,0.0,1000029.0,12.0,,B,T,katie,2011-11-24 03:42:40,katie,2003-06-26 21:12:22,U,,,QU0220
+1000031,1000030,,0.0,,45.5,,K,T,katie,2011-11-24 03:42:40,luca,2005-02-15 21:08:40,U,,,QU0221
+1000032,1000032,,0.0,,59.0,,K,,katie,2011-11-24 03:42:40,katie,2003-06-27 18:29:20,U,Construction note: The end of the main cord has been cut or cut and wrapped.  This finishing may be intentional and the quipu complete.  At 19.5 cm the main cord has been repaired or joined to another piece of the same cord.,Construction note: The end of the main cord has been cut or cut and wrapped.  This finishing may be intentional and the quipu complete.  At 19.5 cm the main cord has been repaired or joined to another piece of the same cord.,QU0223
+1000033,1000033,,0.0,,58.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0225
+1000034,1000034,,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,1.  Two cords of 30 cm and 19 cm are knotted together and knotted to the main cord within the 9.5 cm space between pendants 61 and 62.  Both cords appear to have been cut.  The cords are undyed (W) but have marks of being unravelled from some mottled combination.  The cord attachments do not appear to be part of the original khipu construction and there is nowhere on the khipu they seem to come from.,,QU0226
+1000035,1000035,,0.0,,34.5,,K,B,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0227
+1000036,1000036,,0.0,,43.0,,K,T,katie,2011-11-24 03:42:40,katie,2003-06-30 16:39:45,U,Cords 1 and 2 are linked through the twisted end of the main cord so that they dangle from the end of the main cord.,Cords 1 and 2 are linked through the twisted end of the main cord so that they dangle from the end of the main cord.,QU0228
+1000037,1000038,,0.0,,41.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0229
+1000038,1000037,,0.0,,0.0,,,,katie,2011-11-24 03:42:40,katie,2003-06-30 17:07:48,U,These fragments were not attached to any primary cord.,These fragments were not attached to any primary cord.,QU0229
+1000039,1000039,,0.0,,206.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-02 18:58:16,S,,,QU0107
+1000040,1000040,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"The main cord begins with a woven cord ball.  The ball is DB, 1.0 cm thick, and 1.5 cm long.",,QU0108
+1000041,1000041,,0.0,,96.0,,K,T,katie,2011-11-24 03:42:40,cbrezine,2004-04-01 16:59:29,S,,,QU0109
+1000042,1000042,,0.0,,156.0,,K,T,katie,2011-11-24 03:42:40,cbrezine,2004-04-01 17:06:55,S,,,QU0110
+1000043,1000043,,0.0,,46.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-01 16:22:25,U,The twisted ends of the main cords of the 2 parts are tied together with a square knot.,The twisted ends of the main cords of the 2 parts are tied together with a square knot.,QU0111
+1000044,1000044,,0.0,1000043.0,26.5,,K,T,katie,2020-04-01 23:29:51,gurton,2020-04-01 23:29:51,,The twisted ends of the main cords of the 2 parts are tied together in a square knot.,The twisted ends of the main cords of the 2 parts are tied together in a square knot.,QU0112
+1000045,1000045,P,0.0,,25.5,CN,,WB,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,See notes for construction of primary cord within wooden bar.,See notes for construction of primary cord within wooden bar.,QU0251
+1000046,1000046,,0.0,,44.5,,K,T,katie,2011-11-24 03:42:40,cbrezine,2004-04-01 17:07:23,S,,,QU0113
+1000047,1000047,,0.0,,60.5,,K,D,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"The beginning is twisted, as normal, but then the end of the main cord has been formed into a loop by bending it back on itself and binding it in place.  Two pendants (1-2) are suspended from the end loop.  See Ascher and Ascher 1987:710 for drawing.","The beginning is twisted, as normal, but then the end of the main cord has been formed into a loop by bending it back on itself and binding it in place.  Two pendants (1-2) are suspended from the end loop.  See Ascher and Ascher 1987:710 for drawing.",QU0114
+1000048,1000048,W,0.0,,55.5,CN,K,T,katie,2013-05-03 14:36:09,julia,2013-05-03 14:36:09,Z,"Main cord consists of ""Br:W S-plyed yarns which are Z-wrapped by Br:W yarns""","Main cord consists of ""Br:W S-plyed yarns which are Z-wrapped by Br:W yarns""",QU0115
+1000049,1000049,P,0.0,,38.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0116
+1000050,1000051,,0.0,,0.0,,,,katie,2011-11-24 03:42:40,katie,2003-07-03 13:49:44,S,"This khipu is threaded through a wooden bar (see diagram, Ascher and Ascher 1987:721).  The ""groups"" represent pendants clustered on loops of the main cord between two holes in the wood.","This khipu is threaded through a wooden bar (see diagram, Ascher and Ascher 1987:721).  The ""groups"" represent pendants clustered on loops of the main cord between two holes in the wood.",QU0117
+1000051,1000050,P,0.0,,129.5,,K,B,katie,2011-11-24 03:42:40,katie,2003-07-02 21:13:58,S,AS107 is loosely tied around the wooden bar through which AS106 is threaded.,AS107 is loosely tied around the wooden bar through which AS106 is threaded.,QU0118
+1000052,1000052,P,0.0,,33.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-03 14:51:38,S,,,QU0119
+1000053,1000053,P,0.0,,143.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0120
+1000054,1000054,,0.0,,36.0,,U,T,katie,2011-11-24 03:42:40,katie,2003-07-03 20:23:58,U,,,QU0121
+1000055,1000055,,0.0,,53.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0122
+1000056,1000056,,0.0,,0.0,,,,katie,2011-11-24 03:42:40,katie,2003-07-03 21:08:24,S,"This quipu is threaded through a wooden bar.  (The pendants appear to be listed in order along the cord, with the possible exception of P7-13, because the cord loops through a hole.)","This quipu is threaded through a wooden bar.  (The pendants appear to be listed in order along the cord, with the possible exception of P7-13, because the cord loops through a hole.)",QU0123
+1000057,1000057,P,0.0,,167.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0124
+1000058,1000058,,0.0,,36.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0171
+1000059,1000059,,0.0,,22.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0185
+1000060,1000060,,0.0,,74.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0186
+1000061,1000061,P,0.49,,24.5,CN,K,T,katie,2020-03-01 23:48:55,gurton,2020-03-01 23:48:55,,,,QU0206
+1000062,1000062,P,0.35,,19.0,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 16:07:07,S,The main cord is finished with a cotton bulb that is 2.0 cm in cross-section.,The main cord is finished with a cotton bulb that is 2.0 cm in cross-section.,QU0207
+1000063,1000063,P,0.0,,133.0,,B,T,katie,2011-11-24 03:42:40,katie,2003-07-07 19:53:12,S,,,QU0125
+1000064,1000064,,0.0,,38.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-08 15:54:08,U,"Another pendant, just after pendant 5, was probably present as indicated by the discoloration on the main cord.","Another pendant, just after pendant 5, was probably present as indicated by the discoloration on the main cord.",QU0172
+1000065,1000065,,0.0,,62.0,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-08 16:18:54,U,There are no knots on the pendant cords.,There are no knots on the pendant cords.,QU0202
+1000066,1000066,P,0.21,,22.0,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 16:06:09,S,,,QU0203
+1000067,1000067,P,0.37,,33.0,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 15:39:20,S,,,QU0204
+1000068,1000068,P,0.21,,21.5,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 15:53:00,S,,,QU0205
+1000069,1000069,P,0.26,,43.0,CN,K,T,katie,2020-03-26 01:10:15,gurton,2020-03-26 01:10:15,,,,QU0208
+1000070,1000070,,0.0,,75.0,CN,K,T,katie,2020-03-28 19:22:10,gurton,2020-03-28 19:22:10,,,,QU0209
+1000071,1000071,,0.0,,62.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-08 18:37:44,U,"Main cord positions were extrapolated for all groups, as only initial positions of ""group/top cord/group/space"" clusters were recorded.","Main cord positions were extrapolated for all groups, as only initial positions of ""group/top cord/group/space"" clusters were recorded.",QU0126
+1000072,1000072,,0.0,,33.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-09 13:33:50,S,,,QU0127
+1000073,1000073,P,0.0,,39.0,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-09 14:36:27,S,,,QU0128
+1000074,1000074,B,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"The main cord is braided D0:W, S-wrapped with D0.",,QU0129
+1000075,1000075,P,0.0,,50.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-09 14:35:51,S,,,QU0130
+1000076,1000076,P,0.0,,107.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0131
+1000077,1000077,P,0.0,,161.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0132
+1000078,1000078,,0.0,,48.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-09 19:50:00,U,,,QU0133
+1000079,1000079,P,0.0,,72.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0134
+1000080,1000080,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,This khipu is threaded through a wooden bar.  See diagram in Ascher and Ascher 1987:815.,,QU0135
+1000081,1000081,P,0.0,1000080.0,26.0,,K,B,katie,2011-11-24 03:42:40,katie,2003-07-11 18:45:15,Z,This khipu is attached to AS124.  It is looped and tied into the main cord after all the pendant (and knot) before the broken end.,This khipu is attached to AS124.  It is looped and tied into the main cord after all the pendant (and knot) before the broken end.,QU0136
+1000082,1000082,,0.0,,62.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0137
+1000083,1000083,P,0.0,,153.0,,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,Main cord is Z-plyed and then S-wrapped with a white cord.,Main cord is Z-plyed and then S-wrapped with a white cord.,QU0138
+1000084,1000084,,0.0,,18.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0139
+1000085,1000085,,0.0,1000084.0,84.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0140
+1000086,1000086,,0.0,,63.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0141
+1000087,1000087,P,0.0,,59.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0142
+1000088,1000088,,0.0,,101.5,,,,katie,2011-11-24 03:42:40,katie,2003-07-15 16:49:24,U,"The khipu terminates in a fringed woven ball (drawing pg 850 of Ascher and Ascher 1987).  There are 5 ribs on the ball each approx 0.3 cm wide and separated from the next rib by 0.5 cm.  Thus, the ball measures about 4.0 cm around and is 1.25 cm at its widest.","The khipu terminates in a fringed woven ball (drawing pg 850 of Ascher and Ascher 1987).  There are 5 ribs on the ball each approx 0.3 cm wide and separated from the next rib by 0.5 cm.  Thus, the ball measures about 4.0 cm around and is 1.25 cm at its widest.",
+1000089,1000089,P,0.0,,200.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The main cord is made up of 3 cords.,The main cord is made up of 3 cords.,QU0143
+1000090,1000090,,0.0,,60.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0144
+1000091,1000091,,0.0,,129.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0145
+1000092,1000092,,0.0,,72.0,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-16 15:37:27,U,,,QU0146
+1000093,1000093,P,0.0,,37.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0147
+1000094,1000094,P,0.0,,0.0,,,,katie,2011-11-24 03:42:40,katie,2003-07-16 16:23:09,S,Attached to wooden bar,Attached to wooden bar,QU0148
+1000096,1000096,,0.0,,513.5,,K,K,katie,2011-11-24 03:42:40,katie,2003-07-29 16:06:25,U,About 20.0 cm of the main cord is tied in one large knot.,About 20.0 cm of the main cord is tied in one large knot.,QU0079
+1000097,1000097,P,0.25,,218.0,CN,R,T,katie,2011-11-24 03:42:40,gurton,2010-09-28 19:44:17,S,,,QU0032
+1000098,1000098,P,0.0,,79.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0264
+1000099,1000099,P,0.0,,90.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,"Primary cord appears to have previously been cord-wrapped (s-wrapping); however, the cord-wrapping has been removed (leaving its impression and some discoloration).  Removing the cord-wrapping would have necessitated removing pendant strings and reattaching them later.","Primary cord appears to have previously been cord-wrapped (s-wrapping); however, the cord-wrapping has been removed (leaving its impression and some discoloration).  Removing the cord-wrapping would have necessitated removing pendant strings and reattaching them later.",QU0265
+1000100,1000100,P,0.0,,89.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"Khipu 32.30.30/53 is composed of two khipus tied together (A & B).  Pendants 24 and 25 appear to be a single string, looped through the end of khipu A.","Khipu 32.30.30/53 is composed of two khipus tied together (A & B).  Pendants 24 and 25 appear to be a single string, looped through the end of khipu A.",QU0266
+1000101,1000101,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Main cord: three constituents,,QU0031
+1000103,1000103,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Main cord: 2 components,,QU0033
+1000105,1000104,P,0.0,,61.5,,K,T,katie,2011-11-24 03:42:40,tania,2006-10-23 22:02:45,U,,,QU0034
+1000106,1000105,P,0.0,,47.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-31 20:21:41,S,"Primary cord is knotted around the primary cord of khipu AS033A.  The first three pendant strings are outside the knot, thus it is difficult to know how the pendant string directions of these three relate to that of the other pendant strings of this khipu.","Primary cord is knotted around the primary cord of khipu AS033A.  The first three pendant strings are outside the knot, thus it is difficult to know how the pendant string directions of these three relate to that of the other pendant strings of this khipu.",QU0035
+1000107,1000106,P,0.0,,30.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,thickness about 0.2 cm,thickness about 0.2 cm,QU0036
+1000108,1000107,P,0.0,,39.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-07-31 20:48:32,S,thickness is about 0.2 cm,thickness is about 0.2 cm,QU0037
+1000109,1000108,P,0.0,1000106.0,22.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0038
+1000110,1000109,P,0.0,1000106.0,16.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0039
+1000110,1000109,P,0.0,1000107.0,16.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0039
+1000111,1000110,P,0.0,1000110.0,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Main cord of Khipu AS033F now passes through plies of main cord of khipu AS033G.  At this end, primary cord of AS033G passes through plies of AS033F.",,QU0040
+1000111,1000110,P,0.0,1000106.0,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Main cord of Khipu AS033F now passes through plies of main cord of khipu AS033G.  At this end, primary cord of AS033G passes through plies of AS033F.",,QU0040
+1000111,1000110,P,0.0,1000107.0,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Main cord of Khipu AS033F now passes through plies of main cord of khipu AS033G.  At this end, primary cord of AS033G passes through plies of AS033F.",,QU0040
+1000112,1000111,,0.0,1000110.0,61.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,"The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.","The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.",QU0149
+1000112,1000111,,0.0,1000106.0,61.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,"The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.","The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.",QU0149
+1000112,1000111,,0.0,1000107.0,61.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,"The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.","The main cord was passed through its twisted end to form a loop of 1.0 cm (pendants 1-3 are on this loop), see diagram in Ascher and Ascher 1987:897.",QU0149
+1000113,1000112,P,0.0,1000110.0,38.5,,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0150
+1000113,1000112,P,0.0,1000106.0,38.5,,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0150
+1000113,1000112,P,0.0,1000107.0,38.5,,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0150
+1000114,1000113,,0.0,1000110.0,46.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0151
+1000114,1000113,,0.0,1000106.0,46.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0151
+1000114,1000113,,0.0,1000107.0,46.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0151
+1000115,1000114,P,0.0,1000110.0,0.0,,U,WB,katie,2011-11-24 03:42:40,katie,2003-08-01 15:40:01,S,"Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.","Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.",QU0152
+1000115,1000114,P,0.0,1000106.0,0.0,,U,WB,katie,2011-11-24 03:42:40,katie,2003-08-01 15:40:01,S,"Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.","Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.",QU0152
+1000115,1000114,P,0.0,1000107.0,0.0,,U,WB,katie,2011-11-24 03:42:40,katie,2003-08-01 15:40:01,S,"Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.","Pendants are actually attached to cord running through the bar; cord is brown, Z-spun, S-plied.",QU0152
+1000116,1000115,,0.0,,28.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0153
+1000117,1000116,,0.0,,17.0,,,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,The main cord is finished by being bent back and inserted through its own strands.,The main cord is finished by being bent back and inserted through its own strands.,QU0154
+1000118,1000117,P,0.0,,300.5,,K,T,katie,2011-11-24 03:42:40,katie,2003-08-01 19:11:02,Z,Main cord is Z-plyed BB:W which is S-wrapped with BB cord.,Main cord is Z-plyed BB:W which is S-wrapped with BB cord.,QU0155
+1000119,1000118,B,0.0,,52.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"Primary cord: brown and white cords are first braided and then the braid is wrapped with a white string (S-wrapped), see photo","Primary cord: brown and white cords are first braided and then the braid is wrapped with a white string (S-wrapped), see photo",QU0156
+1000120,1000119,P,0.0,,143.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0157
+1000121,1000120,P,0.0,,55.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0158
+1000122,1000121,P,0.0,,73.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0159
+1000123,1000122,P,0.0,,56.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0160
+1000124,1000123,P,0.0,,77.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0161
+1000125,1000124,P,0.0,,110.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The main cord was S-spun AND S-plyed.,The main cord was S-spun AND S-plyed.,QU0162
+1000126,1000125,P,0.0,,92.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Main cord is Br:W S-plyed then Z-wrapped with Br:W cords,Main cord is Br:W S-plyed then Z-wrapped with Br:W cords,QU0163
+1000127,1000126,P,0.0,,69.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"Main cord: three strand, Z-spun, S-plyed","Main cord: three strand, Z-spun, S-plyed",QU0164
+1000128,1000127,,0.0,,16.0,,D,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,The end of the main cord is bent back and inserted through the strands of the cord.,The end of the main cord is bent back and inserted through the strands of the cord.,QU0165
+1000129,1000128,P,0.0,,45.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0166
+1000130,1000129,,0.0,,43.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0167
+1000131,1000130,,0.0,,80.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0168
+1000132,1000131,,0.0,,39.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0169
+1000133,1000132,,0.0,,23.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0170
+1000134,1000133,P,0.0,,17.0,,K,D,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The main cord of the quipu is formed into a large loop by having its knotted end passed through its twisted end.  This loop occurs 2.0 cm after the group of pendants (leaving 7.0 cm after the loop).,The main cord of the quipu is formed into a large loop by having its knotted end passed through its twisted end.  This loop occurs 2.0 cm after the group of pendants (leaving 7.0 cm after the loop).,QU0173
+1000135,1000134,P,0.0,,31.5,,K,X,katie,2011-11-24 03:42:40,katie,2003-08-05 17:05:51,S,The B main cord (AS162A) is extended by a W main cord (AS162B).  The W main cord is formed into a large loop by being passed through its own twisted end.  It has also been passed through the twisted end of the B main cord so that it dangles from the end of the B cord.  (See diagram in Ascher and Ascher 1987:1001.),The B main cord (AS162A) is extended by a W main cord (AS162B).  The W main cord is formed into a large loop by being passed through its own twisted end.  It has also been passed through the twisted end of the B main cord so that it dangles from the end of the B cord.  (See diagram in Ascher and Ascher 1987:1001.),QU0174
+1000136,1000135,P,0.0,1000135.0,36.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The B main cord (AS162A) is extended by a W main cord (AS162B).  The W main cord is formed into a large loop by being passed through its own twisted end.  It has also been passed through the twisted end of the B main cord so that it dangles from the end of the B cord.  (See diagram in Ascher and Ascher 1987:1001.),The B main cord (AS162A) is extended by a W main cord (AS162B).  The W main cord is formed into a large loop by being passed through its own twisted end.  It has also been passed through the twisted end of the B main cord so that it dangles from the end of the B cord.  (See diagram in Ascher and Ascher 1987:1001.),QU0174
+1000137,1000136,P,0.0,1000135.0,25.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0175
+1000138,1000137,,0.0,,34.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0176
+1000139,1000138,P,0.0,,60.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0177
+1000140,1000139,P,0.0,,59.0,,K,T,katie,2020-03-26 02:17:02,gurton,2020-03-26 02:17:02,,,,QU0178
+1000141,1000140,P,0.0,,62.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0179
+1000142,1000141,P,0.0,,44.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0180
+1000143,1000142,,0.0,,53.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0181
+1000144,1000143,P,0.0,,63.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0182
+1000145,1000144,,0.0,,20.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0183
+1000146,1000145,,0.0,,54.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0184
+1000147,1000146,P,0.0,,210.0,,K,B,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,Main cord is Br+W and Z-ply,Main cord is Br+W and Z-ply,QU0187
+1000148,1000147,P,0.0,,51.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0188
+1000149,1000148,,0.0,,29.0,AH,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0189
+1000150,1000149,,0.0,,33.0,AH,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0190
+1000151,1000150,P,0.0,,22.0,,K,K,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0191
+1000152,1000151,P,0.0,,44.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The main cord is finished by being bent back on itself and wound with B colored cord for 2.0 cm (see drawing Ascher and Ascher 1987:1100).,The main cord is finished by being bent back on itself and wound with B colored cord for 2.0 cm (see drawing Ascher and Ascher 1987:1100).,QU0192
+1000154,1000153,,0.0,,14.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0194
+1000155,1000154,,0.0,,54.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0194
+1000156,1000155,,0.0,,29.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0195
+1000157,1000156,,0.0,,24.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0196
+1000158,1000157,,0.0,,32.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0197
+1000159,1000158,,0.0,,33.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0198
+1000160,1000159,,0.0,,91.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0199
+1000161,1000160,,0.0,,55.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0200
+1000162,1000161,,0.0,,48.5,,U,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0201
+1000163,1000162,P,0.16,,30.0,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 16:45:21,S,,,QU0210
+1000164,1000163,P,0.3,,33.0,CN,B,T,katie,2011-11-24 03:42:40,gurton,2010-02-16 16:53:17,S,The twisted end of the main cord was folded back and secured with a white cord wrapping.,The twisted end of the main cord was folded back and secured with a white cord wrapping.,QU0211
+1000165,1000164,,0.26,,58.0,CN,K,T,katie,2011-11-24 03:42:40,gurton,2010-02-17 16:49:35,S,,,QU0212
+1000166,1000165,,0.0,,73.0,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0010
+1000167,1000166,,0.0,,21.5,,K,T,katie,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0011
+1000168,1000167,,0.0,,46.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0093
+1000169,1000168,,0.0,,42.5,,K,T,leah,2011-11-24 03:42:40,gurton,2007-12-12 22:43:14,U,Thickness is about 0.24 cm,Thickness is about 0.24 cm,QU0063
+1000170,1000169,,0.0,,29.0,,K,T,leah,2011-11-24 03:42:40,gurton,2008-01-07 16:51:11,S,,,QU0062
+1000171,1000170,,0.0,,53.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0070
+1000172,1000171,,0.31,,64.0,CN,K,T,leah,2011-11-24 03:42:40,gurton,2010-09-07 19:18:53,S,1 AB + 2 YB,,QU0088
+1000173,1000172,,0.0,,36.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0069
+1000174,1000173,,0.0,,10.0,,B,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0083
+1000176,1000175,,0.0,,60.5,,K,T,leah,2011-11-24 03:42:40,gurton,2008-01-07 18:04:50,S,,,QU0068
+1000177,1000176,,0.0,,55.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0071
+1000178,1000177,,0.0,,36.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0072
+1000179,1000178,,0.0,,21.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0064
+1000180,1000179,,0.0,,27.0,,B,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0012
+1000182,1000181,,0.0,,36.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0065
+1000183,1000438,,0.0,,195.5,,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0067
+1000184,1000183,,0.0,,26.5,,B,B,leah,2011-11-24 03:42:40,leah,2003-11-10 21:09:36,U,,,QU0013
+1000185,1000184,,0.0,,81.0,,U,K,leah,2011-11-24 03:42:40,leah,2003-11-18 15:53:29,U,"Any indication of the color names ""Blue"" or ""Red"" in the Ascher notes are only estimates.  No references were made to the color charts.  In this case, BG represents ""Blue"" and RM represents ""Red.""","Any indication of the color names ""Blue"" or ""Red"" in the Ascher notes are only estimates.  No references were made to the color charts.  In this case, BG represents ""Blue"" and RM represents ""Red.""",QU0014
+1000186,1000185,,0.0,,34.0,,K,T,leah,2011-11-24 03:42:40,leah,2003-11-25 16:18:23,U,There is a loop attachment at 6.0 cm.,There is a loop attachment at 6.0 cm.,QU0015
+1000187,1000186,,0.0,,43.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0016
+1000188,1000187,,0.0,,24.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0017
+1000189,1000188,,0.0,,7.0,,B,T,leah,2011-11-24 03:42:40,gurton,2003-11-21 21:14:02,U,The color designation W/RM refers to a white cord with a thin thread wrapped around it.  The thread wrapping forms a 0.5 cm wide band from 2.5 cm - 3.0 cm.,The color designation W/RM refers to a white cord with a thin thread wrapped around it.  The thread wrapping forms a 0.5 cm wide band from 2.5 cm - 3.0 cm.,QU0018
+1000190,1000189,,0.0,,28.0,,K,T,leah,2011-11-24 03:42:40,leah,2003-11-25 17:15:38,U,,,QU0019
+1000191,1000190,,0.0,,12.0,,U,T,leah,2011-11-24 03:42:40,leah,2003-11-25 17:15:10,U,,,QU0020
+1000192,1000191,,0.0,,47.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0021
+1000194,1000192,,0.0,,19.0,,K,D,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,Start of main cord is turned back and inserted through itself forming a closed loop of 1.0 cm.,Start of main cord is turned back and inserted through itself forming a closed loop of 1.0 cm.,QU0023
+1000195,1000193,,0.0,,23.5,,B,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0024
+1000196,1000194,,0.0,,88.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0025
+1000197,1000195,,0.0,1000198.0,17.0,,B,X,leah,2011-11-24 03:42:40,cbrezine,2004-04-01 16:47:36,U,,,QU0026
+1000198,1000196,,0.0,,87.5,,K,X,leah,2011-11-24 03:42:40,leah,2003-12-02 19:20:33,U,,,QU0027
+1000199,1000197,,0.0,,61.5,,U,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0028
+1000200,1000198,,0.0,,16.0,,B,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0029
+1000201,1000199,,0.0,,66.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0030
+1000204,1000201,,0.0,,26.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0042
+1000205,1000202,,0.0,,5.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0043
+1000206,1000203,,0.0,,22.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0044
+1000207,1000204,,0.0,,41.0,,B,T,leah,2011-11-24 03:42:40,leah,2004-01-21 19:52:38,U,,,QU0045
+1000208,1000205,,0.0,,29.9,,U,T,leah,2011-11-24 03:42:40,leah,2004-01-21 20:59:48,U,,,QU0050
+1000209,1000206,,0.0,,29.0,,K,T,leah,2011-11-24 03:42:40,leah,2004-02-04 20:56:42,U,,,QU0051
+1000210,1000207,,0.0,,23.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0052
+1000211,1000208,,0.0,,31.0,,K,T,leah,2011-11-24 03:42:40,leah,2004-02-06 21:19:30,U,,,QU0053
+1000212,1000209,,0.0,,34.0,,B,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0055
+1000213,1000210,,0.0,,39.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0049
+1000214,1000211,,0.0,,39.0,CN,B,T,leah,2011-11-24 03:42:40,gurton,2008-01-30 21:25:40,S,,,QU0061
+1000216,1000216,,0.0,,21.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0073
+1000217,1000212,,0.0,,63.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0074
+1000218,1000218,,0.0,,2.0,,B,K,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0075
+1000220,1000213,P,0.0,,14.5,CN,K,T,leah,2011-11-24 03:42:40,gurton,2010-02-19 20:32:55,S,,,QU0086
+1000221,1000214,,0.0,,38.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0087
+1000222,1000215,,0.0,,49.5,CN,K,T,leah,2011-11-24 03:42:40,gurton,2010-02-19 16:53:13,S,,,QU0090
+1000223,1000217,,0.0,,20.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0073
+1000224,1000219,,0.0,,36.0,,K,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0075
+1000225,1000220,,0.0,,48.5,,B,T,leah,2011-11-24 03:42:40,leah,2004-02-24 19:12:59,U,,,QU0091
+1000226,1000221,,0.0,,19.5,,B,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0092
+1000227,1000222,,0.0,,33.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0104
+1000228,1000223,,0.0,,13.0,,B,B,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0096
+1000229,1000224,,0.0,,112.5,,K,K,leah,2011-11-24 03:42:40,leah,2004-02-27 21:10:32,U,,,QU0058
+1000230,1000225,,0.0,,15.0,CN,K,B,leah,2011-11-24 03:42:40,tania,2006-10-24 22:52:30,S,thickness is about 0.4 cm,thickness is about 0.4 cm,QU0059
+1000231,1000226,,0.0,,63.0,,K,T,leah,2011-11-24 03:42:40,leah,2004-03-10 22:02:25,U,,,QU0095
+1000232,1000227,,0.0,,51.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0099
+1000233,1000228,,0.0,,23.5,,B,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0100
+1000234,1000229,,0.0,,66.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0102
+1000235,1000230,,0.0,,60.5,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0046
+1000236,1000231,,0.0,,46.0,,K,T,leah,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0047
+1000238,1000233,,0.25,,78.5,CN,B,B,leah,2011-11-24 03:42:40,leah,2004-04-13 18:54:01,S,almost completely broken in the space between groups 19 and 20 and broken in the space between groups 27 and 28,almost completely broken in the space between groups 19 and 20 and broken in the space between groups 27 and 28,QU0271
+1000239,1000234,,0.2,,68.5,CN,D,K,leah,2011-11-24 03:42:40,leah,2004-04-30 19:11:10,S,Thickness ranges from 0.168 to 0.23 cm.,Thickness ranges from 0.168 to 0.23 cm.,QU0270
+1000240,1000235,,0.15,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,two beginning knots at 2.5 cm,,QU0269
+1000241,1000236,,0.3,,24.0,CN,B,B,leah,2011-11-24 03:42:40,leah,2004-05-07 19:44:58,S,,,QU0268
+1000242,1000237,P,0.03,,20.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Beginning and end of primary cord are knotted together so that primary cord forms a loop. ,Beginning and end of primary cord are knotted together so that primary cord forms a loop. ,QU0289
+1000243,1000238,P,0.03,,52.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"Primary cord has complex color patterning typical of Puruchuco khipu.  The final cord has three components: KB, W, and W-AB.  These three are plied together.  Before final plying, primary cord has two components: one of KB interlocked with W at the doubling point, one of AB interlocked with W at the doubling point.  The presumption is that the W and AB cord was doubled and plied Z, then the KB W cord was doubled and all three were plied together S.  For sketch, see original notes.  Color shorthand KB-W-(W-AB).  ","Primary cord has complex color patterning typical of Puruchuco khipu.  The final cord has three components: KB, W, and W-AB.  These three are plied together.  Before final plying, primary cord has two components: one of KB interlocked with W at the doubling point, one of AB interlocked with W at the doubling point.  The presumption is that the W and AB cord was doubled and plied Z, then the KB W cord was doubled and all three were plied together S.  For sketch, see original notes.  Color shorthand KB-W-(W-AB).  ",QU0286
+1000244,1000239,P,2.5,,47.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Primary cord probably had another color previously,Primary cord probably had another color previously,QU0301
+1000245,1000240,P,2.7,,35.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0293
+1000246,1000241,P,2.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Dark brown plies have disintegrated.  Color is more accurately notated as (AB-CB) - AB.  All of these elements are the same size; there are about 6 elements in each bundle.  ,,QU0285
+1000247,1000242,P,0.0,,29.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The brown color is disintegrating in places.,The brown color is disintegrating in places.,QU0294
+1000248,1000243,P,2.1,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Final cord has three components: one solid, two barber pole: MB- (CB-W)-(CB-W).  ",,QU0295
+1000249,1000244,P,3.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Each component of the primary cord has 9 2-ply components.  ,,QU0296
+1000250,1000245,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Very little of primary cord visible. ,,QU0297
+1000251,1000246,P,3.5,,51.0,CN,R,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0298
+1000252,1000247,P,2.0,,53.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,"Typical Puruchuco primary cord structure: two plain components, one barberpole component.  W - KB - (W-KB)","Typical Puruchuco primary cord structure: two plain components, one barberpole component.  W - KB - (W-KB)",QU0299
+1000253,1000248,P,2.0,,41.5,CN,K,D,cbrezine,2011-11-24 03:42:40,cbrezine,2004-08-19 19:57:15,S,,,QU0300
+1000254,1000249,P,3.3,,37.5,CN,R,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Characteristic Puruchuco primary cord structure: (AB-KB) - AB-KB,Characteristic Puruchuco primary cord structure: (AB-KB) - AB-KB,QU0302
+1000255,1000250,P,1.7,,36.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,spiralled with knotted end inside,spiralled with knotted end inside,QU0303
+1000256,1000251,P,2.8,,50.0,CN,R,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,"Urton thinks primary cord is olive green; Brezine sees more blue, such as GL.  Characteristic Puruchuco primary cord arrangement: (TG-MB) - TG - MB.  Blue portions of cord have 12-13 2-ply  components; brown has 26 2 ply components, counted at ravelled end. ","Urton thinks primary cord is olive green; Brezine sees more blue, such as GL.  Characteristic Puruchuco primary cord arrangement: (TG-MB) - TG - MB.  Blue portions of cord have 12-13 2-ply  components; brown has 26 2 ply components, counted at ravelled end. ",QU0304
+1000257,1000252,P,2.2,,66.5,CN,K,D,cbrezine,2011-11-24 03:42:40,cbrezine,2004-08-20 14:00:44,U,"This cord would usually be denoted RL:W, mottled.  It is composed of four strands of RL and W barberpoled. (RL-W) x 4","This cord would usually be denoted RL:W, mottled.  It is composed of four strands of RL and W barberpoled. (RL-W) x 4",QU0305
+1000258,1000253,P,1.6,,84.0,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,Characteristic Puruchuco patterning: (W-KB) - W - KB,Characteristic Puruchuco patterning: (W-KB) - W - KB,QU0306
+1000259,1000254,P,2.7,,57.0,CN,K,D,cbrezine,2011-11-24 03:42:40,cbrezine,2004-09-01 15:14:40,S,"Characteristic Puruchuco cord patterning: (AB-W) - W - MB.  (Browns may be the same color, hard to tell).  All four components are the same size.  ","Characteristic Puruchuco cord patterning: (AB-W) - W - MB.  (Browns may be the same color, hard to tell).  All four components are the same size.  ",QU0287
+1000260,1000255,P,3.4,,67.0,CN,K,D,cbrezine,2011-11-24 03:42:40,cbrezine,2004-08-20 20:21:31,S,Primary cord tapers towards knot. ,Primary cord tapers towards knot. ,QU0291
+1000261,1000256,P,0.0,,73.5,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,(AB-AB) - (GG-W),(AB-AB) - (GG-W),QU0290
+1000262,1000257,P,0.0,,75.0,CC,K,TL,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,The tassel is of red camelid  2-ply S yarns; the cord itself is of cotton.  The join between the tassel and the cord is wrapped with brown cotton thread for about 3 cm.  Wrapping forms a cone shape.  Measurements begin at the far edge of the wrapping.  The tassel is about 2.5 cm long; tassel length is variable and is not included in cord measurement.  A dark brown element has been lost from the primary cord.  All primary cord components are the same size.  (AB-AB-AB-KB)-(AB-AB),The tassel is of red camelid  2-ply S yarns; the cord itself is of cotton.  The join between the tassel and the cord is wrapped with brown cotton thread for about 3 cm.  Wrapping forms a cone shape.  Measurements begin at the far edge of the wrapping.  The tassel is about 2.5 cm long; tassel length is variable and is not included in cord measurement.  A dark brown element has been lost from the primary cord.  All primary cord components are the same size.  (AB-AB-AB-KB)-(AB-AB),QU0292
+1000263,1000258,P,2.7,,62.5,CN,K,D,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,CB-AB-(AB-CB),CB-AB-(AB-CB),QU0288
+1000264,1000259,P,2.8,,115.0,CN,K,T,cbrezine,2011-11-24 03:42:40,cbrezine,2004-08-24 13:37:38,S,"Primary cord has two components, each of which has 4 (?) elements.  Each of the final two includes AB, MB, HB.  Ascher description would be AB:MB:HB for these components; more accurately described as (AB-MB)-(AB-HB).   There is an ""anomolous knot or bulge"" in primary cord in 1 cm space between groups at 34 cm and 37 cm (between cords 104 and 105).","Primary cord has two components, each of which has 4 (?) elements.  Each of the final two includes AB, MB, HB.  Ascher description would be AB:MB:HB for these components; more accurately described as (AB-MB)-(AB-HB).   There is an ""anomolous knot or bulge"" in primary cord in 1 cm space between groups at 34 cm and 37 cm (between cords 104 and 105).",QU0284
+1000265,1000260,P,6.0,,79.0,CN,R,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Cord is 3-ply final S.  Each ply is RL-AB-GG.  Final effect RL:AB:GG.  ,Cord is 3-ply final S.  Each ply is RL-AB-GG.  Final effect RL:AB:GG.  ,QU0272
+1000266,1000261,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Three ply cord, final S.  End of cord is wrapped for 1.5 cm with thread color RL.  The plies are colored (MB:W) - (MB:W) - MB. ",,QU0273
+1000267,1000262,P,0.0,,77.0,CN,,B,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Three ply cord.  (W-RL-KB) - (W-RL-KB) - AB.  The end of the cord is wrapped with KB thread for 1.5 cm. ,Three ply cord.  (W-RL-KB) - (W-RL-KB) - AB.  The end of the cord is wrapped with KB thread for 1.5 cm. ,QU0274
+1000268,1000263,P,0.0,,69.5,CN,,,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"The beginning of the cord is inside the wrapping which attaches A, D & E together.  The end is wrapped with white thread for 4.0 cm.  The cord is 3-ply","The beginning of the cord is inside the wrapping which attaches A, D & E together.  The end is wrapped with white thread for 4.0 cm.  The cord is 3-ply",QU0275
+1000269,1000264,P,0.0,,103.5,CN,,,cbrezine,2011-11-24 03:42:40,cbrezine,2004-09-24 18:25:04,S,"Three ply cord, W-W-MB.  End of cord is wrapped with AB thread for 3 cm.  Beginning of cord is raveled.  At 20.5 - 22.5 cm is an MB wrapping which joins A, D and E.  ","Three ply cord, W-W-MB.  End of cord is wrapped with AB thread for 3 cm.  Beginning of cord is raveled.  At 20.5 - 22.5 cm is an MB wrapping which joins A, D and E.  ",QU0276
+1000270,1000265,P,0.28,,162.5,CN,K,D,cbrezine,2012-12-11 18:14:56,julia,2012-12-11 18:14:56,,Three components: AB - AB - (LG:AB),Three components: AB - AB - (LG:AB),QU0311
+1000271,1000266,P,0.0,,154.0,CN,K,TL,cbrezine,2012-04-09 20:15:20,julia,2012-04-09 20:15:20,Z,"The doubled end of the primary cord is wrapped for 2.5 cm with white thread. The borla is attached to the double end and is strong yellow (SY), probably camelid.   The cord itself is of three components: (AB - W) - AB - W","The doubled end of the primary cord is wrapped for 2.5 cm with white thread. The borla is attached to the double end and is strong yellow (SY), probably camelid.   The cord itself is of three components: (AB - W) - AB - W",QU0314
+1000272,1000267,P,0.35,,38.5,CN,R,D,cbrezine,2012-04-09 20:27:17,julia,2012-04-09 20:27:17,,two elements,two elements,QU0315
+1000273,1000268,P,0.34,,126.5,CN,K,TL,cbrezine,2012-12-11 18:14:14,julia,2012-12-11 18:14:14,,"The cord has three components:  2 of GG -AB, one of KB - AB.  These three are plied together to create the final cord.  The borla is of red and yellow camelid, approx. 2.0 cm long. From 2.0 to 3.5 the primary cord is wrapped with thread. ","The cord has three components:  2 of GG -AB, one of KB - AB.  These three are plied together to create the final cord.  The borla is of red and yellow camelid, approx. 2.0 cm long. From 2.0 to 3.5 the primary cord is wrapped with thread. ",QU0310
+1000274,1000269,P,0.2,,123.5,CN,K,D,cbrezine,2012-04-09 19:56:32,julia,2012-04-09 19:56:32,S,"The dark brown color is disintegrated.  At 45.0 cm two of the plies are tied off in a knot.  Cord has four components: W - W - AB - KB, all barber poled together. ","The dark brown color is disintegrated.  At 45.0 cm two of the plies are tied off in a knot.  Cord has four components: W - W - AB - KB, all barber poled together. ",QU0313
+1000275,1000270,P,0.25,,139.5,CN,K,D,cbrezine,2012-04-09 18:42:04,julia,2012-04-09 18:42:04,,cord has two components. ,cord has two components. ,QU0312
+1000276,1000271,P,3.9,,57.0,W,D,K,luca,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Three strand: 2 W strands and one MB:W strand ( all Z-ply ) final S ply,Three strand: 2 W strands and one MB:W strand ( all Z-ply ) final S ply,QU0259
+1000277,1000272,P,0.0,,32.0,CN,B,K,luca,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0263
+1000279,1000273,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"10- In general, the subsidiaries of pendants on khipu UR35 are oriented so that those on adjacent pendants go in opposite directions. This should/may form paired sets of pendants. However, this feature seems to be more common on the first half of the khipu than the second half. ",,QU0080
+1000280,1000274,,0.48,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"1- Between groupings 5 and 6 there are loose cords which are knotted together in an overhand knot, then knotted loosely around the primary cord. These cords may be loose subsidiaries and are not included in the pendant count. ",,QU0308
+1000283,1000277,P,0.0,,6.5,CN,B,B,chandra,2011-11-24 03:42:40,Chandra,2005-06-22 19:00:46,S,This khipu has a loose string with 4 subsidiaries (see notes).,This khipu has a loose string with 4 subsidiaries (see notes).,QU0337
+1000285,1000278,P,0.0,,21.5,CN,B,B,Chandra,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,There are an additional 3 strings tied on with red thread between pendants 2 and 4.,There are an additional 3 strings tied on with red thread between pendants 2 and 4.,QU0336
+1000287,1000280,P,0.24,,76.0,CN,B,B,chandra,2011-11-24 03:42:40,chandra,2005-06-28 16:27:36,S,"Some pendants have colored threads introduced during the plying, producing a change of color down the length of the string.  This is not a spike.  The threads are camelid with vivid red.","Some pendants have colored threads introduced during the plying, producing a change of color down the length of the string.  This is not a spike.  The threads are camelid with vivid red.",QU0334
+1000288,1000281,P,0.15,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Pendant 13 passes through the looped end of khipu UR117B.,,QU0338
+1000289,1000282,P,0.0,1000290.0,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Connected to pendant #13 of UR117A.,,QU0339
+1000290,1000283,P,0.25,,38.5,CN,K,D,chandra,2020-02-27 22:23:16,gurton,2020-02-27 22:23:16,,The doubled beginning of this cord interlocks with UR117B at 34.0 cm of UR117B.,The doubled beginning of this cord interlocks with UR117B at 34.0 cm of UR117B.,QU0340
+1000291,1000284,P,0.0,1000290.0,34.0,CN,K,D,chandra,2011-11-24 03:42:40,chandra,2005-06-29 17:23:07,S,The doubled beginning of this cord connects with UR117C.,The doubled beginning of this cord connects with UR117C.,QU0341
+1000292,1000285,P,0.28,,135.0,CN,K,D,chandra,2011-11-24 03:42:40,chandra,2005-06-29 19:24:28,S,,,QU0333
+1000293,1000286,P,0.25,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,All of the top cords are looped through the attachments of their group pendants.,,QU0342
+1000295,1000288,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,-The beginning of this cord is ravelled with a knot connecting it to UR56B.,,QU0277
+1000296,1000289,P,2.23,1000295.0,36.0,CN,,,chandra,2011-11-24 03:42:40,chandra,2005-08-11 17:21:30,S,Khipu UR56C is lashed onto this khipu beginning at 29.0 cm until the end at 36.0 cm.,Khipu UR56C is lashed onto this khipu beginning at 29.0 cm until the end at 36.0 cm.,QU0278
+1000297,1000290,,1.5,1000296.0,57.0,,,B,chandra,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0279
+1000298,1000291,P,0.24,,25.5,CL,R,K,chandra,2011-11-24 03:42:40,chandra,2005-08-11 18:45:17,S,The termination end of this khipu is ravelled/broken.,The termination end of this khipu is ravelled/broken.,QU0281
+1000299,1000292,P,0.3,,110.5,CL,K,B,chandra,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,UR58A and UR58B appear to be two parts of a once much larger khipu containing some 106 cords (58 + 48 = 106).,UR58A and UR58B appear to be two parts of a once much larger khipu containing some 106 cords (58 + 48 = 106).,QU0282
+1000300,1000293,P,0.17,,90.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0354
+1000301,1000294,P,0.18,1000300.0,74.0,CN,K,K,cbrezine,2011-11-24 03:42:40,cbrezine,2005-09-14 21:53:25,S,Attached to UR131A and UR131C.  ,Attached to UR131A and UR131C.  ,QU0355
+1000302,1000295,P,0.25,1000301.0,44.5,CN,R,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0356
+1000303,1000296,P,0.33,,43.0,CN,D,K,cbrezine,2020-03-26 02:53:31,gurton,2020-03-26 02:53:31,,"at twisted (doubled) end, khipu is spliced to UR028.  ","at twisted (doubled) end, khipu is spliced to UR028.  ",QU0255
+1000304,1000297,P,0.28,,54.0,CN,K,T,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0256
+1000305,1000298,P,0.28,1000304.0,30.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0257
+1000306,1000299,P,0.21,1000305.0,39.0,CN,K,K,cbrezine,2011-11-24 03:42:40,cbrezine,2005-09-30 21:11:54,S,"Knot which joins UR024 to URo20 is at 30.5 cm from ""beginning"" end. ","Knot which joins UR024 to URo20 is at 30.5 cm from ""beginning"" end. ",QU0253
+1000307,1000300,P,0.21,1000306.0,7.0,CN,K,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"At beginning end, pCord is knotted to UR024.  At the other end, it is knotted to other khipu.  (Which one?)","At beginning end, pCord is knotted to UR024.  At the other end, it is knotted to other khipu.  (Which one?)",QU0252
+1000309,1000301,P,0.2,1000307.0,13.0,CN,K,T,cbrezine,2011-11-24 03:42:40,cbrezine,2005-10-03 17:44:52,S,At 1.5 cm the cord is knotted with UR023.  The termination end is knotted and raveled. ,At 1.5 cm the cord is knotted with UR023.  The termination end is knotted and raveled. ,QU0280
+1000310,1000302,P,0.0,,86.0,CN,K,D,cbrezine,2011-11-24 03:42:40,cbrezine,2005-12-06 18:18:32,S,Thickness = 0.15,Thickness = 0.15,QU0097
+1000312,1000303,,0.0,,79.0,,K,T,tania,2011-11-24 03:42:40,tania,2006-10-31 22:10:48,S,Thickness = 0.21 cm,Thickness = 0.21 cm,QU0101
+1000313,1000304,,0.0,,100.5,,K,T,tania,2011-11-24 03:42:40,tania,2006-10-31 01:00:00,Z,thickness = 0.22 cm,thickness = 0.22 cm,QU0098
+1000314,1000305,,0.0,,89.0,,K,T,tania,2011-11-24 03:42:40,tania,2006-02-06 18:51:59,S,thickness = 0.13 cm,thickness = 0.13 cm,QU0105
+1000315,1000306,,0.0,,66.0,,,,tania,2011-11-24 03:42:40,tania,2006-02-09 20:38:04,S,thickness = 0.28 cm,thickness = 0.28 cm,QU0106
+1000316,1000307,,0.34,,56.0,CN,K,K,tania,2011-11-24 03:42:40,tania,2006-02-13 18:49:47,S,,,QU0353
+1000317,1000308,,0.0,,5.0,CL,,,tania,2011-11-24 03:42:40,tania,2006-02-14 21:32:22,S,,,QU0357
+1000318,1000309,,0.17,,52.0,CL,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0261
+1000319,1000310,,0.0,,10.0,,,,tania,2011-11-24 03:42:40,tania,2006-02-15 19:34:05,S,,,QU0307
+1000320,1000311,,0.45,,46.5,,B,B,tania,2011-11-24 03:42:40,tania,2006-02-15 20:14:54,S,,,QU0344
+1000321,1000312,,0.35,,72.0,,R,B,tania,2011-11-24 03:42:40,tania,2006-02-20 18:41:01,S,,,QU0316
+1000322,1000313,,0.35,,16.0,,K,T,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0345
+1000323,1000314,,0.36,,51.5,,K,T,tania,2011-11-24 03:42:40,tania,2006-03-14 21:21:49,S,,,QU0346
+1000324,1000315,,-0.34,,28.0,,B,B,tania,2011-11-24 03:42:40,gurton,2010-03-26 20:47:37,S,,,QU0347
+1000325,1000316,,0.14,,17.0,,B,B,tania,2011-11-24 03:42:40,tania,2006-03-17 20:15:32,Z,,,QU0348
+1000326,1000317,,0.19,,37.5,,K,T,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0349
+1000327,1000318,,0.2,,35.5,,K,B,tania,2011-11-24 03:42:40,tania,2006-03-20 18:51:03,S,,,QU0335
+1000328,1000319,,0.12,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,"Between 15 - 28.5 cm, primary cord bears knots:",,QU0350
+1000329,1000320,,0.0,,37.0,,B,B,tania,2012-03-17 22:25:26,pavlo,2012-03-17 22:25:26,,Top Cord T24 and cords 144-149 are not attached.  They have been included here to preserve linearity of the khipu.,Top Cord T24 and cords 144-149 are not attached.  They have been included here to preserve linearity of the khipu.,QU0343
+1000330,1000321,,0.44,,51.0,W,D,K,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,"Main cord has three strands, each s-spun/z-ply; all three final ply = S.","Main cord has three strands, each s-spun/z-ply; all three final ply = S.",QU0258
+1000331,1000322,,0.38,,163.5,CN,K,K,tania,2011-11-24 03:42:40,tania,2006-04-03 18:49:05,S,,,QU0262
+1000332,1000323,,0.3,,123.0,CN,D,,tania,2011-11-24 03:42:40,gurton,2010-03-12 22:41:25,S,Beginning knot at 3.0 cm.,Beginning knot at 3.0 cm.,QU0267
+1000333,1000324,,0.0,,243.5,,K,T,tania,2011-11-24 03:42:40,tania,2006-10-23 22:19:57,U,,,QU0041
+1000335,1000326,,0.31,,38.0,,,T,tania,2011-11-24 03:42:40,eric,1970-02-26 02:59:51,S,,,QU0254
+1000336,1000327,,0.3,,56.0,,K,D,tania,2011-11-24 03:42:40,tania,2006-04-28 18:51:54,S,,,QU0309
+1000337,1000328,,0.36,,56.0,CN,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0317
+1000338,1000329,,0.27,,94.5,CL,R,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0318
+1000339,1000330,,0.0,,43.5,CN,K,D,tania,2011-11-24 03:42:40,gurton,2010-03-12 20:44:11,S,This khipu has an unusual structure.  Illustration is given,This khipu has an unusual structure.  Illustration is given,QU0319
+1000340,1000331,,0.3,,68.5,CN,R,B,tania,2011-11-24 03:42:40,gurton,2010-03-12 20:35:29,S,,,QU0320
+1000342,1000332,,0.0,,162.5,CN,K,T,tania,2011-11-24 03:42:40,gurton,2010-02-17 17:46:06,S,,,QU0085
+1000344,1000333,,0.25,,116.0,CN,B,K,tania,2011-11-24 03:42:40,gurton,2010-09-07 19:37:47,S,,,QU0094
+1000345,1000334,,0.0,,69.0,,K,T,tania,2011-11-24 03:42:40,tania,2006-10-24 22:15:35,U,,,QU0054
+1000346,1000335,,0.0,,77.5,CN,K,K,tania,2011-11-24 03:42:40,gurton,2010-02-18 16:32:41,S,,,QU0089
+1000347,1000336,,0.23,,53.0,CL,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0321
+1000348,1000337,,0.23,,46.5,CL,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Primary cord tied into a loop.,Primary cord tied into a loop.,QU0322
+1000349,1000338,,0.2,,28.5,CL,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,Primary cord tied into a loop.,Primary cord tied into a loop.,QU0323
+1000350,1000339,,0.13,,30.5,CN,K,K,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0324
+1000351,1000340,,0.34,,22.0,CN,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0325
+1000352,1000341,,0.2,,24.0,,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,
+1000353,1000342,,0.15,,14.5,CN,B,B,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0326
+1000354,1000343,,0.12,,82.0,CL,R,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0327
+1000355,1000344,,0.16,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Primary cord is knotted:,,QU0328
+1000356,1000345,,0.23,,30.0,CN,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0329
+1000357,1000346,,0.54,,23.5,CN,K,D,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0330
+1000358,1000347,,0.44,,4.0,CN,B,B,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0331
+1000359,1000348,,0.54,,51.0,CN,K,B,tania,2011-11-24 03:42:40,gurton,2010-02-12 21:17:23,S,,,QU0332
+1000361,1000350,,0.0,,93.5,,B,T,tania,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0060
+1000363,1000352,B,0.5,,67.0,CL,,,cbrezine,2011-11-24 03:42:40,cbrezine,2006-06-28 22:53:51,U,"Structure of primary cord is a 4-sided braid.  Beginning and end descriptions are not noted.  Number of elements in braid unknown.  From 3.0 to 3.5 cm, there is a thread wrapping of MB.  ","Structure of primary cord is a 4-sided braid.  Beginning and end descriptions are not noted.  Number of elements in braid unknown.  From 3.0 to 3.5 cm, there is a thread wrapping of MB.  ",
+1000365,1000354,P,0.0,,81.0,CN,K,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0103
+1000366,1000355,P,0.0,,56.5,CN,K,T,eric,2011-11-24 03:42:40,gurton,2010-02-19 16:32:16,S,,,QU0084
+1000367,1000356,P,0.0,,15.0,CN,B,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0082
+1000368,1000357,P,0.0,,138.5,CN,K,K,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0081
+1000369,1000358,P,0.0,,124.0,CN,K,K,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0076
+1000371,1000360,P,0.0,,151.0,CN,K,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,U,,,QU0077
+1000374,1000363,P,9.23,,82.0,CN,R,D,eric,2012-04-20 19:48:05,julia,2012-04-20 19:48:05,Z,,,
+1000375,1000364,P,0.15,,50.0,CC,K,,eric,2012-04-23 17:20:55,julia,2012-04-23 17:20:54,Z,,,
+1000376,1000365,P,3.9,,0.0,H,K,R,,2012-04-20 19:29:36,julia,2012-04-20 19:29:36,S,"Thickness is the average of four readings: 4.6, 2.79, 4.7, 3.5.   There is a knot in the primary cord from 6.0 - 7.5 and another one from 32.0 - 33.0.  ",,
+1000377,1000366,P,0.23,,16.5,CN,B,B,eric,2012-04-20 18:49:35,julia,2012-04-20 18:49:35,,thickness listed as .22-.25,thickness listed as .22-.25,QU0351
+1000378,1000367,P,0.1,,5.0,CN,B,B,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,thickness = .08-.11,thickness = .08-.11,QU0352
+1000380,1000368,P,4.16,,86.5,CN,K,K,eric,2012-04-23 17:48:32,julia,2012-04-23 17:48:32,S,thickness listed as : 4.7/3.5/4.3,thickness listed as : 4.7/3.5/4.3,QU0260
+1000381,1000369,W,0.65,,90.0,CL,,NB,,2012-04-20 19:12:59,julia,2012-04-20 19:12:59,,"Beginning: ""needlework bundle"":  wrapping in brown and white stripes of ~.5cm ea. Wrapped over a core of cords. ",,
+1000382,1000370,B,0.57,,60.0,CL,B,D,,2012-04-20 18:57:48,julia,2012-04-20 18:57:48,,Structure: braided (over a core),,
+1000383,1000371,B,0.63,,63.0,CL,R,D,eric,2012-04-20 19:47:29,julia,2012-04-20 19:47:29,,Thickness: 6.3/6.27/6.5 (mm?),Thickness: 6.3/6.27/6.5 (mm?),
+1000385,1000372,W,0.32,,99.0,CL,D,D,,2012-04-20 19:45:45,julia,2012-04-20 19:45:44,,Thread wrapped with colored camelid threads,,
+1000386,1000373,P,0.0,,8.0,CN,B,B,eric,2013-05-16 19:07:08,julia,2013-05-16 19:07:08,S,,,QU0362
+1000387,1000374,P,0.0,,36.0,CN,K,T,eric,2012-04-20 18:30:25,julia,2012-04-20 18:30:25,S,,,QU0361
+1000388,1000375,P,0.0,,22.0,CN,K,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0360
+1000389,1000376,P,0.0,,20.5,CN,K,T,eric,2012-04-20 18:27:50,julia,2012-04-20 18:27:50,S,end: knotted with twisted tail,end: knotted with twisted tail,QU0359
+1000390,1000377,P,0.0,,31.5,CN,B,B,eric,2013-05-16 19:04:33,julia,2013-05-16 19:04:33,S,,,QU0283
+1000392,1000378,P,0.0,,14.0,CN,K,T,eric,2011-11-24 03:42:40,eric,2007-04-13 16:01:44,Z,The last pendant is attached through the twisted end of the cord and falls at the very end. How  can a cord have two twisted ends? We were unable to determine...,The last pendant is attached through the twisted end of the cord and falls at the very end. How  can a cord have two twisted ends? We were unable to determine...,QU0066
+1000393,1000379,P,0.0,,16.0,CN,B,B,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0386
+1000395,1000380,P,0.0,,15.5,CN,B,B,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,broken @ 7.ocm,broken @ 7.ocm,QU0385
+1000396,1000381,P,0.0,,81.5,CN,R,,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,Begins with a wrapped end (2cm); to fiirst cord group=4.5cm,Begins with a wrapped end (2cm); to fiirst cord group=4.5cm,QU0222
+1000397,1000382,P,0.31,,34.0,CN,B,T,eric,2013-05-16 20:34:29,julia,2013-05-16 20:34:29,S,,,QU0384
+1000398,1000383,P,0.0,,46.5,CN,R,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0379
+1000399,1000384,P,0.0,,91.5,CN,R,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0378
+1000400,1000385,P,0.0,,0.0,CN,B,B,,2013-05-20 20:27:01,julia,2013-05-20 20:27:01,S,"3 elements, each with many single plies",,QU0371
+1000401,1000386,P,0.0,,32.0,CN,K,B,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0367
+1000402,1000387,P,0.27,,31.0,CN,,,,2013-05-20 17:57:52,julia,2013-05-20 17:57:52,S,"No length specified... last group at 31.0cm, 3 cords, and space of 3.0cm",,QU0376
+1000403,1000388,P,0.0,,38.5,CN,B,B,eric,2013-05-20 17:26:23,julia,2013-05-20 17:26:23,S,thickness: .35/.44/.38,thickness: .35/.44/.38,QU0377
+1000404,1000389,P,0.0,,20.5,CN,R,K,eric,2013-05-20 18:05:54,julia,2013-05-20 18:05:54,S,,,QU0375
+1000405,1000390,P,0.46,,28.5,CN,R,K,,2013-05-20 18:11:46,julia,2013-05-20 18:11:46,,Thickness: .47/.45,,QU0374
+1000406,1000391,P,0.0,,6.5,CN,B,B,eric,2011-11-24 03:42:40,eric,2007-05-02 15:34:15,S,Dark brown almost entirely disintegrated. Remaining primary cord almost entirely covered by pendants. Broken both ends.,Dark brown almost entirely disintegrated. Remaining primary cord almost entirely covered by pendants. Broken both ends.,QU0366
+1000407,1000392,P,0.0,,23.5,CL,,T,eric,2011-11-24 03:42:40,eric,2007-06-04 20:39:16,S,,,QU0363
+1000408,1000393,P,0.0,,29.0,CN,U,R,eric,2013-06-03 21:45:26,julia,2013-06-03 21:45:26,S,twisted end,twisted end,QU0364
+1000409,1000394,P,0.0,,31.5,CN,R,B,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0365
+1000410,1000395,P,0.17,,20.0,CN,K,T,eric,2012-04-18 17:14:52,julia,2012-04-18 17:14:52,S,thickness: .19/.15,thickness: .19/.15,QU0380
+1000411,1000396,P,0.0,,30.0,CN,K,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0383
+1000412,1000397,P,0.0,,13.5,CN,B,T,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0387
+1000413,1000398,P,0.21,,35.5,CN,B,B,eric,2013-05-20 18:37:50,julia,2013-05-20 18:37:50,,thickness: .26/.20/.17,thickness: .26/.20/.17,QU0373
+1000414,1000399,P,0.0,,10.5,CN,,,eric,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0372
+1000415,1000400,P,0.25,,102.0,CN,,,eric,2012-04-18 17:27:15,julia,2012-04-18 17:27:15,S,thickness: .25/.26/.25,thickness: .25/.26/.25,QU0369
+1000416,1000401,P,0.16,,12.5,CN,K,T,eric,2013-05-16 20:42:34,julia,2013-05-16 20:42:34,S,,,QU0381
+1000417,1000402,P,0.34,,26.0,CN,B,T,eric,2012-04-25 20:16:04,julia,2012-04-25 20:16:04,S,Thickness: .31/.38,Thickness: .31/.38,QU0382
+1000418,1000403,P,0.0,,69.0,,C,K,,2013-06-03 22:01:07,julia,2013-06-03 22:01:07,S,thickness: .17/.21/.22/.15,,QU0370
+1000419,1000404,P,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,thickness: .38/.35/.38,,QU0368
+1000420,1000405,P,0.0,,52.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0518
+1000421,1000406,,0.0,,67.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0519
+1000422,1000407,,0.0,,30.0,CN,B,B,gurton,2011-11-24 03:42:40,gurton,2007-10-17 19:57:33,S,,,QU0520
+1000423,1000408,,0.0,,54.5,CN,K,D,gurton,2011-11-24 03:42:40,gurton,2007-10-19 21:20:06,Z,,,QU0521
+1000424,1000409,,0.0,,37.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0522
+1000425,1000410,,0.0,,12.2,CN,B,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0523
+1000426,1000411,,0.0,,10.3,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0524
+1000427,1000412,,0.0,,8.8,CN,B,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0525
+1000428,1000413,,0.0,,45.5,CN,B,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0526
+1000429,1000414,,0.0,,43.0,CN,U,K,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0527
+1000430,1000415,,0.0,,32.0,CN,U,B,gurton,2011-11-24 03:42:40,gurton,2007-10-26 17:56:51,S,,,QU0528
+1000431,1000416,,0.0,,15.8,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0529
+1000432,1000417,,0.0,,5.0,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0530
+1000433,1000418,,0.0,,56.0,CN,K,D,gurton,2011-11-24 03:42:40,gurton,2007-10-29 20:08:19,S,,,QU0531
+1000434,1000419,,0.0,,45.0,CN,K,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0532
+1000435,1000420,,0.0,,1.4,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0533
+1000436,1000421,,0.0,,42.0,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0534
+1000437,1000422,,0.0,,15.0,CN,B,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0535
+1000438,1000423,,0.0,,27.8,CN,K,K,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0536
+1000439,1000424,,0.0,,71.0,CN,K,K,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0537
+1000440,1000425,,0.0,,41.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0538
+1000441,1000426,,0.0,,33.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0539
+1000442,1000427,,0.0,,57.5,CN,K,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0540
+1000443,1000428,,0.0,,3.1,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0541
+1000444,1000429,,0.0,,46.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0542
+1000445,1000430,,0.0,,33.2,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0543
+1000446,1000431,,0.0,,17.8,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0544
+1000447,1000432,,0.0,,50.0,CN,B,D,gurton,2011-11-24 03:42:40,gurton,2007-11-17 20:27:29,S,,,QU0545
+1000448,1000433,,0.0,,28.0,CN,B,B,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0546
+1000449,1000434,,0.0,,42.4,CN,B,TL,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,Z,,,QU0547
+1000450,1000435,,0.0,,71.0,CN,K,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0548
+1000451,1000436,,0.0,,15.2,CN,C,D,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0549
+1000452,1000437,,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,0.0-1.5 cm ravelled end to thread-wrap (AB),,QU0358
+1000453,1000439,,0.0,,69.5,CN,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 19:44:23,S,,,QU0574
+1000454,1000456,,0.0,,,,,,,2011-11-24 03:42:40,,2011-09-29 04:52:18,,Group 2:  looped top cord around entire group and another around 18.,,QU0576
+1000455,1000440,,0.0,,36.0,CN,K,T,gurton,2011-11-24 03:42:40,gurton,2008-03-17 18:36:29,S,,,QU0575
+1000456,1000441,,0.0,,11.0,,,,gurton,2011-11-24 03:42:40,gurton,2009-02-11 18:01:15,S,,,QU0577
+1000457,1000442,,0.0,,28.0,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:03:34,S,,,QU0578
+1000458,1000443,,0.0,,13.0,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:13:57,S,,,QU0579
+1000459,1000444,,0.0,,68.0,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:24:31,S,,,QU0580
+1000460,1000445,,0.0,,72.0,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:25:09,S,,,QU0581
+1000461,1000446,,0.0,,76.0,,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0582
+1000462,1000447,,0.0,,43.5,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:38:20,S,,,QU0583
+1000463,1000448,,0.0,,108.0,,,,gurton,2011-11-24 03:42:40,gurton,2008-03-12 20:45:50,S,,,QU0584
+1000464,1000449,,0.0,,107.0,,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0586
+1000465,1000450,,0.0,,80.0,CN,,,gurton,2011-11-24 03:42:40,gurton,2008-03-07 16:05:56,S,,,QU0587
+1000466,1000451,,0.0,,102.0,,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0588
+1000467,1000452,,0.0,,0.0,CN,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,
+1000468,1000453,,0.0,,29.8,CN,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,
+1000469,1000454,,0.0,,40.0,CN,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,
+1000470,1000455,,0.0,,88.0,,,,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,
+1000472,1000458,P,0.0,,62.0,CN,B,K,cbrezine,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,possibly vegetal fiber in the last 8.0 cm,possibly vegetal fiber in the last 8.0 cm,QU0388
+1000474,1000459,P,0.24,,66.0,CN,K,T,gurton,2014-03-10 18:52:42,gurton,2014-03-10 18:52:42,,,,QU0390
+1000475,1000460,P,0.23,,47.5,CN,K,T,gurton,2012-04-16 19:46:31,julia,2012-04-16 19:46:31,S,,,QU0391
+1000477,1000462,P,0.3,,18.5,CN,B,T,gurton,2012-04-16 19:23:04,julia,2012-04-16 19:23:04,S,,,QU0392
+1000478,1000463,P,0.22,,31.0,CN,K,T,gurton,2012-03-26 19:42:54,julia,2012-03-26 19:42:54,S,,,QU0394
+1000479,1000464,P,0.28,,34.0,CN,K,T,gurton,2020-04-01 18:13:08,gurton,2020-04-01 18:13:08,,,,QU0395
+1000480,1000465,,0.37,,28.5,CN,,K,gurton,2012-03-26 19:41:57,julia,2012-03-26 19:41:57,S,,,QU0397
+1000481,1000466,,0.17,,55.0,CN,K,T,gurton,2012-03-26 19:42:14,julia,2012-03-26 19:42:14,S,,,QU0396
+1000482,1000467,P,0.17,,44.0,CN,R,R,gurton,2012-03-26 19:45:26,julia,2012-03-26 19:45:26,S,,,QU0405
+1000483,1000468,P,0.31,,38.0,CN,,NB,gurton,2012-03-26 19:43:12,julia,2012-03-26 19:43:12,S,,,QU0398
+1000485,1000469,P,0.13,,28.0,CL,R,K,gurton,2013-03-08 16:58:56,julia,2013-03-08 16:58:56,,"Space of 6.0 cm to knot, space of 7.5 cm from knot to cord group.","Space of 6.0 cm to knot, space of 7.5 cm from knot to cord group.",QU0401
+1000486,1000470,,0.15,,32.5,CL,C,R,gurton,2020-03-01 22:22:22,gurton,2020-03-01 22:22:22,,,,QU0403
+1000487,1000471,P,0.23,,51.5,CN,K,T,gurton,2012-03-26 19:45:43,julia,2012-03-26 19:45:43,Z,,,QU0406
+1000488,1000472,P,0.38,,38.0,CN,R,B,gurton,2012-03-26 19:45:58,julia,2012-03-26 19:45:58,S,,,QU0407
+1000489,1000473,P,0.16,,33.5,CN,K,K,gurton,2013-03-08 17:00:40,julia,2013-03-08 17:00:40,,,,QU0402
+1000490,1000475,P,0.21,,43.0,CN,K,K,gurton,2012-03-26 19:46:14,julia,2012-03-26 19:46:14,S,"Primary Cord looks to be four khipus knotted together.  For the purposes of this data entry, we assume that it is one primary cord looped into four sections, which we have entered as looped pendant cords with subsidiary cords.  Please refer to original record sheet for drawing.  ","Primary Cord looks to be four khipus knotted together.  For the purposes of this data entry, we assume that it is one primary cord looped into four sections, which we have entered as looped pendant cords with subsidiary cords.  Please refer to original record sheet for drawing.  ",QU0408
+1000491,1000474,P,0.13,,31.5,CL,K,R,gurton,2013-03-08 17:09:44,julia,2013-03-08 17:09:44,,,,QU0404
+1000492,1000476,P,0.42,,77.0,CN,K,T,gurton,2012-03-26 19:47:47,julia,2012-03-26 19:47:47,S,,,QU0393
+1000493,1000477,P,0.15,,55.0,CN,U,R,,2012-04-23 19:16:29,julia,2012-04-23 19:16:29,Z,KNOTS ON MAINCORD: ,,QU0399
+1000494,1000478,P,0.26,,28.5,CN,R,T,gurton,2012-03-26 19:43:31,julia,2012-03-26 19:43:31,S,,,QU0400
+1000495,1000479,P,0.25,,50.5,CN,K,T,gurton,2012-03-26 19:47:04,julia,2012-03-26 19:47:04,S,,,QU0410
+1000496,1000480,P,0.37,,13.0,CN,B,B,gurton,2012-04-16 19:58:27,julia,2012-04-16 19:58:26,S,,,QU0389
+1000497,1000481,P,0.13,,33.5,CN,R,R,gurton,2012-03-26 19:46:42,julia,2012-03-26 19:46:42,S,,,QU0409
+1000499,1000483,P,0.0,,107.0,CN,K,NB,gurton,2011-11-24 03:42:40,gurton,2010-02-19 21:56:25,S,,,QU0411
+1000500,1000484,P,0.29,,82.0,CN,K,K,gurton,2013-05-16 17:04:54,julia,2013-05-16 17:04:54,Z,,,QU0412
+1000501,1000485,P,0.19,,168.0,CN,K,B,gurton,2013-06-03 21:15:09,julia,2013-06-03 21:15:09,S,,,QU0413
+1000502,1000486,P,0.13,,37.0,CN,K,T,gurton,2013-05-15 21:35:39,julia,2013-05-15 21:35:39,S,,,QU0414
+1000503,1000487,,0.25,,108.0,CN,K,T,gurton,2013-03-06 16:37:53,julia,2013-03-06 16:37:53,S,,,QU0415
+1000504,1000488,,0.22,,75.0,CN,K,T,gurton,2013-04-12 15:34:07,julia,2013-04-12 15:34:07,,,,QU0416
+1000505,1000489,,0.46,,78.5,CN,R,T,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0417
+1000506,1000490,,0.25,,107.5,CN,K,T,gurton,2013-03-07 20:57:46,julia,2013-03-07 20:57:46,S,,,QU0418
+1000507,1000491,,0.28,,85.0,CN,R,T,gurton,2011-11-24 03:42:40,,0000-00-00 00:00:00,S,,,QU0419
+1000508,1000492,,0.32,,280.5,CN,K,T,gurton,2013-01-31 18:27:04,julia,2013-01-31 18:27:04,,,,QU0420
+1000509,1000493,,0.33,,72.0,CN,B,B,gurton,2013-04-12 17:01:08,julia,2013-04-12 17:01:08,S,,,QU0421
+1000510,1000494,,0.27,,78.0,CN,K,T,gurton,2013-03-07 21:52:07,julia,2013-03-07 21:52:07,S,,,QU0422
+1000511,1000495,,0.36,,77.5,CN,,NB,gurton,2013-04-10 19:37:23,julia,2013-04-10 19:37:23,S,Both needlework bundles have tassels,,QU0423
+1000512,1000496,,0.33,,62.4,CN,,NB,gurton,2013-04-10 20:38:40,julia,2013-04-10 20:38:40,,,,QU0424
+1000513,1000497,,0.3,,26.0,CN,B,T,gurton,2013-04-12 14:49:54,julia,2013-04-12 14:49:54,S,,,QU0425
+1000514,1000498,P,0.25,,109.5,CN,B,T,gurton,2013-05-16 19:14:15,julia,2013-05-16 19:14:15,S,,,QU0426
+1000515,1000499,,0.26,,30.0,CN,K,T,gurton,2013-04-12 17:58:13,julia,2013-04-12 17:58:13,S,Primary cord of UR 205 inserted between beginning and first pendant group,,QU0427
+1000516,1000500,,0.18,,51.0,CN,R,T,,2013-04-12 17:49:17,julia,2013-04-12 17:49:17,S,"Twisted end, space of 5.0 cm",,QU0428
+1000517,1000501,,0.09,,25.5,CN,K,K,,2013-04-12 17:45:58,julia,2013-04-12 17:45:58,S,Primary cord is a looped thread whose free end is wound around the primary cord of UR 205 and passes through the opening in the twisted end of UR 204 (see diagram),,QU0429
+1000518,1000502,P,0.35,,33.5,CN,B,B,gurton,2013-05-15 21:19:36,julia,2013-05-15 21:19:36,S,,,QU0430
+1000519,1000503,P,0.27,,240.0,CN,K,T,gurton,2013-05-15 20:55:53,julia,2013-05-15 20:55:53,S,,,QU0431
+1000520,1000504,P,0.27,,59.0,CN,K,T,gurton,2013-05-15 20:46:16,julia,2013-05-15 20:46:16,S,,,QU0432
+1000521,1000505,P,0.19,,0.0,CN,K,T,,2013-05-14 18:45:59,julia,2013-05-14 18:45:59,Z,At 1.0 cm connection with decorative cord (see observations) space of 2.5 cm,,QU0433
+1000522,1000506,P,0.31,,74.0,CN,K,T,gurton,2013-06-03 21:42:35,julia,2013-06-03 21:42:35,,,,QU0434
+1000523,1000507,P,0.28,,172.0,CN,K,T,gurton,2013-05-13 20:41:56,julia,2013-05-13 20:41:56,S,,,QU0435
+1000524,1000508,P,0.25,,51.5,CN,K,K,gurton,2013-05-13 20:12:59,julia,2013-05-13 20:12:59,Z,,,QU0436
+1000525,1000509,P,0.14,,61.5,CN,K,T,gurton,2013-05-13 20:03:38,julia,2013-05-13 20:03:38,S,,,QU0437
+1000526,1000510,P,0.18,,83.0,CN,K,T,,2013-05-13 19:29:00,julia,2013-05-13 19:29:00,,Final Twist:,,QU0438
+1000527,1000511,,0.34,,68.0,CN,B,B,gurton,2013-05-03 17:02:31,julia,2013-05-03 17:02:31,S,,,QU0439
+1000528,1000512,,0.3,,90.0,CN,R,T,gurton,2013-05-13 19:18:53,julia,2013-05-13 19:18:53,S,,,QU0440
+1000529,1000513,,0.06,,28.0,CN,B,T,gurton,2013-05-03 15:39:12,julia,2013-05-03 15:39:12,Z,,,QU0441
+1000530,1000514,,0.24,,106.0,CN,K,K,gurton,2013-05-03 15:25:14,julia,2013-05-03 15:25:14,S,,,QU0442
+1000531,1000515,,0.17,,24.5,CN,K,T,gurton,2013-05-03 15:16:42,julia,2013-05-03 15:16:42,S,,,QU0443
+1000532,1000516,,0.13,,17.5,CN,K,T,gurton,2013-05-03 15:08:31,julia,2013-05-03 15:08:31,S,,,QU0444
+1000533,1000517,,0.21,,40.0,CC,R,T,gurton,2013-05-03 14:58:11,julia,2013-05-03 14:58:11,S,,,QU0445
+1000534,1000518,,0.33,,66.0,CN,D,T,gurton,2013-05-03 14:37:34,julia,2013-05-03 14:37:34,S,,,QU0446
+1000535,1000519,,0.41,,57.0,CN,B,T,gurton,2013-05-03 14:30:00,julia,2013-05-03 14:30:00,S,,,QU0447
+1000536,1000520,,0.25,,137.0,CN,K,T,gurton,2013-05-03 14:13:24,julia,2013-05-03 14:13:24,S,,,QU0448
+1000537,1000521,,0.29,,56.0,CN,K,T,gurton,2013-05-03 14:10:39,julia,2013-05-03 14:10:39,S,Attached to UR228 at 2.0 and 52.0 cm. ,,QU0449
+1000538,1000522,,0.27,,77.0,CN,K,T,gurton,2013-05-03 14:04:32,julia,2013-05-03 14:04:32,S,Knotted attachments to UR227 at 1.5 and 72.5 cm,,QU0450
+1000539,1000523,,0.33,,59.0,CN,,T,,2013-05-03 13:49:46,julia,2013-05-03 13:49:46,S,"Termination End listed as ""wrapped""",,QU0451
+1000540,1000524,,0.21,,47.0,CN,K,T,gurton,2013-05-01 20:48:23,julia,2013-05-01 20:48:23,Z,,,QU0452
+1000541,1000525,B,0.51,,304.0,CN,B,NB,gurton,2013-05-01 21:01:57,julia,2013-05-01 21:01:57,U,Final twist: Braided,,QU0453
+1000542,1000526,,0.28,,81.0,CN,K,T,gurton,2013-05-01 20:33:46,julia,2013-05-01 20:33:46,S,Beginning end spliced with UR 233,,QU0454
+1000543,1000527,,0.24,,66.0,CN,K,T,gurton,2013-05-01 20:02:15,julia,2013-05-01 20:02:15,S,,,QU0455
+1000544,1000528,,0.22,,78.0,CN,K,T,gurton,2013-04-24 14:01:13,julia,2013-04-24 14:01:13,S,,,QU0456
+1000545,1000529,,0.4,,119.0,CN,R,NB,gurton,2013-04-24 14:11:14,julia,2013-04-24 14:11:14,S,,,QU0457
+1000546,1000530,P,0.4,,109.0,CN,K,T,gurton,2013-05-16 19:52:38,julia,2013-05-16 19:52:37,S,,,QU0193
+1000547,1000531,,0.24,,51.0,CN,B,B,gurton,2013-04-22 18:36:52,julia,2013-04-22 18:36:52,S,,,QU0463
+1000548,1000532,,0.24,,68.5,CN,K,T,gurton,2013-04-24 13:48:05,julia,2013-04-24 13:48:05,S,Attached to khipu UR 244 at 7.0 cm.,,QU0464
+1000549,1000533,,0.22,,14.0,CL,B,B,gurton,2013-04-24 13:27:44,julia,2013-04-24 13:27:44,S,,,QU0462
+1000550,1000534,,0.22,,27.0,CN,R,K,gurton,2013-04-22 19:09:28,julia,2013-04-22 19:09:28,S,,,QU0466
+1000551,1000535,,0.23,,129.0,CN,R,K,gurton,2013-04-22 19:04:09,julia,2013-04-22 19:04:09,S,,,QU0458
+1000552,1000536,,0.37,,44.5,CN,K,T,gurton,2013-04-12 19:38:51,julia,2013-04-12 19:38:51,S,,,QU0459
+1000553,1000537,,0.35,,61.0,CN,R,B,gurton,2013-04-12 18:43:08,julia,2013-04-12 18:43:08,S,,,QU0460
+1000554,1000538,,0.21,,71.0,CN,K,T,gurton,2013-04-12 18:34:07,julia,2013-04-12 18:34:07,S,,,QU0461
+1000555,1000539,,0.5,1000548.0,121.5,CN,K,T,,2013-04-12 18:32:01,julia,2013-04-12 18:32:01,S,2.0 cm. wrapping and attachment with UR 243,,QU0465
+1000555,1000539,,0.5,1000548.0,121.5,CN,K,T,,2013-04-12 18:32:01,julia,2013-04-12 18:32:01,S,2.0 cm. wrapping and attachment with UR 243,,QU0465
+1000555,1000539,,0.5,1000548.0,121.5,CN,K,T,,2013-04-12 18:32:01,julia,2013-04-12 18:32:01,S,2.0 cm. wrapping and attachment with UR 243,,QU0465
+1000556,1000540,,0.25,1000555.0,57.0,CN,K,B,gurton,2013-04-12 19:35:26,julia,2013-04-12 19:35:26,S,,,QU0467
+1000558,1000541,,0.24,,59.5,CN,K,T,gurton,2013-04-12 19:29:01,julia,2013-04-12 19:29:01,S,,,QU0468
+1000559,1000542,,0.18,,39.0,CN,K,T,gurton,2013-04-12 19:24:21,julia,2013-04-12 19:24:21,S,,,QU0469
+1000560,1000543,,0.28,,46.0,CN,K,T,gurton,2013-04-12 19:21:59,julia,2013-04-12 19:21:59,S,,,QU0470
+1000561,1000544,,0.22,,35.5,CN,K,T,gurton,2013-04-12 18:16:55,julia,2013-04-12 18:16:55,S,,,QU0471
+1000562,1000562,P,0.0,,31.0,CN,K,D,julia,2012-01-30 19:38:45,julia,0000-00-00 00:00:00,,,,QU0550
+1000563,1000563,P,0.0,,44.0,CN,R,K,julia,2012-01-30 19:40:13,julia,0000-00-00 00:00:00,,,,QU0551
+1000564,1000564,P,0.0,,70.0,CN,K,D,julia,2011-11-24 03:42:40,julia,0000-00-00 00:00:00,Z,,,QU0057
+1000565,1000565,P,0.0,,31.0,CN,R,D,julia,2012-05-25 15:37:29,pavlo,2012-05-25 15:37:29,,,,QU0048
+1000566,1000566,P,0.0,,64.0,CN,U,D,julia,2012-01-04 16:36:18,pavlo,0000-00-00 00:00:00,,,,QU0552
+1000567,1000567,P,0.0,,58.0,CN,B,B,julia,2012-01-04 16:36:26,pavlo,0000-00-00 00:00:00,,,,QU0553
+1000569,1000569,P,0.0,,12.0,CN,B,B,julia,2012-01-04 16:36:36,pavlo,0000-00-00 00:00:00,,,,QU0555
+1000570,1000570,P,0.0,,76.0,CN,K,D,julia,2012-01-30 19:42:10,julia,0000-00-00 00:00:00,,,,QU0056
+1000571,1000571,P,0.0,,62.0,CN,K,D,julia,2012-01-04 16:36:45,pavlo,0000-00-00 00:00:00,,,,QU0556
+1000572,1000572,P,0.0,,43.0,CN,K,D,julia,2012-01-30 20:00:31,,0000-00-00 00:00:00,S,,,QU0557
+1000573,1000573,P,0.0,,24.0,CN,K,D,julia,2012-01-30 20:11:14,,0000-00-00 00:00:00,S,,,QU0558
+1000574,1000574,P,0.0,,21.0,CN,B,B,julia,2012-01-30 21:11:30,,0000-00-00 00:00:00,S,,,QU0559
+1000575,1000575,P,0.0,,44.0,CN,B,B,julia,2012-02-03 19:04:50,julia,0000-00-00 00:00:00,,,,QU0560
+1000576,1000576,P,0.0,,46.0,CN,B,B,julia,2012-02-03 22:38:52,pavlo,0000-00-00 00:00:00,,,,QU0561
+1000577,1000577,P,0.0,,31.0,CN,R,D,julia,2012-02-10 19:05:23,julia,2012-02-10 19:05:23,,,,QU0562
+1000578,1000578,P,0.0,,32.0,CN,B,B,julia,2012-02-10 19:03:45,,0000-00-00 00:00:00,S,,,QU0563
+1000579,1000579,P,0.0,,11.5,CN,B,D,julia,2012-02-10 19:10:03,,0000-00-00 00:00:00,S,,,QU0564
+1000580,1000580,P,0.0,,63.5,CN,U,D,julia,2012-03-06 03:48:16,pavlo,2012-03-06 03:48:16,,,,QU0565
+1000581,1000581,P,0.0,,65.0,CN,K,R,julia,2012-02-10 19:56:53,,0000-00-00 00:00:00,S,,,QU0566
+1000582,1000582,P,0.0,,56.0,CN,B,K,julia,2012-02-10 20:27:21,,0000-00-00 00:00:00,S,,,QU0567
+1000583,1000583,P,0.0,,52.0,CC,B,R,julia,2012-02-10 21:03:32,,0000-00-00 00:00:00,S,,,QU0568
+1000584,1000584,P,0.0,,57.0,CN,B,B,julia,2012-02-13 18:29:32,julia,2012-02-13 18:29:32,,,,QU0569
+1000585,1000585,P,0.0,,47.0,CN,K,D,julia,2012-02-13 19:10:05,,0000-00-00 00:00:00,S,,,QU0570
+1000586,1000586,P,0.0,,47.0,CN,R,D,julia,2012-02-17 18:42:12,,0000-00-00 00:00:00,S,,,QU0572
+1000587,1000587,P,0.0,,32.0,CN,R,K,julia,2012-02-17 20:23:34,,0000-00-00 00:00:00,S,,,QU0573
+1000588,1000588,P,0.0,,112.0,CN,K,D,julia,2012-03-03 16:14:50,,0000-00-00 00:00:00,,,,QU0571
+1000589,1000589,P,0.0,,8.0,CN,B,B,julia,2012-02-27 18:31:28,,0000-00-00 00:00:00,S,,,QU0472
+1000590,1000590,P,0.0,,153.0,CN,R,T,julia,2012-02-27 18:54:45,,0000-00-00 00:00:00,S,,,QU0473
+1000591,1000591,P,0.0,,29.5,CN,B,TL,julia,2012-02-27 19:35:55,,0000-00-00 00:00:00,S,,,QU0474
+1000592,1000592,P,0.0,,37.0,CN,K,T,julia,2013-05-16 17:24:09,julia,2013-05-16 17:24:09,,,,QU0475
+1000593,1000593,P,0.0,,64.0,CN,K,D,julia,2012-03-02 19:13:09,,0000-00-00 00:00:00,S,,,QU0554
+1000595,1000595,P,0.0,,46.0,CN,K,K,gurton,2014-04-24 16:19:00,gurton,2014-04-24 16:19:00,,,,QU0478
+1000597,1000597,P,0.0,,93.0,CN,K,K,julia,2015-11-06 16:29:40,julia,2015-11-06 16:29:40,,,,QU0476
+1000598,1000598,P,0.0,,94.0,CN,R,K,julia,2015-11-09 04:16:29,,0000-00-00 00:00:00,S,,,QU0477
+1000599,1000599,P,0.0,,53.0,CN,K,K,julia,2015-11-11 04:38:12,,0000-00-00 00:00:00,S,,,QU0479
+1000600,1000600,P,0.0,,45.5,CN,K,K,julia,2015-11-11 05:27:14,,0000-00-00 00:00:00,S,,,QU0480
+1000601,1000601,P,0.0,,33.0,CN,K,K,julia,2015-11-11 05:44:21,,0000-00-00 00:00:00,S,,,QU0481
+1000602,1000602,P,0.0,,24.5,CN,B,K,julia,2015-11-13 05:10:09,,0000-00-00 00:00:00,S,,,QU0482
+1000603,1000603,P,0.0,,95.5,CN,K,T,julia,2015-11-16 04:03:58,julia,2015-11-16 04:03:58,,,,QU0483
+1000604,1000604,P,0.0,,122.5,CN,K,B,julia,2015-11-16 04:23:39,,0000-00-00 00:00:00,S,,,QU0484
+1000605,1000605,P,0.0,,86.5,CN,K,B,julia,2015-11-19 06:09:02,julia,2015-11-19 06:09:02,,,,QU0485
+1000606,1000606,P,0.0,,43.0,CN,K,T,julia,2015-11-19 06:14:39,julia,2015-11-19 06:14:39,,,,QU0486
+1000607,1000607,B,0.0,,114.0,CN,K,TL,julia,2020-03-26 02:45:47,gurton,2020-03-26 02:45:47,,,,QU0487
+1000608,1000608,P,0.0,,95.5,CN,R,T,julia,2015-11-22 04:51:31,,0000-00-00 00:00:00,S,,,QU0488
+1000609,1000609,P,0.0,,56.0,CN,B,T,julia,2015-11-23 03:28:04,julia,2015-11-23 03:28:04,,,,QU0489
+1000610,1000610,P,0.0,,131.0,CN,K,TL,julia,2015-11-25 05:26:16,,0000-00-00 00:00:00,S,,,QU0490
+1000611,1000611,P,0.0,,216.0,CN,B,B,julia,2015-11-29 21:54:20,,0000-00-00 00:00:00,S,,,QU0491
+1000612,1000612,P,0.0,,73.5,CN,R,T,julia,2015-12-08 01:41:47,,0000-00-00 00:00:00,S,,,QU0492
+1000613,1000613,P,0.0,,29.5,CN,R,T,julia,2015-12-11 03:20:00,,0000-00-00 00:00:00,S,,,QU0493
+1000614,1000614,P,0.0,,70.0,CN,B,T,julia,2015-12-13 05:18:50,,0000-00-00 00:00:00,S,,,QU0494
+1000615,1000615,P,0.0,,127.0,CN,B,T,julia,2015-12-16 06:19:00,julia,2015-12-16 06:19:00,,,,QU0495
+1000616,1000616,P,0.0,,164.0,CN,R,T,julia,2015-12-16 07:45:39,julia,2015-12-16 07:45:39,,,,QU0496
+1000617,1000617,P,0.0,,101.0,CN,K,T,julia,2015-12-18 05:18:46,,0000-00-00 00:00:00,S,,,QU0497
+1000618,1000618,P,0.0,,84.0,CN,K,T,julia,2015-12-18 15:23:05,julia,2015-12-18 15:23:05,,,,QU0498
+1000619,1000619,P,0.0,,159.0,CN,K,T,julia,2016-01-21 05:19:09,,0000-00-00 00:00:00,S,,,QU0499
+1000620,1000620,P,0.0,,48.0,CN,K,T,julia,2016-01-22 05:30:09,,0000-00-00 00:00:00,S,,,QU0500
+1000621,1000621,P,0.0,,20.5,CN,K,T,julia,2016-01-22 05:41:58,,0000-00-00 00:00:00,S,,,QU0503
+1000622,1000622,P,0.0,,60.0,CN,B,T,julia,2016-01-23 21:22:26,julia,2016-01-23 21:22:26,,,,QU0501
+1000623,1000623,P,0.0,,153.0,CN,K,T,julia,2016-01-28 05:34:58,,0000-00-00 00:00:00,S,,,QU0502
+1000624,1000624,P,0.0,,68.0,CN,K,B,julia,2016-01-31 17:03:01,julia,2016-01-31 17:03:01,,,,QU0504
+1000625,1000625,P,0.0,,70.0,CN,K,D,jclindaniel,2017-01-03 20:42:31,,0000-00-00 00:00:00,S,,,
+1000626,1000626,P,0.0,,76.0,CN,K,T,jclindaniel,2017-01-05 02:33:04,jclindaniel,2017-01-05 02:33:04,,,,
+1000627,1000627,P,0.0,,45.0,CN,K,T,jclindaniel,2017-01-05 02:33:19,jclindaniel,2017-01-05 02:33:19,,,,
+1000628,1000628,P,0.0,,30.0,CN,B,K,jclindaniel,2017-01-03 22:17:41,,0000-00-00 00:00:00,S,,,
+1000629,1000629,P,0.0,,64.0,CN,K,D,jclindaniel,2017-01-05 01:49:13,jclindaniel,2017-01-05 01:49:13,,,,
+1000630,1000630,P,0.0,,35.0,CN,K,T,jclindaniel,2017-01-05 02:32:41,,0000-00-00 00:00:00,S,,,
+1000631,1000631,P,0.0,,44.0,CN,K,T,jclindaniel,2017-01-05 02:46:45,,0000-00-00 00:00:00,S,,,
+1000632,1000632,P,0.0,,6.0,CN,U,X,jclindaniel,2017-01-05 03:06:42,,0000-00-00 00:00:00,S,,,
+1000633,1000633,P,0.0,,79.5,CN,K,T,jclindaniel,2017-01-05 17:12:46,,0000-00-00 00:00:00,Z,,,
+1000634,1000634,P,0.0,,59.0,CN,B,D,jclindaniel,2017-01-07 18:29:56,jclindaniel,2017-01-07 18:29:56,,,,
+1000635,1000635,P,0.0,,84.0,CN,K,T,jclindaniel,2017-01-07 19:37:28,,0000-00-00 00:00:00,S,,,
+1000636,1000636,P,0.0,,16.0,CN,B,K,jclindaniel,2017-01-07 20:59:04,,0000-00-00 00:00:00,S,,,
+1000637,1000637,P,0.0,,83.5,CN,K,T,jclindaniel,2017-01-07 21:28:15,,0000-00-00 00:00:00,S,,,
+1000638,1000638,P,0.0,,42.0,CN,R,T,jclindaniel,2017-01-08 15:28:44,,0000-00-00 00:00:00,S,,,
+1000639,1000639,P,0.0,,35.0,CN,R,T,jclindaniel,2017-01-08 16:17:15,,0000-00-00 00:00:00,Z,,,
+1000640,1000640,P,0.0,,43.5,CN,K,T,jclindaniel,2017-01-08 16:39:59,jclindaniel,2017-01-08 16:39:59,,,,
+1000641,1000641,P,0.0,,17.0,CN,R,T,jclindaniel,2017-01-08 16:44:04,,0000-00-00 00:00:00,S,,,
+1000642,1000642,P,0.0,,22.0,CN,B,T,jclindaniel,2017-01-08 16:51:22,,0000-00-00 00:00:00,S,,,
+1000643,1000643,P,0.0,,31.5,CN,K,T,jclindaniel,2017-01-08 17:04:04,,0000-00-00 00:00:00,S,,,
+1000644,1000644,P,0.0,,48.5,CN,R,K,jclindaniel,2017-01-08 17:20:18,,0000-00-00 00:00:00,S,,,
+1000645,1000645,P,0.0,,5.5,CN,B,B,jclindaniel,2017-01-08 18:49:18,,0000-00-00 00:00:00,S,,,
+1000646,1000646,P,0.0,,48.0,CN,R,T,jclindaniel,2017-01-08 19:08:21,,0000-00-00 00:00:00,S,,,
+1000647,1000647,P,0.0,,26.5,CN,B,T,jclindaniel,2017-01-08 19:30:36,,0000-00-00 00:00:00,S,,,
+1000648,1000648,P,0.0,,83.5,CN,K,TL,jclindaniel,2017-10-01 21:49:41,,0000-00-00 00:00:00,S,,,QU0078
+1000649,1000649,P,0.0,,31.0,CN,K,T,jclindaniel,2017-10-03 21:00:42,,0000-00-00 00:00:00,S,,,QU0505
+1000650,1000650,P,0.0,,93.0,CN,K,T,jclindaniel,2017-10-04 14:31:09,,0000-00-00 00:00:00,S,,,QU0506
+1000651,1000651,P,0.0,,51.5,CN,K,TL,jclindaniel,2017-10-06 14:47:58,jclindaniel,2017-10-06 14:47:58,,,,QU0507
+1000652,1000652,P,0.0,,54.0,CN,K,K,jclindaniel,2017-10-06 17:28:59,,0000-00-00 00:00:00,S,,,QU0508
+1000653,1000653,P,0.0,,41.0,CN,K,T,jclindaniel,2017-10-06 18:43:39,,0000-00-00 00:00:00,S,,,QU0509
+1000654,1000654,P,0.0,,48.5,CN,K,K,jclindaniel,2017-10-06 19:27:48,jclindaniel,2017-10-06 19:27:48,,,,QU0510
+1000655,1000655,P,0.0,,27.0,CN,K,K,jclindaniel,2017-10-06 19:38:43,,0000-00-00 00:00:00,S,,,QU0511
+1000656,1000656,P,0.0,,40.0,CN,K,T,jclindaniel,2018-02-26 20:28:48,jclindaniel,2018-02-26 20:28:48,,,,QU0512
+1000657,1000657,P,0.0,,25.0,CN,K,T,jclindaniel,2018-02-26 20:29:00,jclindaniel,2018-02-26 20:29:00,,,,QU0513
+1000658,1000658,P,0.0,,44.0,CN,B,NB,jclindaniel,2018-02-26 20:29:11,jclindaniel,2018-02-26 20:29:11,,,,QU0514
+1000659,1000659,P,0.0,,57.0,CN,K,T,jclindaniel,2018-02-26 20:29:27,jclindaniel,2018-02-26 20:29:27,,,,QU0515
+1000660,1000660,P,0.0,,19.0,CN,K,K,jclindaniel,2018-02-26 20:29:36,jclindaniel,2018-02-26 20:29:36,,,,QU0516
+1000661,1000661,P,0.0,,31.0,CN,K,T,jclindaniel,2018-02-26 20:29:43,jclindaniel,2018-02-26 20:29:43,,,,QU0517

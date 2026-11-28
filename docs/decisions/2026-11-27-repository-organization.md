@@ -1,6 +1,6 @@
 # Repository organization
 
-Date: 2026-11-27. Status: current.
+Date: 2026-11-27. Status: current for workspace structure; dataset tracking policy superseded by the [dataset inclusion decision](2026-11-27-dataset-in-version-control.md).
 
 ## Context
 

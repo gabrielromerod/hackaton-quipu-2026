@@ -1,0 +1,4 @@
+# Preserve original research assets byte for byte and display binary diffs.
+*.pdf binary
+*.png binary
+*.sqlite binary

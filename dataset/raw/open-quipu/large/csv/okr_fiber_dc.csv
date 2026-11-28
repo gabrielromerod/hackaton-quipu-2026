@@ -1,0 +1,12 @@
+﻿FIBER_CD,FIBER_DESCR,NOTES
+A,alpaca,
+L,llama,
+CN,cotton,
+W,wool,sheep's wool
+V,vegetal,"vegetal fiber, undetermined"
+CL,camelid: llama or alpaca,
+CC,cotton & camelid,
+CW,cotton & wool,
+X,indeterminable,fiber classification cannot be determined
+H,human hair,
+AH,animal hair,as described by Aschers; don't know what kind of animal
