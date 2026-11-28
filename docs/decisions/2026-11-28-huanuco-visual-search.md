@@ -29,3 +29,7 @@ The guided viewer opens the existing evidence modes directly and navigates publi
 The [documentary crosswalk](../documentary-crosswalk.md) links a structured selection of written lists and historical cases to source locators. Textual interpretations stay explicit and separate from rankings based on the cords.
 
 The [segmentation study](../segmentation-validation.md) joins observable features for boundary prediction, with catalog agreement tested on held-out QU units. The overlay preserves the recorded groups. A separate seriation test highlights a different organizing pattern and identifies its published context.
+
+The [refined segmentation study](../refined-segmentation.md) adds optional boosted-tree training and a sequence decoder. The data contract gives the viewer two inspectable out-of-fold overlays. The optional dependencies belong to the training experiment, while the viewer reads its precomputed results.
+
+The [cross-calibrated ensemble](../refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed) improves exact catalog boundary agreement on the same folds. The viewer offers it as a separate overlay alongside an ensemble review mode. The catalog remains directly inspectable, with proposals presented as such.

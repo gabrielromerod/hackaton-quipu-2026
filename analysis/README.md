@@ -63,3 +63,9 @@ The closure and ranking studies write `closure-study.json` and `rank-experiment.
 After building the recitation cache, run `python analysis/documentary_crosswalk.py` to produce the text-and-object comparison for the viewer. It stores recitation hashes and line locators, selected evidence on units and names, and portable archive statistics. [Documentary crosswalk](../docs/documentary-crosswalk.md)
 
 Run `python analysis/segmentation.py` after the primary corpus build to compare boundary detection methods and expose their held-out predictions. [Automatic segmentation validation](../docs/segmentation-validation.md)
+
+The optional refined segmentation experiment uses scikit-learn for boosted trees and grouped cross-validation. It adds source cord and knot features and writes `refined-segmentation.json`. [Dependency setup and results](../docs/refined-segmentation.md)
+
+With the same environment, run `python analysis/context_segmentation.py --cross-calibrate` to compare the held-out four-model ensemble and generate its viewer overlays. Run without the flag to reproduce the wider-context comparison. [Cross-calibration results](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
+
+Run `python analysis/stack_segmentation.py` with the [optional XGBoost dependency](../docs/refined-segmentation.md#show-and-reproduce) to reproduce the nested comparison of six expert signals and confidence tiers. It verifies the existing ensemble's input hash and writes `stacked-segmentation.json`. [Stacking benchmark](../docs/refined-segmentation.md#stacked-expert-scores-and-decision-tiers)

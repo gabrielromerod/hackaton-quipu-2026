@@ -52,7 +52,13 @@
           <p class="minor" id="color-mode-description" hidden></p>
           <label for="segmentation-overlay" id="segmentation-overlay-label" hidden>
             Boundary overlay
-            <select id="segmentation-overlay"><option value="none">Catalog only</option><option value="baseline">Color changes</option><option value="model">Selected model</option></select>
+            <select id="segmentation-overlay">
+              <option value="none">Catalog only</option><option value="baseline">Color changes</option>
+              <option value="model">Linear model</option><option value="sequence">Refined segmentation</option>
+              <option value="review">Fewer cuts for review</option>
+              <option value="ensemble_peaks">Cross-calibrated ensemble</option>
+              <option value="ensemble_review">Ensemble review cuts</option>
+            </select>
           </label>
           <p id="segmentation-overlay-note" class="minor" hidden>Solid mark agrees with a catalog boundary. Dashed mark is an additional proposed cut.</p>
           <div class="legend" aria-label="Diagram legend"><span class="match-dot">Match</span><span class="unknown-dot">Incomplete window</span><span class="ruled-out-dot">Ruled out from known values</span><span class="value-dot">Value missing</span><span class="color-dot">Color missing or partial</span></div>
@@ -87,6 +93,8 @@
         </details>
         <details class="panel neighbors" id="segmentation-panel" hidden>
           <summary>Automatic segmentation and repeated blocks</summary>
+          <div id="ensemble-segmentation-results"></div>
+          <div id="refined-segmentation-results"></div>
           <div id="segmentation-results"></div>
           <div id="segmentation-record"></div>
         </details>

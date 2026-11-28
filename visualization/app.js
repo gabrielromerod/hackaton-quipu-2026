@@ -140,9 +140,15 @@ function threadFill(expression) {
 
 function renderDiagram() {
   const box = byId('diagram');
-  const segmented = segmentationMode();
+  const overlay = byId('segmentation-overlay');
+  const fits = segmentationOptions(record.key);
+  for (const option of overlay.options) {
+    if (option.value !== 'none') option.disabled = !fits[option.value];
+  }
+  if (!overlay.selectedOptions[0] || overlay.selectedOptions[0].disabled) overlay.value = 'none';
+  const segmented = fits[overlay.value];
   const boundaries = new Map((segmented?.cuts || []).map(cut => [cut.right, cut.catalog === 1 ? 'agrees' : 'additional']));
-  byId('segmentation-overlay-label').hidden = !data.segmentation?.records[record.key];
+  byId('segmentation-overlay-label').hidden = !Object.values(fits).some(Boolean);
   byId('segmentation-overlay-note').hidden = !segmented;
   const contrast = data.color_contrast?.[record.key];
   const minimized = contrast && byId('color-mode').value === 'minimum';
@@ -749,24 +755,28 @@ function showClosure(row, interior = false) {
     source: row.kh ? null : {label: 'Reference fiche', url: data.parameters.reference_source}});
 }
 
-function segmentationMode() {
-  const entry = data.segmentation?.records[record.key];
-  const mode = byId('segmentation-overlay').value;
-  return mode === 'baseline' ? entry?.baseline : mode === 'model' ? entry : null;
+function segmentationOptions(key) {
+  const initial = data.segmentation?.records[key];
+  const refined = data.refined_segmentation?.records[key];
+  const ensemble = data.cross_calibrated_segmentation?.records[key];
+  return {baseline: initial?.baseline, model: initial, sequence: refined?.sequence, review: refined?.review,
+    ensemble_peaks: ensemble?.ensemble_peaks, ensemble_review: ensemble?.review};
 }
 
 function renderSegmentationRecord() {
   const output = byId('segmentation-record');
-  if (!data.segmentation) return;
+  if (!data.segmentation && !data.refined_segmentation && !data.cross_calibrated_segmentation) return;
   output.replaceChildren();
-  const entry = data.segmentation.records[record.key];
-  if (!entry) {
+  const fits = segmentationOptions(record.key);
+  const overlay = byId('segmentation-overlay');
+  const mode = fits[overlay.value] ? overlay.value : ['ensemble_peaks', 'sequence', 'model'].find(key => fits[key]);
+  const chosen = fits[mode];
+  if (!chosen) {
     output.append(element('p', 'evidence-note minor', 'Open a held-out record to inspect its suggested cuts.'));
     return;
   }
-  const chosen = segmentationMode() || entry;
   const confirmed = chosen.cuts.filter(c => c.catalog === 1).length;
-  const label = chosen === entry.baseline ? 'Color-change rule' : 'Selected model';
+  const label = [...overlay.options].find(option => option.value === mode).textContent;
   output.append(element('p', 'evidence-note', `${label} on ${title(record)} · ${chosen.cuts.length} suggested cuts · ${confirmed} coincide with catalog boundaries.`));
   const items = element('div', 'window-list');
   function openBlocks(blocks, rows) {
@@ -791,7 +801,9 @@ function renderSegmentationRecord() {
 
 function initializeSegmentation() {
   const report = data.segmentation;
-  if (!report) return;
+  const refined = data.refined_segmentation;
+  const ensemble = data.cross_calibrated_segmentation;
+  if (!report && !refined && !ensemble) return;
   const panel = byId('segmentation-panel');
   const output = byId('segmentation-results');
   const overlay = byId('segmentation-overlay');
@@ -802,6 +814,47 @@ function initializeSegmentation() {
     panel.open = true;
     panel.scrollIntoView({block: 'start'});
   });
+  overlay.addEventListener('change', () => { renderDiagram(); renderSegmentationRecord(); });
+  if (ensemble) {
+    const result = byId('ensemble-segmentation-results');
+    const labels = {baseline: 'Refined segmentation', ensemble: 'Mean of four models',
+      ensemble_peaks: 'Cross-calibrated ensemble', review: 'Ensemble review cuts'};
+    result.append(element('p', 'evidence-note minor',
+      `Exact cuts compared with the catalog · ${number(ensemble.test_records)} held-out records.`),
+      table(Object.entries(ensemble.methods).map(([key, stats]) => [
+        labels[key], `F1 ${percent(stats.f1)} · Precision ${percent(stats.precision)} · Recall ${percent(stats.recall)}`,
+      ])));
+    const example = Object.keys(ensemble.records).find(key => data.records[key].okr_id === 'KH0220');
+    if (example) result.append(button(`Compare ensemble cuts · ${title(data.records[example])}`, 'detail-button', () => {
+      overlay.value = 'ensemble_peaks';
+      openRecord(example, 'pair');
+      byId('diagram-heading').scrollIntoView({block: 'nearest'});
+    }));
+  }
+  if (refined) {
+    const refinement = byId('refined-segmentation-results');
+    const labels = {color_change: 'Color-change rule', linear: 'Linear model with the original features',
+      trees_core: 'Boosted trees with the original features', trees_extended: 'Boosted trees with added features',
+      sequence: 'Refined segmentation', review: 'Fewer cuts for review'};
+    refinement.append(element('p', 'evidence-note minor',
+      `Five held-out folds · ${number(refined.test_records)} records · ${number(refined.edges)} adjacent pairs with catalog labels.`),
+      table(Object.entries(refined.methods).map(([key, result]) => [
+        labels[key], `F1 ${percent(result.f1)} · Precision ${percent(result.precision)} · Recall ${percent(result.recall)}`,
+      ])));
+    const examples = Object.entries(refined.records).filter(([key, entry]) => {
+      const length = data.records[key].pendants;
+      return length >= 25 && length <= 80 && entry.review.cuts.some(cut => cut.catalog === 1)
+        && entry.sequence.cuts.length > entry.review.cuts.length;
+    });
+    const example = examples.find(([key]) => data.records[key].okr_id === 'KH0385') ||
+      examples.find(([, entry]) => entry.sequence.pairs.length) || examples[0];
+    if (example) refinement.append(button(`Open refined example · ${title(data.records[example[0]])}`, 'detail-button', () => {
+      overlay.value = 'sequence';
+      openRecord(example[0], 'pair');
+      byId('diagram-heading').scrollIntoView({block: 'nearest'});
+    }));
+  }
+  if (!report) return;
   const names = {color_change: 'Color-change rule', color: 'Color expert', numbers: 'Numeric expert',
     physical: 'Physical expert', order: 'Order and recurrence expert', stacked: 'Stacked experts', joint: 'Joint model'};
   output.append(element('p', 'evidence-note minor',
@@ -830,7 +883,6 @@ function initializeSegmentation() {
       byId('details-heading').scrollIntoView({block: 'nearest'});
     }));
   }
-  overlay.addEventListener('change', () => { renderDiagram(); renderSegmentationRecord(); });
 }
 
 function renderCrosswalk() {

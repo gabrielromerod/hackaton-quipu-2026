@@ -1,6 +1,6 @@
 # Level 1 visual search handoff
 
-The goal is a visual search for quipus. Someone opens a quipu, sees the cords in catalog order, and clicks a highlighted group to understand why it matched a rule and which values are missing. The current working copy already has the analysis and an offline prototype. The next pass should make this evidence easier to see and test what particular patterns might mean.
+The research priority is to support the editors of *Textos Andinos III* with checkable comparisons of written lists, place names, ways of grouping entries, and discrepancies between accounts. Start with the [editorial dossier](textos-andinos-iii-editorial.md) for archival leads and a demonstrated arithmetic discrepancy in a 1542 transcription. The visual search remains the Level 1 interface. Someone can open a quipu, inspect its cords in recorded order, and see the observations and gaps behind a comparison. Use the [documentary crosswalk](documentary-crosswalk.md) to connect those comparisons with written and material evidence where available.
 
 ## The three findings to keep
 
@@ -11,7 +11,7 @@ The goal is a visual search for quipus. Someone opens a quipu, sees the cords in
 ## What to do next
 
 - **Visualization.** Use the guided Huánuco and Santa examples, and use the Incahuasi panel to highlight matched cords on either object. Open KH0463 from search to demonstrate the pair rule and its missing value. The ranking panel shows a simulation benchmark and provisional candidates with separate evidence by signal.
-- **Interpretation.** Look for a field in the Corongo study that could account for the fourth Santa position. Its 133 groups and our 119 same-color runs use different rules for splitting the cords. Check any proposed correspondence against a specific passage and further examples. Angaraes shows what good documentary evidence looks like. Its transcription identifies Lilcay and distinguishes 35 tributaries from 30 other houses. A corresponding physical quipu remains unidentified. [Angaraes transcription, lines 2–19](https://www.khipufieldguide.com/textosbook/recitations/m_54.html)
+- **Editorial review.** Begin with Carumas, Tapacarí, and Chucuyto. Compare the transcribed or reported values with their source locators and preserve both readings where witnesses differ. Then compare names and order using the [editorial dossier](textos-andinos-iii-editorial.md). For Santa, look for a field in the Corongo study that could account for the fourth position. Its 133 groups and our 119 same-color runs use different rules for splitting the cords, so a correspondence needs a specific passage or further examples.
 
 ## Continue from the code
 
@@ -44,3 +44,5 @@ Use **Opening and closing cords** to show that Huánuco repeats the two color ex
 For the text-to-object part of the demo, open **Texts, names, and what each quipu may record**. Start with the four Chucuito accounts that reuse a single place order, then compare named principals in Angaraes and documented herd categories in Cutusuma. Mangas anchors an independent name and affiliation comparison. Collata adds a possible phonetic reading with a source. Build the panel with `python analysis/documentary_crosswalk.py` after caching the public recitations. [Documentary crosswalk](documentary-crosswalk.md)
 
 For segmentation, generate `python analysis/segmentation.py` and open **Automatic segmentation and repeated blocks**. The held-out record overlay distinguishes catalog groups, simple color breaks, and fitted proposals. UR063 has a repeated four-color series spanning 52 cords. [Segmentation results](segmentation-validation.md)
+
+The [cross-calibrated ensemble](refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed) raises exact-boundary agreement from 42.32% to 45.83% F1 in the shared five-fold test. Its review overlay reaches 62.02% precision and 25.62% recall. Use KH0220 to compare these overlays in **Automatic segmentation and repeated blocks**.

@@ -250,3 +250,7 @@ Use the guided examples at the top to open the main cases directly. The Incahuas
 The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
 
 Add `python analysis/segmentation.py` after the primary analysis to open **Automatic segmentation and repeated blocks**. Compare the color and model overlays on a held-out record, inspect the proposed blocks, or highlight the repeated Puruchuco sequences. [Segmentation validation](../docs/segmentation-validation.md)
+
+If the [refined segmentation report](../docs/refined-segmentation.md) is also available, the same control offers **Refined segmentation** and **Fewer cuts for review**. The demo opens KH0385, with its complete and review overlays visible in the boundary selector.
+
+With `cross-calibrated-segmentation.json`, **Compare ensemble cuts** opens held-out record KH0220. Switch between **Cross-calibrated ensemble**, **Ensemble review cuts**, and **Catalog only** to inspect the three views. [Setup and measured agreement](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)

@@ -19,6 +19,8 @@ Version 1. The producer is `python analysis/run.py`. The consumer is `python vis
 | `closure-study.json` | Optional opening and ending evidence, shape-level counts, and within-record permutation summaries. |
 | `documentary-crosswalk.json` | Optional source-located documentary comparisons and archival profiles. Contains named text evidence and subject status for specific cases. |
 | `segmentation.json` | Optional held-out catalog boundary metrics, proposed segments, and verified repeated color series. |
+| `refined-segmentation.json` | Optional grouped five-fold comparison and cut overlays for the refined model and review mode. |
+| `cross-calibrated-segmentation.json` | Optional grouped five-fold ensemble comparison and held-out cut overlays. |
 | `rank-experiment.json` | Optional synthetic benchmark metrics and a provisional shortlist with per-signal scores, cord IDs, and alternative-recipe counts. |
 | `paper-khipus.json` | Standalone audit of the public documentary index and its recitations. Contains source URLs, document hashes, lexical counts, and targeted anchor checks. |
 | `visual-search.html` | Self-contained local interface built from the visual-search data and the source files in `visualization/` |
@@ -54,6 +56,10 @@ The archive, closure, and ranking reports carry `schema_version` and `input_sha2
 The documentary crosswalk shares the core data hash. `chucuito.accounts[].towns` stores normalized settlement labels with original spellings and first-mention lines. Chucuito examples and `angaraes.rows` carry the source line span and scope of the published quantities. `cases` describes the type and limit of the source evidence for each subject. An optional KH identifier allows the viewer to open the archaeological record. `archives` stores numerators and denominators for numeric coverage, equal adjacent colors, and memberships in same-color runs of six. [Documentary crosswalk](documentary-crosswalk.md)
 
 The segmentation report uses the core data hash. `models` gives validation and test metrics for each method at its validation threshold. `records` is keyed by record key and contains proposed `cuts`, ordered `blocks`, and compatible adjacent `pairs` detected using those blocks. A cut identifies the right cord and its nullable catalog label. A block identifies the original cord IDs, observed subtotal, and nullable complete total. `baseline` has the same fields for the color-change rule. `seriation` shows repeated color cycles in two published examples. No generated block replaces a recorded group. [Segmentation validation](segmentation-validation.md)
+
+The refined segmentation report uses the same core data hash. Its `methods` aggregate scores from five outer tests and `folds` catalogs held-out results and validation choices. Each entry in `records` contains two out-of-fold segmentations, `sequence` and `review`, using the same cutoff, block, and pair structures. Sequence cuts store a binary decoding decision as their score. Review scores originate in the tree model. [Refined segmentation](refined-segmentation.md)
+
+The cross-calibrated report has the same version and hash fields. `records[key]` contains `ensemble_peaks` and `review` with the existing `cuts`, `blocks`, and `pairs` structures. Cut scores are adjusted ensemble scores on a 0–1 scale. `methods` and `folds` summarize the exact-boundary comparisons. `paired_f1_interval` gives the two endpoints of the F1 difference versus the refined baseline as fractions. [Ensemble comparison](refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
 
 Schema changes must update the producer, consumer, examples, validation, and this document together. Keep generated data in `dataset/processed/`; do not commit restricted source data through a derived output. Introduce only the fields actually needed by the implementation.
 
