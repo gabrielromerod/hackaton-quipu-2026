@@ -35,7 +35,7 @@ This repository brings the corpus and reference material into one organized work
 | **Find representative candidates** | Which five quipus best represent the model's genre, and why do they rank above the alternatives? |
 | **Test the finding**               | Does the pattern survive validation and comparison with appropriate controls?                    |
 
-The team's primary question is still to be selected. See the [event rules](docs/reference/event-rules.md) for the full challenge and evaluation criteria.
+The project focuses on Level 1 visual search for group-level compatibility. See the [event rules](docs/reference/event-rules.md) for the full challenge and evaluation criteria.
 
 ### The Huánuco reference
 
@@ -54,7 +54,7 @@ Read the [model guide](docs/reference/huanuco-model.md) and the [Huánuco presen
 
 ## Research approach
 
-The intended workflow connects the two workspaces through a documented data contract. The analytical pipeline and interface have not yet been implemented.
+The pipeline audits the three editions, evaluates positional and numerical rules, and provides evidence to the local visual search through a documented data contract.
 
 ```mermaid
 flowchart LR
@@ -111,7 +111,7 @@ Preserve these distinctions throughout the work:
 
 ## Project status
 
-**Research setup · November 27, 2026**
+**Visual search · November 28, 2026**
 
 | Area                         | Current state                                                                                                                                                                                                      |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -119,15 +119,16 @@ Preserve these distinctions throughout the work:
 | Reference library            | Event rules, model notes, and English translations of both PDF guides                                                                                                                                              |
 | Repository                   | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions                                                                                                                |
 | Visual reconstruction        | Provenance-labeled scene builder and SVG renderer for all 588 QU/KH records; see the [research note](docs/research/2026-11-27-quipu-visual-reconstruction.md)                                                      |
-| Model comparison and ranking | Not implemented yet                                                                                                                                                                                                |
-| Visualization application    | `quipu_renderer` package: SVG and PNG drawings (measured, schematic, printable and illustrated layouts), glTF 3D export and a standalone Three.js viewer with similarity sets; full demo interface not implemented |
-| Results and demo             | Pending implementation and validation                                                                                                                                                                              |
+| Visualization renderer | `quipu_renderer` supports SVG, PNG, glTF and a standalone Three.js viewer |
+| Analysis pipeline | Edition audit, pair and full-pattern rules, TF-IDF retrieval, and 999-permutation controls |
+| Visualization application | Offline visual search with cord, group, hierarchy, and missing-data inspection |
+| Results and demo | [Findings, limitations, and demonstration](docs/visual-search-findings.md) |
 
 ## Get started
 
 ### 1. Read the project context
 
-Start with the [documentation index](docs/README.md), [reference model](docs/reference/huanuco-model.md), and [working instructions](AGENTS.md). Select the primary research question and record a short plan before implementation.
+Start with the [documentation index](docs/README.md), [reference model](docs/reference/huanuco-model.md), and [working instructions](AGENTS.md).
 
 ### 2. Prepare the local corpus
 
@@ -175,7 +176,19 @@ python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 
 The first command writes a provenance-labeled scene; the next two draw it as a 3D viewer page and a printable drawing. See the [analysis README](analysis/README.md) and the [visualization README](visualization/README.md) for every layout and option.
 
-### 5. Format before committing
+### 5. Build the visual search
+
+With Python 3.11 or later, run the analysis and build from the repository root:
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html` in a browser. The analysis uses the standard library and the output works offline. For details see the [analysis workspace](analysis/README.md), [visualization workspace](visualization/README.md), and [results](docs/visual-search-findings.md).
+
+### 6. Format before committing
 
 Prettier formats Markdown, HTML, CSS, JavaScript and JSON (Node.js and npm required):
 
@@ -236,7 +249,7 @@ Project documentation is written in English. Translated references are unofficia
 
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
-**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer, Prettier formatting setup, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, and `docs/research/`. Claude Code also assisted with `analysis/export_api.py`, `analysis/export_metrics.py`, `visualization/serve.py`, its tests and fixtures, `visualization/evidence-viewer/`, and `docs/front-back-contract.md`. The team is responsible for reviewing and explaining these modules.
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, source review, corpus auditing, statistical analysis, retrieval, documentary recitation analysis, segmentation and its validation, visual search implementation, tests, and documentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer, Prettier formatting setup, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, and `docs/research/`. Claude Code (Anthropic) also assisted with `analysis/export_api.py`, `analysis/export_metrics.py`, `visualization/serve.py`, their tests and fixtures, `visualization/evidence-viewer/`, and `docs/front-back-contract.md`. The team is responsible for reviewing and explaining these modules.
 
 Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
 

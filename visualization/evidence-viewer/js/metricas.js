@@ -36,7 +36,19 @@ function bars(e) {
   return chart;
 }
 
+function pairBars(title, rows, max) {
+  const chart = svg('svg', { class: 'chart', width: WIDTH, height: 26 + rows.length * 19, role: 'img', 'aria-label': title });
+  rows.forEach(([label, value, strong], i) => {
+    chart.append(svg('text', { x: PAD, y: 14 + i * 19, class: 'chart-sub' }, label));
+    chart.append(svg('rect', { x: 150, y: 5 + i * 19, width: Math.max(2, (value / max) * 150), height: 12, class: strong ? 'dot beats' : 'chance-band' }));
+    chart.append(svg('text', { x: 154 + (value / max) * 150, y: 15 + i * 19, class: 'chart-sub' }, nf(value, value < 1 ? 2 : 0)));
+  });
+  return chart;
+}
+
 function visual(e) {
+  if (e.kind === 'benchmark') return pairBars('Aciertos en el primer puesto', [['Solo números', e.top_1.numeric_only, false], ['Puntaje combinado', e.top_1.blended, true], ['Intentos', e.trials, false]], e.trials);
+  if (e.kind === 'benchmark_f1') return pairBars('F1 en límites de grupo', [['Azar (límite al azar)', e.base_rate, false], ['Solo color', e.color_f1, false], ['Mejor modelo', e.joint_f1, true]], 1);
   if (e.kind === 'null_comparison') return nullChart(e);
   if (e.kind === 'retrieval') return bars(e);
   return el('p', { class: 'muted small' }, `${e.pairs.length} pares publicados`);

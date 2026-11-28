@@ -1,0 +1,21 @@
+{
+ "distractors": 29,
+ "methods": {
+  "numeric": {
+   "test": {
+    "trials": 120,
+    "top_1": 34,
+    "top_5": 120,
+    "mean_reciprocal_rank": 0.5419444444444445
+   }
+  },
+  "plan": {
+   "test": {
+    "trials": 120,
+    "top_1": 118,
+    "top_5": 120,
+    "mean_reciprocal_rank": 0.9916666666666667
+   }
+  }
+ }
+}

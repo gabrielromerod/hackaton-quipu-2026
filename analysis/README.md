@@ -1,6 +1,6 @@
 # Analysis workspace
 
-Own data preparation, model comparison, candidate ranking, and validation here. The first implemented module is visual reconstruction; model comparison and ranking are not implemented yet.
+This workspace audits the three Open Quipu editions, evaluates Huánuco rules on Medium, compares documentary evidence with recorded cords, and produces reconstruction scenes and visual search data.
 
 Before implementing an experiment, identify its primary research question, input revision, expected output, assumptions, and validation procedure. Consult the [reference model](../docs/reference/huanuco-model.md) and [dataset guide](../dataset/README.md).
 
@@ -38,3 +38,37 @@ Also writes `metrics.json` through `export_metrics.py`. Splits `dataset/processe
 python3 analysis/export_api.py
 python3 -m unittest discover -s analysis -p 'test_export_api.py'
 ```
+
+## Huánuco visual search
+
+Run from the repository root with Python 3.11 or later. The analysis and visualization build use the standard library. The completed run used Python 3.14.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/archive_retrieval.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python -m unittest discover -s analysis -v
+python visualization/build.py
+```
+
+The first command writes `dataset/processed/findings.json` and `dataset/processed/visual-search.json`. The audit writes `pair-audit.json` with the two follow-up cases. The final command builds an offline HTML file. Read the [results and demo script](../docs/visual-search-findings.md), [pair-rule audit](../docs/pair-rule-audit.md), and [data contract](../docs/data-contract.md).
+
+The archive benchmark writes ranked published pairs and their cord alignments to `archive-retrieval.json`. See the [Incahuasi validation](../docs/incahuasi-sequence-validation.md).
+
+The documentary comparison writes `documentary-patterns.json`. To audit the public paper recitations, run `python analysis/paper_khipus.py dataset/processed/recitation-cache --download` once and repeat without `--download` to reproduce from the cache. The [documentary research report](../docs/documentary-research.md) describes provenance, comparisons, and controls.
+
+The minimum palette study writes `color-contrast.json` for the optional display mode. See [color contrast](../docs/color-contrast.md) for the definitions, the order control, and the distinction between display colors and recorded color components.
+
+The nested totals study uses the pair audit to identify the published Pachacamac grouping. It writes `nested-totals.json` with the Huánuco comparison, conditional values and ranges, and the published alignment checked against the pinned Puruchuco records. [Method and examples](../docs/nested-totals.md)
+
+The closure and ranking studies write `closure-study.json` and `rank-experiment.json`. The former compares opening and ending color motifs against within-record shuffles. The latter evaluates a fixed blend and a training-selected blend on held-out simulated matches. [Results and benchmark scope](../docs/ranking-and-closure.md)
+
+After building the recitation cache, run `python analysis/documentary_crosswalk.py` to produce the text-and-object comparison for the viewer. It stores recitation hashes and line locators, selected evidence on units and names, and portable archive statistics. [Documentary crosswalk](../docs/documentary-crosswalk.md)
+
+Run `python analysis/segmentation.py` after the primary corpus build to compare boundary detection methods and expose their held-out predictions. [Automatic segmentation validation](../docs/segmentation-validation.md)

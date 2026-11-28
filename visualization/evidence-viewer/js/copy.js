@@ -51,6 +51,18 @@ export const COPY = {
     result: (e) => `${nf(e.observed)} ventanas; el azar da ${around(e)}.`,
     why: { fails: 'No supera al azar. Una secuencia corta como esta puede aparecer sin ninguna estructura histórica detrás.', default: 'Supera al azar.' },
   },
+  rank_synthetic: {
+    name: 'Ranking de candidatos (prueba sintética)',
+    question: 'Si se esconde una ventana parecida al modelo entre quipus reales, ¿el puntaje combinado la pone primera?',
+    result: (e) => `En ${nf(e.trials)} intentos de prueba, la ventana queda primera ${nf(e.top_1.blended)} veces con el puntaje combinado y ${nf(e.top_1.numeric_only)} con solo los números. Entre las cinco primeras: ${nf(e.top_5.blended)} y ${nf(e.top_5.numeric_only)}.`,
+    why: { partial: 'Combinar estructura, número y color encuentra mucho mejor que los números solos. Pero la ventana escondida sale del propio corpus: mide qué tan bien busca el método, no si un quipu real se parece al modelo.', default: '' },
+  },
+  segmentation: {
+    name: 'Detección automática de límites entre grupos',
+    question: '¿Se pueden predecir los límites de grupo que registraron los autores sin conocerlos?',
+    result: (e) => `En ${nf(e.test_records)} quipus de prueba, el mejor modelo logra F1 ${nf(e.joint_f1, 2)} (precisión ${pct(e.joint_precision, 0)}, recuperación ${pct(e.joint_recall, 0)}). Solo con color: ${nf(e.color_f1, 2)}. Un límite al azar acertaría ${pct(e.base_rate, 0)}.`,
+    why: { partial: 'Acierta más del doble que el azar, pero no mejora de forma clara al uso del color solo: la diferencia incluye el cero. Sirve como ayuda, no como reemplazo del registro de los autores.', works: 'Mejora al uso del color solo de forma clara.', default: '' },
+  },
   closing_echo: {
     name: 'Eco de cierre: las dos últimas cuerdas repiten los colores del inicio',
     question: 'Como en QU1001, ¿termina el quipu con dos cuerdas sueltas que repiten los colores de las dos primeras?',

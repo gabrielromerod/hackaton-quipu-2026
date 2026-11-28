@@ -75,6 +75,10 @@ class ExportApiTests(unittest.TestCase):
         self.assertEqual(experiments['full_template']['verdict'], 'not_evaluable')
         self.assertEqual(experiments['closing_echo']['verdict'], 'fails')
         self.assertEqual(experiments['color_groups']['verdict'], 'works')
+        self.assertEqual(experiments['closing_echo']['shape_present'], 23)
+        self.assertEqual(experiments['rank_synthetic']['top_1'], dict(numeric_only=34, blended=118))
+        self.assertEqual(experiments['segmentation']['verdict'], 'partial')
+        self.assertLess(experiments['segmentation']['paired_f1_interval'][0], 0)
         self.assertEqual(experiments['santa_fourth_position']['series_in_santa'], 69)
         self.assertEqual([p['numeric_ranks'] for p in experiments['incahuasi_pairs']['pairs']], [[1, 1]] * 3)
 

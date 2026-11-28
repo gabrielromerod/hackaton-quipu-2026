@@ -1,0 +1,46 @@
+# Level 1 visual search handoff
+
+The goal is a visual search for quipus. Someone opens a quipu, sees the cords in catalog order, and clicks a highlighted group to understand why it matched a rule and which values are missing. The current working copy already has the analysis and an offline prototype. The next pass should make this evidence easier to see and test what particular patterns might mean.
+
+## The three findings to keep
+
+1. **Huánuco gives us the comparison rule.** In **KH0463**, two neighboring groups sum to **70 and 61**. The first accounts for **53.44%** of their combined total, close to the Huánuco reference of **53.33%**. The same rule found 344 matches in 130 records. Simple balance also produces many matches, and the full Huánuco template matched none of the four windows with all required values. Use the wording “compatible with the Huánuco pair rule.” Keep a blank cord value visible as unavailable, as on cord #1 in KH0463. [Organizers' reference](https://hackatonquipu.com/bases#ficha-huanuco)
+2. **Santa shows what color is useful for.** In **KH0327**, each change of color can mark the start of another six-cord series. The first two series are `4, 3, 2, 47, 5, 12` and `4, 2, 5, 52, 12, 8`. Both peak at the fourth cord even though their colors differ. Across six Santa quipus, this happens in **61 of 69** series with complete values and a single largest value, versus **37 of 115** elsewhere. Reordering positions by quipu rarely reproduced the concentration. Color helps find the rows. The meaning of the fourth position remains open. [Published Santa and Corongo comparison](https://doi.org/10.1215/00141801-4260638)
+3. **Incahuasi checks that the search can find a documented relationship.** Three published quipu pairs appeared first in both search directions when ranked by similarity of their recorded numbers. **KH0502 and KH0514** share the sequence **3,317, 114, 370, 2,089**, in order, with intervening cords allowed. That is a concrete example for a side-by-side comparison. The test covers three pairs from one archive. [Published excavation and quipu study](https://doi.org/10.7183/1045-6635.26.4.512) · [Urton's comparison of this pair, Table 3](https://cdn-cms.f-static.com/uploads/410535/normal_5c089c5c8c5f3.pdf#page=51)
+
+## What to do next
+
+- **Visualization.** Use the guided Huánuco and Santa examples, and use the Incahuasi panel to highlight matched cords on either object. Open KH0463 from search to demonstrate the pair rule and its missing value. The ranking panel shows a simulation benchmark and provisional candidates with separate evidence by signal.
+- **Interpretation.** Look for a field in the Corongo study that could account for the fourth Santa position. Its 133 groups and our 119 same-color runs use different rules for splitting the cords. Check any proposed correspondence against a specific passage and further examples. Angaraes shows what good documentary evidence looks like. Its transcription identifies Lilcay and distinguishes 35 tributaries from 30 other houses. A corresponding physical quipu remains unidentified. [Angaraes transcription, lines 2–19](https://www.khipufieldguide.com/textosbook/recitations/m_54.html)
+
+## Continue from the code
+
+This handoff can be shared on its own. To reproduce the results, also carry over the analysis and viewer source files from the working copy. With those files present, use Python 3.11 or later from the repository root. The analysis uses Open Quipu revision `00f56d77fd021ead55177dd046c34340638c2609` (OKR 2.1.0).
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/archive_retrieval.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python -m unittest discover -s analysis
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html` in a browser. Incahuasi's paired cord positions are in `dataset/processed/archive-retrieval.json`. The optional command `python analysis/paper_khipus.py dataset/processed/recitation-cache --download` analyzes the 72 public Spanish documentary recitations and ranks documents by shared search words with TF–IDF. Keep generated data, downloaded texts, and HTML builds in the ignored `dataset/processed/` directory. [Dataset guide](../dataset/README.md)
+
+The working copy also contains detailed notes in `docs/visual-search-findings.md`, `docs/documentary-research.md`, and `docs/incahuasi-sequence-validation.md`. When integrating the viewer, use the [data contract](data-contract.md) for file formats and keep each cord's original value, color, order, and parent traceable.
+
+In KH0327, use **Display colors → Minimum contrast palette** to show how three display colors preserve all 15 same-color runs. The analysis tests a visual property of the recorded order. Historical meanings require additional context. [Color contrast results](color-contrast.md)
+
+Use **Totals and partials** to explain the two-way calculation. Huánuco adds to 3,880 for the compared blocks, against a proposed 4,000. In Pachacamac, a recorded summary of 350 and known detail of 300 constrain one unavailable cord to 50 under the published grouping. Puruchuco provides a published example between quipus, with 11 exact agreements among 13 complete comparisons. [Nested totals](nested-totals.md)
+
+Use **Opening and closing cords** to show that Huánuco repeats the two color expressions and the equality within each pair. The relaxed archaeological tests found fewer repeats than expected under the stated shuffle. The local held-out ranking test improved first-place synthetic retrieval with the plan's 30/40/30 blend. Top-five recovery was saturated. Preserve the distinction from historical accuracy. [Controls and interpretation](ranking-and-closure.md)
+
+For the text-to-object part of the demo, open **Texts, names, and what each quipu may record**. Start with the four Chucuito accounts that reuse a single place order, then compare named principals in Angaraes and documented herd categories in Cutusuma. Mangas anchors an independent name and affiliation comparison. Collata adds a possible phonetic reading with a source. Build the panel with `python analysis/documentary_crosswalk.py` after caching the public recitations. [Documentary crosswalk](documentary-crosswalk.md)
+
+For segmentation, generate `python analysis/segmentation.py` and open **Automatic segmentation and repeated blocks**. The held-out record overlay distinguishes catalog groups, simple color breaks, and fitted proposals. UR063 has a repeated four-color series spanning 52 cords. [Segmentation results](segmentation-validation.md)

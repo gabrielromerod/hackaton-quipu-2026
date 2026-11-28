@@ -40,7 +40,7 @@ Array of objects. Fields (existing names from `summary()` in `analysis/run.py`):
 | `pair_count`, `full_count` | integer | Windows with status `match` |
 | `pair_incomplete`, `pair_ruled_out`, `full_incomplete` | integer | Windows that could not be evaluated, or were excluded by a bound |
 
-Proposed additions (the back end must create them): `closing_echo` (`match`, `no_match`, `incomplete_color`, `uninformative_opening` or `shape_absent`, from [closing-echo](closing-echo.md) if adopted), `rank` and `rank_signals` (only if the ranking is adopted), `has_scene` (boolean).
+Proposed addition (not yet produced): per-record `rank` and `rank_signals` from `rank-experiment.json`. `has_scene` (boolean) is already exported.
 
 Ordering: by `key`. Sorting for display belongs to the front end.
 
@@ -73,7 +73,7 @@ Proposed addition: `evidence[]`, one flat list the interface can highlight direc
 
 ## `metrics.json`
 
-Produced by `analysis/export_metrics.py` from `findings.json` and, when present, `documentary-patterns.json`, `archive-retrieval.json` and `closing-echo.json`. Nothing is recomputed. `experiments[]` entries have `id`, `role` (`method` or `control`), `kind` (`null_comparison`, `rank_check` or `retrieval`) and, for a null comparison, `observed`, `null` (`mean`, `low`, `high`, `minimum`, `maximum`; low and high are the 2.5th and 97.5th percentiles), `p_upper` and `exceeds_null`. Methods carry `verdict`: `works`, `partial`, `fails` or `not_evaluable`. The rules that assign a verdict are listed in `verdict_rules` and in the module, so they can be audited. A verdict says whether a rule behaved as a pattern detector, never what a quipu means. Experiments present on 2026-11-28: `pair_huanuco`, `balance_50` and `asymmetric_70` (controls), `full_template`, `color_groups`, `santa_fourth_position`, `huanuco_extractor_order`, `closing_echo`, `incahuasi_pairs`, `color_retrieval`. UI wording for each lives in the front end (`js/copy.js`); the numbers come from this file.
+Produced by `analysis/export_metrics.py` from `findings.json` and, when present, `documentary-patterns.json`, `archive-retrieval.json` `closure-study.json`, `rank-experiment.json` and `segmentation.json`. Nothing is recomputed. `experiments[]` entries have `id`, `role` (`method` or `control`), `kind` (`null_comparison`, `rank_check`, `retrieval`, `benchmark` or `benchmark_f1`) and, for a null comparison, `observed`, `null` (`mean`, `low`, `high`, `minimum`, `maximum`; low and high are the 2.5th and 97.5th percentiles), `p_upper` and `exceeds_null`. Methods carry `verdict`: `works`, `partial`, `fails` or `not_evaluable`. The rules that assign a verdict are listed in `verdict_rules` and in the module, so they can be audited. A verdict says whether a rule behaved as a pattern detector, never what a quipu means. Experiments present on 2026-11-28: `pair_huanuco`, `balance_50` and `asymmetric_70` (controls), `full_template`, `color_groups`, `santa_fourth_position`, `huanuco_extractor_order`, `closing_echo` (variant `singleton_end` of the closure study), `rank_synthetic`, `segmentation`, `incahuasi_pairs`, `color_retrieval`. UI wording for each lives in the front end (`js/copy.js`); the numbers come from this file.
 
 `evidence[]` rows in a record now also carry `totals`, `first_share`, `state_total` and `local_total` (null when not applicable), so the interface composes its own text. `summary` stays as an English convenience string and is not shown.
 
@@ -122,4 +122,4 @@ The exporter validates its own output (checksums, unknown cord IDs, group indexe
 
 - Is the ranking (`rank-experiment.json` on the handoff branch) part of the demo? If so, its fields join the catalog row.
 - Does the front end draw with the Python renderer (SVG and glTF files) or in the browser (for example Three.js from the `.glb`)? The first needs `renders/` files in the contract, and the second only the scene.
-- Which side owns the closing-echo result: the back end computes it, and the front end only highlights `evidence[]`.
+- The closing-echo test now comes from the closure study on the merged branch; `analysis/closing_echo.py` from an earlier draft is not in this repository.

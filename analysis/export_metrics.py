@@ -19,6 +19,8 @@ VERDICT_RULES = {
     'color_groups': 'works when the observed difference exceeds its null at p <= 0.01',
     'santa_fourth_position': 'works when the observed count exceeds its null range',
     'closing_echo': 'fails when no record matches; low power is reported through shape_present',
+    'rank_synthetic': 'partial: a synthetic benchmark where the hidden window comes from the corpus, so it measures retrieval and not history',
+    'segmentation': 'works when the paired F1 interval against the color-only control excludes zero; partial otherwise',
     'incahuasi_pairs': 'works when every published pair ranks first by numeric similarity',
     'huanuco_extractor_order': 'fails when the observed count is within its null range',
     'color_retrieval': 'partial: the label is the numeric rule itself, so this measures retrieval, not history',
@@ -47,7 +49,9 @@ def build_metrics(directory):
         return None
     documentary = read(directory / 'documentary-patterns.json')
     archive = read(directory / 'archive-retrieval.json')
-    closing = read(directory / 'closing-echo.json')
+    closing = read(directory / 'closure-study.json')
+    ranking = read(directory / 'rank-experiment.json')
+    segmentation = read(directory / 'segmentation.json')
     numeric = findings['numeric']
     compared = numeric['comparisons']
     eligibility = numeric['eligibility']
@@ -96,11 +100,28 @@ def build_metrics(directory):
         experiments.append(extractors)
 
     if closing:
-        null = closing['null']
-        echo = comparison('closing_echo', 'method', 'records', null, shape_present=closing['shape_present'],
-                          records_total=closing['records_total'], evaluable=closing['evaluable'])
-        echo['verdict'] = 'fails' if null['observed'] == 0 else ('works' if echo['exceeds_null'] else 'partial')
+        variant = closing['variants']['singleton_end']
+        echo = comparison('closing_echo', 'method', 'records', variant['control'], shape_present=variant['tested_shape'],
+                          records_total=closing['records'], evaluable=variant['tested_shape'])
+        echo['verdict'] = 'fails' if variant['control']['observed'] == 0 else ('works' if echo['exceeds_null'] else 'partial')
         experiments.append(echo)
+
+    if ranking:
+        test = {name: ranking['methods'][name]['test'] for name in ('numeric', 'plan')}
+        experiments.append(dict(id='rank_synthetic', role='method', kind='benchmark', trials=test['plan']['trials'],
+                                top_1=dict(numeric_only=test['numeric']['top_1'], blended=test['plan']['top_1']),
+                                top_5=dict(numeric_only=test['numeric']['top_5'], blended=test['plan']['top_5']),
+                                distractors=ranking['distractors'], verdict='partial'))
+
+    if segmentation:
+        joint, color = segmentation['models']['joint']['test'], segmentation['models']['color']['test']
+        low, high = segmentation['paired_comparison']['f1_interval']
+        coverage = segmentation['coverage']['test']
+        experiments.append(dict(id='segmentation', role='method', kind='benchmark_f1', joint_f1=joint['f1'],
+                                joint_precision=joint['precision'], joint_recall=joint['recall'], color_f1=color['f1'],
+                                base_rate=coverage['boundaries'] / coverage['edges'], paired_f1_interval=[low, high],
+                                test_records=segmentation['test_records'],
+                                verdict='works' if low > 0 else 'partial'))
 
     if archive:
         pairs = [dict(records=p['records'], numeric_ranks=p['metrics']['numeric_jaccard']['ranks'],

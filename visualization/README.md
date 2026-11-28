@@ -2,6 +2,8 @@
 
 Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library quipu renderer (`quipu_renderer/`) draws SVG, glTF 3D models and a standalone 3D viewer. No frontend framework has been selected; web and Markdown files are formatted with Prettier from the repository root (see [Formatting](#formatting)).
 
+The local visual search draws level-one cords in recorded order and links directly to group and cord evidence. Color expresses source Ascher codes where a palette value is available. A dashed numeric marker indicates a missing value. Group backgrounds identify rule matches and incomplete windows. The selected cord panel exposes subsidiary links and source fields.
+
 Consume analysis outputs through the [data contract](../docs/data-contract.md). Keep scoring and scientific transformations in [analysis](../analysis/README.md); label missing values, assumptions, and uncertainty in the interface. Never present a compatible structural pattern as a decoded historical meaning.
 
 Use English interface copy and accessible labels. Preserve QU and KH identifiers so users can trace results to source records. Avoid exposing restricted corpus files through public bundles or deployment assets.
@@ -238,3 +240,38 @@ On 2026-11-27 (measured layout) and 2026-11-28 (both layouts):
   - each page now embeds one layout, so the KH0002 page went from 4.6 MB to 2.7 MB.
 
   It was checked in the browser for both layouts: it loads with no console errors, and the color modes, similarity sets, labels, zoom buttons and cord selection work.
+
+## Offline visual search
+
+Build from the repository root. Python 3.11 or later is sufficient, and an ordinary browser opens the generated HTML directly.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/archive_retrieval.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html`. For a quick demo, start with QU0448 / KH0463 and its highlighted 70 + 61 pair, then open its incomplete G1–G2 window and inspect cord #1. Open the modern reference and inspect the six highlighted groups. The [results and demo script](../docs/visual-search-findings.md) lists the exact demonstration path and the empirical controls.
+
+The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal audit** open the two [follow-up cases](../docs/pair-rule-audit.md) with their corresponding visual rules selected.
+
+Search **KH0009** and select the ruled-out window covering #78–81 and #82–85. The selected evidence shows its first-share bound alongside the missing-value markers.
+
+Open **Compare documents and cord patterns**, expand **KH0327**, and select the first six-cord run. The selection highlights the exact cord IDs and displays the recorded values, attachment codes, and position of the unique maximum. The panel includes the modern Huánuco reference segment and the archaeological windows with the same extractor proportions. See [documentary research](../docs/documentary-research.md) for the sources and tests.
+
+Switch **Display colors** to **Minimum contrast palette** to see the smallest set of display colors preserving all known adjacent color changes in those pendants. The current highlights and the recorded expressions remain inspectable. In KH0327, compare eight recorded expressions with three display colors. See the [analysis of color contrasts](../docs/color-contrast.md) for the historical limits and corpus results.
+
+Open **Totals and partials** to switch between ascending sums and descending constraints. The Huánuco examples show the reconstructed 3,880 and the proposed 4,000. Pachacamac shows the conditional 50 at one unavailable detail and the joint residual of 104 across two unavailable details. Puruchuco shows agreement and disagreement between two quipus. [Sources and calculations](../docs/nested-totals.md)
+
+Use the guided examples at the top to open the main cases directly. The Incahuasi panel lists paired recorded positions side by side and lets the user highlight either cord. The closure panel shows what changes when the ending rule is relaxed. The ranking panel reports simulated retrieval separately from the candidate evidence. [Controls and interpretation](../docs/ranking-and-closure.md)
+
+The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
+
+Add `python analysis/segmentation.py` after the primary analysis to open **Automatic segmentation and repeated blocks**. Compare the color and model overlays on a held-out record, inspect the proposed blocks, or highlight the repeated Puruchuco sequences. [Segmentation validation](../docs/segmentation-validation.md)
