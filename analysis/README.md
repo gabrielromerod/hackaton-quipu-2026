@@ -32,7 +32,7 @@ python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 
 ## Huánuco visual search
 
-Run from the repository root with Python 3.11 or later. The analysis and visualization build use the standard library. The completed run used Python 3.14.
+Run from the repository root. The corpus preparation and visualization build use the standard library. Use the [segmentation environment](../docs/refined-segmentation.md#show-and-reproduce) for the default boundary proposal step. The completed run used Python 3.14.
 
 ```sh
 python analysis/run.py --permutations 999 --seed 1549
@@ -44,6 +44,7 @@ python analysis/documentary_patterns.py
 python analysis/color_contrast.py
 python analysis/closure_study.py
 python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
 python -m unittest discover -s analysis -v
 python visualization/build.py
 ```
@@ -69,3 +70,5 @@ The optional refined segmentation experiment uses scikit-learn for boosted trees
 With the same environment, run `python analysis/context_segmentation.py --cross-calibrate` to compare the held-out four-model ensemble and generate its viewer overlays. Run without the flag to reproduce the wider-context comparison. [Cross-calibration results](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
 
 Run `python analysis/stack_segmentation.py` with the [optional XGBoost dependency](../docs/refined-segmentation.md#show-and-reproduce) to reproduce the nested comparison of six expert signals and confidence tiers. It verifies the existing ensemble's input hash and writes `stacked-segmentation.json`. [Stacking benchmark](../docs/refined-segmentation.md#stacked-expert-scores-and-decision-tiers)
+
+Run `python analysis/ensemble_segmentation.py` to generate the viewer's default boundary proposals. It exports the learned-weight and review overlays, Huánuco pair evidence, and the comparison with equal weights and earlier models. [Specialist comparison and reproduction](../docs/refined-segmentation.md#fourteen-specialists-and-learned-weights)

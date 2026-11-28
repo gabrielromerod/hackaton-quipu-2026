@@ -20,6 +20,7 @@ Last updated: 2026-11-28.
 - [Huánuco closure and combined ranking](ranking-and-closure.md)
 - [Automatic segmentation validation](segmentation-validation.md)
 - [Refined cord segmentation and review mode](refined-segmentation.md)
+- [Default segmentation with learned expert weights](decisions/2026-11-28-learned-weight-segmentation.md)
 - [Subsidiary branch comparison](branch-similarity.md)
 - [Pair-rule audit and two follow-up cases](pair-rule-audit.md)
 - [Huánuco comparison and local visual search decision](decisions/2026-11-28-huanuco-visual-search.md)

@@ -230,10 +230,13 @@ python analysis/color_contrast.py
 python analysis/archive_retrieval.py
 python analysis/closure_study.py
 python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
 python visualization/build.py
 ```
 
 Open `dataset/processed/visual-search.html`. For a quick demo, start with QU0448 / KH0463 and its highlighted 70 + 61 pair, then open its incomplete G1–G2 window and inspect cord #1. Open the modern reference and inspect the six highlighted groups. The [results and demo script](../docs/visual-search-findings.md) lists the exact demonstration path and the empirical controls.
+
+Use the [segmentation environment](../docs/refined-segmentation.md#show-and-reproduce) for `analysis/ensemble_segmentation.py`. With its report present, **14 specialists · learned weights** is the default boundary overlay. The **Huánuco ratios on proposed blocks** filter finds records with a compatible pair under that overlay. Select a result to highlight its cords and inspect the known subtotals, missing values, distance to the reference ratio, and the number of blocks recorded with exactly those cords in the catalog. The boundary selector also offers **14 specialists · review** and **Catalog only**. Solid marks agree with a catalog boundary, dashed marks fall inside a catalog group, and dotted marks are proposals where the catalog grouping is unavailable.
 
 The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal audit** open the two [follow-up cases](../docs/pair-rule-audit.md) with their corresponding visual rules selected.
 
@@ -249,7 +252,7 @@ Use the guided examples at the top to open the main cases directly. The Incahuas
 
 The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
 
-Add `python analysis/segmentation.py` after the primary analysis to open **Automatic segmentation and repeated blocks**. Compare the color and model overlays on a held-out record, inspect the proposed blocks, or highlight the repeated Puruchuco sequences. [Segmentation validation](../docs/segmentation-validation.md)
+Run `python analysis/segmentation.py` to also show the earlier color and linear model comparisons and the recurring Puruchuco blocks under **Automatic segmentation and repeated blocks**. [Segmentation validation](../docs/segmentation-validation.md)
 
 If the [refined segmentation report](../docs/refined-segmentation.md) is also available, the same control offers **Refined segmentation** and **Fewer cuts for review**. The demo opens KH0385, with its complete and review overlays visible in the boundary selector.
 

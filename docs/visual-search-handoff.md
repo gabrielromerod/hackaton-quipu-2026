@@ -27,6 +27,7 @@ python analysis/color_contrast.py
 python analysis/archive_retrieval.py
 python analysis/closure_study.py
 python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
 python -m unittest discover -s analysis
 python visualization/build.py
 ```
@@ -43,6 +44,6 @@ Use **Opening and closing cords** to show that Huánuco repeats the two color ex
 
 For the text-to-object part of the demo, open **Texts, names, and what each quipu may record**. Start with the four Chucuito accounts that reuse a single place order, then compare named principals in Angaraes and documented herd categories in Cutusuma. Mangas anchors an independent name and affiliation comparison. Collata adds a possible phonetic reading with a source. Build the panel with `python analysis/documentary_crosswalk.py` after caching the public recitations. [Documentary crosswalk](documentary-crosswalk.md)
 
-For segmentation, generate `python analysis/segmentation.py` and open **Automatic segmentation and repeated blocks**. The held-out record overlay distinguishes catalog groups, simple color breaks, and fitted proposals. UR063 has a repeated four-color series spanning 52 cords. [Segmentation results](segmentation-validation.md)
+For the default segmentation, generate `python analysis/ensemble_segmentation.py` in the [segmentation environment](refined-segmentation.md#show-and-reproduce). Use **Huánuco ratios on proposed blocks** to inspect compatible ratios and missing values. Switch between **14 specialists · learned weights**, **14 specialists · review**, and **Catalog only**. F1 measures agreement with the catalog's boundary annotations. For similarity, inspect the stated distance and cord evidence. For historical interpretation, look for independent documentary or archaeological evidence. [Segmentation results](segmentation-validation.md)
 
-The [cross-calibrated ensemble](refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed) raises exact-boundary agreement from 42.32% to 45.83% F1 in the shared five-fold test. Its review overlay reaches 62.02% precision and 25.62% recall. Use KH0220 to compare these overlays in **Automatic segmentation and repeated blocks**.
+The [14-specialist ensemble](refined-segmentation.md#fourteen-specialists-and-learned-weights) reaches 48.63% exact F1, 47.16% precision, and 50.19% recall on the shared five-fold benchmark. Its review overlay reaches 60.32% precision and 24.90% recall. Use **Compare proposed groups** in **Automatic segmentation and repeated blocks**, then open KH0384 to demonstrate dotted proposals with unavailable catalog boundaries.

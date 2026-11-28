@@ -7,7 +7,7 @@ from math import exp, isfinite, log1p, sqrt
 from random import Random
 
 from documentary_patterns import ordered
-from huanuco import PAIR_TOLERANCE, pair_error
+from huanuco import PAIR_TOLERANCE, pair_error, pair_evidence
 from retrieval import color, ordered_neighbors
 from run import OUTPUT, write_json
 from validate_patterns import monte_carlo
@@ -181,7 +181,7 @@ def paired_f1_interval(units, seed):
     return [changes[24], changes[974]]
 
 
-def segments(record, rows, scores, threshold):
+def segments(record, rows, scores, threshold, *, include_pair_evidence=False):
     cords = ordered(record)
     observed = {r['right']: r for r in rows}
     cuts = {row['right']: (row, score) for row, score in zip(rows, scores) if score >= threshold}
@@ -198,16 +198,23 @@ def segments(record, rows, scores, threshold):
                            cord_ids=[c['cord_id'] for c in span], total=sum(known) if len(known) == len(span) else None,
                            known=len(known), observed_sum=sum(known) if known else None))
     pairs = []
+    candidates = []
     for i, (a, b) in enumerate(zip(blocks, blocks[1:])):
         if (len(a['cord_ids']) < 2 or len(b['cord_ids']) < 2
                 or b['cord_ids'][0] not in observed or a['orders'][1] + 1 != b['orders'][0]):
             continue
+        candidates.append((i, i + 1))
         x, y = a['total'], b['total']
         error = pair_error(x, y)
         if error is not None and error <= PAIR_TOLERANCE + 1e-12:
             pairs.append(dict(blocks=[i, i + 1], share=x / (x + y), error=error))
-    return dict(cuts=[dict(right=cid, order=r['order'], catalog=r['label'], score=round(score, 4))
-                      for cid, (r, score) in cuts.items()], blocks=blocks, pairs=pairs)
+    result = dict(cuts=[dict(right=cid, order=r['order'], catalog=r['label'], score=round(float(score), 4))
+                        for cid, (r, score) in cuts.items()], blocks=blocks, pairs=pairs)
+    if include_pair_evidence:
+        by_id = {c['cord_id']: c for c in cords}
+        groups = [dict(block, cords=[by_id[cid] for cid in block['cord_ids']]) for block in blocks]
+        result['pair_windows'] = pair_evidence(groups, candidates)
+    return result
 
 
 def serial_motif(colors):

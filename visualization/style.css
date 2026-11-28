@@ -713,6 +713,10 @@ h3 {
   border-left: 2px dashed #8a5007;
 }
 
+.cord[data-boundary="unverified"]::before {
+  border-left: 2px dotted #5c5588;
+}
+
 .evidence-note {
   margin-block: 9px 5px;
 }

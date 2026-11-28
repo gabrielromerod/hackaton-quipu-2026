@@ -17,7 +17,7 @@ The audit reran the corpus profile, four reconstruction experiments, six analysi
 ### Limits that affect the demonstration
 
 - The profile finds recorded pendant attachment positions for only **3 of 37,526** level-one cords. Group extents and cord lengths are more widely recorded. Interpolated positions, estimated lengths and the expanded 3D layout help readability. Describe reconstructed geometry with its provenance.
-- The experiment comparing within-group positions had **zero eligible validation cases** after its filters. Visual spacing belongs to the drawing, and group detection in the search follows recorded membership and ordinals.
+- The experiment comparing within-group positions had **zero eligible validation cases** after its filters. Visual spacing belongs to the drawing. The search distinguishes recorded membership and learned boundary proposals in the same cord order.
 - **344 windows across 130 records** pass the proportional rule. A generic balance band also produces a strong excess under permutation. Present these as group-level compatibility. The stricter Huánuco template had four fully evaluable archaeological windows and zero matches.
 - Use full cord IDs to carry highlights between the two outputs. The reconstruction groups by source ID and can include top cords, while the search evaluates contiguous runs of level-one cords. An on-screen group number can therefore differ between views.
 
@@ -27,6 +27,8 @@ The audit reran the corpus profile, four reconstruction experiments, six analysi
 2. **Show one positive match.** Open **QU0448 / KH0463**. Highlight #12–13 and #14–15. Explain that the totals are **70 and 61**, and the first group accounts for **53.44%**, close to the reference **53.33%**. Open the incomplete window G1–G2 and show cord #1's empty value.
 3. **Show why inspecting the cords matters.** Open **Incahuasi · subtotal audit**, **QU0499 / KH0514**, G16–G17. Point to `2,106 = 47 + 460 + 1,599` and `1,653 = 47 + 1,606`. Summing all the cords doubles both totals and keeps the ratio. This demonstrates a competing explanation for the match.
 4. **Close with the result.** The tool identifies partial matches and shows which ones a person can verify. Use the full template result and the control against generic balance to state the limits. Keep **KH0172** as an optional question-period example of a missing value constrained by an independent recorded summary.
+
+To show a follow-up search, choose **Huánuco ratios on proposed blocks** and open **KH0565**. Its proposed blocks #5–8 and #9–12 total 29 and 20, and the pair uses a different configuration from the catalog. In the incomplete comparison involving #17–20, the viewer identifies cord #20 as unavailable. For the main demonstration, use the recorded blocks in KH0463 and the published correspondence in Incahuasi. Report 48.63% F1 only when discussing agreement between proposed cuts and catalog boundaries. [Default model and metrics](refined-segmentation.md#fourteen-specialists-and-learned-weights) · [Incahuasi sequence comparison](incahuasi-sequence-validation.md)
 
 ## Spoken pitch
 

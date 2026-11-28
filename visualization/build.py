@@ -31,6 +31,7 @@ for name, script, subset in (
     ('segmentation', 'segmentation', None),
     ('refined_segmentation', 'refine_segmentation', None),
     ('cross_calibrated_segmentation', 'context_segmentation', None),
+    ('specialized_ensemble', 'ensemble_segmentation', None),
 ):
     optional_source = PROCESSED / f'{name.replace("_", "-")}.json'
     if optional_source.is_file():

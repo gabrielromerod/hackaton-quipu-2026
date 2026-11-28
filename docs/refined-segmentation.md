@@ -81,20 +81,47 @@ The strongest F1 in this experiment gains **0.58 percentage points** over the pr
 
 The optional report `dataset/processed/stacked-segmentation.json` records fold metrics, calibration thresholds, tier counts, version numbers, and a retrospective precision–recall frontier. The frontier scans held-out scores for diagnostics. For an operating point, use the threshold selected from calibration. The benchmark compares with catalog boundaries and assesses the same corpus used for previous experiments.
 
+## Fourteen specialists and learned weights
+
+The library retains the six earlier experts and adds specialists for nearby subtotals, subsidiary branches, knot positions, repeated color patterns, and whole-record profiles. A nearest-neighbor model compares edge and record descriptors. Two XGBoost models use the combined observed features, with the second also using recorded provenance and museum. The category encoder is fitted only on training records in each rotation. This comparison can pick up local recording styles and cataloging practices. The held-out QU split tests new records from this corpus, with a separate archive needed to test transfer across collections.
+
+Accepted knot clusters supply a positive start position for **24,871 cords**, including both sides of **20,146 of 36,674** evaluable edges. These locations are along the cord. Eleven recorded position-to-length ratios exceed one, a source inconsistency to keep visible when interpreting the measurements. The benchmark uses the recorded ratios as observations. Subtotal features require all values in a window, and unknown measurement features in the nearest-neighbor model retain a missing-data indicator. Catalog group IDs and spacing supply no input features.
+
+The comparison evaluates the equal mean, a regularized mixture with nonnegative weights summing to one, and a second-stage XGBoost stack. The weight fit minimizes log loss on inner predictions. A final comparison chooses among single scores and two-score mixtures at 25%, 50%, and 75%, using only the pooled calibration predictions. The six-expert comparator is reproduced on the same folds. [Super Learner weights](https://pubmed.ncbi.nlm.nih.gov/17910531/) · [Model-library selection](https://www.cs.cornell.edu/~alexn/papers/shotgun.icml04.revised.rev2.pdf)
+
+| Method | Precision | Recall | Exact F1 |
+| --- | ---: | ---: | ---: |
+| Reproduced six-expert comparator | 40.77% | 53.84% | 46.41% |
+| Fourteen experts with equal weights | 42.37% | 52.86% | 47.04% |
+| **Fourteen experts with learned weights** | **47.16%** | **50.19%** | **48.63%** |
+| Fourteen-expert XGBoost stack | 44.28% | 50.87% | 47.35% |
+| XGBoost on the combined measured features | 35.82% | 57.42% | 44.12% |
+| XGBoost on measured features, provenance, and museum | 36.80% | 57.39% | 44.84% |
+| Mixture selected by calibration F1 | 42.21% | 53.50% | 47.19% |
+| Learned weights with local score adjustment | 40.82% | 56.40% | 47.36% |
+| Learned weights at the review threshold | 60.32% | 24.90% | 35.25% |
+
+The learned weights cut **1,281 false proposals** and give up **213 matching proposals** compared with the six-expert baseline. Weighted F1 improves in four of the five folds. Its **2.22-point gain** has a paired 999-resample QU interval of **+0.44 to +3.80 points** on this corpus. Local score adjustment increases recall while degrading the weighted result on F1. The review threshold recovers one quarter of the annotated cuts at roughly 60% precision.
+
+The highest mean weights across the 20 training rotations are **25.45%** for the nearest-neighbor expert, **17.95%** for XGBoost with archive context, **16.79%** for the wider-context expert, and **16.51%** for the joint expert. The neighbors use Euclidean distance on standardized descriptors and a distance-weighted vote among 65 training examples. The percentages summarize the fitted mixtures and vary by rotation.
+
+The default overlay yields **161 pairs within the Huánuco ratio band across 89 records**. In **18** pairs, both proposed blocks contain exactly the same ordered cords as two catalog groups without integrity issues. The other **143** pairs use at least one different block. These counts are a cord-ID audit of `weighted.pair_windows` against each record's `groups`. The catalog's boundary labels support the segmentation score. The ratio distance measures one numerical resemblance, and historical genre remains unassigned. [Published sequence comparison](incahuasi-sequence-validation.md)
+
 ## Show and reproduce
 
-Use **Open segmentation comparison → Compare ensemble cuts** to open KH0220. The ensemble finds nine catalog cuts among 15 suggestions. Its review overlay shows three suggestions, all agreeing with the catalog. The earlier refined overlay proposes four cuts, of which two agree. The panel also provides the pooled metrics for all held-out records.
+Open **Open segmentation comparison → Compare proposed groups** for KH0565. Select the pair #5–8 and #9–12 to show totals of **29 and 20**. Then open an incomplete pair containing #17–20 to show the blank value at **cord #20**. The diagram defaults to **14 specialists · learned weights** when its report is available. Switch to **14 specialists · review** for the selective overlay. **Inspect unavailable catalog groups** opens KH0384 for a comparison where the source boundary labels are absent. The earlier **Compare ensemble cuts** example for KH0220 remains available with the four-model report.
 
 The advanced experiment was verified with Python 3.14.3, scikit-learn 1.8.0, and NumPy 2.5.5. Keep this optional environment out of version control. From the repository root, after the base analysis:
 
 ```powershell
 python -m venv dataset/processed/segmentation-env
 .\dataset\processed\segmentation-env\Scripts\python.exe -m pip install -r analysis/segmentation-requirements.txt
-.\dataset\processed\segmentation-env\Scripts\python.exe analysis/refine_segmentation.py
-.\dataset\processed\segmentation-env\Scripts\python.exe analysis/context_segmentation.py --cross-calibrate
+.\dataset\processed\segmentation-env\Scripts\python.exe analysis/ensemble_segmentation.py
 python visualization/build.py
 ```
 
-Omit `--cross-calibrate` to run the exploratory wider-context comparison. The viewer reads the optional hash-paired `refined-segmentation.json` and `cross-calibrated-segmentation.json` and works offline. [Data contract](data-contract.md)
+Run `analysis/refine_segmentation.py` and `analysis/context_segmentation.py --cross-calibrate` in the same environment to reproduce the earlier overlays. Run `analysis/context_segmentation.py` without the flag for the exploratory wider-context comparison. The viewer reads the hash-paired reports and works offline. [Data contract](data-contract.md)
 
-To reproduce the stacked benchmark with the same Python environment on Windows x64, install `xgboost-cpu==3.2.0` and run `python analysis/stack_segmentation.py` after generating the cross-calibrated report. The CPU package uses the `xgboost` module. Other platforms can use the corresponding XGBoost 3.2.0 wheel. [CPU distribution](https://pypi.org/project/xgboost-cpu/3.2.0/) · [Full distribution](https://pypi.org/project/xgboost/3.2.0/)
+To reproduce the earlier stacked benchmark, run `python analysis/stack_segmentation.py` after generating the cross-calibrated report. The requirements select XGBoost 3.2.0, using the CPU package for Windows x64 and Linux x64. [CPU distribution](https://pypi.org/project/xgboost-cpu/3.2.0/) · [Full distribution](https://pypi.org/project/xgboost/3.2.0/)
+
+The specialist step writes `dataset/processed/specialized-ensemble.json` with the two boundary overlays, rule evidence, metrics, learned weights for each rotation, and mixtures selected in calibration.

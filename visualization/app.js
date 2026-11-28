@@ -19,9 +19,13 @@ const recordList = Object.values(data.records).filter(item => item.source !== 'e
 const demoOrder = new Map(data.demo_candidates.map((record, index) => [record.key, index]));
 recordList.sort((a, b) => (demoOrder.get(a.key) ?? 1000) - (demoOrder.get(b.key) ?? 1000) || a.key.localeCompare(b.key));
 const audit = data.pair_audit;
+const specialized = data.specialized_ensemble;
+const proposedMatches = new Map(Object.entries(specialized?.records || {}).map(([key, entry]) => [key,
+  entry.weighted.pair_windows.filter(pair => pair.status === 'match').length]));
 const contrastInks = ['#26639c', '#b95233', '#2d795d', '#7b499c', '#835909', '#a3406b'];
 
 let record, selection, cords, children, fallbackCords;
+let boundaryPreference = specialized?.primary_method || 'none';
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -55,6 +59,7 @@ function renderList() {
   const rows = recordList.filter(item => {
     const fields = [title(item), item.alias, item.provenance].filter(Boolean).join(' ').toLowerCase();
     return fields.includes(query) && (filter === 'all' || (filter === 'pair' && item.pair_count) ||
+      (filter === 'proposed' && proposedMatches.get(item.key)) ||
       (filter === 'full' && item.full_count) || (filter === 'missing' && item.missing_values) ||
       (filter === 'color' && item.uncertain_colors) ||
       (filter === 'empty' && !item.pendants));
@@ -65,7 +70,9 @@ function renderList() {
   for (const item of rows) {
     const row = button(title(item), 'record-button', () => openRecord(item.key));
     row.setAttribute('aria-current', String(record?.key === item.key));
-    row.append(element('small', '', `${item.pendants} pendants · ${item.pair_count} pair matches`));
+    const matches = filter === 'proposed' ? `${proposedMatches.get(item.key)} proposed pair matches` :
+      `${item.pair_count} catalog pair matches`;
+    row.append(element('small', '', `${item.pendants} pendants · ${matches}`));
     output.append(row);
   }
   if (!rows.length) output.append(element('p', 'minor', 'No records match these filters.'));
@@ -145,9 +152,10 @@ function renderDiagram() {
   for (const option of overlay.options) {
     if (option.value !== 'none') option.disabled = !fits[option.value];
   }
-  if (!overlay.selectedOptions[0] || overlay.selectedOptions[0].disabled) overlay.value = 'none';
+  overlay.value = activeSegmentationMode(fits);
   const segmented = fits[overlay.value];
-  const boundaries = new Map((segmented?.cuts || []).map(cut => [cut.right, cut.catalog === 1 ? 'agrees' : 'additional']));
+  const boundaries = new Map((segmented?.cuts || []).map(cut => [cut.right, cut.catalog === 1 ? 'agrees' :
+    cut.catalog === 0 ? 'additional' : 'unverified']));
   byId('segmentation-overlay-label').hidden = !Object.values(fits).some(Boolean);
   byId('segmentation-overlay-note').hidden = !segmented;
   const contrast = data.color_contrast?.[record.key];
@@ -187,7 +195,8 @@ function renderDiagram() {
       const marker = button(null, 'cord', () => select({cord: id, group: group.index}));
       const boundary = boundaries.get(id);
       const boundaryLabel = boundary === 'agrees' ? ' · Proposed boundary agrees with catalog' :
-        boundary ? ' · Additional proposed boundary' : '';
+        boundary === 'additional' ? ' · Proposed boundary inside a catalog group' :
+          boundary ? ' · Proposed boundary with catalog grouping unavailable' : '';
       const displayClass = minimized && cord.color_status === 'complete' ? contrast.mapping[cord.color_pattern] : null;
       const displayLabel = displayClass == null ? '' : ` · display color ${displayClass + 1}`;
       marker.title = `#${cord.recorded_order} · ${number(cord.total_value)} · ${cord.color_pattern || 'Color unavailable'}${displayLabel}${boundaryLabel}`;
@@ -262,6 +271,7 @@ function windowLabel(window) {
 }
 
 function renderWindows() {
+  renderProposedPairs();
   const rule = byId('rule').value;
   const descriptions = {
     full: 'Four consecutive multi-cord groups plus two singleton groups, with room for one intervening group. All six totals must be available.',
@@ -468,7 +478,14 @@ function renderUnplaced() {
 }
 
 byId('query').addEventListener('input', renderList);
-byId('filter').addEventListener('change', renderList);
+byId('filter').addEventListener('change', () => {
+  if (byId('filter').value === 'proposed' && specialized) {
+    boundaryPreference = specialized.primary_method;
+    openRecord(record.key, 'pair');
+    return;
+  }
+  renderList();
+});
 byId('color-mode').addEventListener('change', renderDiagram);
 byId('reference').addEventListener('click', () => openRecord(data.reference_record, 'full'));
 if (audit) {
@@ -759,40 +776,85 @@ function segmentationOptions(key) {
   const initial = data.segmentation?.records[key];
   const refined = data.refined_segmentation?.records[key];
   const ensemble = data.cross_calibrated_segmentation?.records[key];
+  const weighted = data.specialized_ensemble?.records[key];
   return {baseline: initial?.baseline, model: initial, sequence: refined?.sequence, review: refined?.review,
-    ensemble_peaks: ensemble?.ensemble_peaks, ensemble_review: ensemble?.review};
+    ensemble_peaks: ensemble?.ensemble_peaks, ensemble_review: ensemble?.review,
+    weighted: weighted?.weighted, weighted_review: weighted?.weighted_review};
+}
+
+function activeSegmentationMode(fits) {
+  return fits[boundaryPreference] ? boundaryPreference : 'none';
+}
+
+function inspectProposedBlocks(blocks, rows) {
+  const ids = blocks.flatMap(block => block.cord_ids);
+  const missing = ids.map(id => cords.get(id)).filter(cord => cord.total_value == null);
+  showResearch(record.key, {ids, proposed: true,
+    rows: [...rows, ['Missing cord values', missing.map(cord => `#${cord.recorded_order}`).join(', ') || 'None']],
+    note: 'This comparison uses proposed boundaries and the recorded cord values.'});
+  byId('details-heading').scrollIntoView({block: 'nearest'});
+}
+
+function renderProposedPairs() {
+  const panel = byId('proposed-pair-evidence');
+  const output = byId('proposed-pairs');
+  const fits = segmentationOptions(record.key);
+  const chosen = byId('rule').value === 'pair' ? fits[activeSegmentationMode(fits)] : null;
+  const statuses = {match: 'Huánuco-compatible ratio', incomplete: 'Incomplete values',
+    ruled_out_incomplete: 'Ruled out with missing values'};
+  const order = Object.keys(statuses);
+  const windows = (chosen?.pair_windows || []).filter(pair => order.includes(pair.status))
+    .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+  panel.hidden = !windows.length;
+  output.replaceChildren();
+  for (const pair of windows) {
+    const blocks = pair.groups.map(i => chosen.blocks[i]);
+    const spans = blocks.map(block => `#${block.orders.join('–')}`).join(' / ');
+    const proposal = button(`${statuses[pair.status]} · ${spans}`, 'window-button', () => {
+      const rows = [['Proposed blocks', spans], ['Recorded totals', pair.totals.map(number).join(' + ')],
+        ['Known subtotals', blocks.map(block => number(block.observed_sum)).join(' + ')],
+        ['First block share', percent(pair.first_share)], ['Result', statuses[pair.status]]];
+      const recorded = blocks.filter(block => record.groups.some(group => !group.issues.length &&
+        group.cord_ids.length === block.cord_ids.length && group.cord_ids.every((id, index) => id === block.cord_ids[index]))).length;
+      rows.push(['Exact blocks recorded in catalog', `${recorded} / ${blocks.length}`]);
+      if (pair.error != null) rows.push(['Distance to nearest Huánuco share', `${number(pair.error * 100)} percentage points`]);
+      if (pair.share_bound) rows.push(['Possible first share', `${percent(pair.share_bound.minimum)}–${percent(pair.share_bound.maximum)}`]);
+      inspectProposedBlocks(blocks, rows);
+    });
+    proposal.dataset.kind = pair.status;
+    output.append(proposal);
+  }
 }
 
 function renderSegmentationRecord() {
   const output = byId('segmentation-record');
-  if (!data.segmentation && !data.refined_segmentation && !data.cross_calibrated_segmentation) return;
+  if (!data.segmentation && !data.refined_segmentation && !data.cross_calibrated_segmentation && !data.specialized_ensemble) return;
   output.replaceChildren();
   const fits = segmentationOptions(record.key);
   const overlay = byId('segmentation-overlay');
-  const mode = fits[overlay.value] ? overlay.value : ['ensemble_peaks', 'sequence', 'model'].find(key => fits[key]);
+  const mode = activeSegmentationMode(fits);
   const chosen = fits[mode];
   if (!chosen) {
-    output.append(element('p', 'evidence-note minor', 'Open a held-out record to inspect its suggested cuts.'));
+    output.append(element('p', 'evidence-note minor', Object.values(fits).some(Boolean) ?
+      'Select a boundary overlay to inspect proposed blocks.' : 'Boundary proposals are unavailable for this record.'));
     return;
   }
   const confirmed = chosen.cuts.filter(c => c.catalog === 1).length;
+  const unknown = chosen.cuts.filter(c => c.catalog == null).length;
   const label = [...overlay.options].find(option => option.value === mode).textContent;
-  output.append(element('p', 'evidence-note', `${label} on ${title(record)} · ${chosen.cuts.length} suggested cuts · ${confirmed} coincide with catalog boundaries.`));
+  const checked = unknown === chosen.cuts.length && unknown ? 'catalog boundaries unavailable for these cuts' :
+    `${confirmed} agree with the catalog${unknown ? ` · ${unknown} with catalog grouping unavailable` : ''}`;
+  output.append(element('p', 'evidence-note', `${label} on ${title(record)} · ${chosen.cuts.length} suggested cuts · ${checked}.`));
   const items = element('div', 'window-list');
-  function openBlocks(blocks, rows) {
-    showResearch(record.key, {ids: blocks.flatMap(block => block.cord_ids), rows,
-      note: 'These blocks come from the shown segmentation. The original catalog groups remain visible.'});
-    byId('details-heading').scrollIntoView({block: 'nearest'});
-  }
   for (const pair of chosen.pairs) {
     const blocks = pair.blocks.map(i => chosen.blocks[i]);
     items.append(button(`Huánuco-compatible ratio · ${blocks.map(b => b.orders.join('–')).join(' / ')}`, 'window-button',
-      () => openBlocks(blocks, [['Block totals', blocks.map(b => number(b.total)).join(' + ')],
+      () => inspectProposedBlocks(blocks, [['Block totals', blocks.map(b => number(b.total)).join(' + ')],
         ['First block share', percent(pair.share)], ['Result', 'Compatible ratio on proposed blocks']])));
   }
   for (const block of chosen.blocks) {
     items.append(button(`#${block.orders.join('–')} · ${block.total == null ? 'Incomplete total' : number(block.total)}`, 'window-button',
-      () => openBlocks([block], [['Recorded orders', block.orders.join('–')], ['Complete total', number(block.total)],
+      () => inspectProposedBlocks([block], [['Recorded orders', block.orders.join('–')], ['Complete total', number(block.total)],
         ['Subtotal of known values', number(block.observed_sum)],
         ['Recorded values', `${block.known} / ${block.cord_ids.length}`]])));
   }
@@ -803,7 +865,7 @@ function initializeSegmentation() {
   const report = data.segmentation;
   const refined = data.refined_segmentation;
   const ensemble = data.cross_calibrated_segmentation;
-  if (!report && !refined && !ensemble) return;
+  if (!report && !refined && !ensemble && !specialized) return;
   const panel = byId('segmentation-panel');
   const output = byId('segmentation-results');
   const overlay = byId('segmentation-overlay');
@@ -814,7 +876,39 @@ function initializeSegmentation() {
     panel.open = true;
     panel.scrollIntoView({block: 'start'});
   });
-  overlay.addEventListener('change', () => { renderDiagram(); renderSegmentationRecord(); });
+  overlay.addEventListener('change', () => {
+    boundaryPreference = overlay.value;
+    if (selection.research?.proposed) { chooseInitial(); renderDetails(); }
+    renderDiagram();
+    renderProposedPairs();
+    renderSegmentationRecord();
+  });
+  if (specialized) {
+    const result = byId('weighted-segmentation-results');
+    const labels = {weighted: '14 specialists · learned weights', weighted_review: '14 specialists · review'};
+    result.append(element('p', 'evidence-note minor',
+      `Boundary agreement with catalog groups · ${number(specialized.edges)} labeled adjacent pairs.`),
+      element('p', 'evidence-note minor', 'These scores measure where the catalog splits cords. Historical meanings of the proposed blocks remain unassigned.'),
+      table(Object.entries(labels).map(([mode, label]) => {
+        const stats = specialized.methods[mode];
+        return [label, `F1 ${percent(stats.f1)} · Precision ${percent(stats.precision)} · Recall ${percent(stats.recall)}`];
+      })));
+    const entries = Object.entries(specialized.records);
+    const examples = entries.filter(([key, entry]) => data.records[key].pendants <= 70 &&
+      entry.weighted.pair_windows.some(pair => pair.status === 'match') &&
+      entry.weighted.pair_windows.some(pair => pair.status === 'incomplete'));
+    const example = examples.find(([key]) => data.records[key].okr_id === 'KH0565') || examples[0] ||
+      entries.find(([key]) => data.records[key].okr_id === 'KH0220');
+    const missingGroups = entries.find(([key, entry]) => !entry.known_edges && data.records[key].okr_id === 'KH0384');
+    for (const [entry, caption] of [[example, 'Compare proposed groups'], [missingGroups, 'Inspect unavailable catalog groups']]) {
+      if (!entry) continue;
+      result.append(button(`${caption} · ${title(data.records[entry[0]])}`, 'detail-button', () => {
+        boundaryPreference = specialized.primary_method;
+        openRecord(entry[0], 'pair');
+        byId('diagram-heading').scrollIntoView({block: 'nearest'});
+      }));
+    }
+  }
   if (ensemble) {
     const result = byId('ensemble-segmentation-results');
     const labels = {baseline: 'Refined segmentation', ensemble: 'Mean of four models',
@@ -826,7 +920,7 @@ function initializeSegmentation() {
       ])));
     const example = Object.keys(ensemble.records).find(key => data.records[key].okr_id === 'KH0220');
     if (example) result.append(button(`Compare ensemble cuts · ${title(data.records[example])}`, 'detail-button', () => {
-      overlay.value = 'ensemble_peaks';
+      boundaryPreference = 'ensemble_peaks';
       openRecord(example, 'pair');
       byId('diagram-heading').scrollIntoView({block: 'nearest'});
     }));
@@ -849,7 +943,7 @@ function initializeSegmentation() {
     const example = examples.find(([key]) => data.records[key].okr_id === 'KH0385') ||
       examples.find(([, entry]) => entry.sequence.pairs.length) || examples[0];
     if (example) refinement.append(button(`Open refined example · ${title(data.records[example[0]])}`, 'detail-button', () => {
-      overlay.value = 'sequence';
+      boundaryPreference = 'sequence';
       openRecord(example[0], 'pair');
       byId('diagram-heading').scrollIntoView({block: 'nearest'});
     }));
@@ -867,7 +961,7 @@ function initializeSegmentation() {
   const example = candidates.find(([key]) => data.records[key].okr_id === 'KH0467') ||
     candidates.find(([, entry]) => entry.pairs.length) || candidates[0];
   if (example) output.append(button(`Open held-out example · ${title(data.records[example[0]])}`, 'detail-button', () => {
-    overlay.value = 'model';
+    boundaryPreference = 'model';
     openRecord(example[0], 'pair');
     byId('diagram-heading').scrollIntoView({block: 'nearest'});
   }));
@@ -997,6 +1091,7 @@ byId('rule').addEventListener('change', () => {
   renderDetails();
 });
 byId('provenance').textContent = `Open Quipu ${data.parameters.edition} · OKR ${data.parameters.okr_version} · revision ${data.parameters.revision.slice(0, 12)} · Huánuco matches describe structural compatibility.`;
+byId('proposed-filter').hidden = byId('proposed-filter').disabled = !specialized;
 openRecord(data.default_record, 'pair');
 renderGuides();
 renderSupplementaryEvidence();

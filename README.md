@@ -178,15 +178,16 @@ The first command writes a provenance-labeled scene; the next two draw it as a 3
 
 ### 5. Build the visual search
 
-With Python 3.11 or later, run the analysis and build from the repository root:
+From the repository root, use the [segmentation environment](docs/refined-segmentation.md#show-and-reproduce) to generate the default 14-specialist boundary proposals and build the viewer:
 
 ```sh
 python analysis/run.py --permutations 999 --seed 1549
 python analysis/audit_pair_matches.py
+python analysis/ensemble_segmentation.py
 python visualization/build.py
 ```
 
-Open `dataset/processed/visual-search.html` in a browser. The analysis uses the standard library and the output works offline. For details see the [analysis workspace](analysis/README.md), [visualization workspace](visualization/README.md), and [results](docs/visual-search-findings.md).
+Open `dataset/processed/visual-search.html` in a browser. The standard-library corpus build supplies the catalog rules. The specialist step uses the analysis dependencies, and the finished HTML works offline. For details see the [analysis workspace](analysis/README.md), [visualization workspace](visualization/README.md), and [results](docs/visual-search-findings.md).
 
 ### 6. Format before committing
 

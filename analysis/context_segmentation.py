@@ -90,7 +90,7 @@ def contextual_rows(record, fibers, knots):
     return rows
 
 
-def prepare(records, use_context=False):
+def prepare(records, use_context=False, *, include_unlabeled=False):
     import numpy as np
 
     fibers, knots = source_attributes()
@@ -98,7 +98,7 @@ def prepare(records, use_context=False):
     for key, record in records.items():
         if record['okr_id']:
             rows = (contextual_rows if use_context else full_rows)(record, fibers, knots)
-            if any(row['label'] is not None for row in rows):
+            if rows and (include_unlabeled or any(row['label'] is not None for row in rows)):
                 bundles[key] = rows
     fold_of = {key: split_bucket(records[key]['quipu_id'], SEED) % 5 for key in bundles}
     base_width = len(feature_vector(next(iter(bundles.values()))[0], True))

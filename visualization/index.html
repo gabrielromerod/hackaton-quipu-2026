@@ -23,7 +23,8 @@
         <label for="filter">Filter</label>
         <select id="filter">
           <option value="all">All records</option>
-          <option value="pair">Pair matches</option>
+          <option value="proposed" id="proposed-filter" hidden disabled>Huánuco ratios on proposed blocks</option>
+          <option value="pair">Catalog pair matches</option>
           <option value="full">Full-pattern matches</option>
           <option value="missing">Missing values</option>
           <option value="color">Missing or partial color</option>
@@ -53,19 +54,25 @@
           <label for="segmentation-overlay" id="segmentation-overlay-label" hidden>
             Boundary overlay
             <select id="segmentation-overlay">
-              <option value="none">Catalog only</option><option value="baseline">Color changes</option>
+              <option value="weighted">14 specialists · learned weights</option>
+              <option value="weighted_review">14 specialists · review</option>
+              <option value="none" selected>Catalog only</option><option value="baseline">Color changes</option>
               <option value="model">Linear model</option><option value="sequence">Refined segmentation</option>
               <option value="review">Fewer cuts for review</option>
               <option value="ensemble_peaks">Cross-calibrated ensemble</option>
               <option value="ensemble_review">Ensemble review cuts</option>
             </select>
           </label>
-          <p id="segmentation-overlay-note" class="minor" hidden>Solid mark agrees with a catalog boundary. Dashed mark is an additional proposed cut.</p>
+          <p id="segmentation-overlay-note" class="minor" hidden>Solid · catalog boundary. Dashed · cut inside a catalog group. Dotted · catalog boundary unavailable.</p>
           <div class="legend" aria-label="Diagram legend"><span class="match-dot">Match</span><span class="unknown-dot">Incomplete window</span><span class="ruled-out-dot">Ruled out from known values</span><span class="value-dot">Value missing</span><span class="color-dot">Color missing or partial</span></div>
           <div id="diagram" class="diagram" tabindex="0" aria-label="Horizontally scrollable cord diagram"></div>
         </section>
         <div class="evidence-grid">
-          <section class="panel evidence" aria-labelledby="matches-heading"><h3 id="matches-heading">Rule evidence</h3><p id="rule-description" class="minor"></p><div id="matches" class="window-list"></div></section>
+          <section class="panel evidence" aria-labelledby="matches-heading">
+            <h3 id="matches-heading">Rule evidence</h3>
+            <div id="proposed-pair-evidence" hidden><h4>Huánuco ratios on proposed blocks</h4><div id="proposed-pairs" class="window-list"></div></div>
+            <p id="rule-description" class="minor"></p><div id="matches" class="window-list"></div>
+          </section>
           <section class="panel evidence" aria-labelledby="details-heading"><h3 id="details-heading">Selected evidence</h3><div id="details" aria-live="polite"></div></section>
         </div>
         <details class="panel neighbors" id="alignment-panel" hidden>
@@ -93,10 +100,11 @@
         </details>
         <details class="panel neighbors" id="segmentation-panel" hidden>
           <summary>Automatic segmentation and repeated blocks</summary>
+          <div id="weighted-segmentation-results"></div>
+          <div id="segmentation-record"></div>
           <div id="ensemble-segmentation-results"></div>
           <div id="refined-segmentation-results"></div>
           <div id="segmentation-results"></div>
-          <div id="segmentation-record"></div>
         </details>
         <details class="panel neighbors" id="nested-panel" hidden>
           <summary>Totals and partials</summary>

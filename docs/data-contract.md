@@ -21,6 +21,7 @@ Version 1. The producer is `python analysis/run.py`. The consumer is `python vis
 | `segmentation.json` | Optional held-out catalog boundary metrics, proposed segments, and verified repeated color series. |
 | `refined-segmentation.json` | Optional grouped five-fold comparison and cut overlays for the refined model and review mode. |
 | `cross-calibrated-segmentation.json` | Optional grouped five-fold ensemble comparison and held-out cut overlays. |
+| `specialized-ensemble.json` | Default 14-specialist cut overlays, group-pair evidence, learned weights, and validation metrics. |
 | `rank-experiment.json` | Optional synthetic benchmark metrics and a provisional shortlist with per-signal scores, cord IDs, and alternative-recipe counts. |
 | `paper-khipus.json` | Standalone audit of the public documentary index and its recitations. Contains source URLs, document hashes, lexical counts, and targeted anchor checks. |
 | `visual-search.html` | Self-contained local interface built from the visual-search data and the source files in `visualization/` |
@@ -60,6 +61,8 @@ The segmentation report uses the core data hash. `models` gives validation and t
 The refined segmentation report uses the same core data hash. Its `methods` aggregate scores from five outer tests and `folds` catalogs held-out results and validation choices. Each entry in `records` contains two out-of-fold segmentations, `sequence` and `review`, using the same cutoff, block, and pair structures. Sequence cuts store a binary decoding decision as their score. Review scores originate in the tree model. [Refined segmentation](refined-segmentation.md)
 
 The cross-calibrated report has the same version and hash fields. `records[key]` contains `ensemble_peaks` and `review` with the existing `cuts`, `blocks`, and `pairs` structures. Cut scores are adjusted ensemble scores on a 0–1 scale. `methods` and `folds` summarize the exact-boundary comparisons. `paired_f1_interval` gives the two endpoints of the F1 difference versus the refined baseline as fractions. [Ensemble comparison](refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
+
+The specialist report uses schema version 1 and validates against the same input hash. The `primary_method` is `weighted` and the `review_method` is `weighted_review`. For each record with at least one eligible adjacency, `records[key]` contains both overlays, its held-out `fold`, and `known_edges` and `edges` denominators. Each overlay reuses the `cuts`, `blocks`, and `pairs` structures. `pair_windows` adds the standard pair evidence fields and indexes the proposed `blocks`. It includes missing-value and ruled-out statuses. `cuts[].catalog` is `null` where agreement cannot be checked. These proposals appear in the viewer, while `test_records`, `edges`, and `methods` measure agreement only where catalog labels are available. [Specialist comparison](refined-segmentation.md#fourteen-specialists-and-learned-weights)
 
 Schema changes must update the producer, consumer, examples, validation, and this document together. Keep generated data in `dataset/processed/`; do not commit restricted source data through a derived output. Introduce only the fields actually needed by the implementation.
 
