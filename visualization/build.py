@@ -17,24 +17,23 @@ assert payload['reference_record'] in payload['records']
 for item in payload['records'].values():
     if len(item['cords']) != item['cord_count']:
         raise ValueError(f'Invalid cord count for {item["key"]}')
-audit_source = PROCESSED / 'pair-audit.json'
-if audit_source.is_file():
-    audit = json.loads(audit_source.read_bytes())
-    if audit['schema_version'] != 1 or audit['input_sha256'] != hashlib.sha256(raw_data).hexdigest():
-        raise ValueError('Refresh the pair audit with python analysis/audit_pair_matches.py')
-    payload['pair_audit'] = audit
-branch_source = PROCESSED / 'branch-similarity.json'
-if branch_source.is_file():
-    branches = json.loads(branch_source.read_bytes())
-    if branches['schema_version'] != 1 or branches['input_sha256'] != hashlib.sha256(raw_data).hexdigest():
-        raise ValueError('Refresh branch results with python analysis/branch_similarity.py')
-    payload['branch_similarity'] = branches
-documentary_source = PROCESSED / 'documentary-patterns.json'
-if documentary_source.is_file():
-    documentary = json.loads(documentary_source.read_bytes())
-    if documentary['schema_version'] != 1 or documentary['input_sha256'] != hashlib.sha256(raw_data).hexdigest():
-        raise ValueError('Refresh documentary results with python analysis/documentary_patterns.py')
-    payload['documentary_patterns'] = documentary
+digest = hashlib.sha256(raw_data).hexdigest()
+for name, script, subset in (
+    ('pair_audit', 'audit_pair_matches', None),
+    ('branch_similarity', 'branch_similarity', None),
+    ('documentary_patterns', 'documentary_patterns', None),
+    ('color_contrast', 'color_contrast', 'records'),
+    ('nested_totals', 'nested_totals', 'scenarios'),
+    ('archive_retrieval', 'archive_retrieval', 'pairs'),
+    ('rank_experiment', 'rank_experiment', None),
+    ('closure_study', 'closure_study', None),
+):
+    optional_source = PROCESSED / f'{name.replace("_", "-")}.json'
+    if optional_source.is_file():
+        report = json.loads(optional_source.read_bytes())
+        if report.get('schema_version') != 1 or report.get('input_sha256') != digest:
+            raise ValueError(f'Refresh {optional_source.name} with python analysis/{script}.py')
+        payload[name] = report[subset] if subset else report
 data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 html = (HERE / 'index.html').read_text(encoding='utf-8')
 for marker, content in {

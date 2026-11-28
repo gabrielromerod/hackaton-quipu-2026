@@ -223,8 +223,13 @@ Build from the repository root. Python 3.11 or later is sufficient, and an ordin
 ```sh
 python analysis/run.py --permutations 999 --seed 1549
 python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
 python analysis/branch_similarity.py
 python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/archive_retrieval.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
 python visualization/build.py
 ```
 
@@ -235,3 +240,9 @@ The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal 
 Search **KH0009** and select the ruled-out window covering #78–81 and #82–85. The selected evidence shows its first-share bound alongside the missing-value markers.
 
 Open **Compare documents and cord patterns**, expand **KH0327**, and select the first six-cord run. The selection highlights the exact cord IDs and displays the recorded values, attachment codes, and position of the unique maximum. The panel includes the modern Huánuco reference segment and the archaeological windows with the same extractor proportions. See [documentary research](../docs/documentary-research.md) for the sources and tests.
+
+Switch **Display colors** to **Minimum contrast palette** to see the smallest set of display colors preserving all known adjacent color changes in those pendants. The current highlights and the recorded expressions remain inspectable. In KH0327, compare eight recorded expressions with three display colors. See the [analysis of color contrasts](../docs/color-contrast.md) for the historical limits and corpus results.
+
+Open **Totals and partials** to switch between ascending sums and descending constraints. The Huánuco examples show the reconstructed 3,880 and the proposed 4,000. Pachacamac shows the conditional 50 at one unavailable detail and the joint residual of 104 across two unavailable details. Puruchuco shows agreement and disagreement between two quipus. [Sources and calculations](../docs/nested-totals.md)
+
+Use the guided examples at the top to open the main cases directly. The Incahuasi panel lists paired recorded positions side by side and lets the user highlight either cord. The closure panel shows what changes when the ending rule is relaxed. The ranking panel reports simulated retrieval separately from the candidate evidence. [Controls and interpretation](../docs/ranking-and-closure.md)

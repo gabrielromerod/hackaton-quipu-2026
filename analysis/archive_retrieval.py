@@ -1,5 +1,6 @@
 """Compare sequence retrieval against published Incahuasi correspondences."""
 
+import hashlib
 import json
 from collections import Counter
 from itertools import combinations
@@ -70,7 +71,8 @@ def lcs_length(a, b):
 
 
 def run():
-    payload = json.loads((OUTPUT / 'visual-search.json').read_bytes())
+    raw = (OUTPUT / 'visual-search.json').read_bytes()
+    payload = json.loads(raw)
     records = {r['alias']: r for r in payload['records'].values() if r['provenance'] == 'Incahuasi'}
     all_numeric = {r['key']: terms([c['total_value'] for c in r['cords'] if c['okr_level'] == 1], 1)
                    for r in payload['records'].values() if r['okr_id']}
@@ -109,8 +111,9 @@ def run():
         a, b = sorted(pair)
         observed_b = [c for c in pendants[b] if c['total_value'] is not None]
         observed_a = [c for c in pendants[a] if c['total_value'] is not None]
-        matches = [[observed_a[i]['recorded_order'], observed_b[j]['recorded_order'], value]
-                   for i, j, value in paths[a, b]]
+        links = paths[a, b]
+        matches = [[observed_a[i]['recorded_order'], observed_b[j]['recorded_order'], value] for i, j, value in links]
+        cord_ids = [[observed_a[i]['cord_id'], observed_b[j]['cord_id']] for i, j, _ in links]
         known = [v for v in values[b] if v is not None]
         left = [v for v in values[a] if v is not None]
         observed_lcs = lcs_length(left, known)
@@ -140,6 +143,7 @@ def run():
             global_ranks.append(1 + sum(jaccard(query, cand, all_weights) > expected + 1e-12
                                         for key, cand in all_numeric.items() if key != records[first]['key']))
         results.append(dict(pair=[a, b], records=[records[a]['okr_id'], records[b]['okr_id']],
+                            record_keys=[records[a]['key'], records[b]['key']], cord_ids=cord_ids,
                             alignment=matches, metrics={method: dict(score=table[a, b],
                                 ranks=[query_rank(table, a, b), query_rank(table, b, a)])
                                 for method, table in scores.items()},
@@ -148,7 +152,8 @@ def run():
                             whole_group_order_control=monte_carlo(observed_lcs, grouped_null),
                             without_fixed_values=monte_carlo(observed_filtered, null_filtered),
                             bigram_order_control=monte_carlo(scores['numeric_bigram_jaccard'][a, b], null)))
-    write_json(OUTPUT / 'archive-retrieval.json', dict(records=len(records), revision=payload['parameters']['revision'],
+    write_json(OUTPUT / 'archive-retrieval.json', dict(schema_version=1, input_sha256=hashlib.sha256(raw).hexdigest(),
+                                                      records=len(records), revision=payload['parameters']['revision'],
                                                       global_numeric_records=len(all_numeric), fixed_values=FIXED_VALUES,
                                                       seed=1549, group_seed=1550,
                                                       permutations=999, pairs=results), pretty=True)

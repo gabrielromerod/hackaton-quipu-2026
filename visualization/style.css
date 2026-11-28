@@ -97,6 +97,76 @@ h3 {
   color: var(--muted);
 }
 
+.guided {
+  margin-bottom: 20px;
+}
+
+.guided h2 {
+  font: 700 .83rem/1.4 "Segoe UI", sans-serif;
+  margin-bottom: 8px;
+  letter-spacing: .035em;
+}
+
+.guided-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(188px, 100%), 1fr));
+  gap: 8px;
+}
+
+.guide-card {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 10px 12px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid #c5d3c8;
+  border-top: 3px solid var(--green);
+  border-radius: 8px;
+}
+
+.guide-card:hover {
+  background: var(--green-bg);
+}
+
+.guide-card strong {
+  font: 1.24rem/1.2 Georgia, serif;
+}
+
+.guide-subject, .guide-detail {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.guide-subject {
+  font-weight: 650;
+}
+
+.case-summary:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  padding: 12px 17px;
+  border-color: #8eb9a8;
+  background: #edf6ef;
+}
+
+.case-summary p {
+  color: var(--muted);
+  font-size: .87rem;
+  max-width: 68ch;
+  margin-top: 4px;
+}
+
+.case-metric {
+  color: #104a3a;
+  font-size: clamp(1.04rem, 2vw, 1.35rem);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
 .browser {
   display: grid;
   grid-template-columns: 245px minmax(0,1fr);
@@ -594,4 +664,77 @@ h3 {
   background: #dcefe6;
   outline: 1px solid #176651;
   outline-offset: -2px;
+}
+.arithmetic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.arithmetic-controls label {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 100%;
+  font-size: 0.875rem;
+}
+
+.arithmetic-controls select {
+  width: 100%;
+}
+
+#color-mode-label, #color-mode-description {
+  margin-inline: 18px;
+  font-size: .85rem;
+}
+
+.evidence-note {
+  margin-block: 9px 5px;
+}
+
+.alignment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-height: 290px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin-block: 8px;
+}
+
+.alignment-header {
+  position: sticky;
+  top: 0;
+  background: #233c33;
+  color: white;
+  text-align: center;
+  font-size: .81rem;
+  padding: 7px 3px;
+}
+
+.alignment-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 5px;
+  background: var(--paper);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alignment-row:hover, .alignment-row[aria-pressed="true"] {
+  background: var(--green-bg);
+}
+
+@media (max-width: 590px) {
+  .guided-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-card {
+    padding: 8px;
+  }
 }

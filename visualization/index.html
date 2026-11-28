@@ -5,12 +5,16 @@
 <title>Quipu visual search</title>
 <style><!-- STYLES --></style>
 <body>
-  <header class="masthead"><div class="shell brand">Open Quipu <span>Huánuco model</span></div></header>
+  <header class="masthead"><div class="shell brand">Open Quipu <span>Offline evidence explorer</span></div></header>
   <main class="shell">
     <header class="intro">
       <h1>Quipu visual search</h1>
-      <p>Inspect recorded cord order, Huánuco rule matches, and missing data.</p>
+      <p>Follow the cords from a recorded value to a total, a color pattern, or a published match.</p>
     </header>
+    <section class="guided" id="guided" aria-labelledby="guided-heading" hidden>
+      <h2 id="guided-heading">Explore an example</h2>
+      <div class="guided-grid" id="guided-cases"></div>
+    </section>
     <div class="browser">
       <aside class="sidebar panel" aria-label="Find a quipu">
         <label for="query">Search records</label>
@@ -34,9 +38,17 @@
           <div><div id="record-type" class="eyebrow"></div><h2 id="record-title"></h2><p id="record-meta"></p></div>
           <div class="stats" id="stats"></div>
         </div>
+        <section class="case-summary panel" id="case-summary" aria-labelledby="case-title" hidden>
+          <div><h3 id="case-title"></h3><p id="case-description"></p></div>
+          <div class="case-metric" id="case-metric"></div>
+        </section>
         <section class="panel diagram-panel" aria-labelledby="diagram-heading">
           <div class="panel-heading"><div><h3 id="diagram-heading">Cord diagram</h3><p class="minor">Recorded order · schematic spacing and lengths</p></div>
             <label for="rule">Highlight <select id="rule"><option value="pair">Group pair</option><option value="full">Full Huánuco pattern</option></select></label></div>
+          <label for="color-mode" id="color-mode-label" hidden>Display colors
+            <select id="color-mode" aria-describedby="color-mode-description"><option value="recorded">Recorded expressions</option><option value="minimum">Minimum contrast palette</option></select>
+          </label>
+          <p class="minor" id="color-mode-description" hidden></p>
           <div class="legend" aria-label="Diagram legend"><span class="match-dot">Match</span><span class="unknown-dot">Incomplete window</span><span class="ruled-out-dot">Ruled out from known values</span><span class="value-dot">Value missing</span><span class="color-dot">Color missing or partial</span></div>
           <div id="diagram" class="diagram" tabindex="0" aria-label="Horizontally scrollable cord diagram"></div>
         </section>
@@ -44,6 +56,28 @@
           <section class="panel evidence" aria-labelledby="matches-heading"><h3 id="matches-heading">Rule evidence</h3><p id="rule-description" class="minor"></p><div id="matches" class="window-list"></div></section>
           <section class="panel evidence" aria-labelledby="details-heading"><h3 id="details-heading">Selected evidence</h3><div id="details" aria-live="polite"></div></section>
         </div>
+        <details class="panel neighbors" id="alignment-panel" hidden>
+          <summary>Published Incahuasi alignments</summary>
+          <div class="arithmetic-controls"><label>Published pair <select id="alignment-pair"></select></label></div>
+          <div id="alignment-results"></div>
+        </details>
+        <details class="panel neighbors" id="ranking-panel" hidden>
+          <summary>Experimental ranking and validation</summary>
+          <div id="ranking-results"></div>
+        </details>
+        <details class="panel neighbors" id="closure-panel" hidden>
+          <summary>Opening and closing cords</summary>
+          <div id="closure-results"></div>
+        </details>
+        <details class="panel neighbors" id="nested-panel" hidden>
+          <summary>Totals and partials</summary>
+          <div class="arithmetic-controls">
+            <label>Example <select id="nested-case"></select></label>
+            <label>Level <select id="nested-level"></select></label>
+            <label>Direction <select id="nested-direction"><option value="up">Partials to total</option><option value="down">Total to partials</option></select></label>
+            <button class="detail-button" id="nested-show" type="button">Show calculation</button>
+          </div>
+        </details>
         <details class="panel neighbors" id="documentary-panel" hidden><summary>Compare documents and cord patterns</summary><div id="documentary-matches"></div></details>
         <details class="panel neighbors" id="branches-panel" hidden><summary>Compare Huánuco branches</summary><div id="branch-matches"></div></details>
         <details class="panel neighbors"><summary>Similar records by TF-IDF</summary><div id="neighbors"></div></details>

@@ -19,3 +19,9 @@ The pair rule covers more of the corpus than the strict template. Its specificit
 The follow-up [pair audit](../pair-rule-audit.md) inspects ordered tuples and potential internal totals. The original pair result remains individually traceable. These audit modes expose competing explanations for a ratio match and retain the explicit source observations and incomplete values.
 
 The [documentary comparison](../documentary-research.md) adds optional visual evidence for exact cord IDs. Same-color runs are shown independently of catalog groups. The offline build pairs the documentary output with its source hash and preserves source links. The public paper recitation analysis produces a separate report for research without embedding the cached transcriptions.
+
+The [color contrast experiment](../color-contrast.md) lets the local viewer display the smallest palette that retains observed changes between neighboring pendants. Its class assignments are local to each record. Cord details retain source expressions and the build checks that the color study matches the core data hash.
+
+The [nested totals calculation](../nested-totals.md) uses documented groups and explicit hypothetical targets. Its upward sums and downward bounds remain attributable to these constraints. The viewer shows the recorded values and source references alongside discrepancies.
+
+The guided viewer opens the existing evidence modes directly and navigates published pairs by cord IDs. The [closure and ranking studies](../ranking-and-closure.md) retain separate outputs. Closure is a documented motif of the reference and a corpus experiment. The combined ranking has synthetic evaluation, with corpus windows shown as provisional evidence.

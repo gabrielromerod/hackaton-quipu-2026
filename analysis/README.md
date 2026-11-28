@@ -37,9 +37,13 @@ Run from the repository root with Python 3.11 or later. The analysis and visuali
 ```sh
 python analysis/run.py --permutations 999 --seed 1549
 python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
 python analysis/archive_retrieval.py
 python analysis/branch_similarity.py
 python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
 python -m unittest discover -s analysis -v
 python visualization/build.py
 ```
@@ -49,3 +53,9 @@ The first command writes `dataset/processed/findings.json` and `dataset/processe
 The archive benchmark writes ranked published pairs and their cord alignments to `archive-retrieval.json`. See the [Incahuasi validation](../docs/incahuasi-sequence-validation.md).
 
 The documentary comparison writes `documentary-patterns.json`. To audit the public paper recitations, run `python analysis/paper_khipus.py dataset/processed/recitation-cache --download` once and repeat without `--download` to reproduce from the cache. The [documentary research report](../docs/documentary-research.md) describes provenance, comparisons, and controls.
+
+The minimum palette study writes `color-contrast.json` for the optional display mode. See [color contrast](../docs/color-contrast.md) for the definitions, the order control, and the distinction between display colors and recorded color components.
+
+The nested totals study uses the pair audit to identify the published Pachacamac grouping. It writes `nested-totals.json` with the Huánuco comparison, conditional values and ranges, and the published alignment checked against the pinned Puruchuco records. [Method and examples](../docs/nested-totals.md)
+
+The closure and ranking studies write `closure-study.json` and `rank-experiment.json`. The former compares opening and ending color motifs against within-record shuffles. The latter evaluates a fixed blend and a training-selected blend on held-out simulated matches. [Results and benchmark scope](../docs/ranking-and-closure.md)
