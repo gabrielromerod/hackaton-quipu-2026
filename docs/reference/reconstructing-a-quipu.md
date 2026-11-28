@@ -49,11 +49,11 @@ ORDER BY first_cord;
 ```
 
 | OKR group | Level-one orders | Recorded SPACING |
-| --- | --- | --- |
-| 1019850 | #1–#6 | 0 cm |
-| 1019851 | #7 | 6.5 cm |
-| 1019852 | #8–#13 | 0 cm |
-| 1019853 | #14 | 40 cm |
+| --------- | ---------------- | ---------------- |
+| 1019850   | #1–#6            | 0 cm             |
+| 1019851   | #7               | 6.5 cm           |
+| 1019852   | #8–#13           | 0 cm             |
+| 1019853   | #14              | 40 cm            |
 
 In KH0002, mark 6.5 cm between #7 and the group starting at #8. The last group records 40 cm, but there is no following group in the record.
 

@@ -1,6 +1,6 @@
 # Visualization workspace
 
-Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library SVG renderer exists. No frontend toolchain has been selected.
+Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library quipu renderer (`quipu_renderer/`) draws SVG, glTF 3D models and a standalone 3D viewer. No frontend framework has been selected; web and Markdown files are formatted with Prettier from the repository root (see [Formatting](#formatting)).
 
 Consume analysis outputs through the [data contract](../docs/data-contract.md). Keep scoring and scientific transformations in [analysis](../analysis/README.md); label missing values, assumptions, and uncertainty in the interface. Never present a compatible structural pattern as a decoded historical meaning.
 
@@ -8,9 +8,92 @@ Use English interface copy and accessible labels. Preserve QU and KH identifiers
 
 Select and document a toolchain when the application is implemented. Keep its dependency manifest, lockfile, source, and tests in this workspace, and add verified setup, development, build, and validation commands here.
 
-## Quipu renderer (`quipu-renderer/`)
+## Formatting
 
-`render_svg.py` consumes a `quipu-scene/0.1` file (see the [data contract](../docs/data-contract.md)) and writes a deterministic SVG. It performs no scientific inference. It draws the recorded/inferred distinctions from the scene's `*_source` fields:
+[Prettier](https://prettier.io/) 3.10.1 is pinned in the root `package.json` with a committed `package-lock.json` (see the [decision](../docs/decisions/2026-11-28-prettier-formatting.md)). It formats HTML, CSS, JavaScript, JSON and Markdown across the repository; Python files and `dataset/` are skipped. Requirements: Node.js and npm (checked with Node 24.14.1 and npm 11.11.0). From the repository root:
+
+```sh
+npm ci                 # install the pinned Prettier
+npm run format         # rewrite files in Prettier style
+npm run format:check   # verify only, for CI and before committing
+```
+
+Configuration: the root `.prettierrc` (defaults except `printWidth: 120`) and `.prettierignore`. Editors with a Prettier plugin pick up the local version. The viewer template's placeholders survive formatting.
+
+## Quipu renderer (`quipu_renderer/`)
+
+A small Python package (3.10 or later, standard library only) that draws a `quipu-scene/0.1` file (see the [data contract](../docs/data-contract.md)). It performs no scientific inference: it draws only what the scene states, and every recorded or inferred distinction comes from the scene's `*_source` fields. The directory uses an underscore, not kebab-case, because it is an importable Python package.
+
+| File                                                 | Role                                                                                                |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `__init__.py`                                        | Exports `Quipu`                                                                                     |
+| `quipu.py`                                           | `Quipu`, the public class: load a scene, draw it, save it                                           |
+| `svg.py`                                             | 2D SVG drawing                                                                                      |
+| `model3d.py`                                         | 3D layouts (expanded, measured) and quality presets                                                 |
+| `geometry.py`                                        | Mesh primitives: tubes, rings, knots                                                                |
+| `gltf.py`                                            | Binary glTF 2.0 (`.glb`) writer                                                                     |
+| `web/viewer.html`, `web/viewer.css`, `web/viewer.js` | 3D viewer page, styles and behaviour (Three.js), inlined into one standalone file by `Quipu.html()` |
+| `__main__.py`                                        | Command line                                                                                        |
+
+### Use it as a library
+
+```python
+import sys
+sys.path.insert(0, "visualization")  # from the repository root
+from quipu_renderer import Quipu
+
+quipu = Quipu("dataset/processed/reconstruction/scenes/QU0001_KH0002.json", quality="low")
+quipu.save("kh0002.html", highlights={"Block A": "1-6, 9", "Pair": "2.1, 9.1"})
+quipu.save("kh0002.svg", layout="schematic")
+quipu.save("kh0002.png", layout="spaced", scale=3.125)  # printable, 300 dpi
+quipu.save("kh0002_rope.png", layout="illustrated")    # looks like the 3D model
+model = quipu.glb(layout="measured")  # bytes
+```
+
+| Member                                                                 | Returns      | Options                                                                                                                                                                                      |
+| ---------------------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Quipu(scene, quality="medium")`                                       | the record   | `scene`: scene dict or JSON path; `quality`: `low`, `medium`, `high`                                                                                                                         |
+| `.svg(layout="measured")`                                              | SVG text     | `layout`: `measured`, `schematic`, `spaced`, `stretched`, `illustrated`; `x_scale`, `y_scale` in px per cm; `per_row` cords per row (print layouts); `theme` `dark` or `light` (illustrated) |
+| `.png(layout="measured", scale=2.0)`                                   | PNG bytes    | the SVG drawing rasterized; `scale` multiplies its pixel size (3.125 = 300 dpi at print size); other options go to `.svg()`                                                                  |
+| `.glb(layout="expanded")`                                              | `.glb` bytes | `layout`: `expanded`, `measured`                                                                                                                                                             |
+| `.html(layout="expanded", highlights=None, include_subsidiaries=True)` | viewer page  | `layout`: `expanded`, `measured`; `highlights`: `{set name: cords}`                                                                                                                          |
+| `.save(path, **options)`                                               | the path     | format from the suffix (`.svg`, `.png`, `.glb`, `.html`); options go to that method                                                                                                          |
+
+Invalid scenes, layouts, qualities and suffixes raise `ValueError`. `Quipu.LAYOUTS_2D`, `Quipu.LAYOUTS_3D` and `Quipu.QUALITIES` list the accepted values.
+
+Similarity sets name cords by their dotted order path: `9` is pendant 9 and `2.1` is subsidiary 1 of pendant 2. Ranges such as `1-6` cover level-1 cords. A full `cord_id` also works. With `include_subsidiaries`, a set also colors the subsidiaries of its cords.
+
+`quality` changes 3D mesh resolution only: tube sides, ring spacing on patterned cords, and how finely swaying cords are sampled. Recorded values are identical at every quality. Display anchors move by under 1 mm. For KH0002 the expanded model is 0.9 MB at `low` and 2.0 MB at `medium`. For QU0079/KH0082 (1,831 cords) it is 49 MB at `low` and 131 MB at `medium`.
+
+### Use it from the command line
+
+```sh
+python3 visualization/quipu_renderer dataset/processed/reconstruction/scenes/QU0001_KH0002.json \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_3d.html \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_measured.svg
+python3 visualization/quipu_renderer dataset/processed/reconstruction/scenes/QU0001_KH0002.json \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_schematic.svg \
+  -o dataset/processed/reconstruction/scenes/QU0001_KH0002_schematic.png --layout schematic
+```
+
+- `-o` is repeatable; the format follows each suffix.
+- PNG export rasterizes the SVG with `rsvg-convert` from librsvg (tested with 2.62.3; `brew install librsvg`) or, if that is missing, the optional `cairosvg` Python package. Neither is a project dependency; without one, `.png` fails with a message saying what to install.
+- `--layout` is `measured`, `schematic`, `spaced`, `stretched` or `illustrated` for `.svg` and `.png`, and `expanded` or `measured` for `.glb` and `.html`.
+- `--quality low|medium|high` sets 3D resolution.
+- `--per-row N` sets how many cords the print layouts put on one row (default 28); `--scale X` sets the PNG size (default 2); `--theme dark|light` sets the illustrated background.
+- `--highlights SETS.json` takes a JSON object such as `{"Block A": "1-6, 9"}`, and `--no-subsidiaries` turns off subsidiary coloring.
+- `PYTHONPATH=visualization python3 -m quipu_renderer …` also works.
+
+Write outputs to the Git-ignored `dataset/processed/`. Do not publish rendered corpus records outside the event without checking the [data-use conditions](../docs/reference/event-rules.md#8-intellectual-property-data-and-openness).
+
+### 2D drawing (`svg.py`)
+
+A deterministic SVG with five layouts. Two show the record in centimetres:
+
+- `measured`: cords at their recorded positions on the primary cord;
+- `schematic`: recorded order with a gap between groups, as in the organizers' guide.
+
+These two mark:
 
 - open attachment dots for interpolated positions;
 - dashed cords for imputed lengths;
@@ -20,11 +103,113 @@ Select and document a toolchain when the application is implemented. Keep its de
 
 Each cord has a hover tooltip with its full record.
 
-Requirements: Python 3.10 or later, standard library only. From the repository root, after building a scene:
+#### Illustrated layout: the 3D look in 2D
 
-```sh
-python3 visualization/quipu-renderer/render_svg.py dataset/processed/reconstruction/scenes/QU0001_KH0002.json --layout measured
-python3 visualization/quipu-renderer/render_svg.py dataset/processed/reconstruction/scenes/QU0001_KH0002.json --layout schematic
-```
+`illustrated` is a front view of the 3D `expanded` model. It takes the same layout from `model3d.py` (computed without building meshes), so columns, ties, rounded corners, sway and knot positions match the viewer. It draws:
 
-Outputs are written next to the scene, in the Git-ignored `dataset/processed/`. Do not publish rendered corpus records outside the event without checking the [data-use conditions](../docs/reference/event-rules.md#8-intellectual-property-data-and-openness).
+- cords as plied rope: a shadow, the recorded color with diagonal stripes leaning the recorded S/Z ply, and a highlight;
+- the tie of each cord, drawn as two large bights around the primary cord or the parent cord and over every cord, so it is easy to see;
+- knots as wraps of the cord, as in 3D: one for a single knot, one per recorded turn for a long knot, two crossed for a figure-eight;
+- the viewer's tags: dark tags with the cord position (`2.1`) and light tags with the value past the tip;
+- faded cords for imputed lengths and slightly faded wraps for inferred knot positions;
+- a 10 cm bar. Lengths along cords are to scale (`y_scale`, default 20 px per cm); columns are not.
+
+`theme` is `dark` (the default, like the viewer) or `light`. The drawing is one row, so large records are very wide (65,235 px for QU0079/KH0082). On 2026-11-28 all 588 records rendered without error in 37 s, scenes included; the median SVG is 0.24 MB and the largest 10 MB. The `.glb` output did not change: binary chunks for QU0001/KH0002, QU0231/KH0238 and QU0138/KH0141 are byte-identical in both 3D layouts.
+
+#### Print layouts: count every knot by eye
+
+In `measured` and `schematic`, knots of one cluster sit a few pixels apart and neighbouring cords overlap, so a printed page cannot be counted. `spaced` and `stretched` are drawn for paper:
+
+- one column per cord; a subsidiary branches into its own column next to its parent, and its position (`2.1`) is printed under it with its value;
+- single knots are solid dots 3 mm apart (centre to centre) when printed at 100 %; a long knot is a capsule with one bar per turn; a figure-eight knot is an "8"; any other or unrecorded knot type is a small square;
+- a small grey number beside each place gives the count to check against;
+- rows wrap after `per_row` cords (default 28, about 25 cm wide, which fits A4 or Letter landscape). A row breaks between groups when it can, and never separates a cord from its subsidiaries.
+
+The two differ along the cord:
+
+- `spaced`: knots are evenly spaced and not to scale. Every cord shares the same shaded rows, one per decimal place, with the highest place next to the primary cord, so an empty row reads as zero. The place comes from the record: a single knot's `value_type` (10, 100, …); long and figure-eight knots are units. A knot whose place the record does not give (for example a single knot with `value_type` 9) goes in a row marked `?` instead of being guessed.
+- `stretched`: each knot cluster starts at its recorded distance from the attachment, at a scale chosen so that most clusters do not overlap (8–24 px per cm; override with `y_scale`). A 10 cm bar shows the scale. The knots of one cluster follow one another at print spacing, because the corpus records only the cluster position (the scene spreads them 0.4 cm apart). A cluster still too close to the previous one is moved down, and the header states how many were moved.
+
+The S/Z direction of single knots is not drawn in these layouts, so that the dots count cleanly; it stays in each cord's tooltip. Print at 100 % ("actual size"); for a PNG, `scale=3.125` gives 300 dpi at that size.
+
+Checked on 2026-11-28:
+
+- All 588 records render in both print layouts without error (31 s in all, scenes included). In every drawing, the number of dots equals the number of single knots in the scene.
+- 432 knots in the corpus have no place given by the record and are drawn in the `?` row.
+- `spaced` drawings are 911 px tall at the median and 36,308 px for the largest (QU0079/KH0082, 75 rows). `stretched` drawings are 1,477 px at the median and 60,220 px at most; the chosen scale has a median of 10.5 px per cm, and 403 records have at least one cluster moved down (median 1, at most 63).
+- Unit tests check the knot places, one dot per single knot and one bar per turn, that dots on one cord never touch, and that rows never separate a subsidiary from its cord.
+- `measured` and `schematic` SVGs for QU0001/KH0002, QU0231/KH0238 and QU0138/KH0141 are byte-identical to those from before this change.
+- Large records print on many pages; the SVG is one tall page and is not split into printer pages.
+
+### 3D model (`model3d.py`, `geometry.py`, `gltf.py`, `web/`)
+
+The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page is one standalone file that embeds one 3D layout (expanded by default). It loads Three.js r147 from `https://cdn.jsdelivr.net/npm/three@0.147.0/` (checked 2026-11-27), so it needs network access.
+
+#### Layouts
+
+- **Expanded (default, for presenting and comparing):** the quipu is laid open like a museum display. Every cord, subsidiaries included, hangs in its own evenly spaced column (1.4 cm pitch) in recorded order, and groups are separated by an extra 1.6 cm gap. No cord sits in front of another. Horizontal spacing is therefore not to scale. Each cord's horizontal offset from its measured attachment is stored as `display_shift_cm`. Cords are 3.4 mm thick and sway gently in a deterministic curve per cord that grows from the tie. The sway changes no recorded length or knot distance, because both are measured along the curved path.
+- **Measured:** pendants sit at their recorded positions on the primary cord and hang straight. Groups whose recorded extent is narrower than the cords are widened around their centre just enough that cords do not touch. Subsidiaries hang in depth lanes behind their parent. Use it to check spacing, not to read the cords.
+
+#### Geometry rules (`model3d.py` and `geometry.py` docstrings have the full list)
+
+- **Units and axes:** metres; +X runs along the primary cord, +Y points up, +Z is recto.
+- **What is kept from the scene, in both layouts:** recorded knot distances and cord lengths, measured along each cord's own path; cord order; group order; which cord hangs from which, and where.
+- **Subsidiaries:** each is tied around its parent with a loop at its recorded distance. It runs sideways (expanded) or backward in depth (measured) to its own lane, turns down with a rounded corner, and hangs. Lanes are numbered in pre-order, lowest-attached sibling first, so a run only passes lanes of cords that start lower down. Siblings tied at the same point are separated by a few millimetres.
+- **Knots:** made of wraps in the cord's own colour, tilted by the recorded S/Z direction. S is one wrap, L is a coil with its recorded turns, E is two crossed wraps. Cord tips taper.
+- **Radius:** constant within a layout, because `THICKNESS` is recorded for about 10% of cords on mixed scales with no unit.
+- **Texture coordinates:** run around the cord (mirrored for S ply) and along it in cm. The viewer uses them to add a plied-fibre bump texture with the recorded twist direction.
+- **Inferred data:** cords with an imputed length and knots with an inferred position use translucent materials.
+- **Viewer metadata:** each cord node's `extras` holds its scene record plus `label`, `root_group_index`, `display_start` and `display_end` (label anchors, metres).
+
+#### Viewer
+
+- Color modes:
+  - recorded colours (Ascher palette, barber pole and mottled patterns);
+  - by group;
+  - inferred data: imputed lengths and inferred knot positions in the accent color, cords whose attachment position is interpolated or set by order in amber, and fully recorded cords dimmed;
+  - similarity sets.
+- Similarity sets: type one set per line (`Name: 1-6, 9, 2.1`). Each set gets a distinct colour and other cords are dimmed. Subsidiaries can inherit their ancestor's set. A label shared by several cords (cords whose parent is not in the record restart their numbering) selects all of them. Set names passed to `html()` cannot contain `:`.
+- Labels: dark tags give the cord order; light tags at the tips give the value, with `?` for unknown and `–` for no knots. Missing values are never shown as 0.
+- Navigation:
+  - the scroll wheel zooms toward the pointer, and the + and − buttons zoom on the centre;
+  - right-drag or Shift-drag pans;
+  - Fit all, Front and Oblique views.
+- Click a cord to see its record with provenance chips; click empty space or the primary cord to clear it.
+- The ply texture leans the recorded S or Z way; a cord with no recorded ply (and the primary cord) shows level bands.
+
+#### Code review, 2026-11-28
+
+A review of the package (Python by hand, the viewer by an independent reviewer) found these defects, now fixed:
+
+- A cord without a recorded order was labelled `None`, and a subsidiary without one was given its index among siblings. Both now show `?`.
+- Cords with no recorded ply were drawn with the Z ply, in 3D and in `illustrated`. They now show level bands.
+- Only the first color of a cord that changes color along its length is drawn, and a knot recorded past the end of its cord is drawn at the end. The drawings now say so in a footer note, and such knots are drawn as inferred (hollow, translucent or paler). Over the 588 records, 159 have color-changing cords, 86 have knots past the cord end and 38 have knots without a position.
+- The viewer's measured-layout note and page text said positions and distances were all recorded. They now say the cord record tells which are measured. The "Inferred data" mode showed cords with an interpolated or order-based attachment as recorded; they now have their own color.
+- Viewer bugs: a label shared by several cords matched only one; a huge range froze the page; changing the color mode before the model loaded threw an error; a knot without a position read "at null cm"; group colors repeated after 8 without saying so; empty clicks and right-drags left or changed the selection; set colors were washed out against their swatches (sRGB hex treated as linear); the pixel ratio did not follow browser zoom.
+- A failed `rsvg-convert` run now raises `RuntimeError` with its message.
+
+Simplification kept outputs identical: one helper separates subsidiary ties in `model3d.py` (it was written twice), and `svg.py` shares the cord tree, title and footer between layouts and drops unused parameters. For QU0001/KH0002, QU0231/KH0238, QU0138/KH0141, QU0291/KH0304 and QU0080/KH0083, every SVG and `.glb` was byte-identical before and after the simplification, except `illustrated` SVGs, which lost a duplicate background and rasterize to identical pixels. All 588 records render in every 2D layout and both 3D layouts.
+
+#### Validation
+
+On 2026-11-27 (measured layout) and 2026-11-28 (both layouts):
+
+- All 588 records exported without error. The expanded layout took 233 s at medium quality. Its median model is 3.8 MB and its largest is 131 MB (QU0079/KH0082, 1,831 cords). The measured layout's median is 2.3 MB and its largest is 60 MB. A viewer page embeds both, so very large records make heavy pages.
+- A unit test checks that the drawn arc length of every cord in KH0002 equals its recorded length in both layouts (within 0.01 cm).
+- A contact check sampled every cord centre line every 1 mm and flagged pairs closer than one cord diameter. It excluded a cord touching its own parent at the tie.
+  - Measured layout: contacts in 3 of 588 records (10 pairs), down from 91 records before depth lanes.
+  - Expanded layout: contacts in 12 of 588 records (101 pairs) of 52,706 cords.
+- Known expanded-layout limitations:
+  - Several subsidiaries tied to a parent stub too short to separate them touch at the tie.
+  - A short subsidiary whose column is far from its parent can be used up by its sideways run, so its own subsidiaries overlap it (for example 4.18 in QU0319/KH0332).
+  - The 3D view does not mark interpolated attachment positions; the viewer's side panel reports them.
+- 2026-11-28 restructuring into the `quipu_renderer` package was checked against outputs saved before the change, for QU0001/KH0002, QU0231/KH0238 and QU0138/KH0141, all at medium quality:
+  - SVG files are byte-identical in both layouts.
+  - `.glb` binary chunks are byte-identical in both layouts. The glTF JSON differs only in the generator name and the note.
+  - Viewer pages differ only in a template comment. The old comment contained the placeholders, so each page embedded both models twice; pages are now half their former size.
+- Later on 2026-11-28 the viewer was simplified:
+  - it was split into `viewer.html`, `viewer.css` and `viewer.js` (JavaScript went from 364 to 303 lines);
+  - the layout toggle, the "By level" color mode, the Top view, Rotate and double-click focus were removed;
+  - each page now embeds one layout, so the KH0002 page went from 4.6 MB to 2.7 MB.
+
+  It was checked in the browser for both layouts: it loads with no console errors, and the color modes, similarity sets, labels, zoom buttons and cord selection work.

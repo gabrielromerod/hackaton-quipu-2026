@@ -15,13 +15,13 @@ This modern Huánuco reproduction, previously identified as QU10001, is independ
 
 The [presentation](huanuco-quipu.md) relates the 1549 testimony to service categories and shows the proposed model of two blocks of 2,000. The downloadable record retains reconstruction values with subtotals of 2,000 and 1,880.
 
-| Source file | Contents |
-| --- | --- |
-| [Huánuco SQLite](https://hackatonquipu.com/recursos/huanuco/quipus.sqlite) | Inventory, 28 cords, and spacing view in one file for SQL |
-| [Cords CSV](https://hackatonquipu.com/recursos/huanuco/cords.csv) | Order, value, color, and parent cord where applicable; illustrative spacing repeated on level-one cords in each group |
-| [Inventory CSV](https://hackatonquipu.com/recursos/huanuco/quipus.csv) | One row identifying QU1001, linked to cords by `quipu_id` |
+| Source file                                                                                   | Contents                                                                                                                |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [Huánuco SQLite](https://hackatonquipu.com/recursos/huanuco/quipus.sqlite)                    | Inventory, 28 cords, and spacing view in one file for SQL                                                               |
+| [Cords CSV](https://hackatonquipu.com/recursos/huanuco/cords.csv)                             | Order, value, color, and parent cord where applicable; illustrative spacing repeated on level-one cords in each group   |
+| [Inventory CSV](https://hackatonquipu.com/recursos/huanuco/quipus.csv)                        | One row identifying QU1001, linked to cords by `quipu_id`                                                               |
 | [Model group spacing CSV](https://hackatonquipu.com/recursos/huanuco/model_group_spacing.csv) | One row per group, with first and last cord order and illustrative distance to the next group; the last has no distance |
-| [Diagram](https://hackatonquipu.com/recursos/huanuco/diagram-es.png) | Order, branches, color, and illustrative spacing of 2, 4, 2, 3, 6, and 2 cm |
+| [Diagram](https://hackatonquipu.com/recursos/huanuco/diagram-es.png)                          | Order, branches, color, and illustrative spacing of 2, 4, 2, 3, 6, and 2 cm                                             |
 
 These model data links remain remote and are separate from the locally downloaded archaeological corpus.
 

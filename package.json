@@ -1,0 +1,12 @@
+{
+  "name": "hackaton-quipu-2026",
+  "private": true,
+  "description": "Repository formatting tooling (Prettier)",
+  "scripts": {
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

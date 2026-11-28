@@ -21,11 +21,11 @@ python3 analysis/reconstruction/build_scene.py QU0001 KH0002   # scene -> datase
 python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 ```
 
-| Module | Role |
-| --- | --- |
-| `corpus.py` | Read-only connections, repository-relative paths, namespace-to-table mapping. Set `OPEN_QUIPU_DIR` to use another copy of the corpus. |
-| `colors.py` | Parses Ascher color expressions and resolves them against `okr_ascher_color_dc` |
-| `profile_corpus.py` | Edition comparison, field completeness, fidelity tiers |
-| `experiments.py` | Deterministic validation of layout and imputation rules |
-| `build_scene.py` | Record-to-scene producer |
-| `test_reconstruction.py` | Regression tests against the organizers' KH0002 example |
+| Module                   | Role                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `corpus.py`              | Read-only connections, repository-relative paths, namespace-to-table mapping. Set `OPEN_QUIPU_DIR` to use another copy of the corpus. |
+| `colors.py`              | Parses Ascher color expressions and resolves them against `okr_ascher_color_dc`                                                       |
+| `profile_corpus.py`      | Edition comparison, field completeness, fidelity tiers                                                                                |
+| `experiments.py`         | Deterministic validation of layout and imputation rules                                                                               |
+| `build_scene.py`         | Record-to-scene producer                                                                                                              |
+| `test_reconstruction.py` | Regression tests against the organizers' KH0002 example                                                                               |

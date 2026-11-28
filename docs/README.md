@@ -1,6 +1,6 @@
 # Documentation
 
-Last updated: 2026-11-27.
+Last updated: 2026-11-28.
 
 ## Current project guidance
 
@@ -12,6 +12,7 @@ Last updated: 2026-11-27.
 - [Repository organization decision](decisions/2026-11-27-repository-organization.md)
 - [Dataset inclusion decision](decisions/2026-11-27-dataset-in-version-control.md)
 - [Procedural quipu reconstruction decision](decisions/2026-11-27-procedural-quipu-reconstruction.md)
+- [Prettier formatting decision](decisions/2026-11-28-prettier-formatting.md)
 
 ## Research notes
 
