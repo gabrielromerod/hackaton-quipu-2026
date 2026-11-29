@@ -1,10 +1,11 @@
 {
   "name": "hackaton-quipu-2026",
   "private": true,
-  "description": "Repository formatting tooling (Prettier)",
+  "description": "Repository tooling: Prettier formatting and the 3D viewer's Node tests",
   "scripts": {
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "test:viewer": "node --test \"visualization/tests/*.test.js\""
   },
   "devDependencies": {
     "prettier": "3.10.1"

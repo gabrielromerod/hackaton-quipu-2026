@@ -1,95 +1,175 @@
-<meta charset="utf-8" />
-<title>__TITLE__ · 3D quipu</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="claude:viewport-fit-sides" content="cover" />
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-/>
-<!-- Page template. Quipu.html() inlines viewer.css and viewer.js and fills in the title and the model data.
-     Library: three.js r147 UMD build plus examples/js GLTFLoader and OrbitControls from jsDelivr,
-     https://cdn.jsdelivr.net/npm/three@0.147.0/ (checked 2026-11-27). r147 is the last line that ships
-     these as non-module scripts. -->
-<style>
-  __CSS__
-</style>
-<div class="wrap">
-  <h1>__TITLE__</h1>
-  <p class="sub">
-    <span id="layout-note"></span> Cord lengths and knot distances are in centimetres along each cord; the cord record
-    says which are measured and which are imputed or inferred. Drag to rotate, right-drag or Shift-drag to pan, scroll
-    to zoom toward the pointer, and click a cord to see its record.
-  </p>
-  <div class="main">
-    <div class="stage">
-      <div class="bar">
-        <label class="inline"
-          >Color
-          <select id="mode">
-            <option value="recorded">Recorded colors</option>
-            <option value="group">By group</option>
-            <option value="inferred">Inferred data</option>
-            <option value="sets">Similarity sets</option>
-          </select>
-        </label>
-        <button id="labels" aria-pressed="true">Labels</button>
-        <span class="sep"></span>
-        <button id="fit">Fit all</button>
-        <button id="front">Front</button>
-        <button id="oblique">Oblique</button>
-      </div>
-      <canvas id="view" aria-label="Interactive 3D quipu model"></canvas>
-      <div class="status" id="status">Loading the 3D model…</div>
-      <div class="zoom">
-        <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
-      </div>
-      <span class="hint"
-        >Dark labels: cord order (2.1 = subsidiary 1 of cord 2). Light labels at the tips: value; ? = unknown, – = no
-        knots.</span
-      >
-      <div class="legend" id="legend"></div>
-    </div>
-    <div class="side">
-      <section class="panel">
-        <span class="eyebrow">Similarity sets</span>
-        <p class="foot">
-          One set per line: <code>Name: cords</code>. Use cord orders, ranges, and subsidiary labels, e.g.
-          <code>Block A: 1-6, 9</code> or <code>Pair: 2.1, 9.1</code>.
-        </p>
-        <textarea
-          id="sets"
-          spellcheck="false"
-          aria-label="Similarity sets"
-          placeholder="Block A: 1-6&#10;Block B: 8-13&#10;Pair: 2.1, 9.1"
-        ></textarea>
-        <div class="row">
-          <button id="apply">Color sets</button>
-          <label class="inline"><input type="checkbox" id="subs" checked /> include subsidiaries</label>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>__TITLE__ · 3D quipu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <!-- Page template. Quipu.html() inlines viewer.css, timeline.js and viewer.js and fills in the title and the model data.
+         Library: three.js r147 UMD build plus examples/js GLTFLoader and OrbitControls from jsDelivr,
+         https://cdn.jsdelivr.net/npm/three@0.147.0/ (checked 2026-11-27). r147 is the last line that ships
+         these as non-module scripts. -->
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#structure">Skip to the cord list</a>
+    <div class="wrap">
+      <header class="head">
+        <h1>__TITLE__</h1>
+        <p class="sub" id="layout-note"></p>
+        <details class="help">
+          <summary>How to read and use this model</summary>
+          <ul>
+            <li>
+              Structural reconstruction from Open Quipu (OKR 2.1.0), not a translation. Lengths and knot distances are
+              in centimetres along each cord; every value in the record panel says whether it was measured, imputed or
+              inferred.
+            </li>
+            <li>
+              <b>Mouse:</b> drag to rotate, right-drag or Shift-drag to pan, scroll to zoom toward the pointer, click a
+              cord or knot to inspect it. <b>Touch:</b> one finger rotates, two fingers pan and pinch to zoom, tap to
+              inspect.
+            </li>
+            <li>
+              <b>Keys</b> (outside text fields): <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> previous or
+              next cord · <kbd>↑</kbd> parent · <kbd>↓</kbd> first subsidiary · <kbd>[</kbd> <kbd>]</kbd> previous or
+              next knot · <kbd>Home</kbd> start over · <kbd>End</kbd> show all · <kbd>Esc</kbd> clear the selection.
+            </li>
+            <li>
+              Dark tags give the cord position (2.1 = subsidiary 1 of cord 2); light tags at the tips give the value: ?
+              = unknown, – = no knots, never zero. Recorded colors are approximate ISCC-NBS display values of the
+              present-day fibre; grey is a color code missing from the palette, lighter grey no color recorded.
+            </li>
+            <li>
+              Translucent cords have an imputed length; translucent knots an inferred position. A flat end marks a cord
+              recorded as broken or cut: its length is a minimum. Cord thickness is constant because the corpus records
+              it for few cords and in no consistent unit.
+            </li>
+          </ul>
+        </details>
+      </header>
+
+      <main class="main">
+        <section class="stage" aria-label="3D model">
+          <div class="bar" role="toolbar" aria-label="View">
+            <label class="field"
+              >Color
+              <select id="mode">
+                <option value="recorded">Recorded colors</option>
+                <option value="group">By group</option>
+                <option value="inferred">Inferred data</option>
+                <option value="sets">Similarity sets</option>
+              </select>
+            </label>
+            <button id="labels" type="button" aria-pressed="true">Labels</button>
+            <button id="dim" type="button" aria-pressed="true" title="Fade cords outside the selection">Focus</button>
+            <span class="sep" aria-hidden="true"></span>
+            <button id="fit" type="button">Fit all</button>
+            <button id="front" type="button">Front</button>
+            <button id="oblique" type="button">Oblique</button>
+          </div>
+          <div class="canvas-box">
+            <canvas id="view" role="img" aria-describedby="layout-note"></canvas>
+            <div class="status" id="status" role="status">Loading the 3D model…</div>
+            <div class="zoom">
+              <button id="zin" type="button" aria-label="Zoom in">+</button>
+              <button id="zout" type="button" aria-label="Zoom out">−</button>
+            </div>
+          </div>
+          <div class="transport" role="group" aria-label="Drawing sequence">
+            <div class="buttons">
+              <button id="reset" type="button" aria-label="Start over" title="Start over (Home)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6 5h2v14H6zM20 5v14L9 12z" />
+                </svg>
+              </button>
+              <button id="back" type="button" aria-label="Previous cord" title="Previous cord (←)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 5v14L6 12z" /></svg>
+              </button>
+              <button id="play" type="button" class="primary" aria-label="Play" title="Play or pause (Space)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5v14l11-7z" /></svg>
+              </button>
+              <button id="next" type="button" aria-label="Next cord" title="Next cord (→)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M7 5v14l11-7zM17 5h2v14h-2z" />
+                </svg>
+              </button>
+              <button id="all" type="button" aria-label="Show all" title="Show all (End)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 5v14l8-7zM11 5v14l8-7zM19 5h2v14h-2z" />
+                </svg>
+              </button>
+            </div>
+            <input id="scrub" type="range" min="0" max="1" step="1" value="1" aria-label="Cords drawn" />
+            <span class="count" id="count" aria-hidden="true"></span>
+            <label class="field"
+              >Speed
+              <select id="speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="field check"><input type="checkbox" id="follow" checked /> Follow</label>
+          </div>
+          <div class="legend" id="legend"></div>
+          <p class="sr-only" id="announce" aria-live="polite"></p>
+        </section>
+
+        <div class="side">
+          <aside class="panel inspector" id="panel" aria-labelledby="panel-title">
+            <span class="eyebrow">Record</span>
+            <h2 id="panel-title">Select a cord or knot</h2>
+            <p class="foot">
+              Click it in the model or pick it from the cord list. The panel shows what the source records, where each
+              number comes from, and how the element relates to the rest of the quipu.
+            </p>
+          </aside>
+
+          <section class="panel structure" aria-labelledby="structure-title">
+            <div class="row between">
+              <h2 id="structure-title" class="eyebrow">Cords in reading order</h2>
+              <span class="foot" id="structure-count"></span>
+            </div>
+            <ol id="structure" class="cord-list" tabindex="-1"></ol>
+          </section>
+
+          <details class="panel sets" id="sets-panel">
+            <summary class="eyebrow">Similarity sets</summary>
+            <p class="foot">
+              One set per line: <code>Name: cords</code>. Use cord orders, ranges, and subsidiary labels, e.g.
+              <code>Block A: 1-6, 9</code> or <code>Pair: 2.1, 9.1</code>.
+            </p>
+            <textarea
+              id="sets"
+              spellcheck="false"
+              aria-label="Similarity sets"
+              placeholder="Block A: 1-6&#10;Block B: 8-13&#10;Pair: 2.1, 9.1"
+            ></textarea>
+            <div class="row">
+              <button id="apply" type="button">Color sets</button>
+              <label class="field check"><input type="checkbox" id="subs" checked /> include subsidiaries</label>
+            </div>
+            <p class="warn" id="setmsg" hidden></p>
+          </details>
         </div>
-        <p class="warn" id="setmsg" hidden></p>
-      </section>
-      <aside class="panel" id="panel" aria-live="polite">
-        <span class="eyebrow">Cord record</span>
-        <h2>Click a cord</h2>
-        <p class="foot">
-          The panel shows the cord's value, color, and position, and whether each one was measured or inferred.
-        </p>
-      </aside>
+      </main>
     </div>
-  </div>
-  <p class="foot">
-    Structural reconstruction from Open Quipu (OKR 2.1.0), not a translation. Recorded colors are approximate ISCC-NBS
-    display values; grey means a color code missing from the palette (lighter grey: no color recorded). Translucent
-    cords have an imputed length; translucent knots have an inferred position. Cord thickness is constant because the
-    corpus records it for few cords and with no consistent unit.
-  </p>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-  const QUIPU = __DATA__;
-</script>
-<script>
-  __JS__;
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+      const QUIPU = __DATA__;
+    </script>
+    <script>
+      __JS__;
+    </script>
+  </body>
+</html>

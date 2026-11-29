@@ -23,6 +23,20 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from build_scene import build_scene  # noqa: E402
+
+# Display anchors move with mesh resolution (sway curves are sampled differently) and the
+# per-knot mesh ranges exist only when meshes are built; records must match everywhere else.
+DISPLAY_KEYS = ("display_start", "display_end", "display_shift_cm", "draw")
+
+
+def strip_display(rows):
+    out = []
+    for e in rows:
+        e = {k: v for k, v in e.items() if k not in DISPLAY_KEYS}
+        if "knots" in e:
+            e["knots"] = [{k: v for k, v in kn.items() if k != "display"} for kn in e["knots"]]
+        out.append(e)
+    return out
 from colors import parse_expression  # noqa: E402
 
 sys.path.insert(0, str(HERE.parents[1] / "visualization"))
@@ -30,6 +44,7 @@ sys.path.insert(0, str(HERE.parents[1] / "visualization"))
 from quipu_renderer import Quipu  # noqa: E402
 from quipu_renderer import model3d, svg  # noqa: E402
 from quipu_renderer.geometry import CM, Mesh, Path3, sweep  # noqa: E402
+from quipu_renderer.knots import COIL_TYPES, knot_turns  # noqa: E402
 
 
 class GuideExample(unittest.TestCase):
@@ -140,9 +155,7 @@ class GltfExport(unittest.TestCase):
         self.assertLess(sizes["medium"], sizes["high"])
         # Records are identical; sway curves are only sampled differently, so display
         # anchors and shifts move by under 1 mm.
-        anchors = ("display_start", "display_end", "display_shift_cm")
-        strip = lambda rows: [{k: v for k, v in e.items() if k not in anchors} for e in rows]  # noqa: E731
-        self.assertEqual(strip(extras["low"]), strip(extras["high"]))
+        self.assertEqual(strip_display(extras["low"]), strip_display(extras["high"]))
         for lo, hi in zip(extras["low"], extras["high"]):
             self.assertLess(max(abs(a - b) for a, b in zip(lo["display_end"], hi["display_end"])), 0.001)
             self.assertLess(abs(lo["display_shift_cm"] - hi["display_shift_cm"]), 0.1)
@@ -209,7 +222,11 @@ class IllustratedLayout(unittest.TestCase):
     def test_layout_only_matches_the_model(self):
         with_meshes = model3d.build_meshes(self.scene, "expanded", "low")
         layout_only = model3d.build_meshes(self.scene, "expanded", "low", meshes=False)
-        self.assertEqual([(n, e) for n, e, _ in with_meshes], [(n, e) for n, e, _ in layout_only])
+        self.assertEqual([n for n, _, _ in with_meshes], [n for n, _, _ in layout_only])
+        self.assertEqual(strip_display([e for _, e, _ in with_meshes]), strip_display([e for _, e, _ in layout_only]))
+        # Mesh-only fields stay empty when no mesh is built.
+        for _, e, _ in layout_only:
+            self.assertTrue(all(k["display"] is None for k in e.get("knots", [])))
         self.assertTrue(all(not m for _, _, m in layout_only))
 
     def test_every_cord_tie_and_knot_turn_is_drawn(self):
@@ -217,7 +234,7 @@ class IllustratedLayout(unittest.TestCase):
         cords = self.scene["cords"]
         self.assertEqual(drawing.count("<title>"), len(cords))
         turns = {"S": 1, "E": 2}
-        wraps = sum(max(2, k["turns"] or 2) if "L" in (k["type"] or "") else turns.get(k["type"], 1)
+        wraps = sum(max(2, knot_turns(k)[0] or 2) if k["type"] in COIL_TYPES else turns.get(k["type"], 1)
                     for c in cords for k in c["knots"] if k["position_cm"] is not None)
         legend = 1 + 3 + 2  # single, long (3 turns) and figure-eight samples
         self.assertEqual(drawing.count('stroke-opacity="0.55" stroke-width="0.9"'), wraps + legend)
@@ -225,6 +242,13 @@ class IllustratedLayout(unittest.TestCase):
         self.assertEqual(drawing.count('stroke-opacity="0.7" stroke-width="1.3"'), 2 * len(cords) + 2)
         for c in cords:
             self.assertIn(f">{svg.value_label(c)}</text>", drawing)
+
+    def test_legend_fits_a_small_quipu(self):
+        # A narrow quipu (11 cords) once made the right legend column run past the page edge.
+        drawing = Quipu(build_scene("QU0130", "KH0133")).svg("illustrated")
+        width = float(re.search(r'width="([\d.]+)"', drawing).group(1))
+        for x, label in re.findall(r'<text x="([\d.]+)" y="[\d.]+" font-size="10" fill="[^"]+">([^<]+)</text>', drawing):
+            self.assertLessEqual(float(x) + 5.5 * len(label), width, label)  # 5.5 px: wide estimate of a 10 px glyph
 
     def test_themes(self):
         quipu = Quipu(self.scene)

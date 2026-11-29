@@ -15,6 +15,10 @@ with its provenance:
   when no measurement exists.
 
 Values and colors are never imputed: an absent ``total_value`` stays ``null``.
+Source observations that do not change the layout are carried through so the
+viewer can show them: the color range of each interval along a cord, the
+primary cord's color and ply, how each cord ends (for example broken), and
+each knot's source ID, value contribution, recorded turns and axis.
 
 Usage (from the repository root)::
 
@@ -26,9 +30,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import statistics
 import sys
 from collections import Counter, defaultdict
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,55 +42,109 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from colors import load_palette, parse_expression  # noqa: E402
 from corpus import CORPUS_REVISION, NAMESPACE_TABLES, PROCESSED_DIR, connect, positive, split_cord_id  # noqa: E402
 
-SCHEMA_VERSION = "quipu-scene/0.1"
+SCHEMA_VERSION = "quipu-scene/0.2"
 GLOBAL_MEDIAN_LENGTH_CM = 32.0  # median recorded cord length, experiments.py E3
 FALLBACK_PITCH_CM = 0.5          # drawing convention when a group has no positions
 KNOT_SPREAD_CM = 0.4             # drawing convention for knots sharing one cluster position
 TOP_LEVELS_OR_CLASS = "T"
+# Terminations after which the recorded length is shorter than the cord once was.
+SHORTENED_ENDS = {"B", "C"}
+COLOR_TABLES = {"okr": "okr_ascher_cord_color", "as1_as9": "as1_as9_ascher_cord_color"}
 
 
-def resolve_record(con, quipu_id: str, okr_id: str) -> dict:
+class RecordNotFound(LookupError):
+    """The requested QU/KH record does not exist or has no cords."""
+
+
+def _code(value) -> str | None:
+    """A source code with blanks and the literal ``''`` placeholder treated as absent."""
+    text = (value or "").strip().strip("'").strip() if isinstance(value, str) else value
+    return text or None
+
+
+def _lookup(con: sqlite3.Connection, table: str) -> dict[str, str]:
+    """Code-to-label dictionary from an ``okr_*_dc`` table (first two columns)."""
+    return {_code(r[0]): (r[1] or "").strip() for r in con.execute(f"SELECT * FROM {table}") if _code(r[0])}
+
+
+def resolve_record(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> tuple[sqlite3.Row, int]:
+    """Return the ``quipu`` row and the 1-based ``record_index`` of ``okr_id`` within it."""
     row = con.execute("SELECT * FROM quipu WHERE quipu_id = ?", (quipu_id,)).fetchone()
     if row is None:
-        raise SystemExit(f"Unknown quipu_id {quipu_id}")
+        raise RecordNotFound(f"Unknown quipu_id {quipu_id}")
     okr_ids = json.loads(row["okr_ids"] or "[]")
     if okr_id not in okr_ids:
-        raise SystemExit(f"{okr_id} is not listed in {quipu_id}'s okr_ids {okr_ids}")
-    return {"row": row, "record_index": okr_ids.index(okr_id) + 1}
+        raise RecordNotFound(f"{okr_id} is not listed in {quipu_id}'s okr_ids {okr_ids}")
+    return row, okr_ids.index(okr_id) + 1
+
+
+def _color_ranges(con: sqlite3.Connection, table: str, quipu_id: str) -> tuple[dict, list]:
+    """Recorded color intervals by source cord ID, and the primary cord's intervals.
+
+    Each entry is ``(FULL_COLOR, RANGE_BEG, RANGE_END)`` in recorded interval order.
+    """
+    by_cord, primary = defaultdict(list), []
+    for r in con.execute(
+        f"""SELECT CORD_ID, PCORD_FLAG, FULL_COLOR, RANGE_BEG, RANGE_END FROM {table}
+            WHERE quipu_id = ? ORDER BY CORD_ID, COLOR_RANGE, RANGE_BEG""", (quipu_id,)
+    ):
+        entry = (r["FULL_COLOR"], r["RANGE_BEG"], r["RANGE_END"])
+        (primary if r["PCORD_FLAG"] else by_cord[r["CORD_ID"]]).append(entry)
+    return by_cord, primary
+
+
+def _with_ranges(color: dict, ranges: list) -> dict:
+    """Attach each interval's recorded range along the cord (cm) when the source rows match.
+
+    The source rows match when they have the same number of intervals and the same
+    expressions (ignoring spaces). A range is kept only when its end lies beyond its start.
+    """
+    intervals = color["intervals"]
+    same = len(ranges) == len(intervals) and all(
+        (full or "").replace(" ", "") == iv["text"].replace(" ", "") for (full, _, _), iv in zip(ranges, intervals))
+    for i, iv in enumerate(intervals):
+        beg, end = (ranges[i][1], ranges[i][2]) if same else (None, None)
+        valid = end is not None and float(end) > float(beg or 0)
+        iv["range_cm"] = [round(float(beg or 0), 3), round(float(end), 3)] if valid else None
+    return color
 
 
 def build_scene(quipu_id: str, okr_id: str) -> dict:
-    con = connect("large")
-    rec = resolve_record(con, quipu_id, okr_id)
-    q, record_index = rec["row"], rec["record_index"]
+    """Return the ``quipu-scene/0.2`` dict for one QU/KH record of the Large edition."""
+    with closing(connect("large")) as con:
+        return _build(con, quipu_id, okr_id)
+
+
+def _build(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> dict:
+    q, record_index = resolve_record(con, quipu_id, okr_id)
     palette = load_palette(con)
+    knot_types = _lookup(con, "okr_knot_type_dc")
+    terminations = _lookup(con, "okr_termination_dc")
     cords = con.execute(
         """SELECT * FROM cord WHERE quipu_id = ? AND record_index = ?
            ORDER BY okr_level, parent_cord_id, recorded_order, cord_id""",
         (quipu_id, record_index),
     ).fetchall()
     if not cords:
-        raise SystemExit(f"No cords for {quipu_id}/{okr_id}")
+        raise RecordNotFound(f"No cords for {quipu_id}/{okr_id}")
     namespace = split_cord_id(cords[0]["cord_id"])[0]
     t = NAMESPACE_TABLES[namespace]
+    source_id = {c["cord_id"]: split_cord_id(c["cord_id"])[1] for c in cords}
 
-    src = {}
-    ids = [split_cord_id(c["cord_id"])[1] for c in cords]
-    marks = ",".join("?" * len(ids))
-    for r in con.execute(f"SELECT * FROM {t['cord']} WHERE CORD_ID IN ({marks})", ids):
-        src[r["CORD_ID"]] = r
+    marks = ",".join("?" * len(cords))
+    src = {r["CORD_ID"]: r for r in con.execute(
+        f"SELECT * FROM {t['cord']} WHERE CORD_ID IN ({marks})", list(source_id.values()))}
     cluster_ids = sorted({r["CLUSTER_ID"] for r in src.values() if r["CLUSTER_ID"] is not None})
     clusters = {}
     if cluster_ids:
-        for r in con.execute(
-            f"SELECT * FROM {t['cord_cluster']} WHERE CLUSTER_ID IN ({','.join('?' * len(cluster_ids))})", cluster_ids
-        ):
-            clusters[r["CLUSTER_ID"]] = r
+        clusters = {r["CLUSTER_ID"]: r for r in con.execute(
+            f"SELECT * FROM {t['cord_cluster']} WHERE CLUSTER_ID IN ({','.join('?' * len(cluster_ids))})",
+            cluster_ids)}
 
     knots_by_cord = defaultdict(list)
     for r in con.execute(
-        f"""SELECT a.cord_id, k.TYPE_CODE, k.DIRECTION, k.NUM_TURNS, k.knot_value_type, k.KNOT_ORDINAL,
-                   k.CLUSTER_ORDINAL, k.CLUSTER_ID, kc.START_POS, kc.ORDINAL AS KC_ORDINAL, kc.TOTAL_VALUE AS KC_VALUE
+        f"""SELECT a.cord_id, k.KNOT_ID, k.TYPE_CODE, k.DIRECTION, k.NUM_TURNS, k.knot_value_type, k.KNOT_ORDINAL,
+                   k.CLUSTER_ORDINAL, k.CLUSTER_ID, k.AXIS_ORIENTATION, kc.START_POS, kc.ORDINAL AS KC_ORDINAL
             FROM accepted_knot a JOIN {t['knot']} k ON k.KNOT_ID = a.okr_knot_id
             LEFT JOIN {t['knot_cluster']} kc ON kc.CLUSTER_ID = k.CLUSTER_ID
             WHERE a.quipu_id = ? AND a.cord_id LIKE ?""",
@@ -92,12 +152,13 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
     ):
         knots_by_cord[r["cord_id"]].append(r)
 
+    color_ranges, primary_ranges = _color_ranges(con, COLOR_TABLES[namespace], quipu_id)
     primary = con.execute(f"SELECT * FROM {t['primary']} WHERE quipu_id = ?", (quipu_id,)).fetchall()
     primary_length = positive(primary[0]["PCORD_LENGTH"]) if len(primary) == 1 else None
+    primary_twist = _code(primary[0]["TWIST"]) if len(primary) == 1 else None
 
     # --- cord lengths (E3: group median beats record and global medians) -------------
-    recorded_len = {c["cord_id"]: positive(src.get(split_cord_id(c["cord_id"])[1], {})["CORD_LENGTH"])
-                    if split_cord_id(c["cord_id"])[1] in src else None for c in cords}
+    recorded_len = {cid: positive(src[sid]["CORD_LENGTH"]) if sid in src else None for cid, sid in source_id.items()}
     by_group = defaultdict(list)
     for c in cords:
         if recorded_len[c["cord_id"]] is not None:
@@ -161,9 +222,22 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
         if c["parent_cord_id"]:
             children[c["parent_cord_id"]].append(c["cord_id"])
 
+    by_id = {c["cord_id"]: c for c in cords}
+
+    def is_top(cord_id: str) -> bool:
+        """A top cord (class T or a negative level) or a cord hanging from one points up."""
+        seen = set()
+        while cord_id in by_id and cord_id not in seen:
+            seen.add(cord_id)
+            c = by_id[cord_id]
+            if (c["okr_classification"] or "") == TOP_LEVELS_OR_CLASS or c["okr_level"] < 0:
+                return True
+            cord_id = c["parent_cord_id"]
+        return False
+
     out_cords, sources = [], Counter()
     for c in cords:
-        s = src.get(split_cord_id(c["cord_id"])[1])
+        s = src.get(source_id[c["cord_id"]])
         length, length_src = length_for(c)
         if c["cord_id"] in position:
             pos, pos_src = position[c["cord_id"]]
@@ -190,14 +264,20 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
             else:
                 kpos, ksrc = base + KNOT_SPREAD_CM * idx, "spread_in_cluster"
             sources[f"knot_position:{ksrc}"] += 1
+            kind = _code(k["TYPE_CODE"])
+            axis = _code(k["AXIS_ORIENTATION"])
             knots.append({
-                "type": (k["TYPE_CODE"] or "").strip().strip("'") or None,
+                "type": kind,
                 "direction": k["DIRECTION"] if k["DIRECTION"] in ("S", "Z") else None,
                 "turns": int(k["NUM_TURNS"]) if k["NUM_TURNS"] else None,
                 "value_type": k["knot_value_type"],
                 "cluster_id": k["CLUSTER_ID"],
                 "position_cm": round(kpos, 3) if kpos is not None else None,
                 "position_source": ksrc,
+                "knot_id": k["KNOT_ID"],
+                "type_label": knot_types.get(kind),
+                "axis": axis if axis in ("AXU", "AXD") else None,
+                "cluster_ordinal": k["KC_ORDINAL"],
             })
         kids = children.get(c["cord_id"], [])
         kid_values = [value_of[k] for k in kids]
@@ -207,9 +287,11 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
             sum_check = {"children_sum": None, "equals_value": None}
         else:
             sum_check = None
-        upward = (c["okr_classification"] or "") == TOP_LEVELS_OR_CLASS or c["okr_level"] < 0
+        upward = is_top(c["cord_id"])
+        end_code = _code(s["TERMINATION"]) if s else None
         sources[f"length:{length_src}"] += 1
         sources[f"attachment:{pos_src}"] += 1
+        color = parse_expression(c["color_pattern"], palette) | {"status": c["color_status"]}
         out_cords.append({
             "cord_id": c["cord_id"],
             "parent_cord_id": c["parent_cord_id"],
@@ -220,7 +302,7 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
             "group_id": c["okr_group_id"],
             "value": c["total_value"],
             "value_status": c["value_status"],
-            "color": parse_expression(c["color_pattern"], palette) | {"status": c["color_status"]},
+            "color": _with_ranges(color, color_ranges.get(source_id[c["cord_id"]], [])),
             "attachment": {
                 "side": (s["ATTACHMENT_TYPE"] or "").strip() or None if s else None,
                 "position_cm": round(pos, 3),
@@ -229,11 +311,17 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
             "length_cm": round(length, 3),
             "length_source": length_src,
             "twist": (s["TWIST"] or "").strip() if s and (s["TWIST"] or "").strip() in ("S", "Z") else None,
+            "termination": {"code": end_code, "label": terminations.get(end_code),
+                            "length_is_minimum": end_code in SHORTENED_ENDS} if end_code else None,
             "knots": knots,
             "sum_check": sum_check,
         })
 
     max_pos = max((g["end_cm"] for g in scene_groups), default=0.0)
+    primary_color = None
+    if primary_ranges:
+        expression = " | ".join(full for full, _, _ in primary_ranges if full)
+        primary_color = _with_ranges(parse_expression(expression, palette), primary_ranges)
     return {
         "schema_version": SCHEMA_VERSION,
         "corpus_revision": CORPUS_REVISION,
@@ -246,6 +334,8 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
         "primary_cord": {
             "length_cm": primary_length if primary_length else round(max_pos + 2.0, 3),
             "length_source": "recorded" if primary_length else "extent_of_groups",
+            "color": primary_color,
+            "twist": primary_twist if primary_twist in ("S", "Z") else None,
         },
         "groups": scene_groups,
         "cords": out_cords,
@@ -258,16 +348,19 @@ def build_scene(quipu_id: str, okr_id: str) -> dict:
     }
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("quipu_id")
     ap.add_argument("okr_id")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
-    scene = build_scene(args.quipu_id, args.okr_id)
+    try:
+        scene = build_scene(args.quipu_id, args.okr_id)
+    except RecordNotFound as err:
+        ap.exit(1, f"{err}\n")
     out = args.out or PROCESSED_DIR / "scenes" / f"{args.quipu_id}_{args.okr_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scene, indent=2, ensure_ascii=False))
+    out.write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"{out}  cords={len(scene['cords'])}  {scene['provenance_counts']}")
 
 

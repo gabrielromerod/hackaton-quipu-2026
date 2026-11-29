@@ -22,17 +22,19 @@ Configuration: the root `.prettierrc` (defaults except `printWidth: 120`) and `.
 
 ## Quipu renderer (`quipu_renderer/`)
 
-A small Python package (3.10 or later, standard library only) that draws a `quipu-scene/0.1` file (see the [data contract](../docs/data-contract.md)). It performs no scientific inference: it draws only what the scene states, and every recorded or inferred distinction comes from the scene's `*_source` fields. The directory uses an underscore, not kebab-case, because it is an importable Python package.
+A small Python package (3.10 or later, standard library only) that draws a `quipu-scene/0.2` file, or an older `0.1` file without the 0.2 additions (see the [data contract](../docs/data-contract.md)). It performs no scientific inference: it draws only what the scene states, and every recorded or inferred distinction comes from the scene's `*_source` fields. The directory uses an underscore, not kebab-case, because it is an importable Python package.
 
 | File                                                 | Role                                                                                                |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `__init__.py`                                        | Exports `Quipu`                                                                                     |
-| `quipu.py`                                           | `Quipu`, the public class: load a scene, draw it, save it                                           |
+| `quipu.py`                                           | `Quipu`, the public class: load a scene, draw it, save it; `validate_scene()`                       |
+| `knots.py`                                           | How a knot is read: its decimal place and the turns to draw, shared by every output                 |
 | `svg.py`                                             | 2D SVG drawing                                                                                      |
 | `model3d.py`                                         | 3D layouts (expanded, measured) and quality presets                                                 |
 | `geometry.py`                                        | Mesh primitives: tubes, rings, knots                                                                |
 | `gltf.py`                                            | Binary glTF 2.0 (`.glb`) writer                                                                     |
 | `web/viewer.html`, `web/viewer.css`, `web/viewer.js` | 3D viewer page, styles and behaviour (Three.js), inlined into one standalone file by `Quipu.html()` |
+| `web/timeline.js`                                    | The viewer's playback model (reading order, steps, transport), also loaded by the Node tests        |
 | `__main__.py`                                        | Command line                                                                                        |
 
 ### Use it as a library
@@ -109,7 +111,9 @@ Each cord has a hover tooltip with its full record.
 
 - cords as plied rope: a shadow, the recorded color with diagonal stripes leaning the recorded S/Z ply, and a highlight;
 - the tie of each cord, drawn as two large bights around the primary cord or the parent cord and over every cord, so it is easy to see;
-- knots as wraps of the cord, as in 3D: one for a single knot, one per recorded turn for a long knot, two crossed for a figure-eight;
+- color bands along each cord at the recorded ranges (split evenly, and said so, when a cord changes color without recorded ranges), and the primary cord in its recorded color;
+- knots as wraps of the cord, as in 3D: one for a single knot, one per turn for a long knot (recorded, or taken from the knot's value when not recorded), two crossed for a figure-eight and four for a double figure-eight;
+- broken and cut cord ends blunt, without the taper of a finished end;
 - the viewer's tags: dark tags with the cord position (`2.1`) and light tags with the value past the tip;
 - faded cords for imputed lengths and slightly faded wraps for inferred knot positions;
 - a 10 cm bar. Lengths along cords are to scale (`y_scale`, default 20 px per cm); columns are not.
@@ -127,7 +131,7 @@ In `measured` and `schematic`, knots of one cluster sit a few pixels apart and n
 
 The two differ along the cord:
 
-- `spaced`: knots are evenly spaced and not to scale. Every cord shares the same shaded rows, one per decimal place, with the highest place next to the primary cord, so an empty row reads as zero. The place comes from the record: a single knot's `value_type` (10, 100, …); long and figure-eight knots are units. A knot whose place the record does not give (for example a single knot with `value_type` 9) goes in a row marked `?` instead of being guessed.
+- `spaced`: knots are evenly spaced and not to scale. Every cord shares the same shaded rows, one per decimal place, with the highest place next to the primary cord, so an empty row reads as zero. The place comes from the record: `value_type` divided by the knot's turns (1 for single and figure-eight knots) must be 1, 10, 100, …, which gives units, tens, hundreds, …. Long and figure-eight knots are usually units, but some are recorded higher. A knot whose place the record does not give (for example a single knot with `value_type` 9, or a long knot with 9 turns and `value_type` 99) goes in a row marked `?` instead of being guessed. The rules are in `knots.py` and are shared with the 3D model.
 - `stretched`: each knot cluster starts at its recorded distance from the attachment, at a scale chosen so that most clusters do not overlap (8–24 px per cm; override with `y_scale`). A 10 cm bar shows the scale. The knots of one cluster follow one another at print spacing, because the corpus records only the cluster position (the scene spreads them 0.4 cm apart). A cluster still too close to the previous one is moved down, and the header states how many were moved.
 
 The S/Z direction of single knots is not drawn in these layouts, so that the dots count cleanly; it stays in each cord's tooltip. Print at 100 % ("actual size"); for a PNG, `scale=3.125` gives 300 dpi at that size.
@@ -155,14 +159,21 @@ The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page
 - **Units and axes:** metres; +X runs along the primary cord, +Y points up, +Z is recto.
 - **What is kept from the scene, in both layouts:** recorded knot distances and cord lengths, measured along each cord's own path; cord order; group order; which cord hangs from which, and where.
 - **Subsidiaries:** each is tied around its parent with a loop at its recorded distance. It runs sideways (expanded) or backward in depth (measured) to its own lane, turns down with a rounded corner, and hangs. Lanes are numbered in pre-order, lowest-attached sibling first, so a run only passes lanes of cords that start lower down. Siblings tied at the same point are separated by a few millimetres.
-- **Knots:** made of wraps in the cord's own colour, tilted by the recorded S/Z direction. S is one wrap, L is a coil with its recorded turns, E is two crossed wraps. Cord tips taper.
+- **Knots:** made of wraps in the cord's own colour at that point, tilted by the recorded S/Z direction. S is one wrap, L (and LL, BL, SP) is a coil with its recorded turns or, when none is recorded, as many turns as its units value; E is two crossed wraps and EE four. Finished cord tips taper; broken and cut tips are blunt.
+- **Color:** each cord is colored along its length by its recorded color ranges, with a ring at each change. Without complete ranges the change is split evenly and labelled `even_split`. The primary cord takes its recorded color.
 - **Radius:** constant within a layout, because `THICKNESS` is recorded for about 10% of cords on mixed scales with no unit.
 - **Texture coordinates:** run around the cord (mirrored for S ply) and along it in cm. The viewer uses them to add a plied-fibre bump texture with the recorded twist direction.
 - **Inferred data:** cords with an imputed length and knots with an inferred position use translucent materials.
-- **Viewer metadata:** each cord node's `extras` holds its scene record plus `label`, `root_group_index`, `display_start` and `display_end` (label anchors, metres).
+- **Viewer metadata:** each cord node's `extras` holds its scene record plus `label`, `root_group_index`, `display_start` and `display_end` (label anchors, metres), `color_bands` (from, to, mode, source, hex), `termination` and `draw` (index counts of the loops and tube, for animation). Each knot carries `display` (anchor and its index span in the knot primitive), `drawn_turns`, `turns_source` and `place`.
 
 #### Viewer
 
+The viewer builds the quipu cord by cord, like reading it, and lets you inspect every cord and knot. Help is in the page under "How to read and use this model".
+
+- **Playback:** the primary cord first, then each pendant from left to right, each followed by its subsidiaries in the order they hang. A step grows the cord from its tie, then shows its knots one by one. The transport has reset, previous, play or pause, next, show all, a scrubber with the step count, speed (0.5×–4×) and Follow, which selects the cord being drawn and keeps the cord list on it. The page autoplays unless the system asks for reduced motion.
+- **Inspector:** click a cord or a knot (on the model, in the cord list or in the panel). A cord shows its value, knots, color bands, attachment, length and how it ends, ply, the sum of its subsidiaries for comparison, and links to the previous, parent, subsidiary and next cords. A knot shows its type, place, turns and their source, position, direction, axis, cluster and source `KNOT_ID`. Both show the source cord ID. Selecting a cord not yet drawn moves the timeline to it. With Focus on, other cords fade.
+- **Keyboard:** Space plays or pauses; ← and → move in reading order; ↑ goes to the parent and ↓ to the first subsidiary; `[` and `]` step through knots; Home and End go to the start and the end; Esc clears the selection. Arrow keys also move within the cord list.
+- **Layout:** model and side panels side by side on wide screens; stacked below 1,100 px; wrapped transport and 44 px targets below 640 px. The page renders only when something changes.
 - Color modes:
   - recorded colours (Ascher palette, barber pole and mottled patterns);
   - by group;
@@ -174,7 +185,7 @@ The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page
   - the scroll wheel zooms toward the pointer, and the + and − buttons zoom on the centre;
   - right-drag or Shift-drag pans;
   - Fit all, Front and Oblique views.
-- Click a cord to see its record with provenance chips; click empty space or the primary cord to clear it.
+- Click a cord, a knot or the primary cord to see its record with provenance chips; click empty space or press Esc to clear it.
 - The ply texture leans the recorded S or Z way; a cord with no recorded ply (and the primary cord) shows level bands.
 
 #### Code review, 2026-11-28
@@ -183,7 +194,7 @@ A review of the package (Python by hand, the viewer by an independent reviewer) 
 
 - A cord without a recorded order was labelled `None`, and a subsidiary without one was given its index among siblings. Both now show `?`.
 - Cords with no recorded ply were drawn with the Z ply, in 3D and in `illustrated`. They now show level bands.
-- Only the first color of a cord that changes color along its length is drawn, and a knot recorded past the end of its cord is drawn at the end. The drawings now say so in a footer note, and such knots are drawn as inferred (hollow, translucent or paler). Over the 588 records, 159 have color-changing cords, 86 have knots past the cord end and 38 have knots without a position.
+- Only the first color of a cord that changes color along its length is drawn (later the same day, the 3D model and `illustrated` gained color bands; see [the audit](../docs/research/2026-11-28-quipu-pipeline-audit.md)), and a knot recorded past the end of its cord is drawn at the end. The drawings now say so in a footer note, and such knots are drawn as inferred (hollow, translucent or paler). Over the 588 records, 159 have color-changing cords, 86 have knots past the cord end and 38 have knots without a position.
 - The viewer's measured-layout note and page text said positions and distances were all recorded. They now say the cord record tells which are measured. The "Inferred data" mode showed cords with an interpolated or order-based attachment as recorded; they now have their own color.
 - Viewer bugs: a label shared by several cords matched only one; a huge range froze the page; changing the color mode before the model loaded threw an error; a knot without a position read "at null cm"; group colors repeated after 8 without saying so; empty clicks and right-drags left or changed the selection; set colors were washed out against their swatches (sRGB hex treated as linear); the pixel ratio did not follow browser zoom.
 - A failed `rsvg-convert` run now raises `RuntimeError` with its message.
@@ -213,3 +224,19 @@ On 2026-11-27 (measured layout) and 2026-11-28 (both layouts):
   - each page now embeds one layout, so the KH0002 page went from 4.6 MB to 2.7 MB.
 
   It was checked in the browser for both layouts: it loads with no console errors, and the color modes, similarity sets, labels, zoom buttons and cord selection work.
+
+#### Animation, inspector and pipeline audit, 2026-11-28
+
+The viewer gained playback, the inspector and keyboard control, and the pipeline was audited against the SQLite source. Findings, fixes, sources and measurements are in the [engineering report](../docs/research/2026-11-28-quipu-pipeline-audit.md); the decision is [recorded](../docs/decisions/2026-11-28-viewer-animation-and-pipeline-audit.md). The SVG outputs changed only where a fix applies, and the report explains each difference.
+
+### Tests
+
+From the repository root:
+
+```sh
+python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'   # scene, knots, colors, 2D and 3D outputs
+npm run test:viewer                                                      # playback model (Node built-in test runner)
+python3 analysis/reconstruction/validate_corpus.py                       # every record, source to 3D draw ranges
+```
+
+The Node tests use only `node:test` (checked with Node 24.14.1). The interaction checks in a browser are manual; the report lists what was checked.

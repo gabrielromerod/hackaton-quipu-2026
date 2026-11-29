@@ -19,7 +19,7 @@ from quipu_renderer import Quipu  # noqa: E402
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="quipu_renderer", description="Draw a quipu-scene/0.1 file")
+    ap = argparse.ArgumentParser(prog="quipu_renderer", description="Draw a quipu-scene file (0.1 or 0.2)")
     ap.add_argument("scene", type=Path)
     ap.add_argument("-o", "--out", type=Path, action="append", required=True, help=".svg, .png, .glb or .html (repeatable)")
     ap.add_argument("--layout", help="svg, png: measured|schematic|spaced|stretched|illustrated (default measured); glb, html: expanded|measured (default expanded)")
