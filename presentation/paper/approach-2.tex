@@ -1,0 +1,57 @@
+% Approach 2: group-by-group similarity. DRAFT TEMPLATE for its author, Juan Aquino Espinoza.
+%
+% How to complete it:
+%   1. Push analysis/group_patterns.py and its tests, so the numbers below can be re-run.
+%   2. Replace every \todojuan{...} with your text. Keep sentences short; state what was measured.
+%   3. Numbers already printed here were READ from dataset/processed/group-patterns.json (seed 2026). They have
+%      not been reproduced. Correct any that changed, and move them to presentation/data/results-snapshot.json
+%      under a new "similarity" section so the paper prints them from one source.
+%   4. Rebuild with: python3 presentation/build.py
+%   5. When no \todojuan remains, delete the draft notice at the top of the subsection and the matching
+%      limitation in paper.tex ("The 3D viewer's group-similarity scores come from a script ...").
+
+\subsection{Approach 2: which groups look alike}
+\label{sec:approach2}
+\noindent\fcolorbox{coingold}{coingold!10}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft.}
+This subsection is a template for its author. Figures marked ``from the report'' were read from the committed output
+of \texttt{analysis/group\_patterns.py} (seed 2026); that script is not yet in the repository, so they are not
+reproduced here. No conclusion of this paper depends on them.}}
+
+\medskip
+\textbf{Question.} \todojuan{One sentence. Suggested: Which catalog groups in different quipus resemble each other, and
+do they form families that recur across objects and sites?}
+
+\textbf{Unit and sample.} The corpus is read at its largest size, the Large edition, which keeps every knot,
+subsidiary and physical attribute. The unit is the catalog group, never an inferred one. From the report: 5,095 groups, of
+which 2,057 have at least two cords and a complete, positive value on every cord. \todojuan{Confirm both counts and
+state the exclusions: single-cord groups, groups with a catalog issue, and the documented duplicate KH0483.}
+
+\textbf{Distances.} From the report, five views, each with its own eligibility rule:
+\begin{itemize}
+  \item \emph{Ordered shape:} L2 distance between the cords' shares of the group total, in order.
+  \item \emph{Knot notation:} knot types, decimal tiers, cluster counts, direction and position along the cord.
+  \item \emph{Subsidiary branches:} tree shape, value shares of subsidiaries and their color agreement with the parent.
+  \item \emph{Color rhythm:} the pattern of repetition (A, B, A, B), not the dye, since dyes vary by region.
+  \item \emph{Scale:} whether both groups count in tens, hundreds or thousands.
+\end{itemize}
+The overall score averages them with weights 30/25/25/10/10 (shape, branches, knots, color, scale) when either group has
+subsidiaries, and 35/35/12/18 without the branch term otherwise. \todojuan{Say how the weights were chosen and what
+changes when they move. The report gives top-1 agreement of 0.77 with shape-heavy and 0.73 with branch-heavy weights.}
+
+\textbf{Controls.} \todojuan{Describe the two controls in the report: 99 order shuffles per family and 25 resampling
+trials. State what is shuffled and what is held fixed.}
+
+\textbf{Results.} From the report: 34 families that recur across objects (14 by ordered shape, 8 by branch structure,
+8 by color order, 4 by value distribution), covering 1,365 group memberships. Of the 22 families with an order-shuffle
+control, 21 have $p\le 0.05$; with 99 shuffles the smallest possible value is 0.01. \todojuan{Report the two or three
+families you would defend in front of the jury: their shape, how many groups and objects, which sites, and what
+remains when the largest site is left out. Add one figure: a family's medoid group next to three members from
+different sites, drawn by the 3D viewer.}
+
+\textbf{What it adds to Approach 1.} \todojuan{Two or three sentences. Starting point, verified independently in
+Section~\ref{sec:specificity}: for the Huánuco reference only the two-equal-cords shape is common, and records
+repeating two reference shapes are at chance. Does any family contain a Huánuco group? Do the balanced pairs of
+Approach 1 fall inside particular families?}
+
+\textbf{Limits.} \todojuan{At least: a nearest neighbour always exists, so a list of matches is not evidence by
+itself; 99 shuffles give coarse p-values; families were cut at fixed thresholds (0.10 for shape).}

@@ -43,13 +43,23 @@ export default function CompareOverlay({ quipuKey, group, values, neighbors, ind
         </button>
         <h2>Compare</h2>
         <div className="cmp-nav">
-          <button type="button" aria-label="Previous match" onClick={() => setIndex((index - 1 + neighbors.length) % neighbors.length)} disabled={neighbors.length < 2}>
+          <button
+            type="button"
+            aria-label="Previous match"
+            onClick={() => setIndex((index - 1 + neighbors.length) % neighbors.length)}
+            disabled={neighbors.length < 2}
+          >
             ‹
           </button>
           <span>
             {index + 1} / {neighbors.length}
           </span>
-          <button type="button" aria-label="Next match" onClick={() => setIndex((index + 1) % neighbors.length)} disabled={neighbors.length < 2}>
+          <button
+            type="button"
+            aria-label="Next match"
+            onClick={() => setIndex((index + 1) % neighbors.length)}
+            disabled={neighbors.length < 2}
+          >
             ›
           </button>
         </div>
@@ -117,8 +127,8 @@ export default function CompareOverlay({ quipuKey, group, values, neighbors, ind
         })}
       </div>
       <p className="foot cmp-note">
-        A missing value (∅) is not zero. Rows in bold have the same value on both sides. A similar structure is not a translation or
-        proof of a shared meaning.
+        A missing value (∅) is not zero. Rows in bold have the same value on both sides. A similar structure is not a
+        translation or proof of a shared meaning.
       </p>
     </div>
   );

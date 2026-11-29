@@ -21,8 +21,17 @@
     "archive": "Archivo General de Indias, Justicia 405 B, title of Francisco de Balboa, 4 April 1544",
     "paper_recitation": "https://www.khipufieldguide.com/textosbook/recitations/m_54.html",
     "groups": {
-      "Asto Cacas": [["Lilcay", 35, 30], ["Vcuchuraca", 32, 9], ["Quinoagua", 32, 15]],
-      "Sagamisa": [["Yspas", 22, 12], ["Angomacar", 36, 14], ["Pongos", 16, 10], ["Paucamarca", 8, 7]]
+      "Asto Cacas": [
+        ["Lilcay", 35, 30],
+        ["Vcuchuraca", 32, 9],
+        ["Quinoagua", 32, 15]
+      ],
+      "Sagamisa": [
+        ["Yspas", 22, 12],
+        ["Angomacar", 36, 14],
+        ["Pongos", 16, 10],
+        ["Paucamarca", 8, 7]
+      ]
     }
   },
   "santa": {

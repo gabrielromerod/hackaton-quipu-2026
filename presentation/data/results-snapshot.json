@@ -6,8 +6,13 @@
     "evidence": {
       "branch": "quipu-evidence-handoff",
       "commit": "a62f7e3",
-      "status": "not merged into main at snapshot time",
-      "commands": ["python3 analysis/run.py --permutations 999 --seed 1549", "python3 analysis/rank_experiment.py"],
+      "status": "merged into scientific-standards on 2026-11-28 together with evidence-viewer and react-viewer",
+      "commands": [
+        "python3 analysis/run.py --permutations 999 --seed 1549",
+        "python3 analysis/rank_experiment.py",
+        "python3 analysis/closure_study.py",
+        "python3 analysis/branch_similarity.py"
+      ],
       "outputs": ["dataset/processed/findings.json", "dataset/processed/rank-experiment.json"],
       "docs": [
         "docs/visual-search-findings.md",
@@ -15,14 +20,23 @@
         "docs/refined-segmentation.md",
         "docs/incahuasi-sequence-validation.md"
       ],
-      "note": "Re-run on 2026-11-28 from a clean export of the branch: findings.json and rank-experiment.json match these values, and findings.json matches analysis/fixtures/findings.json committed on evidence-viewer (8453aa5). Value coverage and the evaluable funnel come from docs/visual-search-findings.md; segmentation from docs/refined-segmentation.md (needs scikit-learn and XGBoost, not re-run); Incahuasi from docs/incahuasi-sequence-validation.md; Santa from docs/visual-search-handoff.md."
+      "note": "Re-run on 2026-11-28 on the merged tree: findings.json, rank-experiment.json, closure-study.json (seed 1681) and branch-similarity.json give these values, and the regenerated visual-search.json has the same content as the copy committed on react-viewer. Value coverage and the evaluable funnel come from docs/visual-search-findings.md; segmentation from docs/refined-segmentation.md (needs scikit-learn and XGBoost, not re-run); Incahuasi from docs/incahuasi-sequence-validation.md; Santa from docs/visual-search-handoff.md."
     },
     "reconstruction": {
-      "branch": "main",
-      "commit": "94d7f90",
+      "branch": "scientific-standards",
+      "commit": "c44720e",
       "commands": ["python3 analysis/reconstruction/validate_corpus.py"],
       "outputs": ["dataset/processed/reconstruction/validation.json"],
-      "docs": ["docs/research/2026-11-28-quipu-pipeline-audit.md"]
+      "docs": ["docs/research/2026-11-28-quipu-pipeline-audit.md"],
+      "note": "Counts and timings from dataset/processed/reconstruction/validation.json, re-run on the merged tree on 2026-11-28."
+    },
+    "specificity": {
+      "branch": "scientific-standards",
+      "commit": "working tree",
+      "commands": ["python3 analysis/huanuco_specificity.py"],
+      "outputs": ["dataset/processed/huanuco-specificity.json"],
+      "docs": ["docs/research/2026-11-28-analysis-status-and-specificity.md"],
+      "note": "Run on 2026-11-28 with 9,999 shuffles, seed 1552. Self-contained re-implementation of the pair rule; it reproduces the counts of analysis/run.py (3,756 / 1,040 / 972 windows, 344 matches in 130 records, placebos 396 and 110). p is floored at 1/10,000."
     }
   },
   "corpus": {
@@ -34,7 +48,8 @@
     "knots": 107862,
     "pendant_values_known": 24802,
     "pendant_values_total": 37526,
-    "pendant_values_known_pct": 66.09
+    "pendant_values_known_pct": 66.09,
+    "record_slots": 605
   },
   "model": {
     "state_block": "(800 + 700) + 500 = 2000",
@@ -115,8 +130,7 @@
     "color_across_pct": 25.97,
     "color_gap_pp": 27.68,
     "color_gap_null_pp": -2.86,
-    "color_gap_p": 0.001,
-    "closure_p": [1.0, 0.901, 0.937]
+    "color_gap_p": 0.001
   },
   "ranking": {
     "weights": "30 % structure, 40 % numbers, 30 % color",
@@ -195,7 +209,29 @@
     "incahuasi_pairs": 3,
     "incahuasi_p": 0.001,
     "santa_peak_series": 61,
-    "santa_series": 69
+    "santa_series": 69,
+    "closure": {
+      "seed": 1681,
+      "permutations": 999,
+      "singleton_end": {
+        "records": 23,
+        "observed": 0,
+        "null_mean": 0.61,
+        "p": 1.0
+      },
+      "final_pair": {
+        "records": 462,
+        "observed": 10,
+        "null_mean": 13.99,
+        "p": 0.901
+      },
+      "final_four": {
+        "records": 464,
+        "observed": 33,
+        "null_mean": 41.27,
+        "p": 0.937
+      }
+    }
   },
   "segmentation": {
     "specialists": 14,
@@ -215,11 +251,352 @@
   },
   "reconstruction": {
     "records_failed": 0,
-    "validation_seconds": 82.5,
-    "python_tests": 45,
+    "validation_seconds": 78.6,
+    "python_tests": 52,
     "node_tests": 7,
     "color_changing_cords": 1790,
     "broken_or_cut_cords": 8707,
-    "kh0083_fps": 120
+    "kh0083_fps": 120,
+    "analysis_tests": 64,
+    "turns_recorded": 19670,
+    "turns_from_value": 4238,
+    "turns_unknown": 163,
+    "color_changes_with_ranges": 1513,
+    "scene_median_ms": 56,
+    "model_median_ms": 32,
+    "largest_record_cords": 1831,
+    "largest_record_seconds": 0.91,
+    "knots_past_cord_end": 337
+  },
+  "specificity": {
+    "permutations": 9999,
+    "seed": 1552,
+    "band_low_pct": 49.3,
+    "band_high_pct": 62.0,
+    "placebo_low_pct": 43.7,
+    "placebo_high_pct": 56.3,
+    "pair_also_placebo": 250,
+    "placebo_only": {
+      "observed": 146,
+      "null_mean": 102.83,
+      "null_low": 85,
+      "null_high": 121,
+      "p": 0.0001
+    },
+    "overlap": {
+      "observed": 250,
+      "null_mean": 138.74,
+      "null_low": 119,
+      "null_high": 159,
+      "p": 0.0001
+    },
+    "huanuco_only": {
+      "observed": 94,
+      "null_mean": 87.34,
+      "null_low": 71,
+      "null_high": 104,
+      "p": 0.237
+    },
+    "mirror": {
+      "observed": 75,
+      "null_mean": 86.58,
+      "null_low": 70,
+      "null_high": 104,
+      "p": 0.925
+    },
+    "exactly_equal": {
+      "observed": 49,
+      "null_mean": 13.4,
+      "null_low": 7,
+      "null_high": 20,
+      "p": 0.0001
+    },
+    "four_windows": 2557,
+    "four_evaluable": 393,
+    "two_block_generic": {
+      "observed": 44,
+      "null_mean": 12.62,
+      "null_low": 7,
+      "null_high": 19,
+      "p": 0.0001
+    },
+    "two_block_ordered": {
+      "observed": 9,
+      "null_mean": 3.2,
+      "null_low": 0,
+      "null_high": 7,
+      "p": 0.003
+    },
+    "shape_threshold": 0.05,
+    "shape_g1": {
+      "observed": 99,
+      "null_mean": 73.05,
+      "null_low": 61,
+      "null_high": 86,
+      "p": 0.0001,
+      "eligible": 411
+    },
+    "shape_g2": {
+      "observed": 1,
+      "null_mean": 1.19,
+      "null_low": 0,
+      "null_high": 4,
+      "p": 0.707,
+      "eligible": 316
+    },
+    "shape_g3": {
+      "observed": 0,
+      "null_mean": 0.03,
+      "null_low": 0,
+      "null_high": 1,
+      "p": 1.0,
+      "eligible": 227
+    },
+    "shape_g4": {
+      "observed": 1,
+      "null_mean": 0.01,
+      "null_low": 0,
+      "null_high": 0,
+      "p": 0.008,
+      "eligible": 128
+    },
+    "shape_g5": {
+      "observed": 2,
+      "null_mean": 5.64,
+      "null_low": 2,
+      "null_high": 10,
+      "p": 0.979,
+      "eligible": 344
+    },
+    "multi_two": {
+      "observed": 2,
+      "null_mean": 1.47,
+      "null_low": 0,
+      "null_high": 4,
+      "p": 0.437
+    },
+    "multi_three": {
+      "observed": 0,
+      "null_mean": 0.02,
+      "null_low": 0,
+      "null_high": 0,
+      "p": 1.0
+    },
+    "profile": [
+      {
+        "from_pct": 30,
+        "observed": 9,
+        "null_mean": 21.34,
+        "null_low": 13,
+        "null_high": 31
+      },
+      {
+        "from_pct": 32,
+        "observed": 16,
+        "null_mean": 23.03,
+        "null_low": 14,
+        "null_high": 33
+      },
+      {
+        "from_pct": 34,
+        "observed": 23,
+        "null_mean": 24.43,
+        "null_low": 15,
+        "null_high": 34
+      },
+      {
+        "from_pct": 36,
+        "observed": 27,
+        "null_mean": 27.48,
+        "null_low": 18,
+        "null_high": 38
+      },
+      {
+        "from_pct": 38,
+        "observed": 10,
+        "null_mean": 27.3,
+        "null_low": 18,
+        "null_high": 38
+      },
+      {
+        "from_pct": 40,
+        "observed": 26,
+        "null_mean": 32.93,
+        "null_low": 23,
+        "null_high": 44
+      },
+      {
+        "from_pct": 42,
+        "observed": 45,
+        "null_mean": 31.92,
+        "null_low": 22,
+        "null_high": 43
+      },
+      {
+        "from_pct": 44,
+        "observed": 43,
+        "null_mean": 34.59,
+        "null_low": 24,
+        "null_high": 46
+      },
+      {
+        "from_pct": 46,
+        "observed": 57,
+        "null_mean": 36.69,
+        "null_low": 26,
+        "null_high": 49
+      },
+      {
+        "from_pct": 48,
+        "observed": 59,
+        "null_mean": 37.27,
+        "null_low": 26,
+        "null_high": 49
+      },
+      {
+        "from_pct": 50,
+        "observed": 118,
+        "null_mean": 50.07,
+        "null_low": 38,
+        "null_high": 63
+      },
+      {
+        "from_pct": 52,
+        "observed": 58,
+        "null_mean": 37.3,
+        "null_low": 26,
+        "null_high": 50
+      },
+      {
+        "from_pct": 54,
+        "observed": 43,
+        "null_mean": 34.79,
+        "null_low": 24,
+        "null_high": 46
+      },
+      {
+        "from_pct": 56,
+        "observed": 49,
+        "null_mean": 33.0,
+        "null_low": 22,
+        "null_high": 44
+      },
+      {
+        "from_pct": 58,
+        "observed": 25,
+        "null_mean": 29.89,
+        "null_low": 20,
+        "null_high": 41
+      },
+      {
+        "from_pct": 60,
+        "observed": 32,
+        "null_mean": 30.51,
+        "null_low": 20,
+        "null_high": 41
+      },
+      {
+        "from_pct": 62,
+        "observed": 15,
+        "null_mean": 27.2,
+        "null_low": 18,
+        "null_high": 37
+      },
+      {
+        "from_pct": 64,
+        "observed": 35,
+        "null_mean": 25.2,
+        "null_low": 16,
+        "null_high": 35
+      },
+      {
+        "from_pct": 66,
+        "observed": 25,
+        "null_mean": 23.24,
+        "null_low": 14,
+        "null_high": 33
+      },
+      {
+        "from_pct": 68,
+        "observed": 10,
+        "null_mean": 21.24,
+        "null_low": 13,
+        "null_high": 30
+      }
+    ],
+    "two_block_examples": [
+      {
+        "record": "QU0035 / KH0036",
+        "pendants": [7, 18],
+        "group_sizes": [3, 3, 3, 3],
+        "group_totals": [18, 16, 18, 15],
+        "first_shares_pct": [52.9, 54.5],
+        "block_share_pct": 50.7
+      },
+      {
+        "record": "QU0072 / KH0073",
+        "pendants": [1, 8],
+        "group_sizes": [2, 2, 2, 2],
+        "group_totals": [22, 21, 20, 17],
+        "first_shares_pct": [51.2, 54.1],
+        "block_share_pct": 53.8
+      },
+      {
+        "record": "QU0120 / KH0123",
+        "pendants": [104, 123],
+        "group_sizes": [5, 5, 5, 5],
+        "group_totals": [580, 570, 570, 351],
+        "first_shares_pct": [50.4, 61.9],
+        "block_share_pct": 55.5
+      },
+      {
+        "record": "QU0152 / KH0156",
+        "pendants": [73, 108],
+        "group_sizes": [9, 9, 9, 9],
+        "group_totals": [304, 299, 356, 237],
+        "first_shares_pct": [50.4, 60.0],
+        "block_share_pct": 50.4
+      },
+      {
+        "record": "QU0160 / KH0164",
+        "pendants": [9, 16],
+        "group_sizes": [2, 2, 2, 2],
+        "group_totals": [703, 685, 831, 613],
+        "first_shares_pct": [50.6, 57.5],
+        "block_share_pct": 49.0
+      },
+      {
+        "record": "QU0226 / KH0232",
+        "pendants": [5, 25],
+        "group_sizes": [6, 5, 5, 5],
+        "group_totals": [46, 40, 43, 32],
+        "first_shares_pct": [53.5, 57.3],
+        "block_share_pct": 53.4
+      },
+      {
+        "record": "QU0240 / KH0247",
+        "pendants": [16, 35],
+        "group_sizes": [5, 5, 5, 5],
+        "group_totals": [17836, 14592, 16293, 12928],
+        "first_shares_pct": [55.0, 55.8],
+        "block_share_pct": 52.6
+      },
+      {
+        "record": "QU0431 / KH0446",
+        "pendants": [12, 31],
+        "group_sizes": [5, 5, 5, 5],
+        "group_totals": [303, 291, 299, 190],
+        "first_shares_pct": [51.0, 61.1],
+        "block_share_pct": 54.8
+      },
+      {
+        "record": "QU0502 / KH0517",
+        "pendants": [223, 258],
+        "group_sizes": [9, 9, 9, 9],
+        "group_totals": [1641, 1507, 1898, 1410],
+        "first_shares_pct": [52.1, 57.4],
+        "block_share_pct": 48.8
+      }
+    ]
   }
 }

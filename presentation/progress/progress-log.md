@@ -2,7 +2,7 @@
 
 Generated from Git history by [`build_progress.py`](build_progress.py); do not edit by hand. Regenerate after `git fetch origin` with `python3 presentation/progress/build_progress.py`.
 
-Snapshot: 2026-11-28 21:45 America/Lima. All times are America/Lima (UTC-5). Branches read: `evidence-viewer`, `main`, `quipu-evidence-handoff`, `quipu-renderer`. 15 commits (merges excluded from counts), 2026-11-27 to 2026-11-28. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
+Snapshot: 2026-11-29 02:46 America/Lima. All times are America/Lima (UTC-5). Branches read: `evidence-viewer`, `front_avance_huanuco`, `main`, `presentation`, `quipu-evidence-handoff`, `quipu-renderer`, `react-viewer`. 19 commits (merges excluded from counts), 2026-11-27 to 2026-11-29. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
 
 Author names are shown as recorded by Git. Commits recorded under a shared name such as `team` are not attributed to a person here. Commit counts measure activity in the repository, not each member's contribution: research, design, mentoring checkpoints and the pitch are not commits.
 
@@ -10,9 +10,11 @@ Author names are shown as recorded by Git. Commits recorded under a shared name 
 
 | Branch | State | Commits | Authors | First | Last |
 | --- | --- | --- | --- | --- | --- |
-| `main` | merged into `main` | 8 | Gabriel Romero (8) | 11-27 22:36 | 11-28 20:57 |
+| `main` | merged into `main` | 9 | Gabriel Romero (9) | 11-27 22:36 | 11-28 21:46 |
 | `evidence-viewer` | not merged | 5 | Christian Frisancho (3), team (1), Josimar Felix Aponte (1) | 11-28 12:43 | 11-28 16:28 |
 | `quipu-evidence-handoff` | not merged | 2 | Christian Frisancho (2) | 11-28 16:29 | 11-28 17:11 |
+| `front_avance_huanuco` | not merged | 2 | Christian Frisancho (2) | 11-29 00:38 | 11-29 01:01 |
+| `react-viewer` | not merged | 1 | Josimar Felix Aponte (1) | 11-29 02:26 | 11-29 02:26 |
 
 ## Timeline
 
@@ -44,3 +46,13 @@ Author names are shown as recorded by Git. Commits recorded under a shared name 
 | 17:11 | `a62f7e3` | Christian Frisancho | `quipu-evidence-handoff` | 14 modelos | 18 | +676 / -45 |
 | 20:57 | `cad949e` | Gabriel Romero | `main` | Animate the 3D viewer and audit the pipeline against the source | 24 | +2589 / -449 |
 | 20:59 | `94d7f90` | Gabriel Romero | `main` | Merge pull request #2 from gabrielromerod/quipu-renderer | merge |  |
+| 21:46 | `1621cf8` | Gabriel Romero | `main` | Add final deliverables: paper, bilingual pitch and progress log | 26 | +1540 / -3 |
+| 21:47 | `2e3905c` | Gabriel Romero | `main` | Merge pull request #3 from gabrielromerod/presentation | merge |  |
+
+### Sunday 29 November 2026
+
+| Time | Commit | Author | Branch | Change | Files | +/- |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00:38 | `5d7cdf3` | Christian Frisancho | `front_avance_huanuco` | Add 3D catalog server, interactive group matching, and Huanuco comparison stage | 25 | +2820 / -198 |
+| 01:01 | `65868be` | Christian Frisancho | `front_avance_huanuco` | Include similarity reports and Three.js vendor assets for out-of-the-box local viewer | 8 | +4996 / -2 |
+| 02:26 | `37527a2` | Josimar Felix Aponte | `react-viewer` | add | 22 | +7151 / -7 |

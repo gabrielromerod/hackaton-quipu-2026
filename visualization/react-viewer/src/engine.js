@@ -36,7 +36,10 @@ export function createEngine(canvas, on) {
   const rim = new THREE.DirectionalLight(0xffffff, 0.8); // back light: a bright edge on one side of every cord
   rim.position.set(2.5, 1.2, -2);
   scene.add(rim);
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: "#e4e4e1", roughness: 1, metalness: 0, envMapIntensity: 0.25 }));
+  const wall = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshStandardMaterial({ color: "#e4e4e1", roughness: 1, metalness: 0, envMapIntensity: 0.25 }),
+  );
   wall.receiveShadow = true;
   wall.visible = false;
   scene.add(wall);
@@ -63,7 +66,15 @@ export function createEngine(canvas, on) {
     flight = null;
   });
 
-  const world = { model: null, nodes: [], primary: null, byId: new Map(), meshes: [], box: new THREE.Box3(), maxDist: 20 };
+  const world = {
+    model: null,
+    nodes: [],
+    primary: null,
+    byId: new Map(),
+    meshes: [],
+    box: new THREE.Box3(),
+    maxDist: 20,
+  };
   const view = { mode: "recorded", dim: false, accent: "#a3273f" };
   const selection = { node: null, focus: new Set() };
   let groupOf = new Map();
@@ -185,7 +196,8 @@ export function createEngine(canvas, on) {
 
   // How much of the screen the model may use: what is left once the toolbar above and the transport below are subtracted.
   const margins = { right: 0, top: 190, bottom: 130 };
-  const fillOf = () => Math.max(0.35, Math.min(0.9, 0.98 * (1 - (margins.top + margins.bottom) / Math.max(canvas.clientHeight, 1))));
+  const fillOf = () =>
+    Math.max(0.35, Math.min(0.9, 0.98 * (1 - (margins.top + margins.bottom) / Math.max(canvas.clientHeight, 1))));
   // Horizontally the model may use the full width, minus the data drawer when it is open.
   const fillX = () => Math.max(0.35, 0.94 * (1 - margins.right / Math.max(canvas.clientWidth, 1)));
   function framing(dir, bounds = world.box) {
@@ -201,7 +213,11 @@ export function createEngine(canvas, on) {
           const offset = new THREE.Vector3(x, y, z).sub(center);
           dist = Math.max(
             dist,
-            offset.dot(normal) + Math.max(Math.abs(offset.dot(up)) / t / fillOf(), Math.abs(offset.dot(right)) / (t * camera.aspect) / fillX()),
+            offset.dot(normal) +
+              Math.max(
+                Math.abs(offset.dot(up)) / t / fillOf(),
+                Math.abs(offset.dot(right)) / (t * camera.aspect) / fillX(),
+              ),
           );
         }
     return { pos: center.clone().addScaledVector(normal, dist), target: center, dist };
@@ -248,7 +264,8 @@ export function createEngine(canvas, on) {
     if (k >= 1) flight = null;
     return true;
   }
-  const frameView = (dir, bounds = world.box, ms = 0) => world.model && !bounds.isEmpty() && goTo(framing(dir, bounds), ms);
+  const frameView = (dir, bounds = world.box, ms = 0) =>
+    world.model && !bounds.isEmpty() && goTo(framing(dir, bounds), ms);
   // A selection that is one thin cord would be blown up to fill the screen with nothing around it: keep at least a
   // third of the quipu's width and height in view, so the selection is always seen in its place.
   function withContext(bounds) {
@@ -283,7 +300,10 @@ export function createEngine(canvas, on) {
     let p = controls.target.clone();
     if (e) {
       pointerRay(e);
-      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), controls.target);
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(
+        camera.getWorldDirection(new THREE.Vector3()),
+        controls.target,
+      );
       ray.ray.intersectPlane(plane, p);
     }
     const dist = camera.position.distanceTo(controls.target) * factor;
@@ -319,7 +339,10 @@ export function createEngine(canvas, on) {
     if (!phys) return;
     grab = {
       phys,
-      plane: new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), hit.point),
+      plane: new THREE.Plane().setFromNormalAndCoplanarPoint(
+        camera.getWorldDirection(new THREE.Vector3()).negate(),
+        hit.point,
+      ),
       pointerId: e.pointerId,
       moved: false,
     };
@@ -643,7 +666,13 @@ export function createEngine(canvas, on) {
       const pos = o.geometry.attributes.position;
       const normal = o.geometry.attributes.normal;
       if (!normal) return;
-      for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) + normal.getX(i) * delta, pos.getY(i) + normal.getY(i) * delta, pos.getZ(i) + normal.getZ(i) * delta);
+      for (let i = 0; i < pos.count; i++)
+        pos.setXYZ(
+          i,
+          pos.getX(i) + normal.getX(i) * delta,
+          pos.getY(i) + normal.getY(i) * delta,
+          pos.getZ(i) + normal.getZ(i) * delta,
+        );
       pos.needsUpdate = true;
       o.geometry.computeBoundingSphere();
       o.geometry.computeBoundingBox();
@@ -654,7 +683,13 @@ export function createEngine(canvas, on) {
   // A ring around the selected knot, drawn through cords so it is never hidden.
   const marker = new THREE.Mesh(
     new THREE.SphereGeometry(1, 24, 16),
-    new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.4, depthTest: false, toneMapped: false }),
+    new THREE.MeshBasicMaterial({
+      color: "#ffffff",
+      transparent: true,
+      opacity: 0.4,
+      depthTest: false,
+      toneMapped: false,
+    }),
   );
   marker.renderOrder = 5;
   marker.visible = false;
@@ -750,7 +785,14 @@ export function createEngine(canvas, on) {
       const color = CAT[(g.number - 1) % CAT.length];
       const plane = new THREE.Mesh(
         new THREE.PlaneGeometry(size.x + 2 * pad, size.y + 2 * pad),
-        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.06, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }),
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: 0.06,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          toneMapped: false,
+        }),
       );
       plane.position.set(center.x, center.y, z);
       plane.userData.group = g.number;
@@ -759,7 +801,12 @@ export function createEngine(canvas, on) {
       const y0 = center.y - size.y / 2 - pad;
       const y1 = center.y + size.y / 2 + pad;
       const edge = new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x0, y0, z), new THREE.Vector3(x1, y0, z), new THREE.Vector3(x1, y1, z), new THREE.Vector3(x0, y1, z)]),
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x0, y0, z),
+          new THREE.Vector3(x1, y0, z),
+          new THREE.Vector3(x1, y1, z),
+          new THREE.Vector3(x0, y1, z),
+        ]),
         new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.45, toneMapped: false }),
       );
       plane.userData.edge = edge;
@@ -839,7 +886,9 @@ export function createEngine(canvas, on) {
     world.byId = new Map(world.nodes.map((c) => [c.userData.cord_id, c]));
     groupOf = new Map((groups || []).flatMap((g) => g.member_ids.map((id) => [id, g])));
     const order = TL.buildSequence(world.nodes.map((n) => n.userData));
-    steps = [world.primary, ...order.map((id) => world.byId.get(id))].filter(Boolean).map((node) => ({ id: idOf(node), node }));
+    steps = [world.primary, ...order.map((id) => world.byId.get(id))]
+      .filter(Boolean)
+      .map((node) => ({ id: idOf(node), node }));
     world.box.setFromObject(model);
     scene.add(model);
     expanded = opts.expanded !== false;
@@ -848,11 +897,15 @@ export function createEngine(canvas, on) {
     buildBoxes(groups);
     lightRig();
     // A sequence takes at most ~8 s at 1x: a quipu of 800 cords draws as briskly as one of 60.
-    tl = TL.createTimeline(steps.length, { start: steps.length, stepSeconds: Math.min(TL.stepSeconds(steps.length), 8 / steps.length) });
+    tl = TL.createTimeline(steps.length, {
+      start: steps.length,
+      stepSeconds: Math.min(TL.stepSeconds(steps.length), 8 / steps.length),
+    });
     resize();
     // A quipu much wider than tall is seen almost head-on, so its whole length uses the width of the screen.
     const size = world.box.getSize(new THREE.Vector3());
-    const dir = size.x / Math.max(size.y, 1e-6) > 3 ? new THREE.Vector3(0.05, 0.05, 1) : new THREE.Vector3(0.42, 0.22, 1);
+    const dir =
+      size.x / Math.max(size.y, 1e-6) > 3 ? new THREE.Vector3(0.05, 0.05, 1) : new THREE.Vector3(0.42, 0.22, 1);
     homeDir = dir;
     const home = framing(dir);
     scene.fog = new THREE.Fog(wall.material.color, home.dist * 2.6, home.dist * 9); // depth cue only; never hides the model
@@ -882,7 +935,12 @@ export function createEngine(canvas, on) {
     // opts.still: no opening shot (used by the small previews, which show the model at once).
     load(url, groups, opts) {
       return new Promise((resolve, reject) =>
-        loader.load(url, (gltf) => (disposed ? reject(new Error("disposed")) : resolve(showModel(gltf, groups, opts))), undefined, reject),
+        loader.load(
+          url,
+          (gltf) => (disposed ? reject(new Error("disposed")) : resolve(showModel(gltf, groups, opts))),
+          undefined,
+          reject,
+        ),
       );
     },
     setMode(mode) {

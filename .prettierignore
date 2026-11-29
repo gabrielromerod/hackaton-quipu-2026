@@ -6,3 +6,6 @@ dataset/
 presentation/progress/progress-log.md
 presentation/generated/
 presentation/dist/
+# Third-party scripts and byte-exact test fixtures
+visualization/quipu_renderer/web/vendor/
+analysis/fixtures/

@@ -72,7 +72,13 @@ export default function HuanucoView({ dark, onToggleTheme }) {
           3D catalog
         </a>
         <h1>Huánuco</h1>
-        <button type="button" className="btn icon-only" aria-label={dark ? "Switch to white" : "Switch to black"} title={dark ? "Switch to white" : "Switch to black"} onClick={onToggleTheme}>
+        <button
+          type="button"
+          className="btn icon-only"
+          aria-label={dark ? "Switch to white" : "Switch to black"}
+          title={dark ? "Switch to white" : "Switch to black"}
+          onClick={onToggleTheme}
+        >
           <Icon name="contrast" />
         </button>
       </header>
@@ -83,25 +89,46 @@ export default function HuanucoView({ dark, onToggleTheme }) {
           <div className="hv-groups" role="toolbar" aria-label="Reference groups">
             <span className="hud-label">Huánuco group</span>
             {groups.map((g, i) => (
-              <button key={g} type="button" className="group-pill" aria-pressed={group === g} style={{ "--group-color": CAT[i % CAT.length] }} onClick={() => setGroup(g)}>
+              <button
+                key={g}
+                type="button"
+                className="group-pill"
+                aria-pressed={group === g}
+                style={{ "--group-color": CAT[i % CAT.length] }}
+                onClick={() => setGroup(g)}
+              >
                 <i aria-hidden="true" />
                 {g} <small>{data[g].values.length}p</small>
               </button>
             ))}
           </div>
           <div className="cmp-nav">
-            <button type="button" aria-label="Previous match" onClick={() => setIndex((i) => (i - 1 + matches.length) % matches.length)} disabled={matches.length < 2}>
+            <button
+              type="button"
+              aria-label="Previous match"
+              onClick={() => setIndex((i) => (i - 1 + matches.length) % matches.length)}
+              disabled={matches.length < 2}
+            >
               ‹
             </button>
-            <button type="button" aria-pressed={playing} aria-label="Play the matches in turn" onClick={() => setPlaying((p) => !p)} disabled={matches.length < 2}>
+            <button
+              type="button"
+              aria-pressed={playing}
+              aria-label="Play the matches in turn"
+              onClick={() => setPlaying((p) => !p)}
+              disabled={matches.length < 2}
+            >
               {playing ? "❚❚" : "▶"}
             </button>
-            <button type="button" aria-label="Next match" onClick={() => setIndex((i) => (i + 1) % matches.length)} disabled={matches.length < 2}>
+            <button
+              type="button"
+              aria-label="Next match"
+              onClick={() => setIndex((i) => (i + 1) % matches.length)}
+              disabled={matches.length < 2}
+            >
               ›
             </button>
-            <span>
-              {matches.length ? `${index + 1} / ${matches.length}` : "0 / 0"}
-            </span>
+            <span>{matches.length ? `${index + 1} / ${matches.length}` : "0 / 0"}</span>
           </div>
         </div>
 
@@ -113,7 +140,10 @@ export default function HuanucoView({ dark, onToggleTheme }) {
                   <i className="key a" aria-hidden="true" />
                   Huánuco · {group}
                 </h2>
-                <span>{entry.values.length} {entry.values.length === 1 ? "pendant" : "pendants"} · total {sum(entry.values).toLocaleString("en")}</span>
+                <span>
+                  {entry.values.length} {entry.values.length === 1 ? "pendant" : "pendants"} · total{" "}
+                  {sum(entry.values).toLocaleString("en")}
+                </span>
               </header>
               <Preview url={`/huanuco-${number}.glb`} label={`Huánuco group ${group}`} dark={dark} />
             </article>
@@ -137,8 +167,12 @@ export default function HuanucoView({ dark, onToggleTheme }) {
               <div role="row" className="eq head">
                 <span className="n">#</span>
                 <span className="v">value</span>
-                <span className="sh a" title="share of the Huánuco group total">◂ share</span>
-                <span className="sh b" title="share of the catalog group total">share ▸</span>
+                <span className="sh a" title="share of the Huánuco group total">
+                  ◂ share
+                </span>
+                <span className="sh b" title="share of the catalog group total">
+                  share ▸
+                </span>
                 <span className="v">value</span>
                 <span className="d">Δ pts</span>
               </div>
@@ -147,7 +181,10 @@ export default function HuanucoView({ dark, onToggleTheme }) {
                   <Row key={i} i={i} a={a} b={hit?.values[i]} pa={pa[i]} pb={pb[i] ?? 0} top={top} />
                 ))}
               </div>
-              <p className="foot">Each value is read as a share of its own group's total, so groups of different scale can be compared. Bold rows differ by under 1.5 points.</p>
+              <p className="foot">
+                Each value is read as a share of its own group's total, so groups of different scale can be compared.
+                Bold rows differ by under 1.5 points.
+              </p>
             </div>
 
             <article className="hv-card">
@@ -156,9 +193,15 @@ export default function HuanucoView({ dark, onToggleTheme }) {
                   <i className="key b" aria-hidden="true" />
                   {hit ? hit.name : "No similar group"}
                 </h2>
-                <span>{hit ? `${hit.values.length} pendants · total ${sum(hit.values).toLocaleString("en")}` : ""}</span>
+                <span>
+                  {hit ? `${hit.values.length} pendants · total ${sum(hit.values).toLocaleString("en")}` : ""}
+                </span>
               </header>
-              {hit ? <Preview url={hit.model} label={`Matching catalog group ${hit.name}`} dark={dark} /> : <div className="hv-model" />}
+              {hit ? (
+                <Preview url={hit.model} label={`Matching catalog group ${hit.name}`} dark={dark} />
+              ) : (
+                <div className="hv-model" />
+              )}
               {target && (
                 <a className="sim-open" href={`#/${target.key}/group-${target.group}`}>
                   Open {hit.name.split(" · ")[0]} in 3D →

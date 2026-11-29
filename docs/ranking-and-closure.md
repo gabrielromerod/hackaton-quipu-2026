@@ -8,11 +8,11 @@ The modern Huánuco model opens with cords #1–2, values `400, 400`, and ends w
 
 The test uses the first two consecutive, unambiguous pendants in the same valid catalog group. The opening must have two different complete expressions. A match requires the same ordered expressions at a considered ending pair. The three variants and their 999 within-record shuffles (seed 1681) preserve ordinal positions, unknown colors, group layouts, and color frequencies. Each simulation takes the best result across the same eligible ending positions as the observed test.
 
-| Ending rule | Records meeting the shape rule | Color matches | Mean after shuffling | Upper-tail p |
-| --- | ---: | ---: | ---: | ---: |
-| Final two pendants are separate catalog singleton groups | 23 | 0 | 0.61 | 1.000 |
-| Final two pendants in any catalog grouping | 462 | 10 | 13.99 | 0.901 |
-| An adjacent pair among the final four pendants | 464 | 33 | 41.27 | 0.937 |
+| Ending rule                                              | Records meeting the shape rule | Color matches | Mean after shuffling | Upper-tail p |
+| -------------------------------------------------------- | -----------------------------: | ------------: | -------------------: | -----------: |
+| Final two pendants are separate catalog singleton groups |                             23 |             0 |                 0.61 |        1.000 |
+| Final two pendants in any catalog grouping               |                            462 |            10 |                13.99 |        0.901 |
+| An adjacent pair among the final four pendants           |                            464 |            33 |                41.27 |        0.937 |
 
 The strict test finds no matches under the stated criterion, as did the separately reported audit. Its reported denominator of 18 is different from ours. The external code and exact eligibility filters were unavailable for reconciliation. Both end-position relaxations produced fewer matches than the shuffled baseline. The relaxed color matches included zero cases with equal positive values within both pairs.
 
@@ -20,7 +20,7 @@ Two follow-up checks use 999 shuffles at seed 1682 and a separate two-test corre
 
 ## What the plan contributes
 
-The supplied *Plan Hackaton Quipu 2026*, pages 4, 7–11, separates structure, numbers, and color. It proposes a fixed 30/40/30 blend and suggests rerunning the whole search under relevant controls. Both ideas are used as a baseline here. The plan's histogram is illustrative, and the later team-reported 63–78% top-five retrieval, near 5% false alarms, global p of 0.0005, and eight adjusted candidates require the trial outputs and candidate IDs to audit. The published-pair recovery for Incahuasi tests a different task with independent published correspondences. [Incahuasi benchmark](incahuasi-sequence-validation.md)
+The supplied _Plan Hackaton Quipu 2026_, pages 4, 7–11, separates structure, numbers, and color. It proposes a fixed 30/40/30 blend and suggests rerunning the whole search under relevant controls. Both ideas are used as a baseline here. The plan's histogram is illustrative, and the later team-reported 63–78% top-five retrieval, near 5% false alarms, global p of 0.0005, and eight adjusted candidates require the trial outputs and candidate IDs to audit. The published-pair recovery for Incahuasi tests a different task with independent published correspondences. [Incahuasi benchmark](incahuasi-sequence-validation.md)
 
 The fiche has three denominators. Its 26 pendants sum to **4,028**, including 148 on #22–24. The organizers' compared pendants sum to **3,880**. The model proposes **4,000**. The six local service categories in the reconstruction each correspond to an alternating `AB` or `W` run. Reuse of the same expressions across distinct categories supports using changes to locate boundaries. [Reference reconstruction and arithmetic](nested-totals.md)
 
@@ -30,11 +30,11 @@ There are 445 archaeological records with at least ten recorded level-one values
 
 The fitting and test partitions have disjoint QU identifiers. Each partition generates 120 synthetic search trials with one reference pattern and up to 29 distractors from its own background records. Five of 26 target values are masked, scale and numeric values are perturbed, and some group boundaries and chromatic transitions are changed. Nine distractors share one perturbed reference signal each and use the other two signals from real windows. The remaining distractors are real windows. This benchmark rewards evidence across channels and measures recovery of constructed cases. It does not establish detection at corpus scale, false-alarm rate, or classification by historical genre.
 
-| Method | First place on held-out simulations | Top five on held-out simulations |
-| --- | ---: | ---: |
-| Numeric signal | 34/120 | 120/120 |
-| Plan weights 30/40/30 | 118/120 | 120/120 |
-| Weights selected on fitting simulations | 118/120 | 120/120 |
+| Method                                  | First place on held-out simulations | Top five on held-out simulations |
+| --------------------------------------- | ----------------------------------: | -------------------------------: |
+| Numeric signal                          |                              34/120 |                          120/120 |
+| Plan weights 30/40/30                   |                             118/120 |                          120/120 |
+| Weights selected on fitting simulations |                             118/120 |                          120/120 |
 
 The fitting search retained the plan weights. The improvement was in first place, with the top-five metric saturated for both methods. This comparison is independent of the corpus's rule-derived candidate labels. It still uses synthetic ground truth. Keep the fixed blend until a learned combination improves a predeclared metric on shared held-out trials.
 

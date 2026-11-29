@@ -11,7 +11,11 @@ const DEFAULT_KEY = "QU0442_KH0457";
 function useRoute() {
   const read = () => {
     const [, key, group] = /^#\/(QU\d+_[A-Z]+\d+)(?:\/group-(\d+))?/.exec(location.hash) || [];
-    return { key: key || DEFAULT_KEY, group: group ?? null, page: location.hash.startsWith("#/huanuco") ? "huanuco" : "viewer" };
+    return {
+      key: key || DEFAULT_KEY,
+      group: group ?? null,
+      page: location.hash.startsWith("#/huanuco") ? "huanuco" : "viewer",
+    };
   };
   const [route, setRoute] = useState(read);
   useEffect(() => {
@@ -22,7 +26,8 @@ function useRoute() {
   return route;
 }
 
-const label = (c) => `${c.quipu_id} / ${c.okr_id}${c.alias ? ` · ${c.alias}` : ""}${c.provenance ? ` · ${c.provenance}` : ""}`;
+const label = (c) =>
+  `${c.quipu_id} / ${c.okr_id}${c.alias ? ` · ${c.alias}` : ""}${c.provenance ? ` · ${c.provenance}` : ""}`;
 
 const KEYS = [
   ["Space", "play or pause the drawing"],
@@ -213,7 +218,15 @@ export default function App() {
   // Keyboard: the cord list can be walked without the mouse (ignored while typing in a field).
   useEffect(() => {
     const onKey = (e) => {
-      if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || page !== "viewer" || compare) return;
+      if (
+        /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        page !== "viewer" ||
+        compare
+      )
+        return;
       const steps = world?.steps ?? [];
       const at = steps.findIndex((s) => s.node === selection.node);
       const go = (i) => steps[i] && selectNode(steps[i].node);
@@ -224,7 +237,8 @@ export default function App() {
         " ": () => engineRef.current?.[transport.playing ? "pause" : "play"](),
         ArrowRight: () => go(Math.min(steps.length - 1, at < 0 ? 1 : at + 1)),
         ArrowLeft: () => go(Math.max(1, at < 0 ? 1 : at - 1)),
-        ArrowUp: () => node && node !== world.primary && selectNode(world.byId.get(node.userData.parent_cord_id) ?? world.primary),
+        ArrowUp: () =>
+          node && node !== world.primary && selectNode(world.byId.get(node.userData.parent_cord_id) ?? world.primary),
         ArrowDown: () => kids[0] && selectNode(kids[0].node),
         "]": () => node && knots && selectNode(node, Math.min(knots - 1, (selection.knot ?? -1) + 1)),
         "[": () => node && knots && selectNode(node, Math.max(0, (selection.knot ?? 1) - 1)),
@@ -252,7 +266,10 @@ export default function App() {
 
   const applySets = () => {
     if (!world) return;
-    const parsed = parseSets(setsText, world.nodes.map((n) => ({ cord_id: n.userData.cord_id, label: n.userData.label })));
+    const parsed = parseSets(
+      setsText,
+      world.nodes.map((n) => ({ cord_id: n.userData.cord_id, label: n.userData.label })),
+    );
     setSetsInfo(parsed);
     engineRef.current?.setSets(parsed.sets, setsSubs);
     if (parsed.sets.length) setMode("sets");
@@ -271,14 +288,18 @@ export default function App() {
   }, [catalog, search]);
   const activeKey = key;
   const activeItem = catalog.find((c) => pageKey(c.href) === activeKey);
-  const title = activeItem ? `${activeItem.quipu_id} / ${activeItem.okr_id}${activeItem.alias ? ` · ${activeItem.alias}` : ""}` : key.replace("_", " / ");
+  const title = activeItem
+    ? `${activeItem.quipu_id} / ${activeItem.okr_id}${activeItem.alias ? ` · ${activeItem.alias}` : ""}`
+    : key.replace("_", " / ");
 
   const legend = {
     recorded: "recorded Ascher colors and ranges",
     vivid: "recorded Ascher colors (contrast/saturation boosted for visibility)",
     group: `${groups.length} catalog groups, colors repeat every ${CAT.length}`,
     inferred: "imputed length, inferred knot position or interpolated attachment highlighted",
-    sets: setsInfo.sets.length ? "cords colored by the sets written in the Sets tab" : "write sets in the Sets tab, then press Color sets",
+    sets: setsInfo.sets.length
+      ? "cords colored by the sets written in the Sets tab"
+      : "write sets in the Sets tab, then press Color sets",
   }[mode];
 
   const hasLabels = Boolean(world) && world.nodes.length <= 400;
@@ -306,14 +327,21 @@ export default function App() {
           <div className="brand">
             <h1>{title}</h1>
             <p>
-              {data?.layout === "expanded" ? "Expanded layout · recorded cord order" : "Measured layout"} · {world ? `${world.steps.length - 1} cords` : "…"}
+              {data?.layout === "expanded" ? "Expanded layout · recorded cord order" : "Measured layout"} ·{" "}
+              {world ? `${world.steps.length - 1} cords` : "…"}
             </p>
           </div>
           <div className="switcher-wrap">
             <label className="sr-only" htmlFor="catalog-search">
               Search the quipu catalog
             </label>
-            <input id="catalog-search" type="search" placeholder="Search QU, KH or place" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Search QU, KH or place"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
             <label className="sr-only" htmlFor="quipu-switcher">
               Open a quipu
             </label>
@@ -328,7 +356,13 @@ export default function App() {
             <a className="btn" href="#/huanuco">
               Compare with Huánuco
             </a>
-            <button type="button" className="btn icon-only" aria-label={dark ? "Switch to white" : "Switch to black"} title={dark ? "Switch to white" : "Switch to black"} onClick={() => setDark((d) => !d)}>
+            <button
+              type="button"
+              className="btn icon-only"
+              aria-label={dark ? "Switch to white" : "Switch to black"}
+              title={dark ? "Switch to white" : "Switch to black"}
+              onClick={() => setDark((d) => !d)}
+            >
               <Icon name="contrast" />
             </button>
           </div>
@@ -348,33 +382,72 @@ export default function App() {
                   <option value="sets">Similarity sets</option>
                 </select>
               </label>
-              <button type="button" className="btn" aria-pressed={dim} onClick={() => setDim((d) => !d)} title="Fade cords outside the selection">
+              <button
+                type="button"
+                className="btn"
+                aria-pressed={dim}
+                onClick={() => setDim((d) => !d)}
+                title="Fade cords outside the selection"
+              >
                 <Icon name="focus" />
                 Focus
               </button>
-              <button type="button" className="btn" aria-pressed={labelsOn} disabled={!hasLabels} onClick={() => setLabelsOn((v) => !v)} title="Cord order and value tags (L)">
+              <button
+                type="button"
+                className="btn"
+                aria-pressed={labelsOn}
+                disabled={!hasLabels}
+                onClick={() => setLabelsOn((v) => !v)}
+                title="Cord order and value tags (L)"
+              >
                 <Icon name="tag" />
                 Labels
               </button>
-              <button type="button" className="btn" aria-pressed={boxesOn} onClick={() => setBoxesOn((v) => !v)} title="Clickable catalog group boxes (G)">
+              <button
+                type="button"
+                className="btn"
+                aria-pressed={boxesOn}
+                onClick={() => setBoxesOn((v) => !v)}
+                title="Clickable catalog group boxes (G)"
+              >
                 <Icon name="boxes" />
                 Groups
               </button>
             </div>
             <div className="seg">
-              <button type="button" className="btn" onClick={() => engineRef.current?.fit()} title="Show the whole quipu">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => engineRef.current?.fit()}
+                title="Show the whole quipu"
+              >
                 <Icon name="fit" />
                 Fit all
               </button>
-              <button type="button" className="btn" onClick={() => engineRef.current?.front()} title="Look straight at it">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => engineRef.current?.front()}
+                title="Look straight at it"
+              >
                 <Icon name="front" />
                 Front
               </button>
-              <button type="button" className="btn" onClick={() => engineRef.current?.oblique()} title="Three-quarter view">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => engineRef.current?.oblique()}
+                title="Three-quarter view"
+              >
                 <Icon name="cube" />
                 3/4
               </button>
-              <button type="button" className="btn" onClick={() => engineRef.current?.wave()} title="Send a ripple along the hanging cords">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => engineRef.current?.wave()}
+                title="Send a ripple along the hanging cords"
+              >
                 <Icon name="wave" />
                 Wave
               </button>
@@ -383,7 +456,12 @@ export default function App() {
           {groups.length > 0 && (
             <div className={`hud-groups${groups.length > 8 ? " many" : ""}`} role="toolbar" aria-label="Catalog groups">
               <span className="hud-label">Groups</span>
-              <button type="button" className="group-pill" aria-pressed={selection.group === null} onClick={() => selectNode(null)}>
+              <button
+                type="button"
+                className="group-pill"
+                aria-pressed={selection.group === null}
+                onClick={() => selectNode(null)}
+              >
                 All <small>{groups.length}</small>
               </button>
               {groups.map((g) => (
@@ -406,24 +484,54 @@ export default function App() {
 
       <div className="hud-nav">
         <div className="seg vertical" role="group" aria-label="Zoom">
-          <button type="button" className="btn icon-only" aria-label="Zoom in" onClick={() => engineRef.current?.zoom(0.8)}>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Zoom in"
+            onClick={() => engineRef.current?.zoom(0.8)}
+          >
             <Icon name="plus" />
           </button>
-          <button type="button" className="btn icon-only" aria-label="Zoom out" onClick={() => engineRef.current?.zoom(1.25)}>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Zoom out"
+            onClick={() => engineRef.current?.zoom(1.25)}
+          >
             <Icon name="minus" />
           </button>
         </div>
         <div className="nav-pad" role="group" aria-label="Move the camera up, down, left, right">
-          <button type="button" className="btn icon-only np-up" aria-label="Move up" onClick={() => engineRef.current?.pan(0, 1)}>
+          <button
+            type="button"
+            className="btn icon-only np-up"
+            aria-label="Move up"
+            onClick={() => engineRef.current?.pan(0, 1)}
+          >
             <Icon name="up" />
           </button>
-          <button type="button" className="btn icon-only np-left" aria-label="Move left" onClick={() => engineRef.current?.pan(-1, 0)}>
+          <button
+            type="button"
+            className="btn icon-only np-left"
+            aria-label="Move left"
+            onClick={() => engineRef.current?.pan(-1, 0)}
+          >
             <Icon name="left" />
           </button>
-          <button type="button" className="btn icon-only np-right" aria-label="Move right" onClick={() => engineRef.current?.pan(1, 0)}>
+          <button
+            type="button"
+            className="btn icon-only np-right"
+            aria-label="Move right"
+            onClick={() => engineRef.current?.pan(1, 0)}
+          >
             <Icon name="right" />
           </button>
-          <button type="button" className="btn icon-only np-down" aria-label="Move down" onClick={() => engineRef.current?.pan(0, -1)}>
+          <button
+            type="button"
+            className="btn icon-only np-down"
+            aria-label="Move down"
+            onClick={() => engineRef.current?.pan(0, -1)}
+          >
             <Icon name="down" />
           </button>
         </div>
@@ -431,25 +539,75 @@ export default function App() {
 
       <div className="hud-transport transport" role="group" aria-label="Drawing sequence">
         <div className="seg buttons">
-          <button type="button" className="btn icon-only" aria-label="Start over" title="Start over" disabled={drawn <= 0} onClick={() => engineRef.current?.reset()}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Start over"
+            title="Start over"
+            disabled={drawn <= 0}
+            onClick={() => engineRef.current?.reset()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 5h2v14H6zM20 5v14L9 12z" />
+            </svg>
           </button>
-          <button type="button" className="btn icon-only" aria-label="Previous cord" title="Previous cord" disabled={drawn <= 0} onClick={() => engineRef.current?.stepBack()}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L6 12z" /></svg>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Previous cord"
+            title="Previous cord"
+            disabled={drawn <= 0}
+            onClick={() => engineRef.current?.stepBack()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 5v14L6 12z" />
+            </svg>
           </button>
-          <button type="button" className="btn icon-only primary" aria-label={transport.playing ? "Pause" : "Play"} title="Play or pause (Space)" onClick={() => (transport.playing ? engineRef.current?.pause() : engineRef.current?.play())}>
+          <button
+            type="button"
+            className="btn icon-only primary"
+            aria-label={transport.playing ? "Pause" : "Play"}
+            title="Play or pause (Space)"
+            onClick={() => (transport.playing ? engineRef.current?.pause() : engineRef.current?.play())}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={transport.playing ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M7 5v14l11-7z"} />
             </svg>
           </button>
-          <button type="button" className="btn icon-only" aria-label="Next cord" title="Next cord" disabled={drawn >= total} onClick={() => engineRef.current?.stepForward()}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7zM17 5h2v14h-2z" /></svg>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Next cord"
+            title="Next cord"
+            disabled={drawn >= total}
+            onClick={() => engineRef.current?.stepForward()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5v14l11-7zM17 5h2v14h-2z" />
+            </svg>
           </button>
-          <button type="button" className="btn icon-only" aria-label="Show all" title="Show all (End)" disabled={drawn >= total} onClick={() => engineRef.current?.showAll()}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14l8-7zM11 5v14l8-7zM19 5h2v14h-2z" /></svg>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label="Show all"
+            title="Show all (End)"
+            disabled={drawn >= total}
+            onClick={() => engineRef.current?.showAll()}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5v14l8-7zM11 5v14l8-7zM19 5h2v14h-2z" />
+            </svg>
           </button>
         </div>
-        <input type="range" min="0" max={Math.max(total, 1)} step="1" value={drawn} onChange={(e) => engineRef.current?.seek(+e.target.value)} aria-label="Cords drawn" />
+        <input
+          type="range"
+          min="0"
+          max={Math.max(total, 1)}
+          step="1"
+          value={drawn}
+          onChange={(e) => engineRef.current?.seek(+e.target.value)}
+          aria-label="Cords drawn"
+        />
         <span className="count" aria-hidden="true">
           {drawn} / {total}
         </span>
@@ -469,12 +627,19 @@ export default function App() {
           legend
         ) : (
           <>
-            <b>Click</b> a cord or a group · <b>drag</b> to move · <b>scroll</b> to zoom · <b>right-drag</b> to rotate · <b>Space</b> plays
+            <b>Click</b> a cord or a group · <b>drag</b> to move · <b>scroll</b> to zoom · <b>right-drag</b> to rotate ·{" "}
+            <b>Space</b> plays
           </>
         )}
       </p>
 
-      <button type="button" className="drawer-toggle" aria-expanded={drawer} onClick={() => setDrawer((d) => !d)} title="Data panel (D)">
+      <button
+        type="button"
+        className="drawer-toggle"
+        aria-expanded={drawer}
+        onClick={() => setDrawer((d) => !d)}
+        title="Data panel (D)"
+      >
         <Icon name={drawer ? "close" : "data"} size={15} />
         <span>{drawer ? "Close" : "Data"}</span>
       </button>
@@ -492,9 +657,17 @@ export default function App() {
           ))}
         </div>
         <div className="drawer-body">
-          {tab === "record" && <RecordPanel world={world} selection={selection} groups={groups} onSelect={selectNode} />}
+          {tab === "record" && (
+            <RecordPanel world={world} selection={selection} groups={groups} onSelect={selectNode} />
+          )}
           {tab === "similar" && data && (
-            <SimilarPanel data={data} group={selection.group} metric={metric} setMetric={setMetric} onCompare={(neighbors, index) => setCompare({ neighbors, index })} />
+            <SimilarPanel
+              data={data}
+              group={selection.group}
+              metric={metric}
+              setMetric={setMetric}
+              onCompare={(neighbors, index) => setCompare({ neighbors, index })}
+            />
           )}
           {tab === "cords" && (
             <section className="panel structure" aria-labelledby="structure-title">
@@ -508,7 +681,11 @@ export default function App() {
                   const isRoot = isPrimary || !world.byId.has(u.parent_cord_id);
                   return (
                     <li key={s.id} className={isRoot ? "" : "sub-cord"}>
-                      <button type="button" aria-current={selection.node === s.node ? "true" : undefined} onClick={() => selectNode(s.node)}>
+                      <button
+                        type="button"
+                        aria-current={selection.node === s.node ? "true" : undefined}
+                        onClick={() => selectNode(s.node)}
+                      >
                         <span>{isPrimary ? "—" : u.label}</span>
                         <span className="kind">{isPrimary ? "Primary cord" : kindOf(u, world.byId)}</span>
                         <span>{isPrimary ? "" : valueText(u)}</span>
@@ -523,19 +700,28 @@ export default function App() {
             <section className="panel sets">
               <h2 className="eyebrow">Similarity sets</h2>
               <p className="foot">
-                One set per line: <code>Name: cords</code>. Use cord orders, ranges and subsidiary labels, e.g. <code>Block A: 1-6, 9</code> or{" "}
-                <code>Pair: 2.1, 9.1</code>.
+                One set per line: <code>Name: cords</code>. Use cord orders, ranges and subsidiary labels, e.g.{" "}
+                <code>Block A: 1-6, 9</code> or <code>Pair: 2.1, 9.1</code>.
               </p>
-              <textarea value={setsText} onChange={(e) => setSetsText(e.target.value)} spellCheck="false" aria-label="Similarity sets" placeholder={"Block A: 1-6\nBlock B: 8-13\nPair: 2.1, 9.1"} />
+              <textarea
+                value={setsText}
+                onChange={(e) => setSetsText(e.target.value)}
+                spellCheck="false"
+                aria-label="Similarity sets"
+                placeholder={"Block A: 1-6\nBlock B: 8-13\nPair: 2.1, 9.1"}
+              />
               <div className="row">
                 <button type="button" className="btn solid" onClick={applySets} disabled={!world}>
                   Color sets
                 </button>
                 <label className="check">
-                  <input type="checkbox" checked={setsSubs} onChange={(e) => setSetsSubs(e.target.checked)} /> include subsidiaries
+                  <input type="checkbox" checked={setsSubs} onChange={(e) => setSetsSubs(e.target.checked)} /> include
+                  subsidiaries
                 </label>
               </div>
-              {setsInfo.unknown.length > 0 && <p className="warn">Not found in this record: {[...new Set(setsInfo.unknown)].join(", ")}</p>}
+              {setsInfo.unknown.length > 0 && (
+                <p className="warn">Not found in this record: {[...new Set(setsInfo.unknown)].join(", ")}</p>
+              )}
               {setsInfo.sets.length > 0 && (
                 <ul className="set-legend">
                   {setsInfo.sets.map((s) => (

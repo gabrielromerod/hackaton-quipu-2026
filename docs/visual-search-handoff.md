@@ -1,6 +1,6 @@
 # Level 1 visual search handoff
 
-The research priority is to support the editors of *Textos Andinos III* with checkable comparisons of written lists, place names, ways of grouping entries, and discrepancies between accounts. Start with the [editorial dossier](textos-andinos-iii-editorial.md) for archival leads and a demonstrated arithmetic discrepancy in a 1542 transcription. The visual search remains the Level 1 interface. Someone can open a quipu, inspect its cords in recorded order, and see the observations and gaps behind a comparison. Use the [documentary crosswalk](documentary-crosswalk.md) to connect those comparisons with written and material evidence where available.
+The research priority is to support the editors of _Textos Andinos III_ with checkable comparisons of written lists, place names, ways of grouping entries, and discrepancies between accounts. Start with the [editorial dossier](textos-andinos-iii-editorial.md) for archival leads and a demonstrated arithmetic discrepancy in a 1542 transcription. The visual search remains the Level 1 interface. Someone can open a quipu, inspect its cords in recorded order, and see the observations and gaps behind a comparison. Use the [documentary crosswalk](documentary-crosswalk.md) to connect those comparisons with written and material evidence where available.
 
 ## The three findings to keep
 

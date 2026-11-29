@@ -11,8 +11,8 @@
   --line: color-mix(in srgb, #111 28%, transparent);
   --paper-deep: color-mix(in srgb, #111 6%, #fff);
   --clay: #aa4935;
-  --display: 'IM Fell English', 'Times New Roman', serif;
-  --blackletter: 'UnifrakturMaguntia', 'IM Fell English', serif;
+  --display: "IM Fell English", "Times New Roman", serif;
+  --blackletter: "UnifrakturMaguntia", "IM Fell English", serif;
   --step-0: 0.875rem;
   --step-1: 1rem;
   --step-2: 1.125rem;
@@ -40,7 +40,7 @@ body {
 }
 /* Marco de tinta alrededor de la página */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 8px;
   border: 2px solid var(--ink);
@@ -129,7 +129,7 @@ p {
 #nav a:hover {
   border-bottom-color: var(--line);
 }
-#nav a[aria-current='true'] {
+#nav a[aria-current="true"] {
   border-bottom-color: var(--ink);
   font-weight: 700;
 }
@@ -199,7 +199,7 @@ main {
   font-size: var(--step-0);
   font-weight: 700;
 }
-input[type='search'] {
+input[type="search"] {
   font: inherit;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--ink);
@@ -207,7 +207,7 @@ input[type='search'] {
   background: var(--paper);
   color: var(--ink);
 }
-input[type='search']::placeholder {
+input[type="search"]::placeholder {
   color: var(--muted);
 }
 .check {
@@ -245,7 +245,7 @@ input[type='search']::placeholder {
 .record-list button:hover {
   background: var(--paper);
 }
-.record-list button[aria-current='true'] {
+.record-list button[aria-current="true"] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -256,7 +256,7 @@ input[type='search']::placeholder {
   color: var(--muted);
   font-size: 0.8125rem;
 }
-.record-list button[aria-current='true'] small {
+.record-list button[aria-current="true"] small {
   color: #d6d6d6;
 }
 .hit {
@@ -367,7 +367,7 @@ input[type='search']::placeholder {
 .seg button:hover {
   background: var(--paper-deep);
 }
-.seg button[aria-pressed='true'] {
+.seg button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -400,11 +400,11 @@ input[type='search']::placeholder {
 .evidence button:hover {
   background: var(--paper-deep);
 }
-.evidence button[aria-pressed='true'] {
+.evidence button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
 }
-.evidence button[aria-pressed='true'] .note {
+.evidence button[aria-pressed="true"] .note {
   color: #d6d6d6;
 }
 .badge {

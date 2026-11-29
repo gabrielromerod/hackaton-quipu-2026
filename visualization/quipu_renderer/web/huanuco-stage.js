@@ -206,7 +206,7 @@
   function setZoom(value) {
     const wasZoomed = zoom > 1;
     zoom = Math.max(0.5, Math.min(4, value));
-    if (wasZoomed !== (zoom > 1)) setPanMode(zoom > 1);
+    if (wasZoomed !== zoom > 1) setPanMode(zoom > 1);
     get("reset").textContent = `${Math.round(zoom * 100)}%`;
     invalidate();
   }

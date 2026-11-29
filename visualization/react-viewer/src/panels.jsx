@@ -5,7 +5,13 @@ const Chip = ({ source }) => {
   return <span className={`chip ${kind}`}>{text}</span>;
 };
 
-const colorKind = { solid: "Solid", twisted: "Twisted", mottled: "Mottled", change: "Color change", unresolved: "Unresolved" };
+const colorKind = {
+  solid: "Solid",
+  twisted: "Twisted",
+  mottled: "Mottled",
+  change: "Color change",
+  unresolved: "Unresolved",
+};
 
 function ColorDetails({ u }) {
   if (!u.color) return "Not recorded";
@@ -45,8 +51,8 @@ export function RecordPanel({ world, selection, groups, onSelect }) {
         <span className="eyebrow">Record</span>
         <h2 id="panel-title">Select a cord or knot</h2>
         <p className="foot">
-          Click it in the model or pick it from the cord list. The panel shows what the source records, where each number comes
-          from, and how the element relates to the rest of the quipu.
+          Click it in the model or pick it from the cord list. The panel shows what the source records, where each
+          number comes from, and how the element relates to the rest of the quipu.
         </p>
       </aside>
     );
@@ -221,7 +227,11 @@ export function RecordPanel({ world, selection, groups, onSelect }) {
             <dt>Subsidiaries sum</dt>
             <dd>
               {c.sum_check.children_sum ?? "not evaluable"}
-              {c.sum_check.equals_value === null ? "" : c.sum_check.equals_value ? " (equals the value)" : " (differs from the value)"}
+              {c.sum_check.equals_value === null
+                ? ""
+                : c.sum_check.equals_value
+                  ? " (equals the value)"
+                  : " (differs from the value)"}
             </dd>
           </>
         )}
@@ -234,8 +244,8 @@ export function RecordPanel({ world, selection, groups, onSelect }) {
         {i < steps.length - 1 && link(steps[i + 1].node, steps[i + 1].node.userData.label + " →")}
       </div>
       <p className="foot">
-        Source cord <span style={{ fontFamily: "var(--f-mono)" }}>{c.cord_id}</span> · group {c.group_id ?? "none"} · recorded
-        order {c.order ?? "?"} · part {i} of {steps.length - 1} in reading order
+        Source cord <span style={{ fontFamily: "var(--f-mono)" }}>{c.cord_id}</span> · group {c.group_id ?? "none"} ·
+        recorded order {c.order ?? "?"} · part {i} of {steps.length - 1} in reading order
       </p>
     </aside>
   );
@@ -252,10 +262,16 @@ const METRICS = [
 function score(metric, h) {
   const pct = Math.max(0, Math.round((1 - (h.distance || 0)) * 100));
   if (metric === "combined")
-    return pct >= 85 ? [`★ Strong ${pct}%`, "strong"] : pct >= 72 ? [`Moderate ${pct}%`, "moderate"] : [`Weak · ${pct}%`, ""];
-  if (metric === "shape") return [`L2 ${h.distance}`, h.distance <= 0.05 ? "strong" : h.distance <= 0.12 ? "moderate" : ""];
+    return pct >= 85
+      ? [`★ Strong ${pct}%`, "strong"]
+      : pct >= 72
+        ? [`Moderate ${pct}%`, "moderate"]
+        : [`Weak · ${pct}%`, ""];
+  if (metric === "shape")
+    return [`L2 ${h.distance}`, h.distance <= 0.05 ? "strong" : h.distance <= 0.12 ? "moderate" : ""];
   if (metric === "knots") return [`Knots ${pct}%`, pct >= 80 ? "strong" : pct >= 65 ? "moderate" : ""];
-  if (metric === "branch") return [h.distance === 0 ? "★ Exact tree" : `Branch ${pct}%`, pct >= 80 ? "strong" : "moderate"];
+  if (metric === "branch")
+    return [h.distance === 0 ? "★ Exact tree" : `Branch ${pct}%`, pct >= 80 ? "strong" : "moderate"];
   return [h.exact_color_matches === h.size ? "★ Exact 100%" : `Color ${pct}%`, pct >= 85 ? "strong" : ""];
 }
 
@@ -280,7 +296,13 @@ export function SimilarPanel({ data, group, metric, setMetric, open, onCompare }
     <section className="panel similar-panel" aria-labelledby="similar-title">
       <div className="row between">
         <span className="eyebrow">Similar quipus</span>
-        <span className="foot">{grp ? (neighbors.length ? `${pack.searched_objects || "?"} quipus` : "0 matches") : `${groups.length} groups`}</span>
+        <span className="foot">
+          {grp
+            ? neighbors.length
+              ? `${pack.searched_objects || "?"} quipus`
+              : "0 matches"
+            : `${groups.length} groups`}
+        </span>
       </div>
       <h2 id="similar-title">{grp ? `Groups similar to G${grp.number}` : "Select a catalog group"}</h2>
       <div className="sim-tabs" role="group" aria-label="Similarity view">
@@ -294,14 +316,16 @@ export function SimilarPanel({ data, group, metric, setMetric, open, onCompare }
         {!grp && <p className="foot">Select a group above the model to see matching groups in other quipus.</p>}
         {grp && !neighbors.length && (
           <p className="foot">
-            {data.has_similarity ? "No matches available for this group and metric." : "Similarity results are unavailable for this record."}
+            {data.has_similarity
+              ? "No matches available for this group and metric."
+              : "Similarity results are unavailable for this record."}
           </p>
         )}
         {note && <p className="foot">{note}</p>}
         {shown === "combined" && neighbors.length > 0 && bestPct < 75 && (
           <div className="sim-notice">
-            <strong>No strong match in corpus (closest is {bestPct}%).</strong> This group is unusual in scale, knot tiers, or cord
-            count; closest available records are shown below.
+            <strong>No strong match in corpus (closest is {bestPct}%).</strong> This group is unusual in scale, knot
+            tiers, or cord count; closest available records are shown below.
           </div>
         )}
         {neighbors.map((h) => {
@@ -316,7 +340,8 @@ export function SimilarPanel({ data, group, metric, setMetric, open, onCompare }
                     {h.okr_id || h.quipu_id} · G{h.group_number}
                   </strong>
                   <span>
-                    {h.provenance || "Provenance not recorded"} · [{(h.values || []).map((v) => (v == null ? "∅" : v)).join(", ")}]
+                    {h.provenance || "Provenance not recorded"} · [
+                    {(h.values || []).map((v) => (v == null ? "∅" : v)).join(", ")}]
                   </span>
                 </div>
                 <span className={`sim-score ${cls}`}>{label}</span>
@@ -339,7 +364,11 @@ export function SimilarPanel({ data, group, metric, setMetric, open, onCompare }
                   </button>
                 )}
                 {target && (
-                  <a className="sim-open" href={`#/${target.key}${target.group ? `/group-${target.group}` : ""}`} onClick={() => open?.(target)}>
+                  <a
+                    className="sim-open"
+                    href={`#/${target.key}${target.group ? `/group-${target.group}` : ""}`}
+                    onClick={() => open?.(target)}
+                  >
                     Open 3D →
                   </a>
                 )}

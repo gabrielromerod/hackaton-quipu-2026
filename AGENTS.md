@@ -39,6 +39,28 @@ Keep research logic in analysis and rendering logic in visualization. Visualizat
 
 Preserve source hashes, revision, edition, QU and KH identifiers, cord hierarchy, and record boundaries. Missing values are not zero. Group spacing is repeated on cords and must be read once per group. Document filters, exclusions, thresholds, seeds, and uncertainty. Distinguish a compatible structure from a translation or proof of historical function. Preserve conflicting source statements and label them; do not silently resolve them.
 
+## Scientific publications and presentations
+
+Treat `presentation/` (and `publication/`, if created) as a scientific research and communication environment, not an
+export folder. Papers, reports and slides follow the standards of leading venues (NeurIPS, ICML, ICLR, IEEE, ACM,
+Nature), adapted to the discipline and the target venue.
+
+- **Narrative.** Problem, research gap, research question, hypotheses when appropriate, methodology, experiments,
+  results, discussion, conclusions and limitations. Cover literature, data provenance, preprocessing, controls,
+  baselines, metrics, statistical validation and reproducibility.
+- **Evidence.** Every conclusion traces to evidence. Separate measured results, assumptions, interpretations and
+  limitations. Never fabricate data, benchmarks, citations, significance or findings.
+- **Figures.** Publication-quality scientific figures (method and pipeline diagrams, result comparisons with
+  uncertainty, distributions), not decorative charts. Each important result gets a figure and, when useful, a companion
+  table. Restrained palette, readable labels, meaningful legends, sensible scales, self-contained captions. Prefer
+  TikZ/PGFPlots or Matplotlib with vector output, and keep the generating source in the repository.
+- **Slides.** A scientific storyline, one central message per slide, supported by evidence or a diagram; do not paste
+  manuscript paragraphs.
+- **Traceability.** Every figure, table and number traces to a dataset, script, seed and command. In `presentation/`,
+  numbers come only from `data/results-snapshot.json`. Before publishing, check numerical consistency, citations,
+  figure and table references, and that conclusions follow from results. Follow the venue's format, citation, length
+  and accessibility requirements.
+
 ## Documentation stays current
 
 - `docs/README.md` is the entry point to current documentation; keep its links and status current.

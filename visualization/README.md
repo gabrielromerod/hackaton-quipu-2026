@@ -26,12 +26,12 @@ Configuration: the root `.prettierrc` (defaults except `printWidth: 120`) and `.
 
 A dependency-free web interface in Spanish (HTML, CSS and ES modules; no build step) that reads the files in `dataset/processed/api/v1/` described in the [front-end and back-end contract](../docs/front-back-contract.md). It computes nothing. Spanish is a deliberate exception to the English-only rule for UI text; see the [decision](../docs/decisions/2026-11-28-spanish-evidence-viewer.md).
 
-| Module (route) | What it shows |
-| --- | --- |
-| Resumen (`#/resumen`) | What was searched, a verdict per test (worked, partly, did not work, cannot be evaluated) with the reason, and what cannot be claimed |
+| Module (route)                 | What it shows                                                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resumen (`#/resumen`)          | What was searched, a verdict per test (worked, partly, did not work, cannot be evaluated) with the reason, and what cannot be claimed                                      |
 | Patrones (`#/patrones/<QU:n>`) | The 606 records with filters; the cords of a record in recorded order with groups; the rule windows that match, with missing values as `?`; the source record of each cord |
-| Quipu 3D (`#/3d/<QU:n>`) | The 3D model of a record with the cords of every rule match highlighted, built on demand |
-| Métricas (`#/metricas`) | Each rule against its shuffled-data control (observed value, chance band, verdict), plus the placebo controls |
+| Quipu 3D (`#/3d/<QU:n>`)       | The 3D model of a record with the cords of every rule match highlighted, built on demand                                                                                   |
+| Métricas (`#/metricas`)        | Each rule against its shuffled-data control (observed value, chance band, verdict), plus the placebo controls                                                              |
 
 Run it from the repository root:
 

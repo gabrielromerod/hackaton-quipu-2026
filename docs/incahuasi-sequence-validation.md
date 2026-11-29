@@ -6,11 +6,11 @@ Can the search recover archaeological correspondences documented independently o
 
 ## Results
 
-| Published pair | KH records | Color Jaccard ranks within archive | Numeric Jaccard ranks across corpus | Longest ordered sequence vs. permutation mean | After excluding 10, 15 and 47 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| UR255–UR267A | KH0491–KH0503 | 13, 17 | 1, 1 | 46 vs. 26.98 | 28 vs. 8.93 |
-| UR256–UR267B | KH0492–KH0504 | 8, 17 | 1, 1 | 43 vs. 26.79 | 23 vs. 8.97 |
-| UR266–UR275 | KH0502–KH0514 | 5, 18 | 1, 1 | 44 vs. 25.69 | 25 vs. 7.57 |
+| Published pair | KH records    | Color Jaccard ranks within archive | Numeric Jaccard ranks across corpus | Longest ordered sequence vs. permutation mean | After excluding 10, 15 and 47 |
+| -------------- | ------------- | ---------------------------------: | ----------------------------------: | --------------------------------------------: | ----------------------------: |
+| UR255–UR267A   | KH0491–KH0503 |                             13, 17 |                                1, 1 |                                  46 vs. 26.98 |                   28 vs. 8.93 |
+| UR256–UR267B   | KH0492–KH0504 |                              8, 17 |                                1, 1 |                                  43 vs. 26.79 |                   23 vs. 8.97 |
+| UR266–UR275    | KH0502–KH0514 |                              5, 18 |                                1, 1 |                                  44 vs. 25.69 |                   25 vs. 7.57 |
 
 All three numeric subsequence results and their fixed-value sensitivity checks exceed every one of the 999 randomized assignments (upper-tail Monte Carlo p = 0.001 each). The transparent alignment explains the result: UR266 #21, #25, #26 and #28 record **3,317, 114, 370 and 2,089**. UR275 #1, #3, #5 and #7 register the same sequence, with intervening cords allowed.
 

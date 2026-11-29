@@ -15,12 +15,12 @@ The [follow-up audit](pair-rule-audit.md) tests why individual groups match. It 
 5. To show a full-template counterexample, search **QU0260** and switch to the full rule. Its closest complete window gives 65 / 69, almost balanced, while its worst group-share deviation is about 9.9 percentage points. The full recorded-profile rule allows 3.5. To demonstrate physical hierarchy, search **KH0002**, open cord #2, and select one of its subsidiaries.
 6. To demonstrate a missing color, search **QU0427 / KH0442** and inspect cord #30. The record has one pair match and four missing numeric values. The filter for missing or partial color finds other such records.
 
-| Additional pair example | Orders | Group values | First group share | Missing pendant values in the record |
-| --- | --- | ---: | ---: | ---: |
-| QU0296 / KH0309 | #7–#12 and #13–#18 | 58 + 51 | 53.21% | 2 |
-| QU0226 / KH0232 | #5–#10 and #11–#15 | 46 + 40 | 53.49% | 1 |
-| QU0055 / KH0056 | #8–#13 and #14–#16 | 41 + 30 | 57.75% | 5 |
-| QU0507 / KH0522 | #10–#13 and #14–#17 | 30 + 26 | 53.57% | 1 |
+| Additional pair example | Orders              | Group values | First group share | Missing pendant values in the record |
+| ----------------------- | ------------------- | -----------: | ----------------: | -----------------------------------: |
+| QU0296 / KH0309         | #7–#12 and #13–#18  |      58 + 51 |            53.21% |                                    2 |
+| QU0226 / KH0232         | #5–#10 and #11–#15  |      46 + 40 |            53.49% |                                    1 |
+| QU0055 / KH0056         | #8–#13 and #14–#16  |      41 + 30 |            57.75% |                                    5 |
+| QU0507 / KH0522         | #10–#13 and #14–#17 |      30 + 26 |            53.57% |                                    1 |
 
 ## Source and missingness audit
 
@@ -36,22 +36,22 @@ For the main rule, use two consecutive valid groups containing at least two pend
 
 The full rule scans contiguous runs shaped `A B C D [optional intervening run] E F`, where A–D have at least two cords and E–F have one each. It pairs `A+B+E` and `C+D+F`. Divide the six sums by their total. Each group share must be within 3.5 percentage points of its counterpart and the state-shaped combined share within 4 percentage points. Targets are `(800,700,800,580,500,500)` for the recorded reconstruction and `(800,700,800,700,500,500)` for the hypothesis. All six totals must be available and positive. The structural restrictions are operational choices derived from the reference. [Organizer model](https://hackatonquipu.com/bases#ficha-huanuco), [group spacing CSV](https://hackatonquipu.com/recursos/huanuco/model_group_spacing.csv).
 
-| Gate | Pairs | Full template |
-| --- | ---: | ---: |
-| Positional windows | 3,756 across 458 records | 51 across 23 records |
-| Windows with all candidate values | 1,040 across 252 records | 4 across 2 records |
-| Evaluable after the minimum total gate | 972 across 241 records | 4 across 2 records |
-| Observed matches | 344 across 130 records | 0 |
+| Gate                                   |                    Pairs |        Full template |
+| -------------------------------------- | -----------------------: | -------------------: |
+| Positional windows                     | 3,756 across 458 records | 51 across 23 records |
+| Windows with all candidate values      | 1,040 across 252 records |   4 across 2 records |
+| Evaluable after the minimum total gate |   972 across 241 records |   4 across 2 records |
+| Observed matches                       |   344 across 130 records |                    0 |
 
 The numeric null permutes known values within each KH record and keeps group boundaries, original positions, the numeric multiset and missing positions fixed. It reruns the same rules on 999 assignments at seed 1549. Counts are compared at window level and record level. Windows overlap, and records with more windows contribute more to the window count. The reported upper-tail probability is `(1 + simulations at least the observed count) / 1000`. The observed data and the simulation are conditional on the curated record. [Phipson and Smyth, sampled permutation probabilities](https://doi.org/10.2202/1544-6115.1585).
 
-| Band | Observed windows | Null mean windows | Upper-tail p, windows | Observed records | Null mean records | Upper-tail p, records |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main pair ±4 pp | 344 | 226.74 | 0.001 | 130 | 114.53 | 0.010 |
-| Sensitivity ±2 pp | 183 | 137.34 | 0.001 | 101 | 84.82 | 0.010 |
-| Sensitivity ±6 pp | 413 | 292.62 | 0.001 | 144 | 132.32 | 0.026 |
-| Generic balance centered at 50% | 396 | 242.12 | 0.001 | 132 | 115.98 | 0.007 |
-| Asymmetric band centered at 70% | 110 | 131.22 | 0.984 | 80 | 89.28 | 0.941 |
+| Band                            | Observed windows | Null mean windows | Upper-tail p, windows | Observed records | Null mean records | Upper-tail p, records |
+| ------------------------------- | ---------------: | ----------------: | --------------------: | ---------------: | ----------------: | --------------------: |
+| Main pair ±4 pp                 |              344 |            226.74 |                 0.001 |              130 |            114.53 |                 0.010 |
+| Sensitivity ±2 pp               |              183 |            137.34 |                 0.001 |              101 |             84.82 |                 0.010 |
+| Sensitivity ±6 pp               |              413 |            292.62 |                 0.001 |              144 |            132.32 |                 0.026 |
+| Generic balance centered at 50% |              396 |            242.12 |                 0.001 |              132 |            115.98 |                 0.007 |
+| Asymmetric band centered at 70% |              110 |            131.22 |                 0.984 |               80 |             89.28 |                 0.941 |
 
 The two exploratory placebo bands have the same width as the main ±4 pp union. The stronger generic 50% result limits the specificity of the Huánuco pair signal. The main null's central 95% counts were 203–251 windows and 103–126 records. The full template's null had one match across all 999 repeats. QU0260 and QU0270 supplied all four complete structural windows. Results are exploratory, with no familywise adjustment across the sensitivity bands or data-splitting estimate. The full rule has low coverage. The published group annotations may already reflect observable color or structural changes, and the corpus is a curated collection.
 
@@ -67,12 +67,12 @@ A second numeric null holds each cord's color expression or uncertain color stat
 
 We indexed individual archaeological records and 6,540 valid group runs. The source-fitted IDF excludes the modern query record. TF uses `1 + ln(count)` and IDF uses `1 + ln((1+N)/(1+df))`; vectors are L2-normalized for cosine. The comparisons use complete raw Ascher expressions, their bigrams and trigrams across consecutive unambiguous ordinals, and mixed features. Mixed features add size bins, value magnitude bins, within-group changes, presence of a recorded filial cord and `T` classification. Missing color and value markers contribute no matching tokens. The report gives top neighbors and the terms adding the largest amounts to their cosine scores. [Manning, Raghavan and Schütze, TF-IDF](https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html).
 
-| Query representation | Top Huánuco neighbor | Score | Shared top 10 with ordered colors |
-| --- | --- | ---: | ---: |
-| Color set, Jaccard | QU0245 / KH0252 | 0.571 | 0 |
-| Color unigrams, TF-IDF | QU0048 / KH0049 | 0.737 | 6 |
-| Color unigrams, bigrams and trigrams, TF-IDF | QU0550 / KH0565 | 0.551 | 10 |
-| Mixed TF-IDF | QU0550 / KH0565 | 0.569 | 9 |
+| Query representation                         | Top Huánuco neighbor | Score | Shared top 10 with ordered colors |
+| -------------------------------------------- | -------------------- | ----: | --------------------------------: |
+| Color set, Jaccard                           | QU0245 / KH0252      | 0.571 |                                 0 |
+| Color unigrams, TF-IDF                       | QU0048 / KH0049      | 0.737 |                                 6 |
+| Color unigrams, bigrams and trigrams, TF-IDF | QU0550 / KH0565      | 0.551 |                                10 |
+| Mixed TF-IDF                                 | QU0550 / KH0565      | 0.569 |                                 9 |
 
 The bag-of-colors and ordered query give different leaders. QU0550's largest shared features include `W→W→AB`, `AB→W→W`, and `AB→AB`. QU0245 leads Jaccard and has zero hits for the group-pair rule. Ordered retrieval returned the same top 10 as exhaustive cosine and took about 0.46 ms per query versus 1.74 ms on this run over 15 repetitions. The timings are specific to this run. The in-memory index suffices for 587 records and roughly 32,000 mixed postings. SPIMI is the disk-block construction option for larger collections. It writes each sorted block dictionary with postings and merges blocks, preserving the retrieval scoring model. These results have no independently labeled relevance set. [Manning, Raghavan and Schütze, SPIMI](https://nlp.stanford.edu/IR-book/html/htmledition/single-pass-in-memory-indexing-1.html).
 
@@ -80,13 +80,13 @@ The bag-of-colors and ordered query give different leaders. QU0550's largest sha
 
 Reviewed the three ZIP documents and the two tracked guides. All 111 pages were processed, with Spanish OCR for the 18 scanned Murra pages and visual review for the relevant diagrams. The PDF sources provide historical and archaeological context. The scoring data come from the event reference and the pinned SQLite files.
 
-| Source | Relevant evidence |
-| --- | --- |
-| L. Leland Locke, *The Ancient Quipu, a Peruvian Knot Record* (1912), pp. 325–332. ZIP file `Locke-AncientQuipuPeruvian-1912.pdf` | Documents main and subsidiary cords, the decimal organization of knot positions in examples, and limitations of inferring color meaning. The table and illustrations motivate displaying values, order, and color separately. [Original article](https://www.jstor.org/stable/659935). |
-| *Yungas* 2(6), 2018, ZIP file `normal_5c089c5c8c5f3.pdf` | The issue covers Cañete archaeology and Incahuasi. Urton's report on printed pp. 45–52 describes 34 excavated quipus, linked records, internal sums, and recurrent values such as 208 and 47. Landa Cragg's conservation report documents field recovery and handling. The material is independent of the Huánuco reconstruction and offers alternative contexts for repeated arithmetic. [Related excavation publication by Urton and Chu](https://doi.org/10.7183/1045-6635.26.4.512). |
-| John V. Murra, *La mit'a al Tawantinsuyu* (1983), pp. 77–94. ZIP file `La_mit_a_al_Tawaitinsuyu.pdf` | Printed pp. 79–82 discuss the 1549 Chupaychu testimony, four nominal waranqas split by the Huallaga, and the uncertainty of order and completeness in the colonial transcription. Murra distinguishes heterogeneous obligations and gives special weight to sequence, grouping and proportions. His account gives #23 as 80, while the event's modern reference gives #23 as 40 and excludes it from the comparison sums. [Original article](https://chungara.cl/Vols/1983/Vol10/La_mit%27a_al_Tawaitinsuyu.pdf). |
-| Alejo Rojas, *Quipu Huánuco*, 8 slides | Slide 5 records a discrepancy between displayed 700 and category sums totaling 580. Slides 6–7 show the graphical arrangement and proposed 4,000 total. The modern fiche is a positive implementation check. [Local presentation](../dataset/sources/guides/huanuco-quipu.pdf). |
-| Open Quipu, *Cómo reconstruir un quipu*, 2 pages | KH0002 demonstrates local subsidiary order, upward `T` cords, and reading repeated spacing once per group. [Local reconstruction guide](../dataset/sources/guides/reconstructing-a-quipu.pdf). |
+| Source                                                                                                                           | Relevant evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L. Leland Locke, _The Ancient Quipu, a Peruvian Knot Record_ (1912), pp. 325–332. ZIP file `Locke-AncientQuipuPeruvian-1912.pdf` | Documents main and subsidiary cords, the decimal organization of knot positions in examples, and limitations of inferring color meaning. The table and illustrations motivate displaying values, order, and color separately. [Original article](https://www.jstor.org/stable/659935).                                                                                                                                                                                                                            |
+| _Yungas_ 2(6), 2018, ZIP file `normal_5c089c5c8c5f3.pdf`                                                                         | The issue covers Cañete archaeology and Incahuasi. Urton's report on printed pp. 45–52 describes 34 excavated quipus, linked records, internal sums, and recurrent values such as 208 and 47. Landa Cragg's conservation report documents field recovery and handling. The material is independent of the Huánuco reconstruction and offers alternative contexts for repeated arithmetic. [Related excavation publication by Urton and Chu](https://doi.org/10.7183/1045-6635.26.4.512).                          |
+| John V. Murra, _La mit'a al Tawantinsuyu_ (1983), pp. 77–94. ZIP file `La_mit_a_al_Tawaitinsuyu.pdf`                             | Printed pp. 79–82 discuss the 1549 Chupaychu testimony, four nominal waranqas split by the Huallaga, and the uncertainty of order and completeness in the colonial transcription. Murra distinguishes heterogeneous obligations and gives special weight to sequence, grouping and proportions. His account gives #23 as 80, while the event's modern reference gives #23 as 40 and excludes it from the comparison sums. [Original article](https://chungara.cl/Vols/1983/Vol10/La_mit%27a_al_Tawaitinsuyu.pdf). |
+| Alejo Rojas, _Quipu Huánuco_, 8 slides                                                                                           | Slide 5 records a discrepancy between displayed 700 and category sums totaling 580. Slides 6–7 show the graphical arrangement and proposed 4,000 total. The modern fiche is a positive implementation check. [Local presentation](../dataset/sources/guides/huanuco-quipu.pdf).                                                                                                                                                                                                                                   |
+| Open Quipu, _Cómo reconstruir un quipu_, 2 pages                                                                                 | KH0002 demonstrates local subsidiary order, upward `T` cords, and reading repeated spacing once per group. [Local reconstruction guide](../dataset/sources/guides/reconstructing-a-quipu.pdf).                                                                                                                                                                                                                                                                                                                    |
 
 ## Reproduction
 

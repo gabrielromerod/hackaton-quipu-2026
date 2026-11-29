@@ -39,6 +39,9 @@ Last updated: 2026-11-28.
 
 - [Automated visual reconstruction of quipu records](research/2026-11-27-quipu-visual-reconstruction.md): dataset profile, state of the art, inference experiments, and the proposed pipeline
 - [Pipeline and 3D viewer audit](research/2026-11-28-quipu-pipeline-audit.md): source-to-render accuracy, defects and fixes, literature with DOIs, test and performance results (2026-11-28)
+- [Analysis status, real blockers and the specificity follow-up](research/2026-11-28-analysis-status-and-specificity.md): branch inventory, which reported claims hold, and a test that separates Huánuco's proportions from generic balance (2026-11-28)
+
+- [The 3D viewer as a scientific instrument](research/2026-11-29-viewer-scientific-process.md): how it was built and checked step by step, what failed, and what a screenshot can be cited for (2026-11-29)
 
 ## Reference library
 

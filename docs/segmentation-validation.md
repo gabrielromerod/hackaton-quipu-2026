@@ -6,15 +6,15 @@ Research run on 2026-11-28, Open Quipu revision `00f56d77fd021ead55177dd046c3434
 
 The target is whether a pair of neighboring cord positions is separated by a boundary in the catalog. A deterministic split assigns all slots of the same QU identifier together. Training uses 21,269 pairs, validation 7,426, and held-out testing 7,979 pairs in 133 records. The test has 1,184 annotated boundaries. Thresholds and the displayed model are chosen by validation F1. Related objects with different QU identifiers can still occur in separate partitions.
 
-| Method | Held-out precision | Held-out recall | Held-out F1 | Average precision |
-| --- | ---: | ---: | ---: | ---: |
-| Predict a boundary at every exact color change | 18.08% | 63.85% | 28.18% | 16.91% |
-| Color expert | 25.30% | 51.60% | 33.95% | 28.85% |
-| Numeric expert | 17.43% | 76.01% | 28.36% | 20.65% |
-| Physical expert | 18.55% | 64.44% | 28.81% | 27.12% |
-| Order and recurrence expert | 18.66% | 72.21% | 29.66% | 20.21% |
-| Stacked experts | 28.04% | 46.37% | 34.95% | 35.70% |
-| Joint model selected by validation | **30.74%** | 43.67% | **36.08%** | 35.00% |
+| Method                                         | Held-out precision | Held-out recall | Held-out F1 | Average precision |
+| ---------------------------------------------- | -----------------: | --------------: | ----------: | ----------------: |
+| Predict a boundary at every exact color change |             18.08% |          63.85% |      28.18% |            16.91% |
+| Color expert                                   |             25.30% |          51.60% |      33.95% |            28.85% |
+| Numeric expert                                 |             17.43% |          76.01% |      28.36% |            20.65% |
+| Physical expert                                |             18.55% |          64.44% |      28.81% |            27.12% |
+| Order and recurrence expert                    |             18.66% |          72.21% |      29.66% |            20.21% |
+| Stacked experts                                |             28.04% |          46.37% |      34.95% |            35.70% |
+| Joint model selected by validation             |         **30.74%** |          43.67% |  **36.08%** |            35.00% |
 
 The joint model removes 2,260 proposals that disagree with the catalog compared with color changes alone, while recovering 239 fewer annotated boundaries. It has the best F1 on this split. The best individual view selected by validation is color. The joint model's observed advantage over that expert is 2.12 percentage points of F1. Resampling 132 whole QU units 999 times with paired draws gives a 95% interval of −1.77 to +5.87 points for that difference. The stack has the highest average precision and is useful for ranking where to inspect. The test measures generalization to held-out catalog annotations. The annotations are an imperfect proxy for original grouping and can reflect some of the same observed cues. Historical accuracy and universal superiority require additional evidence.
 

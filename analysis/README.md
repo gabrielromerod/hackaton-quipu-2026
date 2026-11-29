@@ -1,12 +1,26 @@
 # Analysis workspace
 
-This workspace audits the three Open Quipu editions, evaluates Huánuco rules on Medium, compares documentary evidence with recorded cords, and produces reconstruction scenes and visual search data.
+This workspace audits the three Open Quipu editions, evaluates Huánuco rules on Medium, compares documentary evidence with recorded cords, and produces reconstruction scenes and visual search data. The [specificity study](#huánuco-specificity-study-huanuco_specificitypy) re-implements the pair rule on its own and tests whether the signal is specific to Huánuco.
 
 Before implementing an experiment, identify its primary research question, input revision, expected output, assumptions, and validation procedure. Consult the [reference model](../docs/reference/huanuco-model.md) and [dataset guide](../dataset/README.md).
 
 Read immutable inputs from `dataset/raw/open-quipu/`. Write derived outputs to `dataset/processed/`, with parameters, random seeds, source identifiers, and reproduction commands. Document any consumer-facing schema in the [data contract](../docs/data-contract.md).
 
 Add source modules, notebooks, tests, and a workspace dependency manifest only as they become necessary. Keep reusable research logic in modules and use notebooks for exploration and explanation. When adding the first implementation, document exact environment setup, run, and validation commands here.
+
+## Huánuco specificity study (`huanuco_specificity.py`)
+
+Asks whether the pair signal reported on branch `quipu-evidence-handoff` is specific to the Huánuco proportions or is
+generic balance. Self-contained: it reads the Medium edition, takes groups from the catalog (`okr_group_id`, never
+inferred), re-implements the pair rule and checks that it reproduces the team's published counts. Results and their
+limits: [status note](../docs/research/2026-11-28-analysis-status-and-specificity.md).
+
+Requirements: Python 3.10 or later, standard library only (verified with Python 3.14.4). From the repository root:
+
+```sh
+python3 analysis/huanuco_specificity.py     # 9,999 shuffles, seed 1552, about 95 s -> dataset/processed/huanuco-specificity.json
+python3 -m unittest discover -s analysis -p "test_huanuco_specificity.py"
+```
 
 ## Visual reconstruction (`reconstruction/`)
 
