@@ -3,8 +3,32 @@
 import hashlib
 import json
 import logging
+from threading import Lock
 from collections import defaultdict
 from functools import lru_cache
+
+_report_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _visual_search(directory):
+    raw = (directory / "visual-search.json").read_bytes()
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _group_patterns(directory):
+    return json.loads((directory / "group-patterns.json").read_bytes())
+
+
+def visual_search(directory):
+    with _report_lock:
+        return _visual_search(directory)
+
+
+def group_patterns(directory):
+    with _report_lock:
+        return _group_patterns(directory)
 
 
 def page_name(quipu_id, okr_id):
@@ -45,10 +69,9 @@ def catalog_groups(scene):
 @lru_cache(maxsize=2)
 def load_similarity(processed):
     try:
-        raw = (processed / "visual-search.json").read_bytes()
-        patterns = json.loads((processed / "group-patterns.json").read_bytes())
-        search = json.loads(raw)
-        if (patterns["input_sha256"] != hashlib.sha256(raw).hexdigest()
+        search, digest = visual_search(processed)
+        patterns = group_patterns(processed)
+        if (patterns["input_sha256"] != digest
                 or patterns["corpus_revision"] != search["parameters"]["revision"]):
             raise ValueError("The group patterns and visual search were generated from different inputs")
         records = search["records"]

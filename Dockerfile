@@ -21,4 +21,5 @@ COPY dataset/raw/open-quipu/large/quipus.sqlite ./dataset/raw/open-quipu/large/
 COPY dataset/processed/group-patterns.json dataset/processed/visual-search.json ./dataset/processed/
 
 EXPOSE 10000
+ENV QUIPU_COMPACT_MESHES=1
 CMD ["sh", "-c", "python -B -u visualization/serve_3d.py --port 8766 & exec caddy run --config /etc/caddy/Caddyfile"]

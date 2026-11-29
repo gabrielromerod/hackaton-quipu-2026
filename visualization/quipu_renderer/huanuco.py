@@ -1,17 +1,16 @@
 """Present the existing Huánuco comparison reports without recalculating scores."""
 
-import hashlib
 import json
 from math import sqrt
 from pathlib import Path
 
-from .catalog import page_name
+from .catalog import group_patterns, page_name, visual_search
 from .gltf import to_glb
 from .web_assets import three_scripts
 
 
-def reference_model(directory, group_number, parse_expression, palette):
-    search = json.loads((directory / "visual-search.json").read_bytes())
+def reference_model(directory, group_number, parse_expression, palette, quality="medium"):
+    search, _ = visual_search(directory)
     source = search["records"][search["reference_record"]]
     membership = {cid: g["number"] for g in source["groups"] for cid in g["cord_ids"]}
     # The corpus lookup maps pale blue to near-gray. This display swatch is
@@ -47,15 +46,14 @@ def reference_model(directory, group_number, parse_expression, palette):
     scene = {"record": {"quipu_id": "QU1001", "okr_id": None}, "schema_version": "quipu-scene/0.2",
              "corpus_revision": search["parameters"]["revision"], "generated_by": "Huánuco comparison",
              "provenance_counts": {}, "primary_cord": {"length_cm": 40, "length_source": "schematic"}, "cords": cords}
-    return to_glb(scene)
+    return to_glb(scene, quality=quality)
 
 
 def huanuco_data(directory, pages):
     """The comparison payload: for each reference group, every catalog group of the same size ranked by distance."""
-    raw = (directory / "visual-search.json").read_bytes()
-    search = json.loads(raw)
-    report = json.loads((directory / "group-patterns.json").read_bytes())
-    if report["input_sha256"] != hashlib.sha256(raw).hexdigest():
+    search, digest = visual_search(directory)
+    report = group_patterns(directory)
+    if report["input_sha256"] != digest:
         raise ValueError("The visual search and group-pattern reports have different inputs")
     records = search["records"]
     reference = records[search["reference_record"]]

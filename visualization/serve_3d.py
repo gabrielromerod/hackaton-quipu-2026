@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import sys
 import webbrowser
@@ -26,6 +27,7 @@ from quipu_renderer.web_assets import THREE_ASSETS, VENDOR  # noqa: E402
 API = re.compile(r"/api/(QU\d+)_([A-Z]+\d+)\.json\Z")
 PREVIEW = re.compile(r"/(QU\d+)_([A-Z]+\d+)_G(\d+)\.(svg|glb)\Z")
 REFERENCE = re.compile(r"/huanuco-(all|[1-7])\.glb\Z")
+MESH_QUALITY = "low" if os.environ.get("QUIPU_COMPACT_MESHES") == "1" else "medium"
 
 
 def list_catalog():
@@ -61,7 +63,7 @@ def palette_page():
 
 scene_for = lru_cache(maxsize=32)(build_scene)
 preview_for = lru_cache(maxsize=48)(lambda qu, kh, gid: render_preview(scene_for(qu, kh), gid).encode("utf-8"))
-preview_model = lru_cache(maxsize=12)(lambda qu, kh, gid: render_preview_model(scene_for(qu, kh), gid))
+preview_model = lru_cache(maxsize=12)(lambda qu, kh, gid: render_preview_model(scene_for(qu, kh), gid, MESH_QUALITY))
 
 
 def handler_for(catalog):
@@ -81,7 +83,8 @@ def handler_for(catalog):
     def reference(group):
         with closing(connect()) as con:
             palette = load_palette(con)
-        return reference_model(PROCESSED_DIR.parent, int(group) if group != "all" else None, parse_expression, palette)
+        return reference_model(PROCESSED_DIR.parent, int(group) if group != "all" else None, parse_expression, palette,
+                               MESH_QUALITY)
 
     @lru_cache(maxsize=3)
     def viewer(qu, kh):
@@ -95,7 +98,7 @@ def handler_for(catalog):
     @lru_cache(maxsize=2)
     def model(qu, kh):
         scene = scene_for(qu, kh)
-        quality = "low" if len(scene["cords"]) > 150 else "medium"
+        quality = "low" if len(scene["cords"]) > 150 else MESH_QUALITY
         return Quipu(scene, quality=quality).glb()
 
     class ViewerHandler(BaseHTTPRequestHandler):

@@ -7,14 +7,14 @@ from .model3d import build_meshes
 from .svg import Svg, _ply_paint
 
 
-def render_preview_model(scene, group_id):
+def render_preview_model(scene, group_id, quality="medium"):
     group = next((g for g in catalog_groups(scene) if g["source_group_id"] == group_id), None)
     if group is None:
         raise LookupError(group_id)
     members = set(group["member_ids"])
     primary = {**scene["primary_cord"], "color": None, "twist": None}
     subset = {**scene, "primary_cord": primary, "cords": [c for c in scene["cords"] if c["cord_id"] in members]}
-    return to_glb(subset, quality="low" if len(members) > 48 else "medium")
+    return to_glb(subset, quality="low" if len(members) > 48 else quality)
 
 
 def render_preview(scene, group_id):
