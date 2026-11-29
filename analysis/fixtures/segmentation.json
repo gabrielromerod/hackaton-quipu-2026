@@ -1,0 +1,42 @@
+{
+ "test_records": 133,
+ "coverage": {
+  "test": {
+   "edges": 7979,
+   "boundaries": 1184
+  }
+ },
+ "models": {
+  "joint": {
+   "test": {
+    "tp": 517,
+    "fp": 1165,
+    "fn": 667,
+    "precision": 0.30737217598097505,
+    "recall": 0.43665540540540543,
+    "f1": 0.36078157711095604,
+    "average_precision": 0.35002366883397135
+   }
+  },
+  "color": {
+   "test": {
+    "tp": 611,
+    "fp": 1804,
+    "fn": 573,
+    "precision": 0.25300207039337475,
+    "recall": 0.5160472972972973,
+    "f1": 0.33953876076687967,
+    "average_precision": 0.2884627254030294
+   }
+  }
+ },
+ "paired_comparison": {
+  "control": "color",
+  "units": 132,
+  "samples": 999,
+  "f1_interval": [
+   -0.01772154886272692,
+   0.05866803486492872
+  ]
+ }
+}

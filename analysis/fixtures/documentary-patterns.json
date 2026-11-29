@@ -1,0 +1,56 @@
+{
+ "santa": {
+  "maximum_position_study": {
+   "santa": {
+    "3": 2,
+    "4": 61,
+    "6": 1,
+    "2": 4,
+    "5": 1
+   },
+   "outside_santa": {
+    "4": 37,
+    "5": 13,
+    "2": 10,
+    "1": 31,
+    "3": 12,
+    "6": 12
+   },
+   "control": {
+    "observed": 61,
+    "null_mean": 15.87987987987988,
+    "null_min": 12,
+    "null_max": 24,
+    "null_p025": 13,
+    "null_p975": 20,
+    "p_upper": 0.001,
+    "p_lower": 1.0
+   },
+   "record_rotation": {
+    "configurations": 46656,
+    "at_least_observed": 6,
+    "p_upper": 0.0001286008230452675
+   },
+   "seed": 1672,
+   "fully_observed_unique_max_only": true
+  },
+  "totals": {
+   "pendants": 824,
+   "catalog_six": 39,
+   "color_six": 119,
+   "matched_boundaries": 35
+  }
+ },
+ "huanuco": {
+  "extractor_order_control": {
+   "observed": 6,
+   "null_mean": 9.412412412412412,
+   "null_min": 2,
+   "null_max": 21,
+   "null_p025": 4,
+   "null_p975": 16,
+   "p_upper": 0.909,
+   "p_lower": 0.174
+  }
+ }
+}

@@ -9,6 +9,8 @@ Last updated: 2026-11-28.
 - [Visualization workspace](../visualization/README.md)
 - [Dataset layout and provenance](../dataset/README.md)
 - [Analysis-to-visualization contract](data-contract.md)
+- [Front-end and back-end contract (proposal) and API exporter](front-back-contract.md)
+- [Spanish, dependency-free evidence viewer decision](decisions/2026-11-28-spanish-evidence-viewer.md)
 - [Visual search findings and demo script](visual-search-findings.md)
 - [Level 1 project brief and pitch](level-one-demo.md)
 - [Incahuasi sequence validation](incahuasi-sequence-validation.md)

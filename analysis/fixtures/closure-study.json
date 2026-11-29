@@ -1,0 +1,18 @@
+{
+ "records": 605,
+ "variants": {
+  "singleton_end": {
+   "tested_shape": 23,
+   "control": {
+    "observed": 0,
+    "null_mean": 0.6136136136136137,
+    "null_min": 0,
+    "null_max": 4,
+    "null_p025": 0,
+    "null_p975": 2,
+    "p_upper": 1.0,
+    "p_lower": 0.53
+   }
+  }
+ }
+}
