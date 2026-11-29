@@ -64,6 +64,8 @@ def interval_palette(interval):
     if not comps or any(c["hex"] is None for c in comps):
         return "unresolved", [UNRESOLVED_RGB]
     rgbs = [hex_rgb(c["hex"]) for c in comps]
+    if interval["mode"] == "components_only":
+        return "components_only", [tuple(sum(channel) / len(rgbs) for channel in zip(*rgbs))]
     return (interval["mode"] if len(rgbs) > 1 else "solid"), rgbs
 
 
@@ -73,17 +75,42 @@ def cord_palette(color):
     return interval_palette(intervals[0]) if intervals else ("absent", [ABSENT_RGB])
 
 
-def color_bands(color, length_cm):
+def color_bands(color, length_cm, *, recorded_only=False):
     """Colour intervals along a cord as ``[(start_cm, end_cm, mode, rgbs, source), ...]``.
 
     ``source`` is ``"recorded"`` when the interval carries a recorded ``range_cm`` and
     ``"even_split"`` when a cord with several intervals has no recorded ranges, so they are
     drawn as equal parts. Bands cover ``[0, length_cm]``: a recorded range is clipped to the
     drawn cord, and the first and last bands extend to its ends.
+    With ``recorded_only``, gaps and ambiguous patterns use a neutral display
+    color and unlocated transitions are left unplaced.
     """
     intervals = (color or {}).get("intervals") or []
     if not intervals:
         return [(0.0, length_cm, "absent", [ABSENT_RGB], None)]
+    if recorded_only:
+        def display(iv):
+            text = iv.get("component_expression", iv.get("text", ""))
+            if iv["mode"] == "other" or (":" in text and "-" in text):
+                return "complex", [UNRESOLVED_RGB]
+            return interval_palette(iv)
+
+        if len(intervals) == 1 and not intervals[0].get("range_cm"):
+            return [(0.0, length_cm, *display(intervals[0]), "expression")]
+        if (not all(iv.get("range_cm") for iv in intervals) or
+                any(a["range_cm"][1] > b["range_cm"][0] + 1e-9 for a, b in zip(intervals, intervals[1:]))):
+            return [(0.0, length_cm, "unlocated", [UNRESOLVED_RGB], None)]
+        bands, cursor = [], 0.0
+        for iv in intervals:
+            start, end = (max(0.0, min(v, length_cm)) for v in iv["range_cm"])
+            if cursor < start:
+                bands.append((cursor, start, "unlocated", [UNRESOLVED_RGB], None))
+            if start < end:
+                bands.append((start, end, *display(iv), "recorded"))
+            cursor = max(cursor, end)
+        if cursor < length_cm:
+            bands.append((cursor, length_cm, "unlocated", [UNRESOLVED_RGB], None))
+        return bands
     if len(intervals) == 1:
         return [(0.0, length_cm, *interval_palette(intervals[0]), "recorded")]
     ranged = all(iv.get("range_cm") for iv in intervals)
@@ -237,10 +264,13 @@ def knot(mesh, center, t, k, rgb, r, ring):
     kind = k.get("type")
     tilt_sign = {"Z": 1.0, "S": -1.0}.get(k.get("direction"), 0.0)
     side = perpendicular(t)
-    shade = tuple(c * 0.88 for c in rgb)
+    luminance = dot(rgb, (0.2126, 0.7152, 0.0722))
+    shade = tuple(c * 0.68 if luminance > 0.33 else c + 0.2 * (1 - c) for c in rgb)
+    # Slightly widen the silhouette for readability; axial positions and turns stay to scale.
+    width = 1.15
 
     def wrap(at, tilt, major=1.05 * r, minor=0.52 * r):
-        torus(mesh, at, norm(rotate(t, side, tilt)), major, minor, shade, ring)
+        torus(mesh, at, norm(rotate(t, side, tilt)), major * width, minor, shade, ring)
 
     if kind == "S":
         wrap(center, math.radians(28) * tilt_sign)

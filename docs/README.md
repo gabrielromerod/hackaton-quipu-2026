@@ -33,6 +33,7 @@ Last updated: 2026-11-28.
 - [Viewer animation and pipeline audit decision](decisions/2026-11-28-viewer-animation-and-pipeline-audit.md)
 - [Final deliverables decision](decisions/2026-11-28-final-deliverables.md)
 - [Final deliverables: paper, pitch and progress log](../presentation/README.md)
+- [3D catalog, group navigation and color display decision](decisions/2026-11-28-catalog-3d-viewer.md)
 
 ## Research notes
 

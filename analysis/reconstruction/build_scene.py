@@ -39,7 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from colors import load_palette, parse_expression  # noqa: E402
+from colors import load_palette, parse_expression, recover_components  # noqa: E402
 from corpus import CORPUS_REVISION, NAMESPACE_TABLES, PROCESSED_DIR, connect, positive, split_cord_id  # noqa: E402
 
 SCHEMA_VERSION = "quipu-scene/0.2"
@@ -78,22 +78,27 @@ def resolve_record(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> tuple
     return row, okr_ids.index(okr_id) + 1
 
 
-def _color_ranges(con: sqlite3.Connection, table: str, quipu_id: str) -> tuple[dict, list]:
+def _color_ranges(con: sqlite3.Connection, table: str, quipu_id: str, source_id: int | None) -> tuple[dict, list]:
     """Recorded color intervals by source cord ID, and the primary cord's intervals.
 
-    Each entry is ``(FULL_COLOR, RANGE_BEG, RANGE_END)`` in recorded interval order.
+    Each entry carries the original expression, range and explicit component row.
     """
     by_cord, primary = defaultdict(list), []
     for r in con.execute(
-        f"""SELECT CORD_ID, PCORD_FLAG, FULL_COLOR, RANGE_BEG, RANGE_END FROM {table}
+        f"""SELECT KHIPU_ID, CORD_ID, PCORD_FLAG, FULL_COLOR, RANGE_BEG, RANGE_END,
+                   COLOR_CD_1, COLOR_CD_2, COLOR_CD_3, COLOR_CD_4, COLOR_CD_5,
+                   OPERATOR_1, OPERATOR_2, OPERATOR_3, OPERATOR_4 FROM {table}
             WHERE quipu_id = ? ORDER BY CORD_ID, COLOR_RANGE, RANGE_BEG""", (quipu_id,)
     ):
-        entry = (r["FULL_COLOR"], r["RANGE_BEG"], r["RANGE_END"])
-        (primary if r["PCORD_FLAG"] else by_cord[r["CORD_ID"]]).append(entry)
+        entry = (r["FULL_COLOR"], r["RANGE_BEG"], r["RANGE_END"], r)
+        if not r["PCORD_FLAG"]:
+            by_cord[r["CORD_ID"]].append(entry)
+        elif r["KHIPU_ID"] == source_id and source_id is not None:
+            primary.append(entry)
     return by_cord, primary
 
 
-def _with_ranges(color: dict, ranges: list) -> dict:
+def _with_ranges(color: dict, ranges: list, palette: dict) -> dict:
     """Attach each interval's recorded range along the cord (cm) when the source rows match.
 
     The source rows match when they have the same number of intervals and the same
@@ -101,11 +106,21 @@ def _with_ranges(color: dict, ranges: list) -> dict:
     """
     intervals = color["intervals"]
     same = len(ranges) == len(intervals) and all(
-        (full or "").replace(" ", "") == iv["text"].replace(" ", "") for (full, _, _), iv in zip(ranges, intervals))
+        (full or "").replace(" ", "") == iv["text"].replace(" ", "") for (full, _, _, _), iv in zip(ranges, intervals))
     for i, iv in enumerate(intervals):
         beg, end = (ranges[i][1], ranges[i][2]) if same else (None, None)
         valid = end is not None and float(end) > float(beg or 0)
         iv["range_cm"] = [round(float(beg or 0), 3), round(float(end), 3)] if valid else None
+        if same:
+            recover_components(iv, ranges[i][3], palette)
+        elif any(c["hex"] is None for c in iv["components"]):
+            matches = [row for full, _, _, row in ranges if (full or "").replace(" ", "") == iv["text"].replace(" ", "")]
+            signatures = {tuple((row[f"COLOR_CD_{n}"] or "").strip() for n in range(1, 6)) +
+                          tuple((row[f"OPERATOR_{n}"] or "").strip() for n in range(1, 5)) for row in matches}
+            if len(signatures) == 1:
+                recover_components(iv, matches[0], palette)
+    color["resolved"] = bool(intervals) and all(iv["components"] and all(c["hex"] is not None for c in iv["components"])
+                                                  for iv in intervals)
     return color
 
 
@@ -152,8 +167,13 @@ def _build(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> dict:
     ):
         knots_by_cord[r["cord_id"]].append(r)
 
-    color_ranges, primary_ranges = _color_ranges(con, COLOR_TABLES[namespace], quipu_id)
-    primary = con.execute(f"SELECT * FROM {t['primary']} WHERE quipu_id = ?", (quipu_id,)).fetchall()
+    source = con.execute("""SELECT okr_quipu_id FROM source_record
+                            WHERE quipu_id = ? AND record_index = ? AND source = ?""",
+                         (quipu_id, record_index, namespace)).fetchone()
+    source_khipu_id = source[0] if source else None
+    color_ranges, primary_ranges = _color_ranges(con, COLOR_TABLES[namespace], quipu_id, source_khipu_id)
+    primary = con.execute(f"SELECT * FROM {t['primary']} WHERE quipu_id = ? AND KHIPU_ID = ?",
+                          (quipu_id, source_khipu_id)).fetchall()
     primary_length = positive(primary[0]["PCORD_LENGTH"]) if len(primary) == 1 else None
     primary_twist = _code(primary[0]["TWIST"]) if len(primary) == 1 else None
 
@@ -302,7 +322,7 @@ def _build(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> dict:
             "group_id": c["okr_group_id"],
             "value": c["total_value"],
             "value_status": c["value_status"],
-            "color": _with_ranges(color, color_ranges.get(source_id[c["cord_id"]], [])),
+            "color": _with_ranges(color, color_ranges.get(source_id[c["cord_id"]], []), palette),
             "attachment": {
                 "side": (s["ATTACHMENT_TYPE"] or "").strip() or None if s else None,
                 "position_cm": round(pos, 3),
@@ -320,8 +340,8 @@ def _build(con: sqlite3.Connection, quipu_id: str, okr_id: str) -> dict:
     max_pos = max((g["end_cm"] for g in scene_groups), default=0.0)
     primary_color = None
     if primary_ranges:
-        expression = " | ".join(full for full, _, _ in primary_ranges if full)
-        primary_color = _with_ranges(parse_expression(expression, palette), primary_ranges)
+        expression = " | ".join(full for full, _, _, _ in primary_ranges if full)
+        primary_color = _with_ranges(parse_expression(expression, palette), primary_ranges, palette)
     return {
         "schema_version": SCHEMA_VERSION,
         "corpus_revision": CORPUS_REVISION,

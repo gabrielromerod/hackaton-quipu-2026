@@ -28,7 +28,7 @@ def load_palette(con: sqlite3.Connection) -> dict[str, dict]:
         "SELECT AS_COLOR_CD, COLOR_DESCR, R_DEC, G_DEC, B_DEC FROM okr_ascher_color_dc"
     ):
         code = (row["AS_COLOR_CD"] or "").strip()
-        if not code or row["R_DEC"] is None:
+        if not code or any(row[k] is None for k in ("R_DEC", "G_DEC", "B_DEC")):
             continue
         rgb = [round(float(row[k]) * 255) for k in ("R_DEC", "G_DEC", "B_DEC")]
         palette[code] = {"hex": "#%02x%02x%02x" % tuple(rgb), "description": row["COLOR_DESCR"]}
@@ -69,3 +69,29 @@ def parse_expression(expression: str | None, palette: dict[str, dict]) -> dict:
             })
         intervals.append({"text": part, "mode": mode, "components": components})
     return {"expression": expression, "intervals": intervals, "resolved": resolved and bool(intervals)}
+
+
+def recover_components(interval, row, palette):
+    """Use the explicit component fields of a matching source row for compact unknown codes."""
+    if interval["mode"] != "solid" or not any(c["hex"] is None for c in interval["components"]):
+        return
+    if not re.fullmatch(r"[A-Z0-9]+", interval["text"]):
+        return
+    codes = [(row[f"COLOR_CD_{i}"] or "").strip() for i in range(1, 6)]
+    count = len([code for code in codes if code])
+    separators = [(row[f"OPERATOR_{i}"] or "").strip() for i in range(1, 5)]
+    if not count or not any(code in palette for code in codes[:count]):
+        return
+    if any(code not in palette for code in codes[:count]):
+        interval.update(mode="components_partial",
+                        components=[{"code": code, **palette.get(code, {"hex": None, "description": None})}
+                                    for code in codes[:count]],
+                        component_expression=" + ".join(codes[:count]))
+        return
+    if count == 1 or any(op not in (":", "-") for op in separators[:count - 1]):
+        interval.update(mode="components_only", components=[{"code": code, **palette[code]} for code in codes[:count]],
+                        component_expression=" + ".join(codes[:count]))
+        return
+    expression = codes[0] + "".join(op + code for op, code in zip(separators, codes[1:count]))
+    resolved = parse_expression(expression, palette)["intervals"][0]
+    interval.update(mode=resolved["mode"], components=resolved["components"], component_expression=expression)

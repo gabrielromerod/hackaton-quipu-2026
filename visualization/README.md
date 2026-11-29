@@ -172,9 +172,27 @@ Checked on 2026-11-28:
 - `measured` and `schematic` SVGs for QU0001/KH0002, QU0231/KH0238 and QU0138/KH0141 are byte-identical to those from before this change.
 - Large records print on many pages; the SVG is one tall page and is not split into printer pages.
 
+### Browse the 3D catalog
+
+Run `python visualization/serve_3d.py --port 8766` from the repository root and open
+[the local viewer](http://localhost:8766/). Search by QU, KH, alias, or place. The server reads the Large SQLite edition
+in read-only mode and serves a separate binary model on demand for each record with cords. It uses low mesh resolution for records
+with more than 150 cords. No batch export is needed.
+
+Click a catalog group or its box to highlight its cords and see matches. The camera stays on the whole quipu until you
+use **Fit group**. Each match card uses the same 3D cord, knot and attachment meshes for the matched group and its
+subsidiaries. Select the card to open the full target 3D model with its group selected. Drag a cord directly in either
+camera mode. [Compare with Huánuco](http://localhost:8766/huanuco.html) opens a side-by-side 3D workbench with shared
+rotation and zoom, per-cord proportion charts, the full reference, and the existing shortlist and per-group results.
+The local server uses the existing `dataset/processed/visual-search.json` and `dataset/processed/group-patterns.json`
+reports for this panel. Without a compatible report pair, group display and the cord inspector remain available.
+Restart the server after replacing the reports. The viewer uses the bundled browser scripts in the portable package.
+
+See the [catalog and color display decision](../docs/decisions/2026-11-28-catalog-3d-viewer.md) for the display rules and validation.
+
 ### 3D model (`model3d.py`, `geometry.py`, `gltf.py`, `web/`)
 
-The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page is one standalone file that embeds one 3D layout (expanded by default). It loads Three.js r147 from `https://cdn.jsdelivr.net/npm/three@0.147.0/` (checked 2026-11-27), so it needs network access.
+The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page is one standalone file that embeds one 3D layout (expanded by default). It embeds local Three.js r147 when available and uses the pinned CDN otherwise.
 
 #### Layouts
 
@@ -309,3 +327,13 @@ Run `python analysis/segmentation.py` to also show the earlier color and linear 
 If the [refined segmentation report](../docs/refined-segmentation.md) is also available, the same control offers **Refined segmentation** and **Fewer cuts for review**. The demo opens KH0385, with its complete and review overlays visible in the boundary selector.
 
 With `cross-calibrated-segmentation.json`, **Compare ensemble cuts** opens held-out record KH0220. Switch between **Cross-calibrated ensemble**, **Ensemble review cuts**, and **Catalog only** to inspect the three views. [Setup and measured agreement](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
+
+## Portable Windows package
+
+Extract the entire `hackaton-quipu-2026` folder and double-click `START-HERE.cmd`. Keep its terminal open while using
+the viewer. The launcher chooses a free local port and opens the default browser. The packaged edition includes
+Windows x64 Python, Three.js, the SQLite database, the reference slide, and the precomputed similarity reports.
+
+The portable runtime is the [Python 3.14.3 Windows embeddable package](https://www.python.org/ftp/python/3.14.3/python-3.14.3-embed-amd64.zip).
+The browser scripts and license come from [Three.js r147](https://registry.npmjs.org/three/-/three-0.147.0.tgz).
+When the local scripts are present, standalone viewer exports also embed them directly.

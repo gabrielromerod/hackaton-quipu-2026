@@ -5,10 +5,6 @@
     <title>__TITLE__ · 3D quipu</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="claude:viewport-fit-sides" content="cover" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
     <!-- Page template. Quipu.html() inlines viewer.css, timeline.js and viewer.js and fills in the title and the model data.
          Library: three.js r147 UMD build plus examples/js GLTFLoader and OrbitControls from jsDelivr,
          https://cdn.jsdelivr.net/npm/three@0.147.0/ (checked 2026-11-27). r147 is the last line that ships
@@ -21,7 +17,16 @@
     <a class="skip" href="#structure">Skip to the cord list</a>
     <div class="wrap">
       <header class="head">
-        <h1>__TITLE__</h1>
+        <div class="head-top">
+          <h1>__TITLE__</h1>
+          <div class="switcher-wrap" id="switcher-wrap" hidden>
+            <a class="catalog-link" href="/huanuco.html">Compare with Huánuco</a>
+            <label class="sr-only" for="catalog-search">Search the quipu catalog</label>
+            <input id="catalog-search" type="search" placeholder="Search QU, KH or place" />
+            <label class="sr-only" for="quipu-switcher">Open a quipu</label>
+            <select id="quipu-switcher"></select>
+          </div>
+        </div>
         <p class="sub" id="layout-note"></p>
         <details class="help">
           <summary>How to read and use this model</summary>
@@ -32,9 +37,9 @@
               inferred.
             </li>
             <li>
-              <b>Mouse:</b> drag to rotate, right-drag or Shift-drag to pan, scroll to zoom toward the pointer, click a
-              cord or knot to inspect it. <b>Touch:</b> one finger rotates, two fingers pan and pinch to zoom, tap to
-              inspect.
+              <b>Mouse:</b> drag a cord to pull it, drag the background to pan or rotate, and scroll to zoom. Click a
+              cord or knot to inspect it, or click a group box to see matches. <b>Touch:</b> drag a cord to pull it, or
+              use two fingers to pan and pinch to zoom.
             </li>
             <li>
               <b>Keys</b> (outside text fields): <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> previous or
@@ -43,8 +48,10 @@
             </li>
             <li>
               Dark tags give the cord position (2.1 = subsidiary 1 of cord 2); light tags at the tips give the value: ?
-              = unknown, – = no knots, never zero. Recorded colors are approximate ISCC-NBS display values of the
-              present-day fibre; grey is a color code missing from the palette, lighter grey no color recorded.
+              = unknown, – = no knots. Recorded colors use approximate ISCC-NBS values. The cord record identifies
+              longitudinal color changes, mottled fibers and twisted colors. The colors approximate the catalog codes;
+              gray marks unresolved colors or ranges. Attachment loops are schematic: the cord record shows the recorded
+              side and attachment position, when available.
             </li>
             <li>
               Translucent cords have an imputed length; translucent knots an inferred position. A flat end marks a cord
@@ -62,24 +69,65 @@
               >Color
               <select id="mode">
                 <option value="recorded">Recorded colors</option>
+                <option value="vivid">Vivid colors (boosted)</option>
                 <option value="group">By group</option>
                 <option value="inferred">Inferred data</option>
                 <option value="sets">Similarity sets</option>
               </select>
             </label>
-            <button id="labels" type="button" aria-pressed="true">Labels</button>
-            <button id="dim" type="button" aria-pressed="true" title="Fade cords outside the selection">Focus</button>
+            <button id="labels" type="button" aria-pressed="false">Cord labels</button>
+            <button
+              id="group-boxes"
+              type="button"
+              aria-pressed="true"
+              title="Show or hide clickable catalog group boxes"
+            >
+              Group boxes
+            </button>
+            <button id="dim" type="button" aria-pressed="false" title="Fade cords outside the selection">Focus</button>
+            <span class="sep" aria-hidden="true"></span>
+            <div class="tool-seg" role="group" aria-label="Mouse drag tool">
+              <button
+                id="tool-pan"
+                type="button"
+                data-tool="pan"
+                aria-pressed="true"
+                title="Drag the background to pan"
+              >
+                Pan
+              </button>
+              <button
+                id="tool-rotate"
+                type="button"
+                data-tool="rotate"
+                aria-pressed="false"
+                title="Drag the background to rotate"
+              >
+                Rotate
+              </button>
+            </div>
+            <button id="wave" type="button" title="Send a gentle ripple wave across the hanging cords">Wave</button>
             <span class="sep" aria-hidden="true"></span>
             <button id="fit" type="button">Fit all</button>
+            <button id="fit-group" type="button" disabled>Fit group</button>
             <button id="front" type="button">Front</button>
             <button id="oblique" type="button">Oblique</button>
           </div>
+          <div class="group-bar" id="group-bar" role="toolbar" aria-label="Catalog groups" hidden></div>
           <div class="canvas-box">
             <canvas id="view" role="img" aria-describedby="layout-note"></canvas>
             <div class="status" id="status" role="status">Loading the 3D model…</div>
             <div class="zoom">
               <button id="zin" type="button" aria-label="Zoom in">+</button>
               <button id="zout" type="button" aria-label="Zoom out">−</button>
+            </div>
+            <div class="nav-pad" role="group" aria-label="Pan camera up, down, left, right">
+              <button id="pan-up" type="button" class="np-up" title="Pan up (W)" aria-label="Pan up">↑</button>
+              <button id="pan-left" type="button" class="np-left" title="Pan left (A)" aria-label="Pan left">←</button>
+              <button id="pan-right" type="button" class="np-right" title="Pan right (D)" aria-label="Pan right">
+                →
+              </button>
+              <button id="pan-down" type="button" class="np-down" title="Pan down (S)" aria-label="Pan down">↓</button>
             </div>
           </div>
           <div class="transport" role="group" aria-label="Drawing sequence">
@@ -124,6 +172,22 @@
         </section>
 
         <div class="side">
+          <section class="panel similar-panel" id="similar-panel" aria-labelledby="similar-title" hidden>
+            <div class="row between">
+              <span class="eyebrow" id="similar-eyebrow">Similar quipus</span>
+              <span class="foot" id="similar-count"></span>
+            </div>
+            <h2 id="similar-title">Select a catalog group</h2>
+            <div class="sim-tabs" id="sim-tabs" role="group" aria-label="Similarity view">
+              <button type="button" data-metric="combined" aria-pressed="true">Overall</button>
+              <button type="button" data-metric="knots" aria-pressed="false">Knots</button>
+              <button type="button" data-metric="branch" aria-pressed="false">Branches</button>
+              <button type="button" data-metric="shape" aria-pressed="false">Shape</button>
+              <button type="button" data-metric="color" aria-pressed="false">Color</button>
+            </div>
+            <div id="similar-list" class="sim-list"></div>
+          </section>
+
           <aside class="panel inspector" id="panel" aria-labelledby="panel-title">
             <span class="eyebrow">Record</span>
             <h2 id="panel-title">Select a cord or knot</h2>
@@ -162,9 +226,7 @@
         </div>
       </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+    __THREE_SCRIPTS__
     <script>
       const QUIPU = __DATA__;
     </script>
