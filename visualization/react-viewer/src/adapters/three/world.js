@@ -14,6 +14,12 @@ export class QuipuWorld {
     return this.model !== null;
   }
 
+  // Width over height of the whole model: a quipu 20 times wider than tall needs a wide frame to be seen at all.
+  get aspect() {
+    const size = this.box.getSize(new THREE.Vector3());
+    return size.x / Math.max(size.y, 1e-6);
+  }
+
   // Above this many cords, shadows, thickening and the rope texture cost more than they add.
   get heavy() {
     return this.nodes.length > 400;

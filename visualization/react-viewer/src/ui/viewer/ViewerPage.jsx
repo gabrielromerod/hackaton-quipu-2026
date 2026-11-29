@@ -107,52 +107,58 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
   const compareGroup = compare && groups.find((g) => g.number === selection.group);
 
   return (
-    <div className="app" data-drawer={drawer.open ? "open" : "closed"}>
-      <canvas ref={canvasRef} className="stage-canvas" role="img" aria-label={`3D model of ${title}`} />
-      <div className="vignette" aria-hidden="true" />
-      <StageStatus message={status} />
-      {world && <HoverTip hover={hover} />}
+    <>
+      <div className="app" data-drawer={drawer.open ? "open" : "closed"}>
+        <canvas ref={canvasRef} className="stage-canvas" role="img" aria-label={`3D model of ${title}`} />
+        <div className="vignette" aria-hidden="true" />
+        <StageStatus message={status} />
+        {world && <HoverTip hover={hover} />}
 
-      <div className="hud-head">
-        <Header
-          title={title}
-          subtitle={subtitle}
-          catalog={catalog}
-          activeKey={key}
-          dark={dark}
-          onToggleTheme={onToggleTheme}
-        />
-        <div className="hud-row">
-          <Toolbar
-            scene={scene}
-            view={{ ...view, ...setters }}
-            canLabel={Boolean(world) && world.nodes.length <= 400}
+        <div className="hud-head">
+          <Header
+            title={title}
+            subtitle={subtitle}
+            catalog={catalog}
+            activeKey={key}
+            dark={dark}
+            onToggleTheme={onToggleTheme}
           />
-          <GroupStrip groups={groups} selected={selection.group} onAll={() => selectNode(null)} onGroup={selectGroup} />
+          <div className="hud-row">
+            <Toolbar
+              scene={scene}
+              view={{ ...view, ...setters }}
+              canLabel={Boolean(world) && world.nodes.length <= 400}
+            />
+            <GroupStrip
+              groups={groups}
+              selected={selection.group}
+              onAll={() => selectNode(null)}
+              onGroup={selectGroup}
+            />
+          </div>
         </div>
+
+        <NavPad scene={scene} />
+        <Transport scene={scene} state={transport} speed={view.speed} setSpeed={setters.setSpeed} />
+        <Legend
+          mode={view.mode}
+          selected={Boolean(selection.node) || selection.group !== null}
+          hasSets={sets.info.sets.length > 0}
+        />
+
+        <Drawer
+          drawer={drawer}
+          data={data}
+          world={world}
+          groups={groups}
+          selection={selection}
+          onSelect={selectNode}
+          metric={view.metric}
+          setMetric={setters.setMetric}
+          onCompare={(neighbors, index) => setCompare({ neighbors, index })}
+          sets={sets}
+        />
       </div>
-
-      <NavPad scene={scene} />
-      <Transport scene={scene} state={transport} speed={view.speed} setSpeed={setters.setSpeed} />
-      <Legend
-        mode={view.mode}
-        selected={Boolean(selection.node) || selection.group !== null}
-        hasSets={sets.info.sets.length > 0}
-      />
-
-      <Drawer
-        drawer={drawer}
-        data={data}
-        world={world}
-        groups={groups}
-        selection={selection}
-        onSelect={selectNode}
-        metric={view.metric}
-        setMetric={setters.setMetric}
-        onCompare={(neighbors, index) => setCompare({ neighbors, index })}
-        sets={sets}
-      />
-
       {compareGroup && world && (
         <CompareOverlay
           quipuKey={key}
@@ -165,6 +171,6 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
           onClose={() => setCompare(null)}
         />
       )}
-    </div>
+    </>
   );
 }

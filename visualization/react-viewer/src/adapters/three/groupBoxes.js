@@ -60,7 +60,7 @@ export class GroupBoxes {
       new THREE.BufferGeometry().setFromPoints(corners),
       new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, toneMapped: false }),
     );
-    const name = this.tags.track(makeTag(`G${group.number}`, true, TAG_PX));
+    const name = this.tags.track(makeTag(group.label ?? `G${group.number}`, true, TAG_PX));
     name.position.set(x0 + 0.008, y1 + 0.006, z);
     Object.assign(plane.userData, { group: group.number, parts: [plane, edge, name] });
     this.#root.add(plane, edge, name);

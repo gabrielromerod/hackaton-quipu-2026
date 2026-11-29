@@ -10,6 +10,22 @@ const FALLBACKS = ["combined", "knots", "color", "shape"];
 
 export const pct = (distance) => (distance == null ? null : Math.max(0, Math.round((1 - distance) * 100)));
 
+// Rows closer than this many percentage points are called equal. A missing value is not zero, so a row with a missing side
+// can be neither equal nor different: it is not comparable.
+export const CLOSE_POINTS = 1.5;
+export const comparable = (a, b) => a != null && b != null;
+export const isClose = (a, b, deltaPoints) => comparable(a, b) && Math.abs(deltaPoints) < CLOSE_POINTS;
+
+// The scores the analysis gave one pair of groups, as short labels (the overall distance is shown on its own).
+export function scoreChips(h) {
+  return [
+    h.shape_distance != null && `Shape L2 ${h.shape_distance}`,
+    h.knot_distance != null && `Knots ${pct(h.knot_distance)}%`,
+    h.branch_distance != null && `Branches ${pct(h.branch_distance)}%`,
+    h.total_ratio != null && `Total ratio ${h.total_ratio}×`,
+  ].filter(Boolean);
+}
+
 // Each value as a share of its group's total (the quantity the analysis ranks groups by).
 export function shares(values) {
   const total = values.reduce((a, b) => a + b, 0);

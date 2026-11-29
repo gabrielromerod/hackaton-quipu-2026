@@ -80,17 +80,22 @@ and white chrome with one button family; the only hues are the recorded cord col
 data. 3D: soft shadows on a wall, a plied-rope texture on every cord, cords that swing as damped springs (drag a cord, "Wave"),
 a drawing sequence (each cord grows from its tie, then its knots), cord tags thinned to every Nth cord so they never overlap, a
 shaded box behind the selected group, a ball around the selected knot, hover labels. Camera: one rule fits the whole quipu to
-the free area for every size (it starts below the toolbar and may run a little under the transport), selecting flies to the
+the free area for every size (it starts at the toolbar's lower edge, never under it, and long cords may hang off the bottom; this lets a quipu be about 1.5 times larger), selecting flies to the
 selection, an opening shot sweeps in. Data: colour modes (recorded, vivid, inferred, similarity sets), focus, similar quipus
 with five metrics and "Compare side by side", cord/knot/group/primary records, the cord list, the sets editor, the Huánuco
-comparison (`#/huanuco`: equalities first, the whole quipu below with the compared group in full colour).
+comparison (`#/huanuco`: tall frames so the rope reads, a large equalities table between the two groups, and in the corner of each
+frame a miniature of the whole quipu that group belongs to, with the group shaded; a very wide quipu gets a wide miniature).
+In both comparisons each card is one big frame with the compared part (the group's own cords) filling it and the whole quipu as a small window at the bottom left, with
+the group shaded and named. Both comparisons (the Huánuco page and "Compare side by side" from a similar group) are the same component, `ui/comparison/`:
+model, a large equalities table, model, a whole-quipu miniature in each frame, the closest matches as a strip. A row with a missing
+value is never called equal (`domain/similarity.js`).
 Keyboard: `Space`, `← →`, `↑ ↓`, `[ ]`, `Home`/`End`, `L`, `D`, `Esc` (also listed in the drawer).
 
 ## Checked
 
 Behaviour was checked by hand in the in-app browser (QU0004_KH0005, QU0442_KH0457, QU0399_KH0001, QU0333_KH0349 and the
 Huánuco page): load and drawing, group selection, the side-by-side comparison, cord list, keyboard, knots, sets, theme, the
-Huánuco page; no console errors. Frame rate was not measured on a real GPU. `npm test` runs 11 tests of the domain and the
+Huánuco page; no console errors. Frame rate was not measured on a real GPU. `npm test` runs 14 tests of the domain and the
 adapters that need no browser; the 3D classes and the components have no automated tests.
 
 ## Not done

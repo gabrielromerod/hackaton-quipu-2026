@@ -17,12 +17,12 @@
 }
 .hv-eq-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(340px, 0.72fr); /* two large khipus, the numbers beside them */
   gap: 16px;
   align-items: start;
 }
 .hv-eq .hv-model {
-  height: clamp(300px, 46vh, 520px);
+  height: clamp(340px, 62vh, 660px); /* tall frames: the khipu is fitted by height, so taller means bigger rope */
 }
 .hv-table {
   display: grid;
@@ -123,31 +123,6 @@
   font-variant-numeric: tabular-nums;
   opacity: 0.7;
 }
-.hv-where {
-  margin-top: 22px;
-  display: grid;
-  gap: 8px;
-}
-.hv-where header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.hv-where h2 {
-  margin: 0;
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-size: 28px;
-}
-.hv-where header span {
-  font-size: 12px;
-  color: var(--muted);
-}
-.hv-where .hv-model {
-  height: clamp(260px, 42vh, 460px);
-}
 @media (max-width: 900px) {
   .hv-eq-grid {
     grid-template-columns: 1fr;
@@ -210,9 +185,7 @@
 .eq.head .sh.b {
   text-align: left;
 }
-.cmp-values .cmp-head .key,
-.hv-card h2 .key,
-.cmp .hv-card h3 .key {
+.hv-card h2 .key {
   margin-right: 8px;
 }
 
@@ -225,4 +198,92 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* The whole quipu as a miniature in the corner of each model frame, the compared group shaded. */
+.hv-frame {
+  position: relative;
+}
+/* One big frame per group: its cords fill it, and the whole quipu is a small window in the same frame, bottom left. */
+.hv-eq .hv-frame {
+  position: relative;
+  height: clamp(400px, 70vh, 740px);
+}
+.hv-eq .hv-frame > .hv-model {
+  height: 100%;
+}
+.hv-eq .hv-frame > .hv-model.hv-inset {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: clamp(
+    34%,
+    calc(var(--aspect, 1) * 12%),
+    62%
+  ); /* a very wide quipu gets a wider window, never most of the frame */
+  height: 22%;
+  min-height: 0;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--fg);
+}
+.hv-inset .hv-status {
+  font-size: 10px;
+}
+
+/* The numbers in the middle: large enough to read from across the screen. */
+.hv-score {
+  padding: 14px 16px;
+  gap: 4px;
+}
+.hv-score b {
+  font-size: 64px;
+}
+.hv-score span {
+  font-size: 14px;
+}
+.hv-score small {
+  font-size: 15px;
+  font-weight: 600;
+}
+.eq-keys {
+  font-size: 14px;
+}
+.eq {
+  grid-template-columns: 26px 64px 1fr 1fr 64px 58px;
+  gap: 8px;
+  padding: 6px 2px;
+  font-size: 17px;
+}
+.eq.head {
+  font-size: 12px;
+}
+.eq.head .sh {
+  font-size: 11px;
+}
+.eq .sh {
+  height: 14px;
+}
+.eq .d {
+  font-weight: 600;
+}
+.hv-table .foot {
+  font-size: 13px;
+}
+
+/* Scores from the analysis under the big distance (side-by-side view). */
+.hv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+/* Medium windows: the two khipus side by side, the numbers underneath across the full width. */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .hv-eq-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hv-eq-grid > .hv-table {
+    grid-column: 1 / -1;
+  }
 }

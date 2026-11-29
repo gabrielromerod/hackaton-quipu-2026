@@ -1,0 +1,8 @@
+[
+  { "id": "s1", "text": "Los quipus guardaron información con cuerdas, nudos y colores. Con seiscientos seis registros, preguntamos: ¿hay estructura medible?" },
+  { "id": "s2", "text": "Nuestro sistema hace tres cosas: segmenta cada quipu en grupos, clasifica patrones de números y colores, y compara todo contra el azar." },
+  { "id": "s3", "text": "Segmentar es hallar dónde termina un grupo y empieza otro. Dentro de un grupo, las cuerdas repiten color el cincuenta y cuatro por ciento de las veces; entre grupos, solo el veintiséis." },
+  { "id": "s4", "text": "Después probamos reglas de sumas y plantillas, y las medimos barajando los datos mil veces. Algunas funcionan, otras fallan, y lo mostramos." },
+  { "id": "s5", "text": "El visor tridimensional dibuja cada quipu cuerda por cuerda, resalta un grupo y busca otros quipus parecidos, con sus números alineados." },
+  { "id": "s6", "text": "Resultado: encontramos el par correcto ciento dieciocho de ciento veinte veces, y tres pares de Incahuasi quedan primeros. Estructura compatible, no traducción." }
+]

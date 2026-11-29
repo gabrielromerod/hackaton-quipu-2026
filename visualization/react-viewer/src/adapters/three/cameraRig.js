@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { centreDrop, contextExtent, easeInOutCubic, heightFill, widthFill } from "../../domain/framing.js";
+import { alignDrop, centreDrop, contextExtent, easeInOutCubic, heightFill, widthFill } from "../../domain/framing.js";
 
 const { Vector3, Box3 } = THREE;
 const FRONT = new Vector3(0, 0, 1);
@@ -90,15 +90,24 @@ export class CameraRig {
     const fy = heightFill({ ...this.margins, height: this.canvas.clientHeight }, strict);
     const fx = widthFill({ right: this.margins.right, width: this.canvas.clientWidth });
     let dist = 0.02;
+    let halfHeight = 0; // the largest extent along the screen's up axis
     for (const x of [bounds.min.x, bounds.max.x])
       for (const y of [bounds.min.y, bounds.max.y])
         for (const z of [bounds.min.z, bounds.max.z]) {
           const offset = new Vector3(x, y, z).sub(center);
+          halfHeight = Math.max(halfHeight, Math.abs(offset.dot(up)));
           const needY = Math.abs(offset.dot(up)) / tan / fy;
           const needX = Math.abs(offset.dot(right)) / (tan * this.camera.aspect) / fx;
           dist = Math.max(dist, offset.dot(normal) + Math.max(needY, needX));
         }
-    return { pos: center.clone().addScaledVector(normal, dist), target: center, dist };
+    // A quipu taller than the free area is drawn with its top at the toolbar's edge and the rest hanging off the bottom:
+    // move the camera along the screen's up axis so the content appears lower (nothing is ever hidden under the toolbar).
+    const height = Math.max(this.canvas.clientHeight, 1);
+    const contentPx = (halfHeight / (dist * tan)) * height;
+    const lowerPx = strict ? 0 : alignDrop({ ...this.margins, height }, contentPx);
+    const lift = up.clone().multiplyScalar((lowerPx * 2 * dist * tan) / Math.max(this.canvas.clientHeight, 1));
+    const target = center.clone().add(lift);
+    return { pos: target.clone().addScaledVector(normal, dist), target, dist };
   }
 
   // A selection that is one thin cord would fill the screen with nothing around it: keep a third of the quipu in view.
@@ -158,8 +167,9 @@ export class CameraRig {
   }
 
   // The framing a quipu opens on: seen from its home direction, whole, in the free area.
-  homeFrame() {
-    this.homeDir = homeDirectionFor(this.world.box.getSize(new Vector3()));
+  // A preview (`still`) is seen almost head-on: its frame is small, so the rope must fill it, not be foreshortened.
+  homeFrame(still = false) {
+    this.homeDir = still ? new Vector3(0.15, 0.08, 1) : homeDirectionFor(this.world.box.getSize(new Vector3()));
     return this.framing(this.homeDir);
   }
 
