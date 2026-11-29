@@ -35,7 +35,9 @@ This repository brings the corpus and reference material into one organized work
 | **Find representative candidates** | Which five quipus best represent the model's genre, and why do they rank above the alternatives? |
 | **Test the finding**               | Does the pattern survive validation and comparison with appropriate controls?                    |
 
-The project focuses on Level 1 visual search for group-level compatibility. See the [event rules](docs/reference/event-rules.md) for the full challenge and evaluation criteria.
+The submission declares Level 2 as its main question and uses Level 3 controls to test the evidence. The React group
+viewer also supports Level 1 inspection. See the [event rules](docs/reference/event-rules.md) for the full challenge and
+evaluation criteria.
 
 ### The Huánuco reference
 
@@ -129,7 +131,9 @@ Preserve these distinctions throughout the work:
 
 ## Get started
 
-**Portable Windows ZIP:** extract the folder and open `START-HERE.cmd`. See the [portable viewer instructions](visualization/README.md#portable-windows-package).
+**Jury demo:** run the [React 3D viewer](visualization/react-viewer/README.md#run) with the local data server and open
+[QU0124 / KH0127](http://127.0.0.1:5173/#/QU0124_KH0127). In the portable Windows ZIP, `START-HERE.cmd` starts the
+[original local viewer](visualization/README.md#portable-windows-package).
 
 ### 1. Read the project context
 
@@ -137,7 +141,9 @@ Start with the [documentation index](docs/README.md), [reference model](docs/ref
 
 ### 2. Prepare the local corpus
 
-A fresh clone includes the pinned corpus under `dataset/raw/open-quipu/`, original PDFs, and guide images. See the [dataset guide](dataset/README.md) for provenance and usage conditions. Generated analysis outputs under `dataset/processed/` remain excluded from Git.
+A fresh clone includes the pinned corpus under `dataset/raw/open-quipu/`, original PDFs, guide images, and the
+`visual-search.json` and `group-patterns.json` reports under `dataset/processed/`. See the [dataset guide](dataset/README.md)
+for provenance and the [submission review](presentation/README.md#submission-review) for the pending publication permission.
 
 Verify the included corpus from the repository root:
 
@@ -257,7 +263,7 @@ Project documentation is written in English. Translated references are unofficia
 
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
-**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, source review, corpus auditing, statistical analysis, retrieval, documentary recitation analysis, the _Textos Andinos III_ editorial evidence dossier, segmentation and its validation, visual search implementation, tests, and documentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer (including its playback, inspector and keyboard controls), the pipeline accuracy audit and corpus-wide validation, Prettier formatting setup, the final paper, bilingual pitch, speaker scripts and progress-log generator in `presentation/`, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, `visualization/tests/`, `docs/research/`, and `docs/decisions/`. The team is responsible for reviewing and explaining these modules. Claude Code (Anthropic) also assisted with `analysis/export_api.py`, `analysis/export_metrics.py`, `visualization/serve.py`, their tests and fixtures, `visualization/evidence-viewer/`, and `docs/front-back-contract.md`. Claude Code also inventoried the team's branches, merged them, checked the reported findings against the code and committed outputs, and wrote and ran the Huánuco specificity study and its status note; the team reviews these before the pitch. Claude Code also assisted with the React port of the 3D viewer in `visualization/react-viewer/`.
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, source review, corpus auditing, statistical analysis, retrieval, documentary recitation analysis, the _Textos Andinos III_ editorial evidence dossier, segmentation and its validation, visual search implementation, tests, the submission audit, the timed Spanish pitch, paper corrections, the React navigation fix, and documentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer (including its playback, inspector and keyboard controls), the pipeline accuracy audit and corpus-wide validation, Prettier formatting setup, the final paper, bilingual pitch, speaker scripts and progress-log generator in `presentation/`, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, `visualization/tests/`, `docs/research/`, and `docs/decisions/`. The team is responsible for reviewing and explaining these modules. Claude Code (Anthropic) also assisted with `analysis/export_api.py`, `analysis/export_metrics.py`, `visualization/serve.py`, their tests and fixtures, `visualization/evidence-viewer/`, and `docs/front-back-contract.md`. Claude Code also inventoried the team's branches, merged them, checked the reported findings against the code and committed outputs, and wrote and ran the Huánuco specificity study and its status note; the team reviews these before the pitch. Claude Code also assisted with the React port of the 3D viewer in `visualization/react-viewer/`.
 
 OpenAI Codex also assisted with the SQLite-backed 3D catalog, catalog group overlays, source color display, full-record match previews, and their validation.
 

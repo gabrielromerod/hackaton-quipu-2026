@@ -1,0 +1,13 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+dataset/raw/**
+!dataset/raw/open-quipu/
+!dataset/raw/open-quipu/large/
+!dataset/raw/open-quipu/large/quipus.sqlite
+dataset/sources
+dataset/processed/**
+!dataset/processed/group-patterns.json
+!dataset/processed/visual-search.json
+presentation

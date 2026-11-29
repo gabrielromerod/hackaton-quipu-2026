@@ -9,7 +9,6 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
-\newcommand{\todojuan}[1]{{\color{terracotta}\textbf{[Juan:} #1\textbf{]}}}
 \setlength{\belowcaptionskip}{4pt} % tables put the caption above
 \setlist{nosep, leftmargin=1.4em}
 \setlength{\parskip}{.35em}
@@ -146,10 +145,8 @@ about each cord: every knot with its type, turns and position, subsidiaries, twi
     own values. It works at the small size: only pendant values and their groups enter the rules, read from the
     Medium edition (the Small edition holds the same pendant cords). It asks whether a shape is more common than
     chance. Code, seeds and tests are in the repository.
-  \item \textbf{Approach~2, which groups look alike} (led by Juan Aquino Espinoza; Section~\ref{sec:approach2}, a
-    draft). It works at the large size, on the Large edition. Every catalog group is compared with every other under five
-    views, three of which need knot, branch or color detail, and similar groups are gathered into families. It asks where the corpus repeats itself. Its script is not yet in the repository; its output is, and the
-    3D viewer shows it.
+  \item \textbf{Approach~2, which groups look alike} (led by Juan Aquino Espinoza; Section~\ref{sec:approach2}).
+    The React viewer reads a precomputed group-similarity export based on Large-edition features.
   \item \textbf{Shared instrument.} The 3D catalog shows each record with its catalog groups outlined and, for any
     group, the closest groups elsewhere according to Approach~2. A nearest neighbour always exists, so these lists are
     places to look; Section~\ref{sec:specificity} supplies their chance baseline for the Huánuco groups.
@@ -162,6 +159,10 @@ about each cord: every knot with its type, turns and position, subsidiaries, twi
 Khipu Repository v2.1.0 \cite{okr}. The snapshot is stored unchanged under \texttt{dataset/raw/} with its SHA-256
 manifest. We used the Medium edition for numbers and grouping and the Large edition for colors, knots and physical
 attributes; QU and KH identifiers are kept on every output \cite{brezine2024}.
+
+\textbf{Use conditions.} The open-source license covers the project code. Section~8 of the event rules requires
+written authorization for corpus redistribution outside the event \cite{rules}. The repository currently contains the
+raw snapshot and two generated data exports. Organizer authorization for public redistribution was not verified.
 
 \textbf{Size.} \RCorpusRecords{} catalog entries in \RCorpusRecordSlots{} QU/KH record slots (five entries hold two
 objects): \RCorpusRecordsReconstructed{} slots have at least one cord (\RCorpusRecordsWithPendants{} with pendant
@@ -611,9 +612,10 @@ Requirement & Where \\
 \midrule
 Public repository, README, reproduction steps & Repository under the MIT license; commands in Section~\ref{sec:repro} and in each workspace README \\
 AI-use declaration & Section~\ref{sec:ai} and the root README \\
-Live demo & Local execution of the 3D catalog (\texttt{visualization/serve\_3d.py}); no deployed URL \\
-Presentation with an accessible link & Slides in Spanish and English, attached to a public release of the repository \\
-Live pitch, 5 minutes & Timed scripts in both languages, with a 3-minute cut \\
+Live demo & Local React 3D viewer at \texttt{127.0.0.1:5173}, with \texttt{visualization/serve\_3d.py} supplying data \\
+Presentation with an accessible link & Spanish and English slides in the repository release. Locally rebuilt PDFs are available for the live session \\
+Live pitch & Five-minute scripts in both languages and a timed three-minute Spanish script for the shorter schedule \\
+Remote demo backup & Video required for remote teams. Check submission in the event form \\
 Corpus use: which quipus, how filtered, evidence & Section~\ref{sec:data}: revision, editions, counts, exclusions and the evaluable funnel \\
 Question answered & Question~2 primary, question~3 secondary (Section~\ref{sec:question}); answers in Section~\ref{sec:conclusions} \\
 \midrule
@@ -636,7 +638,8 @@ Ranking & \texttt{python3 analysis/rank\_experiment.py} \\
 Closure test & \texttt{python3 analysis/closure\_study.py} \\
 Specificity follow-up & \texttt{python3 analysis/huanuco\_specificity.py} \\
 Reconstruction & \texttt{python3 analysis/reconstruction/validate\_corpus.py} \\
-3D catalog and group matching & \texttt{python3 visualization/serve\_3d.py} \\
+3D catalog API & \texttt{python3 visualization/serve\_3d.py --port 8766} \\
+React viewer & \texttt{npm --prefix visualization/react-viewer ci}, then \texttt{npm --prefix visualization/react-viewer run dev} \\
 This paper, pitch and progress log & \texttt{python3 presentation/build.py} \\
 \bottomrule
 \end{tabular}

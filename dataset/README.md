@@ -1,6 +1,7 @@
 # Dataset
 
-Research inputs are included in version control: the pinned corpus, original PDFs, and rendered guide images. Generated outputs under `processed/` remain ignored.
+The current checkout tracks the pinned corpus, original PDFs, rendered guide images, and the two precomputed exports
+`processed/visual-search.json` and `processed/group-patterns.json`. New generated outputs are ignored by default.
 
 ```text
 dataset/
@@ -41,4 +42,8 @@ Missing values are not zero. Read `group_spacing_cm` once per group. CSV files u
 
 English translations live in [docs/reference](../docs/README.md). Original Spanish PDFs and page images remain in `sources/guides/` for traceability. Store reproducible results in `processed/`, with the provenance required by the [data contract](../docs/data-contract.md).
 
-Respect [section 8 of the event rules](../docs/reference/event-rules.md#8-intellectual-property-data-and-openness). Do not redistribute event materials outside the event without written authorization. Links to the included corpus and guides work directly after cloning.
+The upstream corpus includes [Open Quipu and Open Khipu Repository license notices](raw/open-quipu/README.md).
+[Section 8 of the official event rules](https://hackatonquipu.com/bases-y-reglas.md) separately requires written
+authorization to redistribute the event dataset outside the event. The team has to confirm whether the permission
+covers the pinned upstream snapshot, the organizers' guides, the two exports, and any publicly served record data or
+models. See the [submission review](../presentation/README.md#submission-review) for the current status.

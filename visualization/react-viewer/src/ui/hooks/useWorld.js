@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 // shown over the stage while there is nothing to see. Arriving at a group skips the replay: the whole quipu appears at
 // once and the group is shown; otherwise the quipu draws itself from the primary cord.
 export function useWorld(scene, { data, error, atGroup }) {
-  const [world, setWorld] = useState(null);
+  const [model, setModel] = useState(null);
   const [status, setStatus] = useState("Loading the 3D model…");
 
   useEffect(() => {
     if (!scene) return undefined;
     if (!data) {
       scene.clear();
-      setWorld(null);
+      setModel(null);
       setStatus(error ? `The record could not be read: ${error}` : "Loading the 3D model…");
       return undefined;
     }
@@ -21,7 +21,7 @@ export function useWorld(scene, { data, error, atGroup }) {
       .load(url, data.groups, { still: atGroup, expanded: data.layout === "expanded" })
       .then((loaded) => {
         if (!current) return;
-        setWorld(loaded);
+        setModel({ data, world: loaded });
         setStatus(null);
         if (atGroup) return scene.showAll();
         scene.seek(1);
@@ -33,5 +33,6 @@ export function useWorld(scene, { data, error, atGroup }) {
     };
   }, [scene, data, error]); // atGroup only matters at load time
 
-  return { world, status };
+  // During a route change the previous model may still be present while the record's groups are already cleared.
+  return { world: model && model.data === data ? model.world : null, status };
 }

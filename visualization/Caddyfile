@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:10000} {
+	# Only the endpoints used by the React viewer reach the loopback data server.
+	@viewer path_regexp ^/(api/(catalog|huanuco|QU[0-9]+_[A-Z]+[0-9]+)[.]json|huanuco-(all|[1-7])[.]glb|QU[0-9]+_[A-Z]+[0-9]+(_G[0-9]+)?[.](glb|svg))$
+	handle @viewer {
+		reverse_proxy 127.0.0.1:8766
+	}
+
+	handle {
+		root * "{$QUIPU_WEB_ROOT:/srv/quipu-ui}"
+		file_server
+	}
+}

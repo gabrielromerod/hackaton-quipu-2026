@@ -1,6 +1,6 @@
 # Documentation
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-29.
 
 ## Current project guidance
 
@@ -33,6 +33,7 @@ Last updated: 2026-11-28.
 - [Viewer animation and pipeline audit decision](decisions/2026-11-28-viewer-animation-and-pipeline-audit.md)
 - [Final deliverables decision](decisions/2026-11-28-final-deliverables.md)
 - [Final deliverables: paper, pitch and progress log](../presentation/README.md)
+- [Submission review: local React demo, release status and corpus use](../presentation/README.md#submission-review)
 - [3D catalog, group navigation and color display decision](decisions/2026-11-28-catalog-3d-viewer.md)
 - [React viewer: hexagonal structure, small modules decision](decisions/2026-11-29-react-viewer-architecture.md)
 
@@ -52,4 +53,6 @@ Last updated: 2026-11-28.
 - [Reconstructing a quipu: English translation](reference/reconstructing-a-quipu.md)
 - [Huánuco presentation: English translation](reference/huanuco-quipu.md)
 
-Translations are working references, not official replacements for the organizers' source documents. Original source artifacts are tracked under `dataset/raw/` and `dataset/sources/`; generated outputs remain ignored. Conflicting pitch timings and schedules in the supplied rules are preserved and flagged in the rules document.
+Translations are working references, not official replacements for the organizers' source documents. Original source
+artifacts and two precomputed exports are tracked. See the [dataset guide](../dataset/README.md) for use conditions.
+Conflicting pitch timings and schedules in the supplied rules are preserved and flagged in the rules document.
