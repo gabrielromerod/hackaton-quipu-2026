@@ -60,12 +60,20 @@ export default function EqualityTable({ groupName, values, match }) {
       </div>
       <div className="eq-body">
         {values.map((a, i) => (
-          <Row key={i} index={i} a={a} b={match?.values[i]} shareA={shareA[i]} shareB={shareB[i] ?? 0} longest={longest} />
+          <Row
+            key={i}
+            index={i}
+            a={a}
+            b={match?.values[i]}
+            shareA={shareA[i]}
+            shareB={shareB[i] ?? 0}
+            longest={longest}
+          />
         ))}
       </div>
       <p className="foot">
-        Each value is read as a share of its own group's total, so groups of different scale can be compared. Bold rows differ by under{" "}
-        {CLOSE_POINTS} points.
+        Each value is read as a share of its own group's total, so groups of different scale can be compared. Bold rows
+        differ by under {CLOSE_POINTS} points.
       </p>
     </div>
   );

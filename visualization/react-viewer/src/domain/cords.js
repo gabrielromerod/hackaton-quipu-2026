@@ -26,7 +26,8 @@ export function valueText(cord, long = false) {
 
 export function kindOf(cord, byId) {
   if (cord.cord_id === undefined) return "Primary cord";
-  if (cord.parent_cord_id && !byId.has(cord.parent_cord_id)) return `Level-${cord.level} cord (parent not in this record)`;
+  if (cord.parent_cord_id && !byId.has(cord.parent_cord_id))
+    return `Level-${cord.level} cord (parent not in this record)`;
   if (cord.direction === "up" && (cord.level === 1 || cord.level === -1)) return "Top cord";
   if (cord.level === 1) return "Pendant";
   return cord.direction === "up" ? "Top-cord subsidiary" : `Level-${cord.level} subsidiary`;

@@ -96,12 +96,15 @@ export class Colorist {
     const material = mesh.material;
     const node = this.world.nodeOf(mesh);
     const cord = node && node !== this.world.primary ? node : null;
-    const paint = cord ? this.#paintFor(cord, material) : { color: null, opacity: material.userData.base.opacity, transparent: material.userData.base.transparent };
+    const paint = cord
+      ? this.#paintFor(cord, material)
+      : { color: null, opacity: material.userData.base.opacity, transparent: material.userData.base.transparent };
     if (cord && this.#selected && this.dim && !this.#focus.has(cord.userData.cord_id)) {
       paint.opacity = Math.min(paint.opacity, FADED);
       paint.transparent = true;
     }
-    if (material.vertexColors !== !paint.color || material.transparent !== paint.transparent) material.needsUpdate = true; // new shader
+    if (material.vertexColors !== !paint.color || material.transparent !== paint.transparent)
+      material.needsUpdate = true; // new shader
     if (paint.color) {
       material.vertexColors = false;
       material.color.set(paint.color).convertSRGBToLinear();

@@ -59,7 +59,7 @@ A drawing may only show what the source records, or say that it is showing somet
   knot shapes are illustrative.
 - The similarity reports the catalog reads (`group-patterns.json`, `visual-search.json`) are precomputed. The first
   cannot be regenerated until `analysis/group_patterns.py` is in the repository.
-- The React port was merged on 2026-11-29. On the merged tree its 7 helper tests pass and the three API routes it reads (`/api/catalog.json`, `/api/<QU>_<KH>.json`, `/api/huanuco.json`) answer with HTTP 200. Its pages were not opened in a browser for this note, because that needs `npm install` in `visualization/react-viewer/`; its interaction checks are the manual ones its README lists.
+- The React port was merged on 2026-11-29. A later refactor of its sources (`f45eb0d`) was merged the same day. On the merged tree its 11 helper tests pass and the three API routes it reads (`/api/catalog.json`, `/api/<QU>_<KH>.json`, `/api/huanuco.json`) answer with HTTP 200. Its pages were not opened in a browser for this note, because that needs `npm install` in `visualization/react-viewer/`; its interaction checks are the manual ones its README lists.
 
 ## Reproduce
 

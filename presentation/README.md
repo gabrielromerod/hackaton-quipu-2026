@@ -58,5 +58,5 @@ Requirements, checked on 2026-11-28:
 ## Before presenting
 
 1. Update `data/results-snapshot.json` if teammates' branches change, then rebuild.
-2. Upload `dist/pitch-*.pdf` somewhere the jury can open. The rules require an accessible link to the slides.
+2. Attach the rebuilt `dist/*.pdf` to a [GitHub release](https://github.com/gabrielromerod/hackaton-quipu-2026/releases). The rules require an accessible link to the slides; the current one is [`deliverables-2026-11-29`](https://github.com/gabrielromerod/hackaton-quipu-2026/releases/tag/deliverables-2026-11-29).
 3. Rehearse with the scripts; the demo slide allows 15 seconds of live viewer.

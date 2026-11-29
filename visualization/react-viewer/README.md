@@ -23,14 +23,14 @@ Data: `GET /api/<QU>_<KH>.json` (the object the original page embeds as `QUIPU`)
 Hexagonal: the domain and the interface depend on **ports** (contracts); adapters implement them; `src/main.jsx` is the only
 place that names concrete adapters. Every source file is under 250 lines and has one job (see the [decision](../../docs/decisions/2026-11-29-react-viewer-architecture.md)).
 
-| Layer | Folder | Knows about | Contents |
-| --- | --- | --- | --- |
-| Domain | `src/domain/` | nothing (pure functions) | cord vocabulary, routes, similarity sets, scores, selection walk, keymap, camera and tag arithmetic, palette |
-| Ports | `src/application/ports.js` | — | `QuipuApi`, `SceneRenderer`, `ThemeStore` as JSDoc contracts |
-| Adapters | `src/adapters/http`, `storage` | ports | `QuipuApi` over `fetch`; `ThemeStore` in `localStorage` |
-| Adapter: 3D | `src/adapters/three/` | three.js, domain | one class per concern, composed by `QuipuScene` (below) |
-| Interface | `src/ui/` | ports, domain | hooks (state and wiring) and small components (markup); `services.jsx` hands ports to components |
-| Styles | `src/styles/` | — | one concern per file; `index.css` fixes the cascade order |
+| Layer       | Folder                         | Knows about              | Contents                                                                                                     |
+| ----------- | ------------------------------ | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Domain      | `src/domain/`                  | nothing (pure functions) | cord vocabulary, routes, similarity sets, scores, selection walk, keymap, camera and tag arithmetic, palette |
+| Ports       | `src/application/ports.js`     | —                        | `QuipuApi`, `SceneRenderer`, `ThemeStore` as JSDoc contracts                                                 |
+| Adapters    | `src/adapters/http`, `storage` | ports                    | `QuipuApi` over `fetch`; `ThemeStore` in `localStorage`                                                      |
+| Adapter: 3D | `src/adapters/three/`          | three.js, domain         | one class per concern, composed by `QuipuScene` (below)                                                      |
+| Interface   | `src/ui/`                      | ports, domain            | hooks (state and wiring) and small components (markup); `services.jsx` hands ports to components             |
+| Styles      | `src/styles/`                  | —                        | one concern per file; `index.css` fixes the cascade order                                                    |
 
 The 3D adapter: `QuipuScene` (facade implementing `SceneRenderer`) composes `Stage` (renderer, camera, light, wall),
 `FrameLoop` (render loop that sleeps), `QuipuWorld` (the loaded model and its indexes), `CameraRig` (framing, flights, zoom),

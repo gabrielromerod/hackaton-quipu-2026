@@ -23,11 +23,14 @@ export function Legend({ mode, selected, hasSets }) {
   if (!selected) {
     return (
       <p className="hud-legend">
-        <b>Click</b> a cord or a group · <b>drag</b> to move · <b>scroll</b> to zoom · <b>right-drag</b> to rotate · <b>Space</b> plays
+        <b>Click</b> a cord or a group · <b>drag</b> to move · <b>scroll</b> to zoom · <b>right-drag</b> to rotate ·{" "}
+        <b>Space</b> plays
       </p>
     );
   }
-  const sets = hasSets ? "cords colored by the sets written in the Sets tab" : "write sets in the Sets tab, then press Color sets";
+  const sets = hasSets
+    ? "cords colored by the sets written in the Sets tab"
+    : "write sets in the Sets tab, then press Color sets";
   return <p className="hud-legend">{mode === "sets" ? sets : LEGENDS[mode]}</p>;
 }
 

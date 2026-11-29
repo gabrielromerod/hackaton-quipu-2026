@@ -42,7 +42,12 @@ function thicken(node, delta) {
     if (!o.isMesh || geometry.userData.thick || !geometry.attributes.normal) return;
     const { position, normal } = geometry.attributes;
     for (let i = 0; i < position.count; i++) {
-      position.setXYZ(i, position.getX(i) + normal.getX(i) * delta, position.getY(i) + normal.getY(i) * delta, position.getZ(i) + normal.getZ(i) * delta);
+      position.setXYZ(
+        i,
+        position.getX(i) + normal.getX(i) * delta,
+        position.getY(i) + normal.getY(i) * delta,
+        position.getZ(i) + normal.getZ(i) * delta,
+      );
     }
     position.needsUpdate = true;
     geometry.computeBoundingSphere();

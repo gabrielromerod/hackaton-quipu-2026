@@ -21,7 +21,14 @@ const GLYPHS = {
 export default function Transport({ scene, state, speed, setSpeed }) {
   const { drawn, playing, count } = state;
   const button = (key, label, onClick, { disabled = false, primary = false, title = label } = {}) => (
-    <button type="button" className={`btn icon-only${primary ? " primary" : ""}`} aria-label={label} title={title} disabled={disabled} onClick={onClick}>
+    <button
+      type="button"
+      className={`btn icon-only${primary ? " primary" : ""}`}
+      aria-label={label}
+      title={title}
+      disabled={disabled}
+      onClick={onClick}
+    >
       <Glyph d={GLYPHS[key]} />
     </button>
   );
@@ -30,11 +37,24 @@ export default function Transport({ scene, state, speed, setSpeed }) {
       <div className="seg buttons">
         {button("start", "Start over", () => scene?.reset(), { disabled: drawn <= 0 })}
         {button("back", "Previous cord", () => scene?.stepBack(), { disabled: drawn <= 0 })}
-        {button(playing ? "pause" : "play", playing ? "Pause" : "Play", () => (playing ? scene?.pause() : scene?.play()), { primary: true, title: "Play or pause (Space)" })}
+        {button(
+          playing ? "pause" : "play",
+          playing ? "Pause" : "Play",
+          () => (playing ? scene?.pause() : scene?.play()),
+          { primary: true, title: "Play or pause (Space)" },
+        )}
         {button("next", "Next cord", () => scene?.stepForward(), { disabled: drawn >= count })}
         {button("end", "Show all", () => scene?.showAll(), { disabled: drawn >= count, title: "Show all (End)" })}
       </div>
-      <input type="range" min="0" max={Math.max(count, 1)} step="1" value={drawn} onChange={(e) => scene?.seek(+e.target.value)} aria-label="Cords drawn" />
+      <input
+        type="range"
+        min="0"
+        max={Math.max(count, 1)}
+        step="1"
+        value={drawn}
+        onChange={(e) => scene?.seek(+e.target.value)}
+        aria-label="Cords drawn"
+      />
       <span className="count" aria-hidden="true">
         {drawn} / {count}
       </span>

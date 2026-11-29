@@ -71,13 +71,23 @@ export default function CompareOverlay({ quipuKey, group, values, neighbors, ind
         </button>
         <h2>Compare</h2>
         <div className="cmp-nav">
-          <button type="button" aria-label="Previous match" onClick={() => setIndex((index - 1 + count) % count)} disabled={count < 2}>
+          <button
+            type="button"
+            aria-label="Previous match"
+            onClick={() => setIndex((index - 1 + count) % count)}
+            disabled={count < 2}
+          >
             ‹
           </button>
           <span>
             {index + 1} / {count}
           </span>
-          <button type="button" aria-label="Next match" onClick={() => setIndex((index + 1) % count)} disabled={count < 2}>
+          <button
+            type="button"
+            aria-label="Next match"
+            onClick={() => setIndex((index + 1) % count)}
+            disabled={count < 2}
+          >
             ›
           </button>
         </div>
@@ -92,7 +102,11 @@ export default function CompareOverlay({ quipuKey, group, values, neighbors, ind
             </h3>
             <span>{group.size} pendants</span>
           </header>
-          <Preview url={`${quipuKey}_G${group.source_group_id}.glb?view=mesh-v3`} label={`Group G${group.number} of this quipu`} dark={dark} />
+          <Preview
+            url={`${quipuKey}_G${group.source_group_id}.glb?view=mesh-v3`}
+            label={`Group G${group.number} of this quipu`}
+            dark={dark}
+          />
         </article>
         <article className="hv-card">
           <header>
@@ -121,8 +135,8 @@ export default function CompareOverlay({ quipuKey, group, values, neighbors, ind
 
       <ValuesTable here={values} there={hit.values ?? []} hereName={hereName} thereName={thereName} />
       <p className="foot cmp-note">
-        A missing value (∅) is not zero. Rows in bold have the same value on both sides. A similar structure is not a translation or proof of a
-        shared meaning.
+        A missing value (∅) is not zero. Rows in bold have the same value on both sides. A similar structure is not a
+        translation or proof of a shared meaning.
       </p>
     </div>
   );

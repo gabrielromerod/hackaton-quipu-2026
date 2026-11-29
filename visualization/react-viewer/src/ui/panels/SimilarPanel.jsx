@@ -47,8 +47,8 @@ function Notices({ note, metric, neighbors }) {
       {note && <p className="foot">{note}</p>}
       {metric === "combined" && neighbors.length > 0 && best < 75 && (
         <div className="sim-notice">
-          <strong>No strong match in corpus (closest is {best}%).</strong> This group is unusual in scale, knot tiers, or cord count; closest
-          available records are shown below.
+          <strong>No strong match in corpus (closest is {best}%).</strong> This group is unusual in scale, knot tiers,
+          or cord count; closest available records are shown below.
         </div>
       )}
     </>
@@ -80,7 +80,11 @@ export default function SimilarPanel({ data, group, metric, setMetric, onCompare
       <div className="sim-list">
         {!selected && <p className="foot">Select a group above the model to see matching groups in other quipus.</p>}
         {selected && !neighbors.length && (
-          <p className="foot">{data.has_similarity ? "No matches available for this group and metric." : "Similarity results are unavailable for this record."}</p>
+          <p className="foot">
+            {data.has_similarity
+              ? "No matches available for this group and metric."
+              : "Similarity results are unavailable for this record."}
+          </p>
         )}
         <Notices note={shown.note} metric={shown.metric} neighbors={neighbors} />
         {neighbors.map((h, i) => (

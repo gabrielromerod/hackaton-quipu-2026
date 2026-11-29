@@ -148,10 +148,22 @@ body,
   grid-template-columns: repeat(3, 34px);
   grid-template-rows: repeat(3, 34px);
 }
-.hud-nav .np-up { grid-column: 2; grid-row: 1; }
-.hud-nav .np-left { grid-column: 1; grid-row: 2; }
-.hud-nav .np-right { grid-column: 3; grid-row: 2; }
-.hud-nav .np-down { grid-column: 2; grid-row: 3; }
+.hud-nav .np-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.hud-nav .np-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.hud-nav .np-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.hud-nav .np-down {
+  grid-column: 2;
+  grid-row: 3;
+}
 .hud-nav button {
   background: var(--hud);
   backdrop-filter: blur(8px);

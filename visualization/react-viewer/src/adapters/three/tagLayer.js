@@ -93,7 +93,9 @@ export class TagLayer {
   #thin(force = false) {
     const { world, stage, rig } = this;
     const roots = world.nodes.filter((n) => !world.byId.has(n.userData.parent_cord_id)).length || 1;
-    const pxPerMetre = stage.canvas.clientHeight / (2 * Math.max(rig.distance, 1e-4) * Math.tan(THREE.MathUtils.degToRad(stage.camera.fov / 2)));
+    const pxPerMetre =
+      stage.canvas.clientHeight /
+      (2 * Math.max(rig.distance, 1e-4) * Math.tan(THREE.MathUtils.degToRad(stage.camera.fov / 2)));
     const pitch = (world.box.getSize(new THREE.Vector3()).x / roots) * pxPerMetre;
     const step = labelStep(pitch);
     if (step === this.#step && !force) return;

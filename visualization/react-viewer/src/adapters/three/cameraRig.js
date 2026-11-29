@@ -6,7 +6,8 @@ const { Vector3, Box3 } = THREE;
 const FRONT = new Vector3(0, 0, 1);
 
 // A quipu much wider than tall is seen almost head-on, so its whole length uses the width of the screen.
-const homeDirectionFor = (size) => (size.x / Math.max(size.y, 1e-6) > 3 ? new Vector3(0.05, 0.05, 1) : new Vector3(0.42, 0.22, 1));
+const homeDirectionFor = (size) =>
+  size.x / Math.max(size.y, 1e-6) > 3 ? new Vector3(0.05, 0.05, 1) : new Vector3(0.42, 0.22, 1);
 
 // Where the camera is and where it goes: framing a part of the quipu so it fits the free area of the screen, flying
 // between framings, zooming and panning. The free area is what is left once the toolbar, the transport and the data
@@ -206,7 +207,10 @@ export class CameraRig {
     const { camera, controls } = this;
     const anchor = controls.target.clone();
     if (ray) {
-      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), controls.target);
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(
+        camera.getWorldDirection(new Vector3()),
+        controls.target,
+      );
       ray.intersectPlane(plane, anchor);
     }
     const dist = this.distance * factor;

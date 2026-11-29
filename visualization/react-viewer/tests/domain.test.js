@@ -17,7 +17,10 @@ const c1 = cord("1", { level: 1 });
 const c11 = cord("1.1", { level: 2, parent_cord_id: "1" });
 const c12 = cord("1.2", { level: 2, parent_cord_id: "1" });
 const c2 = cord("2", { level: 1, knots: [{}, {}, {}] });
-const steps = [primary, c1, c11, c12, c2].map((node, i) => ({ id: i === 0 ? "primary_cord" : node.userData.cord_id, node }));
+const steps = [primary, c1, c11, c12, c2].map((node, i) => ({
+  id: i === 0 ? "primary_cord" : node.userData.cord_id,
+  node,
+}));
 const byId = new Map([c1, c11, c12, c2].map((n) => [n.userData.cord_id, n]));
 const world = { steps, byId, primary };
 
@@ -68,7 +71,10 @@ test("parseSets reads names, ranges, labels and cord ids", () => {
   const typo = parseSets("X: 1, 99, nope\nY: 1-99999", cords);
   assert.deepEqual(typo.unknown, ["99", "nope", "1-99999"]);
   assert.equal(typo.sets[1].ids.size, 0);
-  assert.deepEqual([...parseSets("abc:cord:12", [{ cord_id: "abc:cord:12", label: "7" }]).sets[0].ids], ["abc:cord:12"]);
+  assert.deepEqual(
+    [...parseSets("abc:cord:12", [{ cord_id: "abc:cord:12", label: "7" }]).sets[0].ids],
+    ["abc:cord:12"],
+  );
 });
 
 test("similarity: shares sum to one, scores and metric fallback", () => {

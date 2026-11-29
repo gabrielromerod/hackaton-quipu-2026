@@ -42,14 +42,32 @@ export default function Toolbar({ scene, view, canLabel }) {
             ))}
           </select>
         </label>
-        <ToggleButton icon="focus" label="Focus" title="Fade cords outside the selection" pressed={dim} onClick={() => setDim((d) => !d)} />
-        <ToggleButton icon="tag" label="Labels" title="Cord order and value tags (L)" pressed={labels} disabled={!canLabel} onClick={() => setLabels((v) => !v)} />
+        <ToggleButton
+          icon="focus"
+          label="Focus"
+          title="Fade cords outside the selection"
+          pressed={dim}
+          onClick={() => setDim((d) => !d)}
+        />
+        <ToggleButton
+          icon="tag"
+          label="Labels"
+          title="Cord order and value tags (L)"
+          pressed={labels}
+          disabled={!canLabel}
+          onClick={() => setLabels((v) => !v)}
+        />
       </div>
       <div className="seg">
         <CommandButton icon="fit" label="Fit all" title="Show the whole quipu" onClick={() => scene?.fit()} />
         <CommandButton icon="front" label="Front" title="Look straight at it" onClick={() => scene?.front()} />
         <CommandButton icon="cube" label="3/4" title="Three-quarter view" onClick={() => scene?.oblique()} />
-        <CommandButton icon="wave" label="Wave" title="Send a ripple along the hanging cords" onClick={() => scene?.wave()} />
+        <CommandButton
+          icon="wave"
+          label="Wave"
+          title="Send a ripple along the hanging cords"
+          onClick={() => scene?.wave()}
+        />
       </div>
     </div>
   );

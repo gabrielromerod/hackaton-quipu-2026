@@ -8,7 +8,13 @@ export class KnotMarker {
     this.loop = loop;
     this.mesh = new THREE.Mesh(
       new THREE.SphereGeometry(1, 24, 16),
-      new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.4, depthTest: false, toneMapped: false }),
+      new THREE.MeshBasicMaterial({
+        color: "#ffffff",
+        transparent: true,
+        opacity: 0.4,
+        depthTest: false,
+        toneMapped: false,
+      }),
     );
     this.mesh.renderOrder = 5;
     this.mesh.visible = false;

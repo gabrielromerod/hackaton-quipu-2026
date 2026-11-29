@@ -47,7 +47,9 @@ export class PointerInput {
       for (let p = o; p; p = p.parent) if (!p.visible) return false;
       return true;
     };
-    return this.#aim(e).intersectObjects(this.world.meshes, false).find((h) => shown(h.object));
+    return this.#aim(e)
+      .intersectObjects(this.world.meshes, false)
+      .find((h) => shown(h.object));
   }
 
   #wheel(e) {
@@ -64,7 +66,12 @@ export class PointerInput {
     const phys = node && node !== this.world.primary ? this.physics.physicsOf(node) : null;
     if (!phys) return;
     const normal = this.stage.camera.getWorldDirection(new THREE.Vector3()).negate();
-    this.#grab = { phys, plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, hit.point), pointerId: e.pointerId, moved: false };
+    this.#grab = {
+      phys,
+      plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, hit.point),
+      pointerId: e.pointerId,
+      moved: false,
+    };
     this.physics.grab(phys);
     this.rig.controls.enabled = false;
     this.canvas.setPointerCapture(e.pointerId);
@@ -73,7 +80,12 @@ export class PointerInput {
 
   #onMove(e) {
     const grab = this.#grab;
-    if (!grab || e.pointerId !== grab.pointerId || Math.hypot(e.clientX - this.#down.x, e.clientY - this.#down.y) <= GRAB_PX) return;
+    if (
+      !grab ||
+      e.pointerId !== grab.pointerId ||
+      Math.hypot(e.clientX - this.#down.x, e.clientY - this.#down.y) <= GRAB_PX
+    )
+      return;
     grab.moved = true;
     const point = new THREE.Vector3();
     if (this.#aim(e).ray.intersectPlane(grab.plane, point)) this.physics.dragTo(grab.phys, point);

@@ -7,7 +7,10 @@ export function useScene(canvasRef, handlers) {
   const { createScene } = useServices();
   const [scene, setScene] = useState(null);
   useEffect(() => {
-    const call = (name) => (...args) => handlers.current[name]?.(...args);
+    const call =
+      (name) =>
+      (...args) =>
+        handlers.current[name]?.(...args);
     const created = createScene(canvasRef.current, {
       pick: call("pick"),
       pickGroup: call("pickGroup"),

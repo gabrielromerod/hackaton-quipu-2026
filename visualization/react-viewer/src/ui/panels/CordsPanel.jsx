@@ -14,7 +14,11 @@ export default function CordsPanel({ world, selected, onSelect }) {
           const root = primary || !world.byId.has(cord.parent_cord_id);
           return (
             <li key={id} className={root ? "" : "sub-cord"}>
-              <button type="button" aria-current={selected === node ? "true" : undefined} onClick={() => onSelect(node)}>
+              <button
+                type="button"
+                aria-current={selected === node ? "true" : undefined}
+                onClick={() => onSelect(node)}
+              >
                 <span>{primary ? "—" : cord.label}</span>
                 <span className="kind">{primary ? "Primary cord" : kindOf(cord, world.byId)}</span>
                 <span>{primary ? "" : valueText(cord)}</span>

@@ -25,5 +25,12 @@ export function useCarousel(length, resetKey, intervalMs = 3200) {
     return () => clearInterval(timer);
   }, [playing, length, intervalMs]);
   const step = (delta) => setIndex((i) => (i + delta + length) % length);
-  return { index, setIndex, playing, togglePlay: () => setPlaying((p) => !p), next: () => step(1), prev: () => step(-1) };
+  return {
+    index,
+    setIndex,
+    playing,
+    togglePlay: () => setPlaying((p) => !p),
+    next: () => step(1),
+    prev: () => step(-1),
+  };
 }

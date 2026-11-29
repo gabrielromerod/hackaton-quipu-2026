@@ -32,7 +32,13 @@ function tagMaterial(text, dark) {
   g.fillText(text, width / 2, canvas.height / 2 + 2);
   const map = new THREE.CanvasTexture(canvas);
   map.encoding = THREE.sRGBEncoding;
-  const material = new THREE.SpriteMaterial({ map, depthTest: false, transparent: true, toneMapped: false, sizeAttenuation: false });
+  const material = new THREE.SpriteMaterial({
+    map,
+    depthTest: false,
+    transparent: true,
+    toneMapped: false,
+    sizeAttenuation: false,
+  });
   material.userData.aspect = width / canvas.height;
   cache.set(key, material);
   return material;

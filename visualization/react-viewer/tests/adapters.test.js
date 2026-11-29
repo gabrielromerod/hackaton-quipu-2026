@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { createQuipuApi } from "../src/adapters/http/quipuApi.js";
 import { createThemeStore } from "../src/adapters/storage/themeStore.js";
 
-const respond = (body, ok = true, status = 200) => async () => ({ ok, status, statusText: ok ? "OK" : "Not Found", json: async () => body });
+const respond =
+  (body, ok = true, status = 200) =>
+  async () => ({ ok, status, statusText: ok ? "OK" : "Not Found", json: async () => body });
 
 test("QuipuApi asks the right addresses and returns the parsed JSON", async () => {
   const asked = [];

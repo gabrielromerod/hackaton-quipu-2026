@@ -16,7 +16,13 @@ export default function Header({ title, subtitle, catalog, activeKey, dark, onTo
         <label className="sr-only" htmlFor="catalog-search">
           Search the quipu catalog
         </label>
-        <input id="catalog-search" type="search" placeholder="Search QU, KH or place" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input
+          id="catalog-search"
+          type="search"
+          placeholder="Search QU, KH or place"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         <label className="sr-only" htmlFor="quipu-switcher">
           Open a quipu
         </label>
@@ -31,7 +37,13 @@ export default function Header({ title, subtitle, catalog, activeKey, dark, onTo
         <a className="btn" href="#/huanuco">
           Compare with Huánuco
         </a>
-        <button type="button" className="btn icon-only" aria-label={dark ? "Switch to white" : "Switch to black"} title={dark ? "Switch to white" : "Switch to black"} onClick={onToggleTheme}>
+        <button
+          type="button"
+          className="btn icon-only"
+          aria-label={dark ? "Switch to white" : "Switch to black"}
+          title={dark ? "Switch to white" : "Switch to black"}
+          onClick={onToggleTheme}
+        >
           <Icon name="contrast" />
         </button>
       </div>

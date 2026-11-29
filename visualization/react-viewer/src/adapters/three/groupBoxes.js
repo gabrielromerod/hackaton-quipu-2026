@@ -40,11 +40,26 @@ export class GroupBoxes {
     const [y0, y1] = [center.y - size.y / 2 - PAD, center.y + size.y / 2 + PAD];
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(x1 - x0, y1 - y0),
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }),
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity: 0.13,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        toneMapped: false,
+      }),
     );
     plane.position.set(center.x, center.y, z);
-    const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => new THREE.Vector3(x, y, z));
-    const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(corners), new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, toneMapped: false }));
+    const corners = [
+      [x0, y0],
+      [x1, y0],
+      [x1, y1],
+      [x0, y1],
+    ].map(([x, y]) => new THREE.Vector3(x, y, z));
+    const edge = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(corners),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9, toneMapped: false }),
+    );
     const name = this.tags.track(makeTag(`G${group.number}`, true, TAG_PX));
     name.position.set(x0 + 0.008, y1 + 0.006, z);
     Object.assign(plane.userData, { group: group.number, parts: [plane, edge, name] });

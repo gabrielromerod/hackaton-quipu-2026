@@ -36,8 +36,15 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
 
   // One setter per view setting, created once so hooks that depend on them do not re-run on every render.
   const setters = useMemo(() => {
-    const patch = (name) => (value) => setView((v) => ({ ...v, [name]: typeof value === "function" ? value(v[name]) : value }));
-    return { setMode: patch("mode"), setDim: patch("dim"), setLabels: patch("labels"), setSpeed: patch("speed"), setMetric: patch("metric") };
+    const patch = (name) => (value) =>
+      setView((v) => ({ ...v, [name]: typeof value === "function" ? value(v[name]) : value }));
+    return {
+      setMode: patch("mode"),
+      setDim: patch("dim"),
+      setLabels: patch("labels"),
+      setSpeed: patch("speed"),
+      setMetric: patch("metric"),
+    };
   }, []);
 
   const scene = useScene(canvasRef, handlers);
@@ -75,7 +82,13 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
     if (group) selectGroup(group.number);
   }, [world, routeGroup, groups, selectGroup]);
 
-  const keyState = { steps: world?.steps ?? [], selected: selection.node, knot: selection.knot, primary: world?.primary, byId: world?.byId };
+  const keyState = {
+    steps: world?.steps ?? [],
+    selected: selection.node,
+    knot: selection.knot,
+    primary: world?.primary,
+    byId: world?.byId,
+  };
   const run = (command) =>
     ({
       "toggle-play": () => (transport.playing ? scene.pause() : scene.play()),
@@ -87,7 +100,9 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
     })[command.type]();
   useKeyboard({ disabled: !world || Boolean(compare) || page !== "viewer", state: keyState, run });
 
-  const title = catalog.active ? `${catalog.active.quipu_id} / ${catalog.active.okr_id}${catalog.active.alias ? ` · ${catalog.active.alias}` : ""}` : key.replace("_", " / ");
+  const title = catalog.active
+    ? `${catalog.active.quipu_id} / ${catalog.active.okr_id}${catalog.active.alias ? ` · ${catalog.active.alias}` : ""}`
+    : key.replace("_", " / ");
   const subtitle = `${data?.layout === "expanded" ? "Expanded layout · recorded cord order" : "Measured layout"} · ${world ? `${world.steps.length - 1} cords` : "…"}`;
   const compareGroup = compare && groups.find((g) => g.number === selection.group);
 
@@ -99,16 +114,31 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
       {world && <HoverTip hover={hover} />}
 
       <div className="hud-head">
-        <Header title={title} subtitle={subtitle} catalog={catalog} activeKey={key} dark={dark} onToggleTheme={onToggleTheme} />
+        <Header
+          title={title}
+          subtitle={subtitle}
+          catalog={catalog}
+          activeKey={key}
+          dark={dark}
+          onToggleTheme={onToggleTheme}
+        />
         <div className="hud-row">
-          <Toolbar scene={scene} view={{ ...view, ...setters }} canLabel={Boolean(world) && world.nodes.length <= 400} />
+          <Toolbar
+            scene={scene}
+            view={{ ...view, ...setters }}
+            canLabel={Boolean(world) && world.nodes.length <= 400}
+          />
           <GroupStrip groups={groups} selected={selection.group} onAll={() => selectNode(null)} onGroup={selectGroup} />
         </div>
       </div>
 
       <NavPad scene={scene} />
       <Transport scene={scene} state={transport} speed={view.speed} setSpeed={setters.setSpeed} />
-      <Legend mode={view.mode} selected={Boolean(selection.node) || selection.group !== null} hasSets={sets.info.sets.length > 0} />
+      <Legend
+        mode={view.mode}
+        selected={Boolean(selection.node) || selection.group !== null}
+        hasSets={sets.info.sets.length > 0}
+      />
 
       <Drawer
         drawer={drawer}

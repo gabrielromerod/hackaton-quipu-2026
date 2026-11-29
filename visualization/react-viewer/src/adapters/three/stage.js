@@ -36,7 +36,12 @@ export class Stage {
   }
 
   #addWall() {
-    const material = new THREE.MeshStandardMaterial({ color: WALL.light, roughness: 1, metalness: 0, envMapIntensity: 0.25 });
+    const material = new THREE.MeshStandardMaterial({
+      color: WALL.light,
+      roughness: 1,
+      metalness: 0,
+      envMapIntensity: 0.25,
+    });
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
     wall.receiveShadow = true;
     wall.visible = false;

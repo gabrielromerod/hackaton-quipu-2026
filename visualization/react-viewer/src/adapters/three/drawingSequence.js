@@ -23,10 +23,14 @@ export class DrawingSequence {
     const order = TL.buildSequence(world.nodes.map((n) => n.userData));
     const nodes = [world.primary, ...order.map((id) => world.byId.get(id))].filter(Boolean);
     world.steps = nodes.map((node) => ({ id: world.idOf(node), node }));
-    for (const n of nodes) n.userData.knotSteps = (n.userData.knots || []).map((k, i) => (k.display ? i : -1)).filter((i) => i >= 0);
+    for (const n of nodes)
+      n.userData.knotSteps = (n.userData.knots || []).map((k, i) => (k.display ? i : -1)).filter((i) => i >= 0);
     const count = world.steps.length;
     // A drawing takes about DRAWING_SECONDS at 1x whatever the size: 800 cords draw as briskly as 60.
-    this.#tl = TL.createTimeline(count, { start: count, stepSeconds: Math.min(TL.stepSeconds(count), DRAWING_SECONDS / count) });
+    this.#tl = TL.createTimeline(count, {
+      start: count,
+      stepSeconds: Math.min(TL.stepSeconds(count), DRAWING_SECONDS / count),
+    });
     this.#progress = [];
   }
 
@@ -78,7 +82,10 @@ export class DrawingSequence {
       const disp = u.knots[ki].display;
       ends[disp.part] = Math.max(ends[disp.part], disp.first + disp.count);
     }
-    for (const [part, mesh] of [["recorded", u.parts.known], ["inferred", u.parts.inferred]]) {
+    for (const [part, mesh] of [
+      ["recorded", u.parts.known],
+      ["inferred", u.parts.inferred],
+    ]) {
       if (!mesh) continue;
       mesh.visible = p >= 1 || ends[part] > 0;
       mesh.geometry.setDrawRange(0, p >= 1 ? Infinity : ends[part]);

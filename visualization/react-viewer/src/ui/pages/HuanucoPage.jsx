@@ -30,7 +30,13 @@ function CarouselControls({ carousel, count }) {
       <button type="button" aria-label="Previous match" onClick={carousel.prev} disabled={solo}>
         ‹
       </button>
-      <button type="button" aria-pressed={carousel.playing} aria-label="Play the matches in turn" onClick={carousel.togglePlay} disabled={solo}>
+      <button
+        type="button"
+        aria-pressed={carousel.playing}
+        aria-label="Play the matches in turn"
+        onClick={carousel.togglePlay}
+        disabled={solo}
+      >
         {carousel.playing ? "❚❚" : "▶"}
       </button>
       <button type="button" aria-label="Next match" onClick={carousel.next} disabled={solo}>
@@ -46,7 +52,14 @@ function GroupPicker({ names, data, selected, onSelect }) {
     <div className="hv-groups" role="toolbar" aria-label="Reference groups">
       <span className="hud-label">Huánuco group</span>
       {names.map((name, i) => (
-        <button key={name} type="button" className="group-pill" aria-pressed={selected === name} style={{ "--group-color": groupColor(i + 1) }} onClick={() => onSelect(name)}>
+        <button
+          key={name}
+          type="button"
+          className="group-pill"
+          aria-pressed={selected === name}
+          style={{ "--group-color": groupColor(i + 1) }}
+          onClick={() => onSelect(name)}
+        >
           <i aria-hidden="true" />
           {name} <small>{data[name].values.length}p</small>
         </button>
@@ -92,10 +105,16 @@ export default function HuanucoPage({ dark, onToggleTheme }) {
     <div className="hv">
       <header className="hv-top">
         <a className="btn" href="#/">
-          <Icon name="back" />3D catalog
+          <Icon name="back" />
+          3D catalog
         </a>
         <h1>Huánuco</h1>
-        <button type="button" className="btn icon-only" aria-label={dark ? "Switch to white" : "Switch to black"} onClick={onToggleTheme}>
+        <button
+          type="button"
+          className="btn icon-only"
+          aria-label={dark ? "Switch to white" : "Switch to black"}
+          onClick={onToggleTheme}
+        >
           <Icon name="contrast" />
         </button>
       </header>
@@ -108,12 +127,24 @@ export default function HuanucoPage({ dark, onToggleTheme }) {
         </div>
         {entry && (
           <div className="hv-eq-grid">
-            <ModelCard swatch="a" title={`Huánuco · ${group}`} detail={`${entry.values.length} ${entry.values.length === 1 ? "pendant" : "pendants"} · total ${total(entry.values).toLocaleString("en")}`}>
+            <ModelCard
+              swatch="a"
+              title={`Huánuco · ${group}`}
+              detail={`${entry.values.length} ${entry.values.length === 1 ? "pendant" : "pendants"} · total ${total(entry.values).toLocaleString("en")}`}
+            >
               <Preview url={`/huanuco-${number}.glb`} label={`Huánuco group ${group}`} dark={dark} />
             </ModelCard>
             <EqualityTable groupName={group} values={entry.values} match={hit} />
-            <ModelCard swatch="b" title={hit ? hit.name : "No similar group"} detail={hit ? `${hit.values.length} pendants · total ${total(hit.values).toLocaleString("en")}` : ""}>
-              {hit ? <Preview url={hit.model} label={`Matching catalog group ${hit.name}`} dark={dark} /> : <div className="hv-model" />}
+            <ModelCard
+              swatch="b"
+              title={hit ? hit.name : "No similar group"}
+              detail={hit ? `${hit.values.length} pendants · total ${total(hit.values).toLocaleString("en")}` : ""}
+            >
+              {hit ? (
+                <Preview url={hit.model} label={`Matching catalog group ${hit.name}`} dark={dark} />
+              ) : (
+                <div className="hv-model" />
+              )}
               {target && (
                 <a className="sim-open" href={recordHref(target)}>
                   Open {hit.name.split(" · ")[0]} in 3D →

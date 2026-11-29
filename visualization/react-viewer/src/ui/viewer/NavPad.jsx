@@ -3,7 +3,12 @@ import Icon from "../common/Icon.jsx";
 // Zoom buttons and a cross of arrows that move the camera, for pointers that have no wheel or no right button.
 export default function NavPad({ scene }) {
   const move = (name, label, dx, dy) => (
-    <button type="button" className={`btn icon-only np-${name}`} aria-label={`Move ${label}`} onClick={() => scene?.pan(dx, dy)}>
+    <button
+      type="button"
+      className={`btn icon-only np-${name}`}
+      aria-label={`Move ${label}`}
+      onClick={() => scene?.pan(dx, dy)}
+    >
       <Icon name={name} />
     </button>
   );

@@ -21,7 +21,8 @@ export const contextExtent = (selectionSize, fullSize) => Math.max(selectionSize
 export const easeInOutCubic = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
 
 // A tag keeps the same height on screen at any zoom. With sizeAttenuation off a sprite's scale is an angle.
-export const tagScale = (px, canvasHeight, fovDegrees) => (px / Math.max(canvasHeight, 1)) * 2 * Math.tan((fovDegrees * Math.PI) / 360);
+export const tagScale = (px, canvasHeight, fovDegrees) =>
+  (px / Math.max(canvasHeight, 1)) * 2 * Math.tan((fovDegrees * Math.PI) / 360);
 
 // On a crowded view only every Nth cord is tagged, N = how many cords fit under one tag (zooming in labels more of them).
 export const TAG_PX = 20;

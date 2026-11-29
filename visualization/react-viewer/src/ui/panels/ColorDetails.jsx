@@ -1,4 +1,10 @@
-const KIND = { solid: "Solid", twisted: "Twisted", mottled: "Mottled", change: "Color change", unresolved: "Unresolved" };
+const KIND = {
+  solid: "Solid",
+  twisted: "Twisted",
+  mottled: "Mottled",
+  change: "Color change",
+  unresolved: "Unresolved",
+};
 const hexOr = (hex) => (/^#[0-9a-f]{6}$/i.test(hex) ? hex : "#808080");
 
 function Interval({ interval }) {

@@ -34,7 +34,14 @@ export class QuipuScene {
     this.colors = new Colorist(this.world, this.loop);
     this.boxes = new GroupBoxes(this.world, this.stage, this.loop, this.tags);
     this.marker = new KnotMarker(this.stage, this.loop);
-    this.pointer = new PointerInput({ stage: this.stage, world: this.world, rig: this.rig, physics: this.physics, boxes: this.boxes, on });
+    this.pointer = new PointerInput({
+      stage: this.stage,
+      world: this.world,
+      rig: this.rig,
+      physics: this.physics,
+      boxes: this.boxes,
+      on,
+    });
     this.#registerFrameTasks();
     this.#observer = new ResizeObserver(() => this.#resize());
     this.#observer.observe(canvas);

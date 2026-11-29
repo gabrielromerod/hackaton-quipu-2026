@@ -2,7 +2,8 @@
 // order with the primary cord first. Nothing here knows about three.js.
 const parentId = (node) => node.userData.parent_cord_id;
 
-export const childrenOf = (node, steps) => steps.filter((s) => parentId(s.node) === node.userData.cord_id).map((s) => s.node);
+export const childrenOf = (node, steps) =>
+  steps.filter((s) => parentId(s.node) === node.userData.cord_id).map((s) => s.node);
 
 // The cord, its ancestors and every descendant: what keeps full opacity while everything else fades.
 export function relatedIds(node, { steps, byId, primary }) {

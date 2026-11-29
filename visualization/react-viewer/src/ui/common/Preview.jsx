@@ -38,7 +38,9 @@ export default function Preview({ url, label, dark, group = null }) {
 
   useEffect(() => {
     if (!world || !scene) return;
-    const ids = new Set(group === null ? [] : world.nodes.filter((n) => n.userData.group_id === group).map((n) => n.userData.cord_id));
+    const ids = new Set(
+      group === null ? [] : world.nodes.filter((n) => n.userData.group_id === group).map((n) => n.userData.cord_id),
+    );
     scene.setDim(group !== null);
     scene.highlight(ids.size ? world.primary : null, ids);
   }, [scene, world, group]);

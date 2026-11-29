@@ -7,8 +7,8 @@ export function EmptyRecord() {
   return (
     <Card eyebrow="Record" title="Select a cord or knot">
       <p className="foot">
-        Click it in the model or pick it from the cord list. The panel shows what the source records, where each number comes from,
-        and how the element relates to the rest of the quipu.
+        Click it in the model or pick it from the cord list. The panel shows what the source records, where each number
+        comes from, and how the element relates to the rest of the quipu.
       </p>
     </Card>
   );
@@ -27,7 +27,10 @@ export function GroupRecord({ group, world }) {
           ["Subsidiaries", group.subs],
           ["Pendant total", group.total?.toLocaleString("en") ?? "Unavailable"],
           ["Missing values", missing.length > 0 && `${missing.length} · ${missing.join(", ")}`],
-          ["Known values sum", missing.length > 0 && group.observed_sum != null && group.observed_sum.toLocaleString("en")],
+          [
+            "Known values sum",
+            missing.length > 0 && group.observed_sum != null && group.observed_sum.toLocaleString("en"),
+          ],
         ]}
       />
     </Card>
@@ -92,7 +95,8 @@ export function KnotRecord({ node, knot, onSelect }) {
   );
 }
 
-const sumNote = ({ equals_value }) => (equals_value === null ? "" : equals_value ? " (equals the value)" : " (differs from the value)");
+const sumNote = ({ equals_value }) =>
+  equals_value === null ? "" : equals_value ? " (equals the value)" : " (differs from the value)";
 
 function Relations({ node, world, onSelect }) {
   const { steps, byId, primary } = world;
@@ -166,17 +170,14 @@ export function CordRecord({ node, world, onSelect }) {
             </>,
           ],
           ["Ply", c.twist || "not recorded"],
-          [
-            "Subsidiaries sum",
-            c.sum_check && `${c.sum_check.children_sum ?? "not evaluable"}${sumNote(c.sum_check)}`,
-          ],
+          ["Subsidiaries sum", c.sum_check && `${c.sum_check.children_sum ?? "not evaluable"}${sumNote(c.sum_check)}`],
         ]}
       />
       <h3>Relations</h3>
       <Relations node={node} world={world} onSelect={onSelect} />
       <p className="foot">
-        Source cord {mono(c.cord_id)} · group {c.group_id ?? "none"} · recorded order {c.order ?? "?"} · part {at} of {world.steps.length - 1} in
-        reading order
+        Source cord {mono(c.cord_id)} · group {c.group_id ?? "none"} · recorded order {c.order ?? "?"} · part {at} of{" "}
+        {world.steps.length - 1} in reading order
       </p>
     </Card>
   );
