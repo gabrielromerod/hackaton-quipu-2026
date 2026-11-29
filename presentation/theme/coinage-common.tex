@@ -1,0 +1,68 @@
+% Coinage: shared look for the paper and the pitch.
+% Follows the Global Quipu Hackathon brand (assets/brand/SOURCE.md): ink #111111 on paper #FFFFFF,
+% terracotta #AA4935 only in the official symbol, IM Fell English for titles, blackletter for short
+% labels. Body text and numbers use EB Garamond with lining figures: IM Fell English only has old-style
+% figures, whose zero reads as a letter o, which a talk about numbers cannot afford. The team name nods to
+% the "age" and "resources" vocabulary of real-time strategy games; every drawing here is original
+% (TikZ), no game artwork is used. Compile with XeTeX (Tectonic does).
+\usepackage{fontspec}
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold,
+  BoldItalicFont=*-BoldItalic, Numbers=Lining]
+\newfontfamily\fellfamily{IMFeEN}[Extension=.otf, UprightFont=*rm28P, ItalicFont=*it28P]
+\usepackage{yfonts}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,calc,positioning,shapes.geometric}
+\graphicspath{{../assets/brand/}{../generated/}}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{terracotta}{HTML}{AA4935}
+\definecolor{inkmuted}{HTML}{6E6E6E}
+\definecolor{inkfaint}{HTML}{D9D6D0}
+\definecolor{coingold}{HTML}{B5872F}
+
+% Short blackletter label, as the brand uses UnifrakturMaguntia.
+\newcommand{\chronicle}[1]{{\frakfamily #1}}
+
+% Results: generated from data/results-snapshot.json by build.py.
+\InputIfFileExists{../generated/results.tex}{}{\typeout{Run python3 presentation/build.py first}}
+
+% A figure drawn from the corpus, or a framed placeholder when it was not generated.
+\newcommand{\corpusfigure}[2]{%
+  \IfFileExists{../generated/#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox{.6\linewidth}{\centering\small Figure \texttt{#2} is drawn from the corpus by
+    \texttt{python3 presentation/build.py}.}}}}
+
+% Hand-drawn rule, like the strokes framing hackatonquipu.com.
+\tikzset{
+  sketch/.style={draw=ink, line width=.55pt, line cap=round,
+    decorate, decoration={random steps, segment length=9pt, amplitude=.35pt}},
+}
+
+% The Coinage emblem: a struck coin whose face is a small quipu (primary cord, three pendants, knots).
+\newcommand{\coinageemblem}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round, baseline=(c.base)]
+    \node (c) at (0,0) {};
+    \fill[coingold!18] (0,0) circle (1);
+    \draw[coingold, line width=1.4pt*#1] (0,0) circle (1);
+    \draw[coingold, line width=.5pt*#1] (0,0) circle (.86);
+    \foreach \a in {0,15,...,345} \draw[coingold, line width=.4pt*#1] (\a:.9) -- (\a:.97);
+    \draw[ink, line width=1.6pt*#1] (-.55,.42) .. controls (-.1,.5) and (.2,.5) .. (.55,.4);
+    \foreach \x/\l in {-.32/.75, 0/.95, .3/.62} {
+      \draw[ink, line width=1.1pt*#1] (\x,.46) -- (\x,.46-\l);
+      \fill[ink] (\x,.18) circle (.07);
+    }
+    \draw[ink, line width=1.1pt*#1] (-.36,-.08) -- (-.28,-.12) (-.36,-.14) -- (-.28,-.18);
+    \fill[ink] (0,-.05) ellipse (.08 and .05) (0,-.22) ellipse (.08 and .05);
+  \end{tikzpicture}}
+
+% Resource icons for counters (cords, knots, records, gold), drawn in ink.
+\newcommand{\iconcord}{\tikz[baseline=-.6ex, line cap=round]{\draw[ink, line width=.9pt] (0,.17) -- (0,-.17); \draw[ink, line width=.9pt] (-.12,.17) -- (.12,.17);}}
+\newcommand{\iconknot}{\tikz[baseline=-.6ex]{\draw[ink, line width=.7pt] (0,.18) -- (0,-.18); \fill[ink] (0,0) ellipse (.09 and .06);}}
+\newcommand{\iconscroll}{\tikz[baseline=-.6ex]{\draw[ink, line width=.6pt] (-.14,-.16) rectangle (.14,.16); \draw[ink, line width=.4pt] (-.08,.06) -- (.08,.06) (-.08,0) -- (.08,0) (-.08,-.06) -- (.05,-.06);}}
+\newcommand{\icongold}{\tikz[baseline=-.6ex]{\fill[coingold!35] (0,0) circle (.15); \draw[coingold, line width=.8pt] (0,0) circle (.15);}}
+
+% Bilingual text for the pitch: \tr{English}{Spanish}. Each pitch file sets the language.
+\newif\ifspanish
+\newcommand{\tr}[2]{\ifspanish#2\else#1\fi}

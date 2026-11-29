@@ -1,0 +1,265 @@
+% Pitch content in both languages: \tr{English}{Spanish}. Numbers come from ../generated/results.tex.
+% Five minutes in ten slides; slides whose title starts with \cut are skipped for a three-minute slot.
+% The spoken script with timings is in script-en.md and script-es.md.
+
+% ---------------------------------------------------------------- 1. Title
+\setage{0}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0] at ($(current page.north west)+(1.1,-.85)$)
+      {\includegraphics[height=.8cm]{quipu-logo.pdf}};
+    \node[anchor=east, inner sep=0] at ($(current page.east)+(-.85,-.1)$)
+      {\includegraphics[height=7cm]{quipu-illustration.png}};
+    \node[anchor=north west, text width=8.6cm, inner sep=0] at ($(current page.north west)+(1.1,-2.15)$) {%
+      {\color{inkmuted}\chronicle{Global Quipu Hackathon 2026}}\par\vspace{.25em}
+      {\fellfamily\fontsize{27}{30}\selectfont \tr{Patterns in the knots}{Patrones en los nudos}\par}
+      \vspace{.4em}
+      {\large \tr{Do archaeological quipus keep the shape of the 1549 Hu\'anuco account?}
+                 {¿Conservan los quipus arqueológicos la forma del registro de Hu\'anuco de 1549?}\par}
+      \vspace{1.1em}
+      \coinageemblem[.55]\hspace{.7em}%
+      \begin{minipage}[b]{6.8cm}
+        {\Large\chronicle{Coinage}}\par\vspace{.15em}
+        {\footnotesize\color{inkmuted}R.~J. Felix Aponte \textperiodcentered{} C.~M.~R. Frisancho Mayorga\\
+         G.~E. Romero Diez \textperiodcentered{} J. Aquino Espinoza}
+      \end{minipage}\par\vspace{.9em}
+      {\footnotesize\color{inkmuted}\tr{Cusco, Peru \& online \textperiodcentered{} November 27--29, 2026}
+        {Cusco, Perú y en línea \textperiodcentered{} 27--29 de noviembre de 2026}}};
+  \end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 2. Challenge
+\setage{1}
+\begin{frame}{\tr{The challenge: one account, two blocks}{El reto: un registro, dos bloques}}
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \begin{itemize}
+        \item \tr{In 1549 the Chupaychos of Hu\'anuco declared their labor services from a quipu.}
+                 {En 1549 los chupaychos de Hu\'anuco declararon sus servicios de trabajo a partir de un quipu.}
+        \item \tr{The modern reconstruction reads two blocks of three groups.}
+                 {La reconstrucción moderna lee dos bloques de tres grupos.}
+        \item \tr{\textbf{Our question (2):} which five archaeological quipus best keep that shape, and does the
+                  pattern survive a test against chance?}
+                 {\textbf{Nuestra pregunta (2):} ¿qué cinco quipus arqueológicos conservan mejor esa forma, y resiste el
+                  patrón una prueba contra el azar?}
+      \end{itemize}
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \centering
+      \begin{tikzpicture}[line cap=round, x=.78cm, y=.8cm]
+        \foreach \y/\name/\a/\b/\c/\t in {0/{\tr{State}{Estado}}/800/700/500/2{,}000, -2.5/{\tr{Local}{Local}}/800/580/500/1{,}880} {
+          \draw[ink, line width=1.6pt] (0,\y) .. controls (1.5,\y+.12) and (3,\y+.05) .. (4.6,\y+.1);
+          \node[anchor=east, font=\small] at (-.1,\y) {\name};
+          \foreach \x/\v in {.7/\a, 1.9/\b, 3.3/\c} {
+            \draw[ink, line width=1pt] (\x,\y) -- (\x,\y-1.25);
+            \node[font=\small, anchor=west] at (\x+.05,\y-.75) {\v};
+          }
+          \node[anchor=west] at (4.65,\y-.55) {$=\t$};
+        }
+      \end{tikzpicture}
+      \par\vspace{.3em}
+      {\footnotesize\color{inkmuted}\tr{The local block preserves 1,880, not 2,000.}{El bloque local conserva 1,880, no 2,000.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3. Corpus
+\setage{2}
+\begin{frame}{\cut\tr{Gathering resources: the corpus}{Recolectando recursos: el corpus}}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[draw=ink, sketch, rounded corners=1pt, inner sep=7pt] {%
+        \iconscroll\ \RCorpusRecords\ \tr{quipus}{quipus}\quad\enspace
+        \iconcord\ \RCorpusCords\ \tr{cords}{cordones}\quad\enspace
+        \iconknot\ \RCorpusKnots\ \tr{knots}{nudos}\quad\enspace
+        \icongold\ \RCorpusPendantValuesKnownPct\,\% \tr{values known}{valores conocidos}};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{.4em}
+  \begin{itemize}
+    \item \tr{Open Quipu, pinned at revision \texttt{\RCorpusRevision}; every number is traced to a QU/KH record and cord.}
+             {Open Quipu, fijado en la revisión \texttt{\RCorpusRevision}; cada número se rastrea a un registro QU/KH y a su cordón.}
+    \item \tr{\RCorpusRecordsWithPendants{} quipus have pendant cords; \RCorpusPendantValuesKnown{} of \RCorpusPendantValuesTotal{}
+             pendant values are recorded. \textbf{A missing value is never a zero.}}
+             {\RCorpusRecordsWithPendants{} quipus tienen colgantes; hay \RCorpusPendantValuesKnown{} de \RCorpusPendantValuesTotal{}
+             valores registrados. \textbf{Un valor faltante nunca es cero.}}
+    \item \tr{All \RCorpusRecordsReconstructed{} records rebuilt and checked against the source: \RReconstructionRecordsFailed{} failures.}
+             {Los \RCorpusRecordsReconstructed{} registros se reconstruyen y se verifican contra la fuente: \RReconstructionRecordsFailed{} fallas.}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 4. Method
+\setage{3}
+\begin{frame}{\tr{Turning the model into a test}{Convertir el modelo en una prueba}}
+  \begin{columns}[T]
+    \begin{column}{.51\textwidth}
+      \begin{itemize}
+        \item \tr{\textbf{Pair rule:} two consecutive groups whose first share is
+                 $800/1500=\RModelShareStatePct\,\%$ or $800/1380=\RModelShareLocalPct\,\%$, $\pm\RModelPairTolerancePp$ points.}
+                 {\textbf{Regla del par:} dos grupos consecutivos cuya primera proporción es
+                 $800/1500=\RModelShareStatePct\,\%$ o $800/1380=\RModelShareLocalPct\,\%$, $\pm\RModelPairTolerancePp$ puntos.}
+        \item \tr{\textbf{Full template:} all six groups, each within $\pm\RModelFullTolerancePp$ points.}
+                 {\textbf{Plantilla completa:} los seis grupos, cada uno dentro de $\pm\RModelFullTolerancePp$ puntos.}
+        \item \tr{\textbf{Against chance:} shuffle values inside each quipu \RTestsPermutations{} times.}
+                 {\textbf{Contra el azar:} barajar los valores dentro de cada quipu \RTestsPermutations{} veces.}
+        \item \tr{\textbf{Placebos:} a generic 50/50 balance and a 70/30 split, tested the same way.}
+                 {\textbf{Placebos:} un equilibrio genérico 50/50 y una división 70/30, probados igual.}
+      \end{itemize}
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \centering
+      \begin{tikzpicture}[font=\small, node distance=.28cm]
+        \tikzset{funnelbox/.style={draw=ink, sketch, minimum width=4.6cm, minimum height=.62cm, inner xsep=4pt, align=center}}
+        \node[funnelbox] (a) {\RFunnelPairWindows{} \tr{windows of two groups}{ventanas de dos grupos}};
+        \node[funnelbox, below=of a, minimum width=3.9cm] (b) {\RFunnelPairWindowsComplete{} \tr{with all values}{con todos los valores}};
+        \node[funnelbox, below=of b, minimum width=3.2cm] (c) {\RFunnelPairWindowsEvaluable{} \tr{evaluable}{evaluables}};
+        \node[below=.1cm of c, color=inkmuted, font=\footnotesize] {\tr{in}{en} \RFunnelPairRecordsEvaluable{} quipus};
+        \draw[->, ink] (a) -- (b); \draw[->, ink] (b) -- (c);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5. Results
+\setage{4}
+\begin{frame}{\tr{What the corpus says}{Lo que dice el corpus}}
+  \begin{columns}[T]
+    \begin{column}{.56\textwidth}
+      \begin{tikzpicture}[x=.0105cm, y=1cm, font=\small]
+        % bars: observed windows; whiskers: 95 % of the shuffled corpora; tick: their mean
+        \foreach \y/\lab/\obs/\mean/\lo/\hi in {
+            0/{\tr{Hu\'anuco pair $\pm$4}{Par Hu\'anuco $\pm$4}}/\RTestsPairFourWindowsObserved/\RTestsPairFourWindowsNullMean/\RTestsPairFourWindowsNullLow/\RTestsPairFourWindowsNullHigh,
+            -1/{\tr{Generic 50/50}{Genérico 50/50}}/\RTestsPlaceboFiveZeroWindowsObserved/\RTestsPlaceboFiveZeroWindowsNullMean/\RTestsPlaceboFiveZeroWindowsNullLow/\RTestsPlaceboFiveZeroWindowsNullHigh,
+            -2/{\tr{Split 70/30}{División 70/30}}/\RTestsPlaceboSevenZeroWindowsObserved/\RTestsPlaceboSevenZeroWindowsNullMean/\RTestsPlaceboSevenZeroWindowsNullLow/\RTestsPlaceboSevenZeroWindowsNullHigh} {
+          \node[anchor=east] at (-8,\y) {\lab};
+          \fill[ink] (0,\y-.17) rectangle (\obs,\y+.17);
+          \node[anchor=west] at (\obs+6,\y) {\obs};
+          \draw[coingold, line width=1.6pt] (\lo,\y-.32) -- (\hi,\y-.32);
+          \draw[coingold, line width=1.2pt] (\mean,\y-.42) -- (\mean,\y-.22);
+        }
+        \node[anchor=east] at (-8,-3) {\tr{Full template}{Plantilla completa}};
+        \node[anchor=west] at (0,-3) {\RTestsFullWindowsObserved{} \tr{matches}{coincidencias}};
+        \fill[ink] (0,-3.75) rectangle (25,-3.6); \node[anchor=west, font=\footnotesize] at (30,-3.68) {\tr{observed windows}{ventanas observadas}};
+        \draw[coingold, line width=1.6pt] (0,-4.13) -- (25,-4.13); \node[anchor=west, font=\footnotesize] at (30,-4.13) {\tr{chance (95 \%)}{azar (95 \%)}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \begin{itemize}
+        \item \tr{The Hu\'anuco pair appears \textbf{more than chance}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
+                 {El par Hu\'anuco aparece \textbf{más que el azar}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
+        \item \tr{But a \textbf{generic 50/50 balance} is even stronger: the signal is balance, not Hu\'anuco itself.}
+                 {Pero un \textbf{equilibrio genérico 50/50} es aún más fuerte: la señal es equilibrio, no Hu\'anuco en sí.}
+        \item \tr{\textbf{No quipu} reproduces the full six-group template.}
+                 {\textbf{Ningún quipu} reproduce la plantilla completa de seis grupos.}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6. Candidates
+\begin{frame}{\tr{Five candidates, kept provisional}{Cinco candidatos, provisionales}}
+  \begin{columns}[T]
+    \begin{column}{.55\textwidth}
+      \scriptsize
+      \setlength{\tabcolsep}{2.7pt}
+      \begin{tabular}{@{}rlcccccr@{}}
+        \# & \tr{Quipu}{Quipu} & \tr{Score}{Punt.} & \tr{Str.}{Estr.} & \tr{Num.}{Núm.} & \tr{Col.}{Col.} & \tr{Cords}{Cord.} & \tr{Control}{Control} \\
+        \hline
+        \RCandidateRows
+      \end{tabular}
+      \par\vspace{.7em}
+      \footnotesize
+      \tr{Score blends structure, numbers and color (\RRankingWeights). \emph{Control}: how many of \RRankingShuffles{} shuffles of the
+          same quipu score as high; lower is better. Only \textbf{KH0127} clearly beats its own shuffles.}
+         {El puntaje combina estructura, números y color (30/40/30). \emph{Control}: cuántas de \RRankingShuffles{} barajas del
+          mismo quipu puntúan igual o más; menos es mejor. Solo \textbf{KH0127} supera claramente a sus barajas.}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \centering
+      \corpusfigure{width=\linewidth}{top-candidate-window.png}\par
+      {\scriptsize\color{inkmuted}KH0127, \tr{cords}{cordones} \#82--107, \tr{print layout: every knot countable}{diseño de impresión: cada nudo se cuenta}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 7. Visual engine
+\setage{5}
+\begin{frame}{\tr{The wonder: every knot traceable}{La maravilla: cada nudo rastreable}}
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \begin{itemize}
+        \item \tr{Each record is rebuilt in 2D and 3D: values, knots, colors along the cord, broken ends.}
+                 {Cada registro se reconstruye en 2D y 3D: valores, nudos, colores a lo largo del cordón, puntas rotas.}
+        \item \tr{The 3D viewer ties the quipu cord by cord; click any knot to reach its source ID.}
+                 {El visor 3D anuda el quipu cordón por cordón; haz clic en cualquier nudo para llegar a su ID de origen.}
+        \item \tr{Measured vs.\ inferred is always labelled; missing is never drawn as zero.}
+                 {Lo medido y lo inferido siempre se etiquetan; lo faltante nunca se dibuja como cero.}
+        \item \tr{\RCorpusRecordsReconstructed{} records, \RReconstructionRecordsFailed{} failures, \RReconstructionPythonTests{} + \RReconstructionNodeTests{} tests.}
+                 {\RCorpusRecordsReconstructed{} registros, \RReconstructionRecordsFailed{} fallas, \RReconstructionPythonTests{} + \RReconstructionNodeTests{} pruebas.}
+      \end{itemize}
+      \vspace{.4em}
+      {\small\chronicle{\tr{Live demo}{Demo en vivo}}}\ {\small\color{inkmuted}\tr{3D viewer, KH0002 and KH0127}{visor 3D, KH0002 y KH0127}}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      \corpusfigure{width=\linewidth, height=4.8cm, keepaspectratio}{top-candidate-illustrated.png}\par
+      {\scriptsize\color{inkmuted}KH0127 \#82--107, \tr{drawn like the 3D model}{dibujado como el modelo 3D}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8. Controls
+\setage{4}
+\begin{frame}{\cut\tr{Does the method see real patterns?}{¿El método ve patrones reales?}}
+  \begin{itemize}
+    \item \tr{\textbf{Positive control, Incahuasi:} the \RControlsIncahuasiPairs{} published matching pairs rank first, $p=\RControlsIncahuasiP$ each.}
+             {\textbf{Control positivo, Incahuasi:} los \RControlsIncahuasiPairs{} pares publicados quedan primeros, $p=\RControlsIncahuasiP$ cada uno.}
+    \item \tr{\textbf{Color marks groups:} same-color neighbours are \RTestsColorWithinPct\,\% inside groups vs.\ \RTestsColorAcrossPct\,\% across them ($p=\RTestsColorGapP$).}
+             {\textbf{El color marca grupos:} vecinos del mismo color son \RTestsColorWithinPct\,\% dentro de grupos vs.\ \RTestsColorAcrossPct\,\% entre grupos ($p=\RTestsColorGapP$).}
+    \item \tr{\textbf{Santa:} \RControlsSantaPeakSeries{} of \RControlsSantaSeries{} color-delimited series peak at the 4th cord.}
+             {\textbf{Santa:} \RControlsSantaPeakSeries{} de \RControlsSantaSeries{} series delimitadas por color tienen su pico en el 4.\textsuperscript{o} cordón.}
+    \item \tr{\textbf{\RSegmentationSpecialists{} specialists} propose group boundaries: F1 \RSegmentationFOnePct\,\% (+\RSegmentationGainPp{} points over the baseline).}
+             {\textbf{\RSegmentationSpecialists{} especialistas} proponen límites de grupo: F1 \RSegmentationFOnePct\,\% (+\RSegmentationGainPp{} puntos sobre la base).}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 9. Answer
+\begin{frame}{\tr{Our answer}{Nuestra respuesta}}
+  \begin{itemize}
+    \item \tr{\textbf{Five provisional candidates}, led by \textbf{QU0124\,/\,KH0127}, the only one that beats its own shuffles.}
+             {\textbf{Cinco candidatos provisionales}, encabezados por \textbf{QU0124\,/\,KH0127}, el único que supera a sus barajas.}
+    \item \tr{Two-group balance like Hu\'anuco's is \textbf{common and real}, but \textbf{not specific} to the model.}
+             {El equilibrio de dos grupos como el de Hu\'anuco es \textbf{común y real}, pero \textbf{no específico} del modelo.}
+    \item \tr{The complete 2,000\,/\,1,880 shape is \textbf{absent} from the corpus: we report it, we do not force it.}
+             {La forma completa 2,000\,/\,1,880 está \textbf{ausente} del corpus: la reportamos, no la forzamos.}
+    \item \tr{Next: test against the colonial Santa and Hu\'anuco-region records, and correct for multiple comparisons.}
+             {Siguiente: probar con los registros coloniales de Santa y de la región de Hu\'anuco, y corregir por comparaciones múltiples.}
+  \end{itemize}
+  \vspace{.6em}
+  \begin{center}
+    \tikz\node[draw=ink, sketch, inner sep=7pt]{\large\tr{A compatible structure is evidence, not a translation.}
+                                                     {Una estructura compatible es evidencia, no una traducción.}};
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- 10. Team
+\setage{5}
+\begin{frame}{\tr{Team Coinage}{Equipo Coinage}}
+  \begin{columns}[c]
+    \begin{column}{.3\textwidth}
+      \centering\coinageemblem[1.25]\par\vspace{.5em}
+      {\Large\chronicle{gg, wp}}
+    \end{column}
+    \begin{column}{.66\textwidth}
+      \begin{tabular}{@{}l@{}}
+        \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}github.com/RenzoFelixAponte} \\[.45em]
+        \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}github.com/ChristianFrisancho} \\[.45em]
+        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}github.com/gabrielromerod} \\[.45em]
+        \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}github.com/Lavacacharles} \\[.45em]
+      \end{tabular}
+      \par\vspace{1em}
+      {\small \tr{Code, data provenance, paper and progress log:}{Código, procedencia de datos, paper y bitácora:}\\
+       \texttt{github.com/gabrielromerod/hackaton-quipu-2026}}
+    \end{column}
+  \end{columns}
+\end{frame}

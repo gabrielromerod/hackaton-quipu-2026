@@ -119,9 +119,9 @@ Preserve these distinctions throughout the work:
 | Reference library            | Event rules, model notes, and English translations of both PDF guides                                                                                                                                                                                                                           |
 | Repository                   | Separate analysis and visualization workspaces, contributor guidance, and data-contract conventions                                                                                                                                                                                             |
 | Visual reconstruction        | Provenance-labeled scene builder and renderer for all 588 QU/KH records, checked against the source for every record; see the [research note](docs/research/2026-11-27-quipu-visual-reconstruction.md) and the [audit](docs/research/2026-11-28-quipu-pipeline-audit.md)                        |
-| Model comparison and ranking | Not implemented yet                                                                                                                                                                                                                                                                             |
+| Model comparison and ranking | Pair-rule search, permutation controls, placebos and a five-candidate ranking on the `quipu-evidence-handoff` and `evidence-viewer` branches (not yet merged into `main`); results are summarized in the [final paper](presentation/README.md)                                                  |
 | Visualization application    | `quipu_renderer` package: SVG and PNG drawings (measured, schematic, printable and illustrated layouts), glTF 3D export and a standalone Three.js viewer that builds the quipu cord by cord, with an inspector for every cord and knot and similarity sets; full demo interface not implemented |
-| Results and demo             | Pending implementation and validation                                                                                                                                                                                                                                                           |
+| Results and demo             | [Final deliverables](presentation/README.md): English paper, 5-minute pitch in English and Spanish, and a progress log generated from Git                                                                                                                                                       |
 
 ## Get started
 
@@ -197,6 +197,7 @@ hackaton-quipu-2026/
 │   └── reconstruction/            Corpus profile, experiments, scene builder, tests
 ├── visualization/
 │   └── quipu_renderer/            SVG, PNG, glTF renderer · web/ holds the 3D viewer
+├── presentation/                  Paper, bilingual pitch and progress log (LaTeX, Tectonic)
 ├── docs/
 │   ├── README.md                  Documentation index
 │   ├── data-contract.md           Analysis-to-visualization boundary
@@ -228,6 +229,7 @@ hackaton-quipu-2026/
 | [Resources](docs/reference/resources.md)                         | Corpus editions, local files, guides, and supplementary references      |
 | [Reconstruction guide](docs/reference/reconstructing-a-quipu.md) | Cord order, branches, groups, and SQL examples                          |
 | [Huánuco presentation](docs/reference/huanuco-quipu.md)          | An English rendering of Alejo Rojas's eight-slide presentation          |
+| [Final deliverables](presentation/README.md)                     | Paper, pitch, speaker scripts, progress log and how to build them       |
 | [Working instructions](AGENTS.md)                                | Monorepo conventions, planning, validation, and documentation updates   |
 
 Project documentation is written in English. Translated references are unofficial working copies; original documents, names, identifiers, and research values retain their source content.
@@ -236,7 +238,7 @@ Project documentation is written in English. Translated references are unofficia
 
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
-**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer (including its playback, inspector and keyboard controls), the pipeline accuracy audit and corpus-wide validation, Prettier formatting setup, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, `visualization/tests/`, `docs/research/`, and `docs/decisions/`. The team is responsible for reviewing and explaining these modules.
+**AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer (including its playback, inspector and keyboard controls), the pipeline accuracy audit and corpus-wide validation, Prettier formatting setup, the final paper, bilingual pitch, speaker scripts and progress-log generator in `presentation/`, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, `visualization/tests/`, `docs/research/`, and `docs/decisions/`. The team is responsible for reviewing and explaining these modules.
 
 Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
 
