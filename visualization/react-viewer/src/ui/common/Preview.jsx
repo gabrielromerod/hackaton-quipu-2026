@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { groupsFromCords } from "../../domain/selection.js";
 import { useServices } from "../services.jsx";
 
 // A small 3D preview: one model, framed to fit its box, no opening shot and no wall (the page background shows).
 // `group` (a catalog group number) dims every cord outside that group, so the part being compared stands out.
-export default function Preview({ url, label, dark, group = null }) {
+// `shade` also draws a shaded box over that group, named `groupLabel`; `className` sizes the frame.
+export default function Preview({ url, label, dark, group = null, shade = false, groupLabel = null, className = "" }) {
   const { createScene } = useServices();
   const canvas = useRef(null);
   const [scene, setScene] = useState(null);
@@ -39,12 +41,20 @@ export default function Preview({ url, label, dark, group = null }) {
   useEffect(() => {
     if (!world || !scene) return;
     const ids = new Set(group === null ? [] : world.nodes.filter((n) => n.userData.group_id === group).map((n) => n.userData.cord_id));
-    scene.setDim(group !== null);
+    scene.setDim(group !== null && !shade); // a shaded box already marks the group; do not also hide the rest of the quipu
     scene.highlight(ids.size ? world.primary : null, ids);
-  }, [scene, world, group]);
+  }, [scene, world, group, shade]);
+
+  // The shaded box marks where the group sits: boxes are drawn once per model, then one is chosen.
+  useEffect(() => {
+    if (!world || !shade) return;
+    const groups = groupsFromCords(world.nodes).map((g) => (g.number === group && groupLabel ? { ...g, label: groupLabel } : g));
+    scene.defineGroups(groups);
+  }, [scene, world, shade, group, groupLabel]);
+  useEffect(() => scene?.setSelectedGroup(shade ? group : null), [scene, world, group, shade]);
 
   return (
-    <div className="hv-model">
+    <div className={`hv-model${className ? ` ${className}` : ""}`} style={{ "--aspect": world?.aspect ?? 1 }}>
       <canvas ref={canvas} role="img" aria-label={label} />
       {status && <p className="hv-status">{status}</p>}
     </div>

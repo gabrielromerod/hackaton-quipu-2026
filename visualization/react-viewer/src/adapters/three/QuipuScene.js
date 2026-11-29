@@ -89,11 +89,11 @@ export class QuipuScene {
     this.#openCamera(opts);
     this.colors.apply();
     this.sequence.start();
-    return { nodes: world.nodes, primary: world.primary, byId: world.byId, steps: world.steps };
+    return { nodes: world.nodes, primary: world.primary, byId: world.byId, steps: world.steps, aspect: world.aspect };
   }
 
   #openCamera({ still, bare }) {
-    const home = this.rig.homeFrame();
+    const home = this.rig.homeFrame(still);
     this.stage.setDepthCue(home.dist);
     if (bare) this.stage.goBare();
     this.rig.begin(home, still);
@@ -121,6 +121,8 @@ export class QuipuScene {
   highlight = (node, focus) => this.colors.highlight(node, focus);
   setLabels = (on) => this.tags.setVisible(on);
   setSelectedGroup = (number) => this.boxes.select(number);
+  // For models loaded without a group list: draw the boxes for these groups ([{ number, member_ids }]).
+  defineGroups = (groups) => this.world.loaded && this.boxes.build(groups);
   markKnot = (node, index) => this.marker.mark(node, index, this.#expanded);
   setTheme = (dark) => {
     this.stage.setTheme(dark);

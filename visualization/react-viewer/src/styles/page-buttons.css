@@ -49,6 +49,3 @@
   grid-template-columns: 22px 54px 1fr 1fr 54px 46px;
   gap: 6px;
 }
-.hv-eq-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(330px, 1.1fr) minmax(0, 1fr);
-}

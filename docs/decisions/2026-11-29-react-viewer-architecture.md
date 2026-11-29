@@ -22,6 +22,9 @@ a browser, and the interface named three.js and `fetch` directly.
 - **Interface**: hooks hold state and wiring (`useRecord`, `useWorld`, `useSelection`, `useSets`, `useKeyboard`...), components
   render. `ViewerPage` only connects them.
 - **Styles**: split by concern in the original cascade order; `styles/index.css` documents the order.
+- One comparison, two entrances: the Huánuco page and the side-by-side view were two copies of similar markup; both now compose
+  `ui/comparison/` (`ComparisonGrid`, `ModelCard`, `EqualityTable`, `Controls`) and differ only in how they build the two sides.
+  The side-by-side view is rendered outside the stage container, so no stacking rule of the stage can put a stage control above it.
 - Code removed because the interface no longer exposes it: the breeze, the idle orbit, the "by group" colour mode, the group-box
   toggle, the pan/rotate tool switch.
 
@@ -35,7 +38,7 @@ a browser, and the interface named three.js and `fetch` directly.
 
 ## Validation (2026-11-29)
 
-`npm test` (11 tests: domain and the HTTP and storage adapters through fakes), `npx vite build`, and a manual pass in the in-app
+`npm test` (13 tests: domain and the HTTP and storage adapters through fakes), `npx vite build`, and a manual pass in the in-app
 browser: draw, labels, group selection, similar groups, side-by-side comparison, cord list, keyboard (cords and knots), sets,
 theme, the Huánuco page; no console errors. A first run exposed an infinite render loop (a setter recreated on every render);
 fixed by creating the setters once. Behaviour was compared with the pre-refactor screenshots; it was not measured on a GPU.

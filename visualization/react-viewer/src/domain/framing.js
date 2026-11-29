@@ -1,11 +1,23 @@
 // The numbers behind the camera and the tags. Pure functions of sizes, so they can be tested and tuned without a GPU.
 export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
-// How much of the screen height the quipu may fill. The toolbar above must stay clear; the transport below is translucent,
-// so only half of it is subtracted, unless the framing is `strict` (a selection must be fully readable: both count in full).
+// The whole quipu may run this much past the bottom edge of the free area (long cords hang off the screen), but never under
+// the toolbar above. That is what lets a quipu be shown large.
+export const OVERFLOW = 1.35;
+
+// How much of the screen height the quipu may fill. `strict` (a selection, which must be fully readable) keeps it clear of
+// both the toolbar and the transport and inside the screen.
 export function heightFill({ top, bottom, height }, strict = false) {
   const h = Math.max(height, 1);
-  return strict ? clamp(0.98 * (1 - (top + bottom) / h), 0.35, 0.9) : clamp(1 - (top + bottom * 0.5) / h, 0.45, 0.96);
+  return strict ? clamp(0.98 * (1 - (top + bottom) / h), 0.35, 0.9) : clamp(OVERFLOW * (1 - top / h), 0.45, 1.6);
+}
+
+// When the quipu is taller than the free area, its top edge sits at the toolbar's bottom edge and the overflow goes below.
+// Returns how many px lower than the centre of the free area the content must be drawn (0 when it fits and stays centred).
+// `contentPx` is the height the content really takes on screen (it can be less than `fill` allows when the width limits first).
+export function alignDrop({ top, bottom, height }, contentPx) {
+  if (contentPx <= height - top - bottom * 0.5) return 0;
+  return top + contentPx / 2 - (height / 2 + centreDrop({ top, bottom }));
 }
 
 // Horizontally the quipu may use the full width, minus the data drawer when it is open.

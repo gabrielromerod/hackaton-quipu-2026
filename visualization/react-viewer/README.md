@@ -53,14 +53,18 @@ shaded box behind the selected group, a ball around the selected knot, hover lab
 the free area for every size (it starts below the toolbar and may run a little under the transport), selecting flies to the
 selection, an opening shot sweeps in. Data: colour modes (recorded, vivid, inferred, similarity sets), focus, similar quipus
 with five metrics and "Compare side by side", cord/knot/group/primary records, the cord list, the sets editor, the Huánuco
-comparison (`#/huanuco`: equalities first, the whole quipu below with the compared group in full colour).
+comparison (`#/huanuco`: tall frames so the rope reads, a large equalities table between the two groups, and in the corner of each
+frame a miniature of the whole quipu that group belongs to, with the group shaded; a very wide quipu gets a wide miniature).
+Both comparisons (the Huánuco page and "Compare side by side" from a similar group) are the same component, `ui/comparison/`:
+model, a large equalities table, model, a whole-quipu miniature in each frame, the closest matches as a strip. A row with a missing
+value is never called equal (`domain/similarity.js`).
 Keyboard: `Space`, `← →`, `↑ ↓`, `[ ]`, `Home`/`End`, `L`, `D`, `Esc` (also listed in the drawer).
 
 ## Checked
 
 Behaviour was checked by hand in the in-app browser (QU0004_KH0005, QU0442_KH0457, QU0399_KH0001, QU0333_KH0349 and the
 Huánuco page): load and drawing, group selection, the side-by-side comparison, cord list, keyboard, knots, sets, theme, the
-Huánuco page; no console errors. Frame rate was not measured on a real GPU. `npm test` runs 11 tests of the domain and the
+Huánuco page; no console errors. Frame rate was not measured on a real GPU. `npm test` runs 13 tests of the domain and the
 adapters that need no browser; the 3D classes and the components have no automated tests.
 
 ## Not done

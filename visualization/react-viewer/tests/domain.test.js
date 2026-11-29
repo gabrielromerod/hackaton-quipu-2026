@@ -2,13 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { kindOf, valueText } from "../src/domain/cords.js";
-import { centreDrop, contextExtent, heightFill, labelStep, tagScale, widthFill } from "../src/domain/framing.js";
+import { alignDrop, centreDrop, contextExtent, heightFill, labelStep, tagScale, widthFill } from "../src/domain/framing.js";
 import { commandFor } from "../src/domain/keymap.js";
 import { CAT, groupColor } from "../src/domain/palette.js";
 import { pageKey, parseHref, parseRoute, recordHref } from "../src/domain/routes.js";
-import { catalogGroupOf, relatedIds, stepFrom } from "../src/domain/selection.js";
+import { catalogGroupOf, groupsFromCords, relatedIds, stepFrom } from "../src/domain/selection.js";
 import { parseSets } from "../src/domain/sets.js";
-import { pickPack, scoreOf, shares } from "../src/domain/similarity.js";
+import { comparable, isClose, pickPack, scoreChips, scoreOf, shares } from "../src/domain/similarity.js";
 
 const cord = (id, extra = {}) => ({ userData: { cord_id: id, label: id, ...extra } });
 const primary = { userData: {} };
@@ -130,4 +130,32 @@ test("framing: the free area, the context and the tags", () => {
   assert.equal(labelStep(10), 5); // crowded: every fifth
   assert.equal(groupColor(1), CAT[0]);
   assert.equal(groupColor(9), CAT[0]); // colours repeat every eight groups
+});
+
+test("groups can be read from the cords when a model comes without a group list", () => {
+  const cords = [cord("a", { group_id: 2 }), cord("b", { group_id: 1 }), cord("c", { group_id: 2 }), cord("d", {}), cord("e", { group_id: null })];
+  assert.deepEqual(groupsFromCords(cords), [
+    { number: 1, member_ids: ["b"] },
+    { number: 2, member_ids: ["a", "c"] },
+  ]); // sorted by group number; cords with no group are left out
+});
+
+test("a missing value is never called equal, nor different", () => {
+  assert.equal(isClose(40, 41, 0.4), true);
+  assert.equal(isClose(40, 60, 9), false);
+  assert.equal(isClose(null, null, 0), false); // both missing: not comparable, not equal
+  assert.equal(isClose(5, undefined, 0), false);
+  assert.equal(comparable(0, 0), true); // zero is a value
+  assert.equal(comparable(0, null), false);
+  assert.deepEqual(scoreChips({ shape_distance: 0.08, knot_distance: 0.43, total_ratio: 1.07 }), ["Shape L2 0.08", "Knots 57%", "Total ratio 1.07×"]);
+});
+
+test("framing: a large quipu hangs off the bottom but never goes under the toolbar", () => {
+  const screen = { top: 120, bottom: 100, height: 800 };
+  assert.ok(heightFill(screen) > 1); // allowed to be taller than the screen: the cords run past the bottom edge
+  const content = 900; // px actually taken on screen (less than the allowance when the width limits first)
+  // content centre = free-area centre + drop; its top edge must land exactly on the toolbar's edge
+  const centre = 800 / 2 + centreDrop(screen) + alignDrop({ ...screen }, content);
+  assert.ok(Math.abs(centre - content / 2 - screen.top) < 1e-9);
+  assert.equal(alignDrop(screen, 400), 0); // a quipu that fits stays centred
 });

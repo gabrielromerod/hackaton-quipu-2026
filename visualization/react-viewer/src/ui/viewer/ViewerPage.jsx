@@ -92,6 +92,7 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
   const compareGroup = compare && groups.find((g) => g.number === selection.group);
 
   return (
+    <>
     <div className="app" data-drawer={drawer.open ? "open" : "closed"}>
       <canvas ref={canvasRef} className="stage-canvas" role="img" aria-label={`3D model of ${title}`} />
       <div className="vignette" aria-hidden="true" />
@@ -122,19 +123,19 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
         onCompare={(neighbors, index) => setCompare({ neighbors, index })}
         sets={sets}
       />
-
-      {compareGroup && world && (
-        <CompareOverlay
-          quipuKey={key}
-          group={compareGroup}
-          values={compareGroup.cord_ids.map((id) => world.byId.get(id)?.userData.value ?? null)}
-          neighbors={compare.neighbors}
-          index={compare.index}
-          setIndex={(index) => setCompare((c) => ({ ...c, index }))}
-          dark={dark}
-          onClose={() => setCompare(null)}
-        />
-      )}
     </div>
+    {compareGroup && world && (
+      <CompareOverlay
+        quipuKey={key}
+        group={compareGroup}
+        values={compareGroup.cord_ids.map((id) => world.byId.get(id)?.userData.value ?? null)}
+        neighbors={compare.neighbors}
+        index={compare.index}
+        setIndex={(index) => setCompare((c) => ({ ...c, index }))}
+        dark={dark}
+        onClose={() => setCompare(null)}
+      />
+    )}
+    </>
   );
 }

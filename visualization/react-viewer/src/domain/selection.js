@@ -25,5 +25,15 @@ export function stepFrom(steps, node, delta) {
   return steps[Math.min(steps.length - 1, Math.max(1, to))]?.node ?? null;
 }
 
+// Catalog groups read from the cords themselves (each cord record names its group), for models that come without a group list.
+export function groupsFromCords(cords) {
+  const byNumber = new Map();
+  for (const { userData } of cords) {
+    if (typeof userData.group_id !== "number") continue;
+    byNumber.set(userData.group_id, [...(byNumber.get(userData.group_id) ?? []), userData.cord_id]);
+  }
+  return [...byNumber].sort(([a], [b]) => a - b).map(([number, member_ids]) => ({ number, member_ids }));
+}
+
 export const catalogGroupOf = (node, groupOf, primary) =>
   node && node !== primary ? (groupOf.get(node.userData.cord_id)?.number ?? null) : null;

@@ -38,6 +38,7 @@
  * @property {(node: object|null, focus: Set<string>) => void} highlight
  * @property {(on: boolean) => void} setLabels
  * @property {(groupNumber: number|null) => void} setSelectedGroup
+ * @property {(groups: {number: number, member_ids: string[]}[]) => void} defineGroups   boxes for a model loaded without groups
  * @property {(node: object|null, knotIndex: number|null) => void} markKnot
  * @property {() => void} play
  * @property {() => void} pause
@@ -66,6 +67,7 @@
  * @property {object} primary
  * @property {Map<string, object>} byId
  * @property {{id: string, node: object}[]} steps   reading order, primary cord first
+ * @property {number} aspect   width over height of the whole model
  */
 
 /**
