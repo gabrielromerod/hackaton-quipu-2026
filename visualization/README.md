@@ -267,3 +267,8 @@ Windows x64 Python, Three.js, the SQLite database, the reference slide, and the 
 The portable runtime is the [Python 3.14.3 Windows embeddable package](https://www.python.org/ftp/python/3.14.3/python-3.14.3-embed-amd64.zip).
 The browser scripts and license come from [Three.js r147](https://registry.npmjs.org/three/-/three-0.147.0.tgz).
 When the local scripts are present, standalone viewer exports also embed them directly.
+
+## React viewer (`react-viewer/`)
+
+A React + Vite port of the 3D catalog page, started 2026-11-29. It reads the same data through `GET /api/<QU>_<KH>.json`
+served by `serve_3d.py`. See its [README](react-viewer/README.md) for commands, the data input and what is not ported yet.

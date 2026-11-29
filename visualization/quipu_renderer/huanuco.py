@@ -50,7 +50,8 @@ def reference_model(directory, group_number, parse_expression, palette):
     return to_glb(scene)
 
 
-def render_huanuco(directory, pages):
+def huanuco_data(directory, pages):
+    """The comparison payload: for each reference group, every catalog group of the same size ranked by distance."""
     raw = (directory / "visual-search.json").read_bytes()
     search = json.loads(raw)
     report = json.loads((directory / "group-patterns.json").read_bytes())
@@ -100,6 +101,11 @@ def render_huanuco(directory, pages):
             "matches": sorted(candidates, key=lambda row: (row["distance"], row["name"])),
         }
 
+    return compare
+
+
+def render_huanuco(directory, pages):
+    compare = huanuco_data(directory, pages)
     web = Path(__file__).parent / "web"
     stage = (web / "huanuco-stage.html").read_text(encoding="utf-8")
     styles = (web / "huanuco-stage.css").read_text(encoding="utf-8")

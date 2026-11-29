@@ -19,10 +19,11 @@ from analysis.reconstruction.corpus import PROCESSED_DIR, connect  # noqa: E402
 from analysis.reconstruction.colors import load_palette, parse_expression  # noqa: E402
 from quipu_renderer import Quipu  # noqa: E402
 from quipu_renderer.catalog import page_name  # noqa: E402
-from quipu_renderer.huanuco import reference_model, render_huanuco  # noqa: E402
+from quipu_renderer.huanuco import huanuco_data, reference_model, render_huanuco  # noqa: E402
 from quipu_renderer.preview import render_preview, render_preview_model  # noqa: E402
 from quipu_renderer.web_assets import THREE_ASSETS, VENDOR  # noqa: E402
 
+API = re.compile(r"/api/(QU\d+)_([A-Z]+\d+)\.json\Z")
 PREVIEW = re.compile(r"/(QU\d+)_([A-Z]+\d+)_G(\d+)\.(svg|glb)\Z")
 REFERENCE = re.compile(r"/huanuco-(all|[1-7])\.glb\Z")
 
@@ -72,6 +73,10 @@ def handler_for(catalog):
     def huanuco():
         return render_huanuco(PROCESSED_DIR.parent, {item["href"] for item in catalog})
 
+    @lru_cache(maxsize=1)
+    def huanuco_json():
+        return huanuco_data(PROCESSED_DIR.parent, {item["href"] for item in catalog})
+
     @lru_cache(maxsize=8)
     def reference(group):
         with closing(connect()) as con:
@@ -81,6 +86,11 @@ def handler_for(catalog):
     @lru_cache(maxsize=3)
     def viewer(qu, kh):
         return Quipu(scene_for(qu, kh)).html(catalog=catalog, previews=True, model_url=f"{qu}_{kh}.glb").encode("utf-8")
+
+    @lru_cache(maxsize=3)
+    def viewer_json(qu, kh):
+        data = Quipu(scene_for(qu, kh)).viewer_data(catalog=catalog, previews=True, model_url=f"{qu}_{kh}.glb")
+        return json.dumps(data, ensure_ascii=False).encode("utf-8")
 
     @lru_cache(maxsize=2)
     def model(qu, kh):
@@ -94,6 +104,23 @@ def handler_for(catalog):
             name = path.removeprefix("/vendor/")
             if path.startswith("/vendor/") and name in THREE_ASSETS and (VENDOR / name).is_file():
                 self.send_document((VENDOR / name).read_bytes(), "text/javascript; charset=utf-8", "private, max-age=3600")
+                return
+            api = API.fullmatch(path)
+            if api and "/" + page_name(*api.groups()) in routes:
+                self.send_document(viewer_json(*api.groups()), "application/json; charset=utf-8", "no-cache")
+                return
+            if path == "/api/huanuco.json":
+                try:
+                    body = json.dumps(huanuco_json(), ensure_ascii=False).encode("utf-8")
+                except (ValueError, OSError, KeyError) as error:
+                    self.log_error("Huanuco comparison: %s", error)
+                    self.send_error(503, "The Huanuco comparison reports are unavailable or incompatible")
+                    return
+                self.send_document(body, "application/json; charset=utf-8", "no-cache")
+                return
+            if path == "/api/catalog.json":
+                self.send_document(json.dumps(catalog, ensure_ascii=False).encode("utf-8"),
+                                   "application/json; charset=utf-8", "no-cache")
                 return
             if path == "/palette.html":
                 self.send_document(palette_page(), "text/html; charset=utf-8", "no-cache")
