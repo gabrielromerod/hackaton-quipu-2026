@@ -35,6 +35,54 @@ are not merged into `main` at this date.
 - **Game references:** vocabulary only (ages, resources, wonder, "gg, wp") and an original TikZ emblem. No game
   artwork, logos or fonts.
 
+## Revision: scientific publication standard
+
+Same day, the team adopted a scientific publication standard for `presentation/` (recorded in the root
+[`AGENTS.md`](../../AGENTS.md)). The paper now states the research gap and three hypotheses (H1 pair excess, H2
+specificity against placebos, H3 full template), adds a pipeline figure and an observed-versus-null figure with 95 %
+intervals, adds an effect-size column (observed over null mean, derived in `build.py` rather than stored), and ends
+with a Conclusions section that reports each hypothesis. The closure test moved from a hard-coded list into the
+snapshot with its seed (1681) and command (`analysis/closure_study.py`); it comes from `docs/ranking-and-closure.md` on
+the evidence branch and was not re-run.
+Validated with `python3 presentation/build.py` (paper now 8 pages including the appendix; no overfull boxes or
+undefined references), the 3 unit tests (now also checking a derived ratio) and `npm run format:check`; pages 1–5
+were checked visually at 80 dpi. The pitch is unchanged.
+
+## Revision: branch inventory and specificity study
+
+Late on the same day the team asked for an inventory of all branches and a check of the reported findings before the
+final review. The outcome is the [status note](../research/2026-11-28-analysis-status-and-specificity.md). It adds a
+self-contained study, `analysis/huanuco_specificity.py`, because the 50/50 placebo band overlaps the Huánuco band and
+the earlier comparison could not separate the two. The paper gains a share-profile figure, a specificity table and a
+table of nine two-block windows; the pitch's results slide now shows the share profile. The paper also states that
+groups always come from the catalog and that the corpus has 605 record slots. Validated with the full build (paper 10
+pages, decks 10 slides, no overfull boxes or undefined references), 7 study tests, 3 build tests and
+`npm run format:check`.
+
+## Revision: one merged tree
+
+Before committing, the team asked for everything in one place. `quipu-evidence-handoff`, `evidence-viewer` and
+`react-viewer` were merged into `scientific-standards`; conflicts were in five documentation files and were resolved by
+keeping both sides. The analysis, closure, branch, ranking and reconstruction commands were re-run on the merged tree
+and reproduce the snapshot, so the paper no longer describes the evidence as unmerged or the closure test as not
+re-run. The earlier statements in this record about unmerged branches describe the state before this revision. The two
+generated reports from `react-viewer` stay tracked for now: the 3D catalog reads them and their generator,
+`analysis/group_patterns.py`, is not in the repository.
+
+## Revision: the paper as a story with two approaches
+
+The team clarified that the analysis has two approaches of different size and focus, with the 3D viewer as their common
+ground: the window statistics in the repository, and a second approach that Juan Aquino Espinoza is developing outside
+it. The paper gains a section that tells the work in the order it happened (with a five-step figure), a subsection
+naming both approaches and the shared instrument, and an interpretation subsection with three readings of the balance
+result. The second approach is the group-by-group similarity whose script is missing from the repository. It has its own subsection, `presentation/paper/approach-2.tex`, written as a draft template: figures read from the committed report are labelled as not reproduced, and `\todojuan{...}` markers show what its author must add. No result depends on it. The viewer's build and check history is in the [viewer process note](../research/2026-11-29-viewer-scientific-process.md). On the merged tree the 3D
+catalog was opened in a browser: a record page, a catalog group selection and the Huánuco comparison with its match
+cards loaded with no console errors.
+
+A later commit on `react-viewer` (`37527a2`, a React and Vite port of the 3D viewer) was merged on 2026-11-29 after the team confirmed it; its sources were formatted with Prettier.
+
+On 2026-11-29 the paper gained a section on how the 3D models are built (scene, layout, meshes, glTF, with counts and timings from the corpus validation) and a paragraph on what the instrument makes possible. The pitch was updated to match: two sizes of reading, the model pipeline on the viewer slide, the group-by-group base rate in place of the segmentation bullet, the three readings of the balance result, and each member's part on the team slide.
+
 ## Tradeoffs
 
 - The PDFs and corpus-derived figures are not tracked (`presentation/dist/`, `presentation/generated/`): the corpus

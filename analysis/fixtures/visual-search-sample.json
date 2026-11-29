@@ -1,0 +1,2420 @@
+{
+ "schema_version": 1,
+ "parameters": {
+  "edition": "medium",
+  "audit_editions": [
+   "small",
+   "medium",
+   "large"
+  ],
+  "revision": "00f56d77fd021ead55177dd046c34340638c2609",
+  "okr_version": "2.1.0",
+  "seed": 1549,
+  "color_seed": 1550,
+  "conditional_seed": 1551,
+  "permutations": 19,
+  "pair_targets": {
+   "state": 0.5333333333333333,
+   "local": 0.5797101449275363
+  },
+  "pair_tolerance": 0.04,
+  "pair_min_total": 20,
+  "pair_tolerance_sensitivity": [
+   0.02,
+   0.04,
+   0.06
+  ],
+  "full_targets": {
+   "recorded": [
+    800,
+    700,
+    800,
+    580,
+    500,
+    500
+   ],
+   "hypothesis": [
+    800,
+    700,
+    800,
+    700,
+    500,
+    500
+   ]
+  },
+  "full_tolerance": 0.035,
+  "full_balance_tolerance": 0.04,
+  "generation_command": "python analysis/run.py --permutations 19 --seed 1549",
+  "reference_source": "https://hackatonquipu.com/bases#ficha-huanuco"
+ },
+ "palette": {
+  "0B": {
+   "name": "moderate olive brown",
+   "hex": "#64400f"
+  },
+  "0D": {
+   "name": "dark grayish olive green",
+   "hex": "#27261a"
+  },
+  "0G": {
+   "name": "light grayish olive",
+   "hex": "#8b734b"
+  },
+  "0K": {
+   "name": "olive black",
+   "hex": "#121910"
+  },
+  "0L": {
+   "name": "dark grayish olive",
+   "hex": "#2b2517"
+  },
+  "0R": {
+   "name": "deep orange",
+   "hex": "#c34d0a"
+  },
+  "0Y": {
+   "name": "dark orange yellow",
+   "hex": "#c37629"
+  },
+  "AB": {
+   "name": "light brown",
+   "hex": "#a86540"
+  },
+  "B": {
+   "name": "moderate yellowish brown",
+   "hex": "#7d512d"
+  },
+  "BB": {
+   "name": "dark yellowish brown",
+   "hex": "#3f2512"
+  },
+  "BD": {
+   "name": "dark grayish yellowish brown",
+   "hex": "#3d2b1f"
+  },
+  "BG": {
+   "name": "grayish blue",
+   "hex": "#4a545c"
+  },
+  "BL": {
+   "name": "pale blue",
+   "hex": "#919192"
+  },
+  "BS": {
+   "name": "strong brown",
+   "hex": "#753313"
+  },
+  "BY": {
+   "name": "light grayish yellowish brown",
+   "hex": "#b48764"
+  },
+  "CB": {
+   "name": "dark grayish brown",
+   "hex": "#32221a"
+  },
+  "D0": {
+   "name": "dark olive",
+   "hex": "#362c12"
+  },
+  "DB ": {
+   "name": "deep brown",
+   "hex": "#4d220e"
+  },
+  "DG": {
+   "name": "dark olive green",
+   "hex": "#232c16"
+  },
+  "EB": {
+   "name": "grayish yellowish brown",
+   "hex": "#785840"
+  },
+  "FB": {
+   "name": "brownish black",
+   "hex": "#140f0b"
+  },
+  "FR": {
+   "name": "strong reddish brown",
+   "hex": "#7f180d"
+  },
+  "G": {
+   "name": "grayish olive green",
+   "hex": "#48442d"
+  },
+  "G0": {
+   "name": "grayish olive",
+   "hex": "#52442c"
+  },
+  "GA": {
+   "name": "brownish gray",
+   "hex": "#503d33"
+  },
+  "GB": {
+   "name": "light grayish reddish brown",
+   "hex": "#966a57"
+  },
+  "GG": {
+   "name": "grayish green",
+   "hex": "#575e4e"
+  },
+  "GL": {
+   "name": "moderate greenish blue",
+   "hex": "#30626b"
+  },
+  "GR": {
+   "name": "dark green",
+   "hex": "#49423d"
+  },
+  "GY": {
+   "name": "olive gray",
+   "hex": "#4d4234"
+  },
+  "HB": {
+   "name": "grayish brown",
+   "hex": "#5a3d30"
+  },
+  "KB": {
+   "name": "dark brown",
+   "hex": "#38170c"
+  },
+  "KG": {
+   "name": "dark greenish gray",
+   "hex": "#45433b"
+  },
+  "LA": {
+   "name": "bluish gray",
+   "hex": "#7d746d"
+  },
+  "LB": {
+   "name": "deep yellowish brown",
+   "hex": "#593315"
+  },
+  "LC": {
+   "name": "dark grayish blue",
+   "hex": "#2c3337"
+  },
+  "LD": {
+   "name": "dark bluish gray",
+   "hex": "#464544"
+  },
+  "LG": {
+   "name": "light greenish gray",
+   "hex": "#baaf96"
+  },
+  "LK": {
+   "name": "black",
+   "hex": "#131313"
+  },
+  "MB": {
+   "name": "moderate brown",
+   "hex": "#673923"
+  },
+  "MG": {
+   "name": "medium gray",
+   "hex": "#817066"
+  },
+  "NB": {
+   "name": "strong yellowish brown",
+   "hex": "#95500c"
+  },
+  "PB": {
+   "name": "deep blue",
+   "hex": "#002f55"
+  },
+  "PG": {
+   "name": "pale green",
+   "hex": "#8d917a"
+  },
+  "PK": {
+   "name": "unknown Urton color",
+   "hex": "#ee9086"
+  },
+  "PR": {
+   "name": "deep reddish brown",
+   "hex": "#490005"
+  },
+  "R": {
+   "name": "dark reddish orange",
+   "hex": "#9b2f1f"
+  },
+  "R0": {
+   "name": "gray reddish orange",
+   "hex": "#b85d43"
+  },
+  "RB": {
+   "name": "moderate reddish brown",
+   "hex": "#712f26"
+  },
+  "RD": {
+   "name": "grayish reddish brown",
+   "hex": "#5e3830"
+  },
+  "RG": {
+   "name": "greenish gray",
+   "hex": "#7a7666"
+  },
+  "RL": {
+   "name": "light reddish brown",
+   "hex": "#aa6651"
+  },
+  "RM": {
+   "name": "moderate red",
+   "hex": "#ab343a"
+  },
+  "SB": {
+   "name": "brownish orange",
+   "hex": "#b15124"
+  },
+  "SR": {
+   "name": "strong red",
+   "hex": "#bf2233"
+  },
+  "SY": {
+   "name": "strong yellow",
+   "hex": "#e59e1f"
+  },
+  "TG": {
+   "name": "dark bluish green",
+   "hex": "#013a33"
+  },
+  "VB": {
+   "name": "vivid dark greenish blue",
+   "hex": "#022027"
+  },
+  "VG": {
+   "name": "vivid dark green",
+   "hex": "#16251c"
+  },
+  "VR": {
+   "name": "vivid deep red",
+   "hex": "#4f0014"
+  },
+  "W": {
+   "name": "white",
+   "hex": "#f4f4f4"
+  },
+  "YB": {
+   "name": "light yellowish brown",
+   "hex": "#bb8b54"
+  },
+  "YG": {
+   "name": "dark grayish green",
+   "hex": "#313830"
+  },
+  "YY": {
+   "name": "pale yellow",
+   "hex": "#ffdb8b"
+  }
+ },
+ "default_record": "QU0448:1",
+ "reference_record": "QU1001:1",
+ "demo_candidates": [
+  {
+   "key": "QU0448:1",
+   "quipu_id": "QU0448",
+   "okr_id": "KH0463",
+   "alias": "UR226",
+   "provenance": "Pachacamac",
+   "source": "okr",
+   "cord_count": 47,
+   "pendants": 36,
+   "missing_values": 4,
+   "uncertain_colors": 0,
+   "group_count": 13,
+   "pair_count": 2,
+   "full_count": 0,
+   "pair_incomplete": 6,
+   "pair_ruled_out": 0,
+   "full_incomplete": 0,
+   "orders": [
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   "groups": [
+    5,
+    6
+   ],
+   "totals": [
+    70,
+    61
+   ],
+   "profiles": [
+    "state"
+   ],
+   "error": 0.0010178117048346147,
+   "first_share": 0.5343511450381679,
+   "boundary_color_change": true
+  }
+ ],
+ "records": {
+  "QU1001:1": {
+   "quipu_id": "QU1001",
+   "okr_id": null,
+   "record_index": 1,
+   "alias": "Huánuco reproduction",
+   "museum": null,
+   "provenance": "Huánuco (modern reference)",
+   "image_url": null,
+   "source": "event-reference",
+   "cords": [
+    {
+     "cord_id": "huanuco:cord:1",
+     "recorded_order": 1,
+     "total_value": 400,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 1
+    },
+    {
+     "cord_id": "huanuco:cord:2",
+     "recorded_order": 2,
+     "total_value": 400,
+     "color_pattern": "W:KB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 1
+    },
+    {
+     "cord_id": "huanuco:cord:3",
+     "recorded_order": 3,
+     "total_value": 150,
+     "color_pattern": "KB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 4,
+     "model_group": 2
+    },
+    {
+     "cord_id": "huanuco:cord:4",
+     "recorded_order": 4,
+     "total_value": 150,
+     "color_pattern": "KB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 4,
+     "model_group": 2
+    },
+    {
+     "cord_id": "huanuco:cord:5",
+     "recorded_order": 5,
+     "total_value": 200,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 4,
+     "model_group": 2
+    },
+    {
+     "cord_id": "huanuco:cord:6",
+     "recorded_order": 6,
+     "total_value": 200,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 4,
+     "model_group": 2
+    },
+    {
+     "cord_id": "huanuco:cord:7",
+     "recorded_order": 7,
+     "total_value": 120,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:8",
+     "recorded_order": 8,
+     "total_value": 60,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:9",
+     "recorded_order": 9,
+     "total_value": 120,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:10",
+     "recorded_order": 10,
+     "total_value": 60,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:11",
+     "recorded_order": 11,
+     "total_value": 400,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:12",
+     "recorded_order": 12,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 3
+    },
+    {
+     "cord_id": "huanuco:cord:13",
+     "recorded_order": 13,
+     "total_value": 240,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:14",
+     "recorded_order": 14,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:15",
+     "recorded_order": 15,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:16",
+     "recorded_order": 16,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:17",
+     "recorded_order": 17,
+     "total_value": 60,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:18",
+     "recorded_order": 18,
+     "total_value": 40,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:19",
+     "recorded_order": 19,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:20",
+     "recorded_order": 20,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:21",
+     "recorded_order": 21,
+     "total_value": 40,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 3,
+     "model_group": 4
+    },
+    {
+     "cord_id": "huanuco:cord:22",
+     "recorded_order": 22,
+     "total_value": 68,
+     "color_pattern": "BL",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 6,
+     "model_group": 5
+    },
+    {
+     "cord_id": "huanuco:cord:23",
+     "recorded_order": 23,
+     "total_value": 40,
+     "color_pattern": "GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 6,
+     "model_group": 5
+    },
+    {
+     "cord_id": "huanuco:cord:24",
+     "recorded_order": 24,
+     "total_value": 40,
+     "color_pattern": "GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 6,
+     "model_group": 5
+    },
+    {
+     "cord_id": "huanuco:cord:25",
+     "recorded_order": 25,
+     "total_value": 500,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": 2,
+     "model_group": 6
+    },
+    {
+     "cord_id": "huanuco:cord:26",
+     "recorded_order": 26,
+     "total_value": 500,
+     "color_pattern": "W:KB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": null,
+     "model_group": 7
+    },
+    {
+     "cord_id": "huanuco:cord:3.1",
+     "recorded_order": 1,
+     "total_value": 10,
+     "color_pattern": "BL",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "huanuco:cord:3",
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": null,
+     "model_group": null
+    },
+    {
+     "cord_id": "huanuco:cord:4.1",
+     "recorded_order": 1,
+     "total_value": 20,
+     "color_pattern": "BL",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "huanuco:cord:4",
+     "okr_classification": null,
+     "okr_group_id": null,
+     "group_spacing_cm": null,
+     "model_group": null
+    }
+   ],
+   "groups": [
+    {
+     "source_group_id": 1,
+     "index": 0,
+     "number": 1,
+     "first_order": 1,
+     "last_order": 2,
+     "cord_ids": [
+      "huanuco:cord:1",
+      "huanuco:cord:2"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 800,
+     "total": 800,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "illustrative",
+     "spacing_cm": 2
+    },
+    {
+     "source_group_id": 2,
+     "index": 1,
+     "number": 2,
+     "first_order": 3,
+     "last_order": 6,
+     "cord_ids": [
+      "huanuco:cord:3",
+      "huanuco:cord:4",
+      "huanuco:cord:5",
+      "huanuco:cord:6"
+     ],
+     "size": 4,
+     "issues": [],
+     "known_values": 4,
+     "observed_sum": 700,
+     "total": 700,
+     "complete_colors": 4,
+     "color_diversity": 2,
+     "spacing_status": "illustrative",
+     "spacing_cm": 4
+    },
+    {
+     "source_group_id": 3,
+     "index": 2,
+     "number": 3,
+     "first_order": 7,
+     "last_order": 12,
+     "cord_ids": [
+      "huanuco:cord:7",
+      "huanuco:cord:8",
+      "huanuco:cord:9",
+      "huanuco:cord:10",
+      "huanuco:cord:11",
+      "huanuco:cord:12"
+     ],
+     "size": 6,
+     "issues": [],
+     "known_values": 6,
+     "observed_sum": 800,
+     "total": 800,
+     "complete_colors": 6,
+     "color_diversity": 2,
+     "spacing_status": "illustrative",
+     "spacing_cm": 2
+    },
+    {
+     "source_group_id": 4,
+     "index": 3,
+     "number": 4,
+     "first_order": 13,
+     "last_order": 21,
+     "cord_ids": [
+      "huanuco:cord:13",
+      "huanuco:cord:14",
+      "huanuco:cord:15",
+      "huanuco:cord:16",
+      "huanuco:cord:17",
+      "huanuco:cord:18",
+      "huanuco:cord:19",
+      "huanuco:cord:20",
+      "huanuco:cord:21"
+     ],
+     "size": 9,
+     "issues": [],
+     "known_values": 9,
+     "observed_sum": 580,
+     "total": 580,
+     "complete_colors": 9,
+     "color_diversity": 2,
+     "spacing_status": "illustrative",
+     "spacing_cm": 3
+    },
+    {
+     "source_group_id": 5,
+     "index": 4,
+     "number": 5,
+     "first_order": 22,
+     "last_order": 24,
+     "cord_ids": [
+      "huanuco:cord:22",
+      "huanuco:cord:23",
+      "huanuco:cord:24"
+     ],
+     "size": 3,
+     "issues": [],
+     "known_values": 3,
+     "observed_sum": 148,
+     "total": 148,
+     "complete_colors": 3,
+     "color_diversity": 2,
+     "spacing_status": "illustrative",
+     "spacing_cm": 6
+    },
+    {
+     "source_group_id": 6,
+     "index": 5,
+     "number": 6,
+     "first_order": 25,
+     "last_order": 25,
+     "cord_ids": [
+      "huanuco:cord:25"
+     ],
+     "size": 1,
+     "issues": [],
+     "known_values": 1,
+     "observed_sum": 500,
+     "total": 500,
+     "complete_colors": 1,
+     "color_diversity": 1,
+     "spacing_status": "illustrative",
+     "spacing_cm": 2
+    },
+    {
+     "source_group_id": 7,
+     "index": 6,
+     "number": 7,
+     "first_order": 26,
+     "last_order": 26,
+     "cord_ids": [
+      "huanuco:cord:26"
+     ],
+     "size": 1,
+     "issues": [],
+     "known_values": 1,
+     "observed_sum": 500,
+     "total": 500,
+     "complete_colors": 1,
+     "color_diversity": 1,
+     "spacing_status": "not_applicable",
+     "spacing_cm": null
+    }
+   ],
+   "pair_windows": [
+    {
+     "groups": [
+      0,
+      1
+     ],
+     "status": "match",
+     "totals": [
+      800,
+      700
+     ],
+     "first_share": 0.5333333333333333,
+     "error": 0.0,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": [
+      "state"
+     ]
+    },
+    {
+     "groups": [
+      1,
+      2
+     ],
+     "status": "outside_tolerance",
+     "totals": [
+      700,
+      800
+     ],
+     "first_share": 0.4666666666666667,
+     "error": 0.06666666666666665,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      2,
+      3
+     ],
+     "status": "match",
+     "totals": [
+      800,
+      580
+     ],
+     "first_share": 0.5797101449275363,
+     "error": 0.0,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": [
+      "local"
+     ]
+    },
+    {
+     "groups": [
+      3,
+      4
+     ],
+     "status": "outside_tolerance",
+     "totals": [
+      580,
+      148
+     ],
+     "first_share": 0.7967032967032966,
+     "error": 0.2169931517757604,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": []
+    }
+   ],
+   "full_windows": [
+    {
+     "groups": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+     ],
+     "totals": [
+      800,
+      700,
+      800,
+      580,
+      500,
+      500
+     ],
+     "profile_errors": {
+      "recorded": [
+       0.0,
+       0.0
+      ],
+      "hypothesis": [
+       0.025515463917525766,
+       0.015463917525773141
+      ]
+     },
+     "state_total": 2000,
+     "local_total": 1880,
+     "status": "match",
+     "profiles": [
+      "recorded",
+      "hypothesis"
+     ]
+    },
+    {
+     "groups": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "totals": [
+      700,
+      800,
+      580,
+      148,
+      500,
+      500
+     ],
+     "profile_errors": {
+      "recorded": [
+       0.10363571328197857,
+       0.10411476896741156
+      ],
+      "hypothesis": [
+       0.12915117719950434,
+       0.1195786864931847
+      ]
+     },
+     "state_total": 2000,
+     "local_total": 1228,
+     "status": "outside_tolerance",
+     "profiles": []
+    }
+   ],
+   "key": "QU1001:1",
+   "cord_count": 28,
+   "pendants": 26,
+   "missing_values": 0,
+   "uncertain_colors": 0,
+   "group_count": 7,
+   "pair_count": 2,
+   "full_count": 1,
+   "pair_incomplete": 0,
+   "pair_ruled_out": 0,
+   "full_incomplete": 0,
+   "neighbors": [
+    {
+     "record": "QU0550:1",
+     "score": 0.5691436116173797,
+     "terms": [
+      [
+       "color-triplet:W>W>AB",
+       0.060301941884257304
+      ],
+      [
+       "color-triplet:AB>W>W",
+       0.04652889495373668
+      ],
+      [
+       "color:AB",
+       0.04269121100288351
+      ],
+      [
+       "color-pair:AB>AB",
+       0.042371015186954686
+      ],
+      [
+       "color-pair:W>AB",
+       0.03976976995596195
+      ],
+      [
+       "color-pair:W>W",
+       0.037627677702793044
+      ]
+     ]
+    },
+    {
+     "record": "QU0279:1",
+     "score": 0.5261007484916521,
+     "terms": [
+      [
+       "color-triplet:AB>W>W",
+       0.05069630764024844
+      ],
+      [
+       "color-pair:AB>AB",
+       0.04768736593432868
+      ],
+      [
+       "color:AB",
+       0.04651489722007959
+      ],
+      [
+       "color-triplet:AB>AB>AB",
+       0.04475118048013013
+      ],
+      [
+       "color-pair:W>W",
+       0.04234887523829087
+      ],
+      [
+       "color-triplet:W>W>W",
+       0.03719414896868339
+      ]
+     ]
+    }
+   ]
+  },
+  "QU0448:1": {
+   "quipu_id": "QU0448",
+   "alias": "UR226",
+   "museum": "Ethnologisches Museum, Berlin, Germany",
+   "provenance": "Pachacamac",
+   "image_url": "https://www.khipufieldguide.com/sketchbook/khipus/KH0463/images/khipu/KH0463.jpg",
+   "okr_id": "KH0463",
+   "record_index": 1,
+   "source": "okr",
+   "cords": [
+    {
+     "cord_id": "okr:cord:3046339",
+     "recorded_order": 1,
+     "total_value": null,
+     "color_pattern": "AB",
+     "value_status": "no_knots",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017700,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 1.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046340",
+     "recorded_order": 2,
+     "total_value": 216,
+     "color_pattern": "AB | W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017700,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 46,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046341",
+     "recorded_order": 3,
+     "total_value": 336,
+     "color_pattern": "AB:W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017700,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 35.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046342",
+     "recorded_order": 4,
+     "total_value": 1733,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017701,
+     "group_spacing_cm": 1.5,
+     "source_measurement": {
+      "length_cm": 36,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046343",
+     "recorded_order": 5,
+     "total_value": 930,
+     "color_pattern": "AB:GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017701,
+     "group_spacing_cm": 1.5,
+     "source_measurement": {
+      "length_cm": 69,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046344",
+     "recorded_order": 6,
+     "total_value": 2529,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017701,
+     "group_spacing_cm": 1.5,
+     "source_measurement": {
+      "length_cm": 42,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046345",
+     "recorded_order": 7,
+     "total_value": 693,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017701,
+     "group_spacing_cm": 1.5,
+     "source_measurement": {
+      "length_cm": 36.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046346",
+     "recorded_order": 8,
+     "total_value": 5,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017702,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 45,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046347",
+     "recorded_order": 9,
+     "total_value": 8,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017702,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 39,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046348",
+     "recorded_order": 10,
+     "total_value": 23,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017703,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 43,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046349",
+     "recorded_order": 11,
+     "total_value": 49,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017703,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 32,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046350",
+     "recorded_order": 12,
+     "total_value": 10,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017704,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 39,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046351",
+     "recorded_order": 13,
+     "total_value": 60,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017704,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 40.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046352",
+     "recorded_order": 14,
+     "total_value": 4,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017705,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 44.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046353",
+     "recorded_order": 15,
+     "total_value": 57,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017705,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 38.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046354",
+     "recorded_order": 16,
+     "total_value": 103,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017706,
+     "group_spacing_cm": 1.0,
+     "source_measurement": {
+      "length_cm": 46,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046355",
+     "recorded_order": 17,
+     "total_value": 50,
+     "color_pattern": "AB:GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017707,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 44.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046356",
+     "recorded_order": 18,
+     "total_value": 167,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017707,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 32.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046357",
+     "recorded_order": 19,
+     "total_value": 296,
+     "color_pattern": "AB:W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017707,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 28.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046358",
+     "recorded_order": 20,
+     "total_value": null,
+     "color_pattern": "AB:GG",
+     "value_status": "no_knots",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017708,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 49,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046359",
+     "recorded_order": 21,
+     "total_value": 188,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017708,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 33,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046360",
+     "recorded_order": 22,
+     "total_value": 274,
+     "color_pattern": "MB:AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017708,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 34,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046361",
+     "recorded_order": 23,
+     "total_value": 113,
+     "color_pattern": "AB:GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017709,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 41,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046362",
+     "recorded_order": 24,
+     "total_value": 258,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017709,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 29.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046363",
+     "recorded_order": 25,
+     "total_value": 276,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017709,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 40,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046364",
+     "recorded_order": 26,
+     "total_value": 139,
+     "color_pattern": "AB:GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017710,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 34.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046365",
+     "recorded_order": 27,
+     "total_value": 20,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017710,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 46.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046366",
+     "recorded_order": 28,
+     "total_value": 276,
+     "color_pattern": "HB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017710,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 38.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046367",
+     "recorded_order": 29,
+     "total_value": null,
+     "color_pattern": "KB:W",
+     "value_status": "no_knots",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017710,
+     "group_spacing_cm": 0.5,
+     "source_measurement": {
+      "length_cm": 4.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046368",
+     "recorded_order": 30,
+     "total_value": null,
+     "color_pattern": "AB:GG",
+     "value_status": "no_knots",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017711,
+     "group_spacing_cm": 2.0,
+     "source_measurement": {
+      "length_cm": 47.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046369",
+     "recorded_order": 31,
+     "total_value": 1,
+     "color_pattern": "AB:W | W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017711,
+     "group_spacing_cm": 2.0,
+     "source_measurement": {
+      "length_cm": 57,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046370",
+     "recorded_order": 32,
+     "total_value": 786,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017712,
+     "group_spacing_cm": 111.0,
+     "source_measurement": {
+      "length_cm": 25.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046371",
+     "recorded_order": 33,
+     "total_value": 448,
+     "color_pattern": "AB:GG",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017712,
+     "group_spacing_cm": 111.0,
+     "source_measurement": {
+      "length_cm": 68,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046372",
+     "recorded_order": 34,
+     "total_value": 349,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017712,
+     "group_spacing_cm": 111.0,
+     "source_measurement": {
+      "length_cm": 43,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046373",
+     "recorded_order": 35,
+     "total_value": 246,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017712,
+     "group_spacing_cm": 111.0,
+     "source_measurement": {
+      "length_cm": 52,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046374",
+     "recorded_order": 36,
+     "total_value": 130,
+     "color_pattern": "CB:W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 1,
+     "parent_cord_id": null,
+     "okr_classification": null,
+     "okr_group_id": 1017712,
+     "group_spacing_cm": 111.0,
+     "source_measurement": {
+      "length_cm": 14.5,
+      "attachment_cm": 0
+     }
+    },
+    {
+     "cord_id": "okr:cord:3046375",
+     "recorded_order": 1,
+     "total_value": 37,
+     "color_pattern": "KB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046354",
+     "okr_classification": null,
+     "okr_group_id": 1017713,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046376",
+     "recorded_order": 2,
+     "total_value": 51,
+     "color_pattern": "MB:W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046354",
+     "okr_classification": null,
+     "okr_group_id": 1017713,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046377",
+     "recorded_order": 1,
+     "total_value": 160,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046355",
+     "okr_classification": null,
+     "okr_group_id": 1017714,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046378",
+     "recorded_order": 1,
+     "total_value": 175,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046358",
+     "okr_classification": null,
+     "okr_group_id": 1017715,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046379",
+     "recorded_order": 1,
+     "total_value": 297,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046361",
+     "okr_classification": null,
+     "okr_group_id": 1017716,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046380",
+     "recorded_order": 1,
+     "total_value": 300,
+     "color_pattern": "AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046364",
+     "okr_classification": null,
+     "okr_group_id": 1017717,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046381",
+     "recorded_order": 1,
+     "total_value": 15,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046368",
+     "okr_classification": null,
+     "okr_group_id": 1017718,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046382",
+     "recorded_order": 1,
+     "total_value": 9,
+     "color_pattern": "MB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046369",
+     "okr_classification": null,
+     "okr_group_id": 1017719,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046383",
+     "recorded_order": 2,
+     "total_value": 12,
+     "color_pattern": "MB:W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046369",
+     "okr_classification": null,
+     "okr_group_id": 1017719,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046384",
+     "recorded_order": 1,
+     "total_value": 112,
+     "color_pattern": "W",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046372",
+     "okr_classification": null,
+     "okr_group_id": 1017720,
+     "group_spacing_cm": 0.0
+    },
+    {
+     "cord_id": "okr:cord:3046385",
+     "recorded_order": 1,
+     "total_value": 78,
+     "color_pattern": "AB:KB | AB",
+     "value_status": "available",
+     "color_status": "complete",
+     "okr_level": 2,
+     "parent_cord_id": "okr:cord:3046373",
+     "okr_classification": null,
+     "okr_group_id": 1017721,
+     "group_spacing_cm": 0.0
+    }
+   ],
+   "groups": [
+    {
+     "source_group_id": 1017700,
+     "index": 0,
+     "number": 1,
+     "first_order": 1,
+     "last_order": 3,
+     "cord_ids": [
+      "okr:cord:3046339",
+      "okr:cord:3046340",
+      "okr:cord:3046341"
+     ],
+     "size": 3,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 552,
+     "total": null,
+     "complete_colors": 3,
+     "color_diversity": 3,
+     "spacing_status": "available",
+     "spacing_cm": 1.0
+    },
+    {
+     "source_group_id": 1017701,
+     "index": 1,
+     "number": 2,
+     "first_order": 4,
+     "last_order": 7,
+     "cord_ids": [
+      "okr:cord:3046342",
+      "okr:cord:3046343",
+      "okr:cord:3046344",
+      "okr:cord:3046345"
+     ],
+     "size": 4,
+     "issues": [],
+     "known_values": 4,
+     "observed_sum": 5885,
+     "total": 5885,
+     "complete_colors": 4,
+     "color_diversity": 4,
+     "spacing_status": "available",
+     "spacing_cm": 1.5
+    },
+    {
+     "source_group_id": 1017702,
+     "index": 2,
+     "number": 3,
+     "first_order": 8,
+     "last_order": 9,
+     "cord_ids": [
+      "okr:cord:3046346",
+      "okr:cord:3046347"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 13,
+     "total": 13,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017703,
+     "index": 3,
+     "number": 4,
+     "first_order": 10,
+     "last_order": 11,
+     "cord_ids": [
+      "okr:cord:3046348",
+      "okr:cord:3046349"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 72,
+     "total": 72,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "available",
+     "spacing_cm": 1.0
+    },
+    {
+     "source_group_id": 1017704,
+     "index": 4,
+     "number": 5,
+     "first_order": 12,
+     "last_order": 13,
+     "cord_ids": [
+      "okr:cord:3046350",
+      "okr:cord:3046351"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 70,
+     "total": 70,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017705,
+     "index": 5,
+     "number": 6,
+     "first_order": 14,
+     "last_order": 15,
+     "cord_ids": [
+      "okr:cord:3046352",
+      "okr:cord:3046353"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 61,
+     "total": 61,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "available",
+     "spacing_cm": 1.0
+    },
+    {
+     "source_group_id": 1017706,
+     "index": 6,
+     "number": 7,
+     "first_order": 16,
+     "last_order": 16,
+     "cord_ids": [
+      "okr:cord:3046354"
+     ],
+     "size": 1,
+     "issues": [],
+     "known_values": 1,
+     "observed_sum": 103,
+     "total": 103,
+     "complete_colors": 1,
+     "color_diversity": 1,
+     "spacing_status": "available",
+     "spacing_cm": 1.0
+    },
+    {
+     "source_group_id": 1017707,
+     "index": 7,
+     "number": 8,
+     "first_order": 17,
+     "last_order": 19,
+     "cord_ids": [
+      "okr:cord:3046355",
+      "okr:cord:3046356",
+      "okr:cord:3046357"
+     ],
+     "size": 3,
+     "issues": [],
+     "known_values": 3,
+     "observed_sum": 513,
+     "total": 513,
+     "complete_colors": 3,
+     "color_diversity": 3,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017708,
+     "index": 8,
+     "number": 9,
+     "first_order": 20,
+     "last_order": 22,
+     "cord_ids": [
+      "okr:cord:3046358",
+      "okr:cord:3046359",
+      "okr:cord:3046360"
+     ],
+     "size": 3,
+     "issues": [],
+     "known_values": 2,
+     "observed_sum": 462,
+     "total": null,
+     "complete_colors": 3,
+     "color_diversity": 3,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017709,
+     "index": 9,
+     "number": 10,
+     "first_order": 23,
+     "last_order": 25,
+     "cord_ids": [
+      "okr:cord:3046361",
+      "okr:cord:3046362",
+      "okr:cord:3046363"
+     ],
+     "size": 3,
+     "issues": [],
+     "known_values": 3,
+     "observed_sum": 647,
+     "total": 647,
+     "complete_colors": 3,
+     "color_diversity": 3,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017710,
+     "index": 10,
+     "number": 11,
+     "first_order": 26,
+     "last_order": 29,
+     "cord_ids": [
+      "okr:cord:3046364",
+      "okr:cord:3046365",
+      "okr:cord:3046366",
+      "okr:cord:3046367"
+     ],
+     "size": 4,
+     "issues": [],
+     "known_values": 3,
+     "observed_sum": 435,
+     "total": null,
+     "complete_colors": 4,
+     "color_diversity": 4,
+     "spacing_status": "available",
+     "spacing_cm": 0.5
+    },
+    {
+     "source_group_id": 1017711,
+     "index": 11,
+     "number": 12,
+     "first_order": 30,
+     "last_order": 31,
+     "cord_ids": [
+      "okr:cord:3046368",
+      "okr:cord:3046369"
+     ],
+     "size": 2,
+     "issues": [],
+     "known_values": 1,
+     "observed_sum": 1,
+     "total": null,
+     "complete_colors": 2,
+     "color_diversity": 2,
+     "spacing_status": "available",
+     "spacing_cm": 2.0
+    },
+    {
+     "source_group_id": 1017712,
+     "index": 12,
+     "number": 13,
+     "first_order": 32,
+     "last_order": 36,
+     "cord_ids": [
+      "okr:cord:3046370",
+      "okr:cord:3046371",
+      "okr:cord:3046372",
+      "okr:cord:3046373",
+      "okr:cord:3046374"
+     ],
+     "size": 5,
+     "issues": [],
+     "known_values": 5,
+     "observed_sum": 1959,
+     "total": 1959,
+     "complete_colors": 5,
+     "color_diversity": 4,
+     "spacing_status": "available",
+     "spacing_cm": 111.0
+    }
+   ],
+   "pair_windows": [
+    {
+     "groups": [
+      0,
+      1
+     ],
+     "status": "incomplete",
+     "totals": [
+      null,
+      5885
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": {
+      "minimum": 0.08575423333851173,
+      "maximum": 1
+     },
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      1,
+      2
+     ],
+     "status": "outside_tolerance",
+     "totals": [
+      5885,
+      13
+     ],
+     "first_share": 0.9977958630044083,
+     "error": 0.418085718076872,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      2,
+      3
+     ],
+     "status": "outside_tolerance",
+     "totals": [
+      13,
+      72
+     ],
+     "first_share": 0.15294117647058825,
+     "error": 0.3803921568627451,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      3,
+      4
+     ],
+     "status": "match",
+     "totals": [
+      72,
+      70
+     ],
+     "first_share": 0.5070422535211268,
+     "error": 0.026291079812206575,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": [
+      "state"
+     ]
+    },
+    {
+     "groups": [
+      4,
+      5
+     ],
+     "status": "match",
+     "totals": [
+      70,
+      61
+     ],
+     "first_share": 0.5343511450381679,
+     "error": 0.0010178117048346147,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": [
+      "state"
+     ]
+    },
+    {
+     "groups": [
+      7,
+      8
+     ],
+     "status": "incomplete",
+     "totals": [
+      513,
+      null
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": {
+      "minimum": 0,
+      "maximum": 0.5261538461538462
+     },
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      8,
+      9
+     ],
+     "status": "incomplete",
+     "totals": [
+      null,
+      647
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": {
+      "minimum": 0.4165915238954013,
+      "maximum": 1
+     },
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      9,
+      10
+     ],
+     "status": "incomplete",
+     "totals": [
+      647,
+      null
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": {
+      "minimum": 0,
+      "maximum": 0.5979667282809612
+     },
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      10,
+      11
+     ],
+     "status": "incomplete",
+     "totals": [
+      null,
+      null
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": null,
+     "boundary_color_change": true,
+     "profiles": []
+    },
+    {
+     "groups": [
+      11,
+      12
+     ],
+     "status": "incomplete",
+     "totals": [
+      null,
+      1959
+     ],
+     "first_share": null,
+     "error": null,
+     "share_bound": {
+      "minimum": 0.0005102040816326531,
+      "maximum": 1
+     },
+     "boundary_color_change": true,
+     "profiles": []
+    }
+   ],
+   "full_windows": [],
+   "key": "QU0448:1",
+   "cord_count": 47,
+   "pendants": 36,
+   "missing_values": 4,
+   "uncertain_colors": 0,
+   "group_count": 13,
+   "pair_count": 2,
+   "full_count": 0,
+   "pair_incomplete": 6,
+   "pair_ruled_out": 0,
+   "full_incomplete": 0,
+   "neighbors": [
+    {
+     "record": "QU0265:1",
+     "score": 0.31854565499599674,
+     "terms": [
+      [
+       "color-triplet:W>MB>W",
+       0.05421755818556366
+      ],
+      [
+       "color-triplet:MB>W>MB",
+       0.03769079990716398
+      ],
+      [
+       "color-pair:MB>W",
+       0.02933836147141659
+      ],
+      [
+       "color-pair:W>MB",
+       0.02640069694396214
+      ],
+      [
+       "color-pair:W>AB",
+       0.017896633432298404
+      ],
+      [
+       "color-triplet:W>AB>W",
+       0.0177174804552855
+      ]
+     ]
+    },
+    {
+     "record": "QU0539:1",
+     "score": 0.28768937411733897,
+     "terms": [
+      [
+       "color-triplet:W>MB>W",
+       0.07264949851037686
+      ],
+      [
+       "color-triplet:MB>W>MB",
+       0.0540329962751487
+      ],
+      [
+       "color-pair:MB>W",
+       0.0376076376858606
+      ],
+      [
+       "color-pair:W>MB",
+       0.03384196647416913
+      ],
+      [
+       "color:MB",
+       0.017625014504721995
+      ],
+      [
+       "within-color:change",
+       0.014970048181768397
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

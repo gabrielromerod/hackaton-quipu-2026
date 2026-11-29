@@ -35,6 +35,7 @@ Requirements, checked on 2026-11-28:
 | `build.py`                                 | Build entry point (see its docstring for the steps)                                                                    |
 | `data/results-snapshot.json`               | Every number in the paper and slides, with source branch, commit and command. Edit numbers here, never in `.tex` files |
 | `paper/paper.tex`                          | Paper (article class, English)                                                                                         |
+| `paper/approach-2.tex`                     | Draft template for Approach 2 (group similarity); its author replaces each `\todojuan{...}` marker                     |
 | `pitch/pitch-body.tex`                     | Shared slide content; `\tr{English}{Spanish}` selects the language                                                     |
 | `pitch/pitch-en.tex`, `pitch/pitch-es.tex` | English and Spanish decks                                                                                              |
 | `pitch/script-en.md`, `pitch/script-es.md` | Speaker scripts with timings, the 3-minute cut, and likely questions                                                   |

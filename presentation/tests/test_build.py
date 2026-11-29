@@ -21,6 +21,7 @@ class MacroNames(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(build.tex_number(52706), "52,706")
         self.assertEqual(build.tex_number(0.610), "0.61")
+        self.assertEqual(build.tex_number(0.0001), "0.0001")  # the floor of 9,999 shuffles
         self.assertEqual(build.tex_number("30 % a & b"), r"30 \% a \& b")
 
 
@@ -30,6 +31,7 @@ class DocumentsUseDefinedMacros(unittest.TestCase):
         defined = set(re.findall(r"\\newcommand\{\\(R\w+)\}", text))
         self.assertIn("RTestsSeed", defined)
         self.assertIn(r"\newcommand{\RTestsSeed}{1549}", text)  # a seed has no thousands separator
+        self.assertIn(r"\newcommand{\RTestsPairFourWindowsExcess}{1.52}", text)  # 344 / 227.07, derived
         for doc in ("paper/paper.tex", "pitch/pitch-body.tex"):
             used = set(re.findall(r"\\(R[A-Z]\w*)", (HERE / doc).read_text(encoding="utf-8")))
             self.assertEqual(used - defined, set(), doc)

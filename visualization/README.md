@@ -2,6 +2,8 @@
 
 Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library quipu renderer (`quipu_renderer/`) draws SVG, glTF 3D models and a standalone 3D viewer. No frontend framework has been selected; web and Markdown files are formatted with Prettier from the repository root (see [Formatting](#formatting)).
 
+The local visual search draws level-one cords in recorded order and links directly to group and cord evidence. Color expresses source Ascher codes where a palette value is available. A dashed numeric marker indicates a missing value. Group backgrounds identify rule matches and incomplete windows. The selected cord panel exposes subsidiary links and source fields.
+
 Consume analysis outputs through the [data contract](../docs/data-contract.md). Keep scoring and scientific transformations in [analysis](../analysis/README.md); label missing values, assumptions, and uncertainty in the interface. Never present a compatible structural pattern as a decoded historical meaning.
 
 Use English interface copy and accessible labels. Preserve QU and KH identifiers so users can trace results to source records. Avoid exposing restricted corpus files through public bundles or deployment assets.
@@ -19,6 +21,31 @@ npm run format:check   # verify only, for CI and before committing
 ```
 
 Configuration: the root `.prettierrc` (defaults except `printWidth: 120`) and `.prettierignore`. Editors with a Prettier plugin pick up the local version. The viewer template's placeholders survive formatting.
+
+## Evidence viewer (`evidence-viewer/`)
+
+A dependency-free web interface in Spanish (HTML, CSS and ES modules; no build step) that reads the files in `dataset/processed/api/v1/` described in the [front-end and back-end contract](../docs/front-back-contract.md). It computes nothing. Spanish is a deliberate exception to the English-only rule for UI text; see the [decision](../docs/decisions/2026-11-28-spanish-evidence-viewer.md).
+
+| Module (route)                 | What it shows                                                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resumen (`#/resumen`)          | What was searched, a verdict per test (worked, partly, did not work, cannot be evaluated) with the reason, and what cannot be claimed                                      |
+| Patrones (`#/patrones/<QU:n>`) | The 606 records with filters; the cords of a record in recorded order with groups; the rule windows that match, with missing values as `?`; the source record of each cord |
+| Quipu 3D (`#/3d/<QU:n>`)       | The 3D model of a record with the cords of every rule match highlighted, built on demand                                                                                   |
+| Métricas (`#/metricas`)        | Each rule against its shuffled-data control (observed value, chance band, verdict), plus the placebo controls                                                              |
+
+Run it from the repository root:
+
+```sh
+python3 analysis/export_api.py                  # needs the analysis outputs in dataset/processed/
+python3 visualization/serve.py                  # static files plus /render3d, bound to 127.0.0.1
+# open http://127.0.0.1:8765/visualization/evidence-viewer/
+```
+
+`serve.py` builds a record's 3D page when it is first requested (`GET /render3d?key=QU0448:1`): it runs `analysis/reconstruction/build_scene.py`, draws the page with `quipu_renderer` at `low` quality and caches it in `dataset/processed/renders/`. Cords drawn upward (classification `T` or negative level) and their attachments are left out of the 3D page unless the "Mostrar también las cuerdas superiores" box is ticked (`top=1`); the data and the pattern rules are unchanged. Records with more than 1,200 cords ask for confirmation (`force=1`) because their pages exceed 100 MB. The 3D page itself is the renderer's viewer, in English, and loads Three.js from a CDN. Serving the repository root exposes `dataset/raw/` to the local machine only; do not expose the server.
+
+Visual style: ink on paper, taken from the event page (read 2026-11-28): paper `#fff`, ink `#111`, gray `#6e6e6e`, square corners, IM Fell English for text and UnifrakturMaguntia for section titles (loaded from Google Fonts, with Times New Roman as fallback). States are told apart by fill and stroke (solid, double border, struck through, dashed), not by hue; the clay tone `#aa4935` only flags missing data. Cords are drawn in grays by default ("Tinta") and in their recorded colors with the "Color real" switch.
+
+Use `?api=<path>` to point the viewer at another export. A plain `python -m http.server` shows every module except 3D. Checked on 2026-11-28 in the in-app browser (desktop width) for the four modules, `QU0448:1` and `QU1001:1`, with the 3D page rendering for `QU0448:1`; the phone layout was only checked for the earlier single-page version. The only console message was one HTTP 404 (not identified; probably the favicon request). Subsidiary cords are not drawn in Patrones.
 
 ## Quipu renderer (`quipu_renderer/`)
 
@@ -145,9 +172,27 @@ Checked on 2026-11-28:
 - `measured` and `schematic` SVGs for QU0001/KH0002, QU0231/KH0238 and QU0138/KH0141 are byte-identical to those from before this change.
 - Large records print on many pages; the SVG is one tall page and is not split into printer pages.
 
+### Browse the 3D catalog
+
+Run `python visualization/serve_3d.py --port 8766` from the repository root and open
+[the local viewer](http://localhost:8766/). Search by QU, KH, alias, or place. The server reads the Large SQLite edition
+in read-only mode and serves a separate binary model on demand for each record with cords. It uses low mesh resolution for records
+with more than 150 cords. No batch export is needed.
+
+Click a catalog group or its box to highlight its cords and see matches. The camera stays on the whole quipu until you
+use **Fit group**. Each match card uses the same 3D cord, knot and attachment meshes for the matched group and its
+subsidiaries. Select the card to open the full target 3D model with its group selected. Drag a cord directly in either
+camera mode. [Compare with Huánuco](http://localhost:8766/huanuco.html) opens a side-by-side 3D workbench with shared
+rotation and zoom, per-cord proportion charts, the full reference, and the existing shortlist and per-group results.
+The local server uses the existing `dataset/processed/visual-search.json` and `dataset/processed/group-patterns.json`
+reports for this panel. Without a compatible report pair, group display and the cord inspector remain available.
+Restart the server after replacing the reports. The viewer uses the bundled browser scripts in the portable package.
+
+See the [catalog and color display decision](../docs/decisions/2026-11-28-catalog-3d-viewer.md) for the display rules and validation.
+
 ### 3D model (`model3d.py`, `geometry.py`, `gltf.py`, `web/`)
 
-The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page is one standalone file that embeds one 3D layout (expanded by default). It loads Three.js r147 from `https://cdn.jsdelivr.net/npm/three@0.147.0/` (checked 2026-11-27), so it needs network access.
+The `.glb` model opens in Blender, web glTF viewers, and Three.js. A viewer page is one standalone file that embeds one 3D layout (expanded by default). It embeds local Three.js r147 when available and uses the pinned CDN otherwise.
 
 #### Layouts
 
@@ -240,3 +285,60 @@ python3 analysis/reconstruction/validate_corpus.py                       # every
 ```
 
 The Node tests use only `node:test` (checked with Node 24.14.1). The interaction checks in a browser are manual; the report lists what was checked.
+
+## Offline visual search
+
+Build from the repository root. Python 3.11 or later is sufficient, and an ordinary browser opens the generated HTML directly.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/archive_retrieval.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html`. For a quick demo, start with QU0448 / KH0463 and its highlighted 70 + 61 pair, then open its incomplete G1–G2 window and inspect cord #1. Open the modern reference and inspect the six highlighted groups. The [results and demo script](../docs/visual-search-findings.md) lists the exact demonstration path and the empirical controls.
+
+Use the [segmentation environment](../docs/refined-segmentation.md#show-and-reproduce) for `analysis/ensemble_segmentation.py`. With its report present, **14 specialists · learned weights** is the default boundary overlay. The **Huánuco ratios on proposed blocks** filter finds records with a compatible pair under that overlay. Select a result to highlight its cords and inspect the known subtotals, missing values, distance to the reference ratio, and the number of blocks recorded with exactly those cords in the catalog. The boundary selector also offers **14 specialists · review** and **Catalog only**. Solid marks agree with a catalog boundary, dashed marks fall inside a catalog group, and dotted marks are proposals where the catalog grouping is unavailable.
+
+The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal audit** open the two [follow-up cases](../docs/pair-rule-audit.md) with their corresponding visual rules selected.
+
+Search **KH0009** and select the ruled-out window covering #78–81 and #82–85. The selected evidence shows its first-share bound alongside the missing-value markers.
+
+Open **Compare documents and cord patterns**, expand **KH0327**, and select the first six-cord run. The selection highlights the exact cord IDs and displays the recorded values, attachment codes, and position of the unique maximum. The panel includes the modern Huánuco reference segment and the archaeological windows with the same extractor proportions. See [documentary research](../docs/documentary-research.md) for the sources and tests.
+
+Switch **Display colors** to **Minimum contrast palette** to see the smallest set of display colors preserving all known adjacent color changes in those pendants. The current highlights and the recorded expressions remain inspectable. In KH0327, compare eight recorded expressions with three display colors. See the [analysis of color contrasts](../docs/color-contrast.md) for the historical limits and corpus results.
+
+Open **Totals and partials** to switch between ascending sums and descending constraints. The Huánuco examples show the reconstructed 3,880 and the proposed 4,000. Pachacamac shows the conditional 50 at one unavailable detail and the joint residual of 104 across two unavailable details. Puruchuco shows agreement and disagreement between two quipus. [Sources and calculations](../docs/nested-totals.md)
+
+Use the guided examples at the top to open the main cases directly. The Incahuasi panel lists paired recorded positions side by side and lets the user highlight either cord. The closure panel shows what changes when the ending rule is relaxed. The ranking panel reports simulated retrieval separately from the candidate evidence. [Controls and interpretation](../docs/ranking-and-closure.md)
+
+The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
+
+Run `python analysis/segmentation.py` to also show the earlier color and linear model comparisons and the recurring Puruchuco blocks under **Automatic segmentation and repeated blocks**. [Segmentation validation](../docs/segmentation-validation.md)
+
+If the [refined segmentation report](../docs/refined-segmentation.md) is also available, the same control offers **Refined segmentation** and **Fewer cuts for review**. The demo opens KH0385, with its complete and review overlays visible in the boundary selector.
+
+With `cross-calibrated-segmentation.json`, **Compare ensemble cuts** opens held-out record KH0220. Switch between **Cross-calibrated ensemble**, **Ensemble review cuts**, and **Catalog only** to inspect the three views. [Setup and measured agreement](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
+
+## Portable Windows package
+
+Extract the entire `hackaton-quipu-2026` folder and double-click `START-HERE.cmd`. Keep its terminal open while using
+the viewer. The launcher chooses a free local port and opens the default browser. The packaged edition includes
+Windows x64 Python, Three.js, the SQLite database, the reference slide, and the precomputed similarity reports.
+
+The portable runtime is the [Python 3.14.3 Windows embeddable package](https://www.python.org/ftp/python/3.14.3/python-3.14.3-embed-amd64.zip).
+The browser scripts and license come from [Three.js r147](https://registry.npmjs.org/three/-/three-0.147.0.tgz).
+When the local scripts are present, standalone viewer exports also embed them directly.
+
+## React viewer (`react-viewer/`)
+
+A React + Vite port of the 3D catalog page, started 2026-11-29. It reads the same data through `GET /api/<QU>_<KH>.json`
+served by `serve_3d.py`. See its [README](react-viewer/README.md) for commands, the data input and what is not ported yet.

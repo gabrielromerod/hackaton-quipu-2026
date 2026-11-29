@@ -1,0 +1,52 @@
+<header class="top">
+  <a href="/">← 3D catalog</a>
+  <h1>Huánuco</h1>
+</header>
+<section class="overview" aria-label="Full Huánuco quipu">
+  <div class="model full">
+    <canvas id="bench-overview" aria-label="Full Huánuco quipu" role="img"></canvas>
+    <p id="bench-overview-status" role="status"></p>
+    <div class="camera">
+      <button type="button" id="bench-pan" aria-pressed="false">Pan</button>
+      <button type="button" data-pan="left" aria-label="Move left">←</button>
+      <button type="button" data-pan="up" aria-label="Move up">↑</button>
+      <button type="button" data-pan="down" aria-label="Move down">↓</button>
+      <button type="button" data-pan="right" aria-label="Move right">→</button>
+      <button type="button" id="bench-far" aria-label="Zoom out">−</button>
+      <button type="button" id="bench-reset" aria-label="Reset view">100%</button>
+      <button type="button" id="bench-near" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div id="bench-groups" class="groups" aria-label="Reference groups"></div>
+  <small class="note">Schematic 3D · select a group</small>
+</section>
+<section id="bench-details" class="comparison" aria-label="Group comparison" hidden>
+  <article>
+    <header>
+      <h2 id="bench-ref-name"></h2>
+      <span id="bench-ref-values"></span>
+    </header>
+    <div class="model">
+      <canvas id="bench-ref" role="img" aria-label="Selected Huánuco group"></canvas>
+      <p id="bench-ref-status" role="status"></p>
+    </div>
+  </article>
+  <article class="carousel" tabindex="0" aria-label="Similar groups carousel" id="bench-carousel">
+    <header>
+      <h2 id="bench-hit-name" aria-live="polite">Similar groups</h2>
+      <span id="bench-hit-values"></span>
+    </header>
+    <div class="model">
+      <canvas id="bench-hit" role="img" aria-label="Matching catalog group"></canvas>
+      <p id="bench-hit-status" role="status"></p>
+      <button class="slide prev" id="bench-prev" type="button" aria-label="Previous match">‹</button>
+      <button class="slide next" id="bench-next" type="button" aria-label="Next match">›</button>
+    </div>
+    <footer>
+      <button id="bench-play" type="button" aria-label="Play carousel" aria-pressed="false">▶</button>
+      <span id="bench-position" aria-live="polite"></span>
+      <span id="bench-distance"></span>
+      <a id="bench-open">Open 3D ↗</a>
+    </footer>
+  </article>
+</section>

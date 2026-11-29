@@ -77,8 +77,8 @@
   \end{center}
   \vspace{.4em}
   \begin{itemize}
-    \item \tr{Open Quipu, pinned at revision \texttt{\RCorpusRevision}; every number is traced to a QU/KH record and cord.}
-             {Open Quipu, fijado en la revisión \texttt{\RCorpusRevision}; cada número se rastrea a un registro QU/KH y a su cordón.}
+        \item \tr{Open Quipu, revision \texttt{\RCorpusRevision}, read at \textbf{two sizes}: one number per pendant cord, and every knot, branch and color.}
+             {Open Quipu, revisión \texttt{\RCorpusRevision}, leído en \textbf{dos tamaños}: un número por colgante, y cada nudo, rama y color.}
     \item \tr{\RCorpusRecordsWithPendants{} quipus have pendant cords; \RCorpusPendantValuesKnown{} of \RCorpusPendantValuesTotal{}
              pendant values are recorded. \textbf{A missing value is never a zero.}}
              {\RCorpusRecordsWithPendants{} quipus tienen colgantes; hay \RCorpusPendantValuesKnown{} de \RCorpusPendantValuesTotal{}
@@ -125,32 +125,36 @@
 \begin{frame}{\tr{What the corpus says}{Lo que dice el corpus}}
   \begin{columns}[T]
     \begin{column}{.56\textwidth}
-      \begin{tikzpicture}[x=.0105cm, y=1cm, font=\small]
-        % bars: observed windows; whiskers: 95 % of the shuffled corpora; tick: their mean
-        \foreach \y/\lab/\obs/\mean/\lo/\hi in {
-            0/{\tr{Hu\'anuco pair $\pm$4}{Par Hu\'anuco $\pm$4}}/\RTestsPairFourWindowsObserved/\RTestsPairFourWindowsNullMean/\RTestsPairFourWindowsNullLow/\RTestsPairFourWindowsNullHigh,
-            -1/{\tr{Generic 50/50}{Genérico 50/50}}/\RTestsPlaceboFiveZeroWindowsObserved/\RTestsPlaceboFiveZeroWindowsNullMean/\RTestsPlaceboFiveZeroWindowsNullLow/\RTestsPlaceboFiveZeroWindowsNullHigh,
-            -2/{\tr{Split 70/30}{División 70/30}}/\RTestsPlaceboSevenZeroWindowsObserved/\RTestsPlaceboSevenZeroWindowsNullMean/\RTestsPlaceboSevenZeroWindowsNullLow/\RTestsPlaceboSevenZeroWindowsNullHigh} {
-          \node[anchor=east] at (-8,\y) {\lab};
-          \fill[ink] (0,\y-.17) rectangle (\obs,\y+.17);
-          \node[anchor=west] at (\obs+6,\y) {\obs};
-          \draw[coingold, line width=1.6pt] (\lo,\y-.32) -- (\hi,\y-.32);
-          \draw[coingold, line width=1.2pt] (\mean,\y-.42) -- (\mean,\y-.22);
+      \begin{tikzpicture}[x=.162cm, y=.03cm, font=\footnotesize]
+        % share profile: dots are observed windows per 2-point bin, bands are 95 % of the shuffled corpora
+        \foreach \v in {0,40,80,120} {
+          \draw[inkfaint] (30,\v) -- (70,\v);
+          \node[left, color=inkmuted] at (30,\v) {\v};
         }
-        \node[anchor=east] at (-8,-3) {\tr{Full template}{Plantilla completa}};
-        \node[anchor=west] at (0,-3) {\RTestsFullWindowsObserved{} \tr{matches}{coincidencias}};
-        \fill[ink] (0,-3.75) rectangle (25,-3.6); \node[anchor=west, font=\footnotesize] at (30,-3.68) {\tr{observed windows}{ventanas observadas}};
-        \draw[coingold, line width=1.6pt] (0,-4.13) -- (25,-4.13); \node[anchor=west, font=\footnotesize] at (30,-4.13) {\tr{chance (95 \%)}{azar (95 \%)}};
+        \foreach \v in {30,40,50,60,70} \node[below, color=inkmuted] at (\v,0) {\v\,\%};
+        \foreach \x/\obs/\mean/\lo/\hi in \RSpecificityProfileBins {
+          \fill[coingold!40] (\x+.15,\lo) rectangle (\x+1.85,\hi);
+          \draw[coingold!80!black, thick] (\x+.15,\mean) -- (\x+1.85,\mean);
+          \fill[ink] (\x+1,\obs) circle (2.2pt);
+        }
+        \foreach \v/\lab in {53.33/53, 57.97/58} {
+          \draw[terracotta, densely dashed, thick] (\v,0) -- (\v,126);
+          \node[above, color=terracotta] at (\v,126) {\lab\,\%};
+        }
+        \node[above, color=terracotta, anchor=south west] at (59.5,126) {\tr{Hu\'anuco}{Hu\'anuco}};
+        \node at (50,-26) {\tr{first group's share of the pair}{proporción del primer grupo en el par}};
+        \fill[ink] (32,118) circle (2.2pt); \node[anchor=west] at (33,118) {\tr{observed}{observado}};
+        \fill[coingold!40] (31.3,96) rectangle (32.7,108); \node[anchor=west] at (33,102) {\tr{chance (95 \%)}{azar (95 \%)}};
       \end{tikzpicture}
     \end{column}
     \begin{column}{.42\textwidth}
       \begin{itemize}
         \item \tr{The Hu\'anuco pair appears \textbf{more than chance}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
                  {El par Hu\'anuco aparece \textbf{más que el azar}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
-        \item \tr{But a \textbf{generic 50/50 balance} is even stronger: the signal is balance, not Hu\'anuco itself.}
-                 {Pero un \textbf{equilibrio genérico 50/50} es aún más fuerte: la señal es equilibrio, no Hu\'anuco en sí.}
-        \item \tr{\textbf{No quipu} reproduces the full six-group template.}
-                 {\textbf{Ningún quipu} reproduce la plantilla completa de seis grupos.}
+        \item \tr{But the peak sits at \textbf{50/50} and is symmetric. Beyond it, Hu\'anuco's own band is \textbf{at chance} (\RSpecificityHuanucoOnlyObserved{} vs.\ \RSpecificityHuanucoOnlyNullMean{}).}
+                 {Pero el pico está en \textbf{50/50} y es simétrico. Fuera de él, la banda propia de Hu\'anuco está \textbf{al azar} (\RSpecificityHuanucoOnlyObserved{} vs.\ \RSpecificityHuanucoOnlyNullMean{}).}
+        \item \tr{\textbf{No quipu} has the full six-group template; a four-group version is \textbf{\RSpecificityTwoBlockGenericExcess$\times$ chance}.}
+                 {\textbf{Ningún quipu} tiene la plantilla completa de seis grupos; una versión de cuatro grupos es \textbf{\RSpecificityTwoBlockGenericExcess$\times$ el azar}.}
       \end{itemize}
     \end{column}
   \end{columns}
@@ -184,26 +188,35 @@
 
 % ---------------------------------------------------------------- 7. Visual engine
 \setage{5}
-\begin{frame}{\tr{The wonder: every knot traceable}{La maravilla: cada nudo rastreable}}
+\begin{frame}{\tr{The wonder: 3D models built from the data}{La maravilla: modelos 3D construidos desde los datos}}
+  \begin{center}
+    \begin{tikzpicture}[font=\footnotesize, node distance=.34cm,
+        stage/.style={draw=ink, sketch, align=center, text width=2.15cm, minimum height=1.05cm, inner sep=3pt},
+        flow/.style={->, ink, thick}]
+      \node[stage] (a) {\textbf{\tr{Source tables}{Tablas fuente}}\\\tr{cords, knots, colors}{cordones, nudos, colores}};
+      \node[stage, right=of a] (b) {\textbf{\tr{Scene}{Escena}}\\\tr{measured or inferred}{medido o inferido}};
+      \node[stage, right=of b] (c) {\textbf{\tr{Layout}{Disposición}}\\\tr{lengths and order kept}{largos y orden intactos}};
+      \node[stage, right=of c] (d) {\textbf{\tr{Meshes}{Mallas}}\\\tr{tubes and knot wraps}{tubos y vueltas de nudo}};
+      \node[stage, right=of d, fill=coingold!14] (e) {\textbf{\tr{3D model}{Modelo 3D}}\\\tr{source ID on every cord}{ID fuente en cada cordón}};
+      \draw[flow] (a) -- (b); \draw[flow] (b) -- (c); \draw[flow] (c) -- (d); \draw[flow] (d) -- (e);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-.3em}
   \begin{columns}[T]
-    \begin{column}{.5\textwidth}
+    \begin{column}{.56\textwidth}
       \begin{itemize}
-        \item \tr{Each record is rebuilt in 2D and 3D: values, knots, colors along the cord, broken ends.}
-                 {Cada registro se reconstruye en 2D y 3D: valores, nudos, colores a lo largo del cordón, puntas rotas.}
-        \item \tr{The 3D viewer ties the quipu cord by cord; click any knot to reach its source ID.}
-                 {El visor 3D anuda el quipu cordón por cordón; haz clic en cualquier nudo para llegar a su ID de origen.}
-        \item \tr{Measured vs.\ inferred is always labelled; missing is never drawn as zero.}
-                 {Lo medido y lo inferido siempre se etiquetan; lo faltante nunca se dibuja como cero.}
-        \item \tr{\RCorpusRecordsReconstructed{} records, \RReconstructionRecordsFailed{} failures, \RReconstructionPythonTests{} + \RReconstructionNodeTests{} tests.}
-                 {\RCorpusRecordsReconstructed{} registros, \RReconstructionRecordsFailed{} fallas, \RReconstructionPythonTests{} + \RReconstructionNodeTests{} pruebas.}
+        \item \tr{\textbf{Nothing drawn by hand:} one program builds all \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} failures.}
+                 {\textbf{Nada a mano:} un programa construye los \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} fallas.}
+        \item \tr{Each knot keeps its recorded type, turns and direction; a click shows its source ID.}
+                 {Cada nudo conserva su tipo, vueltas y dirección; un clic muestra su ID de origen.}
+        \item \tr{\textbf{Both approaches meet here:} flagged windows and look-alike groups, one viewer.}
+                 {\textbf{Aquí se juntan los dos enfoques:} ventanas marcadas y grupos parecidos, un solo visor.}
       \end{itemize}
-      \vspace{.4em}
-      {\small\chronicle{\tr{Live demo}{Demo en vivo}}}\ {\small\color{inkmuted}\tr{3D viewer, KH0002 and KH0127}{visor 3D, KH0002 y KH0127}}
     \end{column}
-    \begin{column}{.47\textwidth}
+    \begin{column}{.41\textwidth}
       \centering
-      \corpusfigure{width=\linewidth, height=4.8cm, keepaspectratio}{top-candidate-illustrated.png}\par
-      {\scriptsize\color{inkmuted}KH0127 \#82--107, \tr{drawn like the 3D model}{dibujado como el modelo 3D}}
+      \corpusfigure{width=\linewidth, height=2.9cm, keepaspectratio}{top-candidate-illustrated.png}\par
+      {\scriptsize\color{inkmuted}KH0127 \#82--107 \textperiodcentered{} \tr{live demo: 3D viewer}{demo en vivo: visor 3D}}
     \end{column}
   \end{columns}
 \end{frame}
@@ -218,8 +231,8 @@
              {\textbf{El color marca grupos:} vecinos del mismo color son \RTestsColorWithinPct\,\% dentro de grupos vs.\ \RTestsColorAcrossPct\,\% entre grupos ($p=\RTestsColorGapP$).}
     \item \tr{\textbf{Santa:} \RControlsSantaPeakSeries{} of \RControlsSantaSeries{} color-delimited series peak at the 4th cord.}
              {\textbf{Santa:} \RControlsSantaPeakSeries{} de \RControlsSantaSeries{} series delimitadas por color tienen su pico en el 4.\textsuperscript{o} cordón.}
-    \item \tr{\textbf{\RSegmentationSpecialists{} specialists} propose group boundaries: F1 \RSegmentationFOnePct\,\% (+\RSegmentationGainPp{} points over the baseline).}
-             {\textbf{\RSegmentationSpecialists{} especialistas} proponen límites de grupo: F1 \RSegmentationFOnePct\,\% (+\RSegmentationGainPp{} puntos sobre la base).}
+        \item \tr{\textbf{Group by group:} of Hu\'anuco's shapes only two equal cords is common; quipus repeating two shapes are at chance (\RSpecificityMultiTwoObserved{} vs.\ \RSpecificityMultiTwoNullMean).}
+             {\textbf{Grupo por grupo:} de las formas de Hu\'anuco solo dos cordones iguales es común; los quipus que repiten dos formas están al azar (\RSpecificityMultiTwoObserved{} vs.\ \RSpecificityMultiTwoNullMean).}
   \end{itemize}
 \end{frame}
 
@@ -228,12 +241,12 @@
   \begin{itemize}
     \item \tr{\textbf{Five provisional candidates}, led by \textbf{QU0124\,/\,KH0127}, the only one that beats its own shuffles.}
              {\textbf{Cinco candidatos provisionales}, encabezados por \textbf{QU0124\,/\,KH0127}, el único que supera a sus barajas.}
-    \item \tr{Two-group balance like Hu\'anuco's is \textbf{common and real}, but \textbf{not specific} to the model.}
-             {El equilibrio de dos grupos como el de Hu\'anuco es \textbf{común y real}, pero \textbf{no específico} del modelo.}
+    \item \tr{Balance between neighbouring groups is \textbf{real and nested}, but centered on 50/50: \textbf{not specific} to Hu\'anuco.}
+             {El equilibrio entre grupos vecinos es \textbf{real y anidado}, pero centrado en 50/50: \textbf{no específico} de Hu\'anuco.}
     \item \tr{The complete 2,000\,/\,1,880 shape is \textbf{absent} from the corpus: we report it, we do not force it.}
              {La forma completa 2,000\,/\,1,880 está \textbf{ausente} del corpus: la reportamos, no la forzamos.}
-    \item \tr{Next: test against the colonial Santa and Hu\'anuco-region records, and correct for multiple comparisons.}
-             {Siguiente: probar con los registros coloniales de Santa y de la región de Hu\'anuco, y corregir por comparaciones múltiples.}
+        \item \tr{Paired accounts, comparable categories or a recording habit? Next: families of similar groups, and colonial records to read beside the cords.}
+             {¿Cuentas pareadas, categorías comparables o un hábito de registro? Siguiente: familias de grupos parecidos y registros coloniales para leer junto a los cordones.}
   \end{itemize}
   \vspace{.6em}
   \begin{center}
@@ -252,10 +265,10 @@
     \end{column}
     \begin{column}{.66\textwidth}
       \begin{tabular}{@{}l@{}}
-        \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}github.com/RenzoFelixAponte} \\[.45em]
-        \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}github.com/ChristianFrisancho} \\[.45em]
-        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}github.com/gabrielromerod} \\[.45em]
-        \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}github.com/Lavacacharles} \\[.45em]
+        \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}\tr{evidence viewer, React front}{visor de evidencia, front en React} \textperiodcentered{} github.com/RenzoFelixAponte} \\[.45em]
+        \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}\tr{windows against chance, 3D catalog}{ventanas contra el azar, catálogo 3D} \textperiodcentered{} github.com/ChristianFrisancho} \\[.45em]
+        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}\tr{reconstruction, 3D viewer, paper}{reconstrucción, visor 3D, paper} \textperiodcentered{} github.com/gabrielromerod} \\[.45em]
+        \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}\tr{which groups look alike}{qué grupos se parecen} \textperiodcentered{} github.com/Lavacacharles} \\[.45em]
       \end{tabular}
       \par\vspace{1em}
       {\small \tr{Code, data provenance, paper and progress log:}{Código, procedencia de datos, paper y bitácora:}\\

@@ -1,0 +1,45 @@
+{
+  "huanuco": {
+    "year": 1549,
+    "evidence": "Colonial testimony and a modern cord reconstruction",
+    "reference": "https://hackatonquipu.com/bases#ficha-huanuco",
+    "paper_recitation": "https://www.khipufieldguide.com/textosbook/recitations/m_04.html",
+    "extractors": [120, 60, 120, 60],
+    "extractors_and_weavers": [120, 60, 120, 60, 400, 40]
+  },
+  "chucuyto": {
+    "year": 1539,
+    "evidence": "User-supplied lecture slide, lines 32–39. Published archival study independently reports 696 according to the khipu, 160 in the royal treasury books, and a difference of 536.",
+    "reference": "https://dialnet.unirioja.es/descarga/articulo/4661798.pdf",
+    "clothing_received_components": [460, 236],
+    "clothing_received_total": 696,
+    "clothing_charged_in_books": 160
+  },
+  "angaraes": {
+    "year": 1544,
+    "evidence": "User-supplied lecture table. Bracketed totals are editorial. Text order is available, cord order is not established.",
+    "archive": "Archivo General de Indias, Justicia 405 B, title of Francisco de Balboa, 4 April 1544",
+    "paper_recitation": "https://www.khipufieldguide.com/textosbook/recitations/m_54.html",
+    "groups": {
+      "Asto Cacas": [
+        ["Lilcay", 35, 30],
+        ["Vcuchuraca", 32, 9],
+        ["Quinoagua", 32, 15]
+      ],
+      "Sagamisa": [
+        ["Yspas", 22, 12],
+        ["Angomacar", 36, 14],
+        ["Pongos", 16, 10],
+        ["Paucamarca", 8, 7]
+      ]
+    }
+  },
+  "santa": {
+    "year": 1670,
+    "evidence": "Published proposed alignment of a revisita and six archaeological records",
+    "reference": "https://doi.org/10.1215/00141801-4260638",
+    "records": ["KH0323", "KH0324", "KH0325", "KH0326", "KH0327", "KH0328"],
+    "document_tributaries": 132,
+    "published_six_cord_groups": 133
+  }
+}

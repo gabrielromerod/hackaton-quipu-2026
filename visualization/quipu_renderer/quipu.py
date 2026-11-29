@@ -10,13 +10,16 @@ from html import escape
 from pathlib import Path
 
 from . import svg as _svg
+from .catalog import attach_similarity, catalog_groups, load_similarity, page_name
 from .gltf import to_glb
+from .web_assets import three_scripts
 from .model3d import LAYOUTS as LAYOUTS_3D, QUALITY
 
 SCHEMAS = ("quipu-scene/0.1", "quipu-scene/0.2")  # 0.2 adds optional fields; 0.1 scenes still draw
 HERE = Path(__file__).parent
 WEB = HERE / "web"
-VIEWER_SCRIPTS = ("timeline.js", "viewer.js")  # inlined in this order
+REPO_ROOT = HERE.parents[1]
+VIEWER_SCRIPTS = ("timeline.js", "match-preview.js", "viewer.js")  # inlined in this order
 
 
 def _check(value, allowed, name):
@@ -133,8 +136,9 @@ class Quipu:
         _check(layout, self.LAYOUTS_3D, "layout")
         return to_glb(self.scene, layout, self.quality)
 
-    def html(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True) -> str:
-        """Standalone 3D viewer page (one file: page, styles, script and model).
+    def viewer_data(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True,
+                    *, catalog: list[dict] | None = None, previews: bool = False, model_url: str | None = None) -> dict:
+        """The data a 3D viewer page needs (the ``QUIPU`` object of ``html()``), as a JSON-ready dict.
 
         ``highlights`` preloads similarity sets: ``{"Block A": "1-6, 9", "Pair": ["2.1", "9.1"]}``.
         Cords are named by dotted order path ("2.1" is subsidiary 1 of cord 2); ranges cover
@@ -144,13 +148,38 @@ class Quipu:
             if ":" in name or "\n" in name:  # the viewer reads one "Name: cords" line per set
                 raise ValueError(f"a set name cannot contain ':' or a line break: {name!r}")
         sets = [{"label": name, "cords": cords} for name, cords in (highlights or {}).items()]
-        data = {"layout": layout, "glb": base64.b64encode(self.glb(layout)).decode("ascii"),
-                "highlights": {"include_subsidiaries": include_subsidiaries, "sets": sets}}
+        groups = catalog_groups(self.scene)
+        record = self.scene["record"]
+        active_page = page_name(record["quipu_id"], record["okr_id"])
+        pages = {item["href"] for item in catalog or []}
+        has_similarity = attach_similarity(self.scene, groups, load_similarity(REPO_ROOT / "dataset/processed"),
+                                           pages, previews)
+        return {
+            "layout": layout,
+            **({"model_url": model_url} if model_url else {"glb": base64.b64encode(self.glb(layout)).decode("ascii")}),
+            "highlights": {"include_subsidiaries": include_subsidiaries, "sets": sets},
+            "groups": groups,
+            "has_similarity": has_similarity,
+            "catalog": catalog or [],
+            "active_page": active_page,
+        }
+
+    def html(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True,
+             *, catalog: list[dict] | None = None, previews: bool = False, model_url: str | None = None) -> str:
+        """Standalone 3D viewer page (one file: page, styles, script and model).
+
+        ``highlights`` preloads similarity sets: ``{"Block A": "1-6, 9", "Pair": ["2.1", "9.1"]}``.
+        Cords are named by dotted order path ("2.1" is subsidiary 1 of cord 2); ranges cover
+        level-one cords. With ``include_subsidiaries`` a set also colors its cords' subsidiaries.
+        """
+        data = self.viewer_data(layout, highlights, include_subsidiaries, catalog=catalog, previews=previews,
+                                model_url=model_url)
         page = (WEB / "viewer.html").read_text(encoding="utf-8")
         page = page.replace("__CSS__", (WEB / "viewer.css").read_text(encoding="utf-8").strip())
         script = "\n".join((WEB / name).read_text(encoding="utf-8").strip() for name in VIEWER_SCRIPTS)
         page = page.replace("__JS__", script)
         page = page.replace("__TITLE__", escape(self.title))
+        page = page.replace("__THREE_SCRIPTS__", three_scripts(standalone=model_url is None))
         return page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 
     def save(self, path: str | Path, **options) -> Path:

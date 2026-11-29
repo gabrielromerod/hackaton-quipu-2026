@@ -40,7 +40,8 @@ def tex_number(value) -> str:
     if isinstance(value, int):
         return f"{value:,}"
     if isinstance(value, float):
-        return f"{value:,.3f}".rstrip("0").rstrip(".")
+        digits = 4 if 0 < abs(value) < 0.001 else 3  # p = 0.0001 from 9,999 shuffles must not print as 0
+        return f"{value:,.{digits}f}".rstrip("0").rstrip(".")
     return str(value).replace("%", r"\%").replace("&", r"\&")
 
 
@@ -64,12 +65,16 @@ def results_macros() -> str:
         if isinstance(node, dict):
             for key, value in node.items():
                 walk(value, path + [key])
+            # Effect size for every permutation test: observed count over the null mean (derived, not stored).
+            if node.get("null_mean"):
+                lines.append(f"\\newcommand{{\\{macro_name(path + ['excess'])}}}{{{node['observed'] / node['null_mean']:.2f}}}")
         elif not isinstance(node, list):
             # A seed is an identifier, not a quantity: no thousands separator.
             text = str(node) if path[-1] == "seed" else tex_number(node)
             lines.append(f"\\newcommand{{\\{macro_name(path)}}}{{{text}}}")
 
-    for section in ("corpus", "model", "funnel", "tests", "ranking", "controls", "segmentation", "reconstruction"):
+    for section in ("corpus", "model", "funnel", "tests", "ranking", "controls", "segmentation", "reconstruction",
+                    "specificity"):
         walk(data[section], [section])
     lines.append(f"\\newcommand{{\\RSnapshotDate}}{{{data['snapshot_date']}}}")
     lines.append(f"\\newcommand{{\\RCorpusRevision}}{{{data['corpus_revision'][:7]}}}")
@@ -82,6 +87,17 @@ def results_macros() -> str:
                     f"{c['numbers']:.2f} & {c['color']:.2f} & \\#{c['first']}--{c['last']} & "
                     f"{c['control']}/{data['ranking']['shuffles']} \\\\")
     lines.append("\\newcommand{\\RCandidateRows}{%\n" + "\n".join(rows) + "}")
+    spec = data["specificity"]
+    # Share profile as a TikZ \foreach list: bin start / observed / null mean / null low / null high.
+    bins = ",".join(f"{b['from_pct']}/{b['observed']}/{b['null_mean']}/{b['null_low']}/{b['null_high']}"
+                    for b in spec["profile"])
+    lines.append(f"\\newcommand{{\\RSpecificityProfileBins}}{{{bins}}}")
+    rows = []
+    for e in spec["two_block_examples"]:
+        totals = ", ".join(f"{v:,}" for v in e["group_totals"])
+        rows.append(f"{e['record']} & \\#{e['pendants'][0]}--{e['pendants'][1]} & {totals} & "
+                    f"{e['first_shares_pct'][0]:.1f} & {e['first_shares_pct'][1]:.1f} & {e['block_share_pct']:.1f} \\\\")
+    lines.append("\\newcommand{\\RTwoBlockRows}{%\n" + "\n".join(rows) + "}")
     return "\n".join(lines) + "\n"
 
 

@@ -9,6 +9,8 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
+\newcommand{\todojuan}[1]{{\color{terracotta}\textbf{[Juan:} #1\textbf{]}}}
+\setlength{\belowcaptionskip}{4pt} % tables put the caption above
 \setlist{nosep, leftmargin=1.4em}
 \setlength{\parskip}{.35em}
 \titleformat{\section}{\fellfamily\Large}{\thesection}{.7em}{}[{\vspace{-.4em}\tikz\draw[sketch] (0,0) -- (\linewidth-1pt,0);}]
@@ -49,9 +51,11 @@ $(800+700)+500=2{,}000$ and $(800+580)+500=1{,}880$. We turned the model into tw
 over the \RCorpusRecords{} records of the Open Quipu corpus. The two-group \emph{pair rule} (first-group share
 within $\pm\RModelPairTolerancePp$ points of \RModelShareStatePct\,\% or \RModelShareLocalPct\,\%) matches
 \RTestsPairFourWindowsObserved{} windows against \RTestsPairFourWindowsNullMean{} expected under a within-record shuffle
-(\pv{\RTestsPairFourWindowsP}, \RTestsPermutations{} permutations). A generic 50/50 balance band, however, gives a stronger
-excess (\RTestsPlaceboFiveZeroWindowsObserved{} vs.\ \RTestsPlaceboFiveZeroWindowsNullMean), so the signal is numeric balance,
-not something specific to Huánuco; the complete six-group template matches \RTestsFullWindowsObserved{} windows. A
+(\pv{\RTestsPairFourWindowsP}, \RTestsPermutations{} permutations). The excess, however, is a symmetric peak centered on 50\,\%: the part of the Huánuco band that a generic 50/50
+band does not cover is at chance (\RSpecificityHuanucoOnlyObserved{} vs.\ \RSpecificityHuanucoOnlyNullMean,
+\pv{\RSpecificityHuanucoOnlyP}). The signal is numeric balance, not something specific to Huánuco. The complete
+six-group template matches \RTestsFullWindowsObserved{} windows; a four-group, two-block version is
+\RSpecificityTwoBlockGenericExcess{} times as common as chance, so the balance is nested. A
 blended structure--numbers--color ranking nominates five provisional candidates for guiding question~2, led by
 QU0124\,/\,KH0127, the only one that clearly beats its own shuffles. Positive controls (published
 Incahuasi duplicates, Santa series, color--group agreement) show the methods can see real patterns. Every record is
@@ -60,7 +64,7 @@ rebuilt in 2D and 3D with each knot traceable to its source ID (\RCorpusRecordsR
 \end{abstract}
 
 % ----------------------------------------------------------------------------------------------------
-\section{Question and answer in one paragraph}
+\section{Question, gap and hypotheses}
 The event asks three guiding questions \cite{rules}. We declare \textbf{question~2} as primary: \emph{which five
 archaeological quipus best represent the genre of the ethnohistorical model, and what evidence supports their
 selection?} We also address \textbf{question~3} (controls and uncertainty), because a ranking without controls cannot
@@ -68,6 +72,87 @@ say whether its top five is better than chance. Our answer: five provisional can
 (Table~\ref{tab:candidates}); the two-block balance the model describes is common and real in the corpus but not
 specific to it; the exact six-group shape is absent. We report the absence rather than relax the rule until something
 fits.
+
+\textbf{Gap.} Earlier work matched individual quipus to each other, as duplicate or paired accounts \cite{urtonchu2015,urton2005}, or
+described hierarchical sums within one record \cite{urtonbrezine2005}. We know of no corpus-wide test of a model
+derived from a colonial account that compares it with a shuffled-value null and with placebo shapes of the same width.
+Without that comparison, a list of quipus that ``look like'' the model cannot be told apart from what any balanced data would
+produce.
+
+\textbf{Hypotheses.} We test three statements about the corpus (Fig.~\ref{fig:pipeline}):
+\begin{description}[leftmargin=2.2em, labelwidth=1.8em, itemsep=1pt, font=\normalfont\bfseries]
+  \item[H1] Adjacent groups in the Huánuco balance (53 or 58\,\%) are more common than under a within-record shuffle.
+  \item[H2] The excess is specific to that balance: it is larger than for placebo bands of equal width.
+  \item[H3] The complete six-group template appears more often than chance.
+\end{description}
+Section~\ref{sec:conclusions} reports which hypotheses the data support.
+
+% ----------------------------------------------------------------------------------------------------
+\section{How the work unfolded}
+\label{sec:story}
+The result did not come in a straight line. We tell it in the order it happened (Fig.~\ref{fig:story}), because each
+step exists only because the one before it failed or raised a doubt.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=.3cm,
+    beat/.style={draw=ink, sketch, align=left, text width=2.42cm, minimum height=2.75cm, inner sep=4pt, anchor=north},
+    turn/.style={beat, fill=coingold!14},
+    flow/.style={->, ink, thick}]
+  \node[beat] (a) {\textbf{1. See it}\\Rebuild every record in 3D, each knot traceable.\\[2pt]\emph{\RCorpusRecordsReconstructed{} records, \RReconstructionRecordsFailed{} failures.}};
+  \node[beat, right=of a.north east, anchor=north west] (b) {\textbf{2. Look for a copy}\\The six-group template, as given.\\[2pt]\emph{\RTestsFullWindowsObserved{} matches; only \RFunnelFullWindowsComplete{} windows could be tested.}};
+  \node[beat, right=of b.north east, anchor=north west] (c) {\textbf{3. Relax it}\\Two neighbouring groups in the Huánuco balance.\\[2pt]\emph{\RTestsPairFourWindowsObserved{} against \RTestsPairFourWindowsNullMean{} by chance.}};
+  \node[turn, right=of c.north east, anchor=north west] (d) {\textbf{4. Doubt it}\\Is that Huánuco, or any balance?\\[2pt]\emph{A peak at 50/50; Huánuco's own band at chance.}};
+  \node[beat, right=of d.north east, anchor=north west] (e) {\textbf{5. Go back}\\Group by group, and four groups at once, in the viewer.\\[2pt]\emph{Nested balance, \RSpecificityTwoBlockGenericExcess{} times chance.}};
+  \draw[flow] (a.east |- a.north) ++(0,-.5) -- ++(.3,0);
+  \draw[flow] (b.east |- a.north) ++(0,-.5) -- ++(.3,0);
+  \draw[flow] (c.east |- a.north) ++(0,-.5) -- ++(.3,0);
+  \draw[flow] (d.east |- a.north) ++(0,-.5) -- ++(.3,0);
+\end{tikzpicture}
+\caption{The work in five steps. The shaded step changed the conclusion: the signal found in step~3 is real, but
+it is not the model's.}
+\label{fig:story}
+\end{figure}
+
+\textbf{1. See it.} Before testing anything we built the instrument: a procedural reconstruction of every record with
+cords in 2D and 3D, with each knot linked to its source identifier. Both analysis approaches below, and every candidate
+in this paper, are inspected in that viewer.
+
+\textbf{2. Look for a copy.} The obvious first question was whether any quipu repeats the model. None does. Only
+\RFunnelFullWindowsComplete{} windows in \RFunnelFullRecordsComplete{} records have six complete groups in the required
+arrangement, so the search had almost nothing to test.
+
+\textbf{3. Relax it.} We kept the model's core, two neighbouring groups in a 53 or 58\,\% balance, and counted. The
+count was well above chance.
+
+\textbf{4. Doubt it.} A generic 50/50 band gave an even larger excess, and the two bands overlap. Separating them showed
+a symmetric peak at 50\,\% and nothing at the model's own proportions. The signal is balance between neighbours.
+
+\textbf{5. Go back.} With that known, we returned to the catalog's groups one by one, and to four groups at a time. Only
+the trivial shape of two equal cords is common; balanced pairs, however, tend to come in pairs.
+
+\textbf{A detour.} Part of the team's effort went into predicting where groups begin and end. The catalog already
+records the groups, so that work answers no question here. It is reported as a side experiment and used by no result.
+
+\subsection{Two approaches, one instrument}
+\label{sec:approaches}
+The team worked on two analysis approaches that read the corpus at two sizes, joined by the 3D viewer. The
+\emph{small} view is one number per pendant cord, in catalog groups. The \emph{large} view adds everything recorded
+about each cord: every knot with its type, turns and position, subsidiaries, twist, attachment and color ranges.
+\begin{itemize}
+  \item \textbf{Approach~1, windows against chance} (this paper's results). Fixed rules from the reference record,
+    applied to \RFunnelPairWindows{} positional windows of catalog groups and compared with shuffles of each record's
+    own values. It works at the small size: only pendant values and their groups enter the rules, read from the
+    Medium edition (the Small edition holds the same pendant cords). It asks whether a shape is more common than
+    chance. Code, seeds and tests are in the repository.
+  \item \textbf{Approach~2, which groups look alike} (led by Juan Aquino Espinoza; Section~\ref{sec:approach2}, a
+    draft). It works at the large size, on the Large edition. Every catalog group is compared with every other under five
+    views, three of which need knot, branch or color detail, and similar groups are gathered into families. It asks where the corpus repeats itself. Its script is not yet in the repository; its output is, and the
+    3D viewer shows it.
+  \item \textbf{Shared instrument.} The 3D catalog shows each record with its catalog groups outlined and, for any
+    group, the closest groups elsewhere according to Approach~2. A nearest neighbour always exists, so these lists are
+    places to look; Section~\ref{sec:specificity} supplies their chance baseline for the Huánuco groups.
+\end{itemize}
 
 % ----------------------------------------------------------------------------------------------------
 \section{Data and corpus use}
@@ -77,14 +162,17 @@ Khipu Repository v2.1.0 \cite{okr}. The snapshot is stored unchanged under \text
 manifest. We used the Medium edition for numbers and grouping and the Large edition for colors, knots and physical
 attributes; QU and KH identifiers are kept on every output \cite{brezine2024}.
 
-\textbf{Size.} \RCorpusRecords{} catalog records, \RCorpusRecordsReconstructed{} with at least one cord
-(\RCorpusRecordsWithPendants{} with pendant cords; \RCorpusRecordsWithoutCords{} without cords), \RCorpusCords{} cords and
+\textbf{Size.} \RCorpusRecords{} catalog entries in \RCorpusRecordSlots{} QU/KH record slots (five entries hold two
+objects): \RCorpusRecordsReconstructed{} slots have at least one cord (\RCorpusRecordsWithPendants{} with pendant
+cords) and \RCorpusRecordsWithoutCords{} have none. \RCorpusCords{} cords and
 \RCorpusKnots{} knots. Of \RCorpusPendantValuesTotal{} level-one pendants, \RCorpusPendantValuesKnown{}
 (\RCorpusPendantValuesKnownPct\,\%) have a recorded value.
 
 \textbf{Rules we keep.} A missing value is never a zero: a window that needs an unknown cord is not evaluable. Group
 spacing repeats on every cord of a group and is read once per group. Knots are read with Locke's decimal rule
-\cite{locke1912}; anomalous knots stay as recorded \cite{hyland2024}. Group boundaries come from the catalog.
+\cite{locke1912}; anomalous knots stay as recorded \cite{hyland2024}. \textbf{Groups are never inferred:} every
+result uses the catalog's own group identifiers; a run with a repeated or missing identifier, or a gap in cord order,
+is excluded.
 
 \textbf{Funnel.} The pair rule scans pairs of consecutive groups: \RFunnelPairWindows{} positional windows,
 \RFunnelPairWindowsComplete{} with all values known, \RFunnelPairWindowsEvaluable{} evaluable after the minimum-total gate,
@@ -107,6 +195,31 @@ $800/1380=\RModelShareLocalPct\,\%$. We derived two operational rules; both are 
 
 % ----------------------------------------------------------------------------------------------------
 \section{Methods}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=.42cm and .5cm,
+    stage/.style={draw=ink, sketch, align=center, minimum height=1.05cm, text width=2.35cm, inner sep=3pt},
+    result/.style={stage, fill=coingold!14},
+    flow/.style={->, ink, thick}]
+  \node[stage] (corpus) {\textbf{Corpus}\\\RCorpusRecords{} records, rev.\ \texttt{\RCorpusRevision}};
+  \node[stage, right=of corpus] (rules) {\textbf{Rules}\\pair $\pm\RModelPairTolerancePp$\,pp; full template};
+  \node[stage, right=of rules] (null) {\textbf{Nulls}\\\RTestsPermutations{} within-record shuffles; color-preserving};
+  \node[result, right=of null] (tests) {\textbf{H1--H3}\\Table~\ref{tab:tests}, Fig.~\ref{fig:tests}};
+  \node[stage, below=of rules] (rank) {\textbf{Ranking}\\structure, numbers, color};
+  \node[stage, right=of rank] (ctrl) {\textbf{Per-candidate control}\\\RRankingShuffles{} shuffles each};
+  \node[result, right=of ctrl] (cand) {\textbf{Five candidates}\\Table~\ref{tab:candidates}};
+  \node[stage, below=of corpus] (recon) {\textbf{Reconstruction}\\2D, 3D, source IDs};
+  \node[stage, below=of rank] (pos) {\textbf{Positive controls}\\Incahuasi, Santa, color};
+  \node[result, right=of pos, text width=5.36cm] (valid) {\textbf{Can the methods see real patterns?}\\Section~\ref{sec:results}, \emph{Controls}};
+  \draw[flow] (corpus) -- (rules); \draw[flow] (rules) -- (null); \draw[flow] (null) -- (tests);
+  \draw[flow] (rules) -- (rank); \draw[flow] (rank) -- (ctrl); \draw[flow] (ctrl) -- (cand);
+  \draw[flow] (corpus) -- (recon); \draw[flow] ($(corpus.east)+(.25,0)$) |- (pos.west); \draw[flow] (pos) -- (valid);
+\end{tikzpicture}
+\caption{Analysis pipeline. Rules come from the reference record; each result (shaded) is compared with a null or a
+positive control. The reconstruction makes every cited cord inspectable.}
+\label{fig:pipeline}
+\end{figure}
+
 \subsection{Permutation controls}
 The numeric null shuffles the known values \emph{within each record} while keeping group boundaries, positions, the
 multiset of values and the positions of missing values fixed. The same rules are rerun on \RTestsPermutations{}
@@ -114,6 +227,27 @@ assignments (seed \RTestsSeed). The upper-tail probability is $(1+\#\{\mathrm{nu
 \pv{0.001} is the smallest reportable value. Two \emph{placebo} bands with the same width as the main band, centered at
 50\,\% and 70\,\%, ask whether any balance would do. A second null shuffles values only among cords of the same color
 expression, so color-linked value distributions cannot explain the result.
+
+\subsection{Specificity follow-up}
+\label{sec:specificity}
+The Huánuco band (\RSpecificityBandLowPct--\RSpecificityBandHighPct\,\%) and the 50/50 placebo band
+(\RSpecificityPlaceboLowPct--\RSpecificityPlaceboHighPct\,\%) overlap, so comparing their excesses cannot settle H2. A
+second, self-contained script re-implements the pair rule from the Medium edition, reproduces every count in
+Table~\ref{tab:tests}, and adds four measurements under the same shuffle (\RSpecificityPermutations{} permutations,
+seed \RSpecificitySeed):
+\begin{itemize}
+  \item \textbf{Share profile.} The first group's share of every evaluable window, in two-point bins.
+  \item \textbf{Disjoint bands.} The part of the Huánuco band outside the placebo, its mirror image below 50\,\%, the
+    overlap, and the part of the placebo outside the Huánuco band.
+  \item \textbf{Two-block template.} Four consecutive valid groups, both pairs inside the Huánuco band and the first
+    pair holding $1500/2880=52\,\%$ of the four ($\pm\RModelPairTolerancePp$ points): the model without its two
+    closing cords. The \emph{ordered} variant requires the first pair near \RModelShareStatePct\,\% and the second
+    near \RModelShareLocalPct\,\%.
+  \item \textbf{Group shapes.} For each multi-cord group of the reference, catalog groups of the same size whose ordered
+    proportions lie within an L2 distance of \RSpecificityShapeThreshold, the comparison the team's 3D viewer shows.
+\end{itemize}
+
+\input{approach-2}
 
 \subsection{Ranking five candidates}
 Windows of \RRankingWindowWidth{} consecutive pendants are scored on three channels: \emph{structure} (agreement of
@@ -127,45 +261,209 @@ displayed candidate is compared with \RRankingShuffles{} shuffles of its own val
   \item \textbf{Incahuasi:} three published matching pairs \cite{urtonchu2015} must be recovered by numeric search.
   \item \textbf{Color and groups:} same-color neighbours should be more common inside recorded groups than across them.
   \item \textbf{Santa:} in six Santa Valley quipus (cf.\ \cite{fitzpatrick2024}), each color change may start a new six-cord series; we test whether those series share a peak position.
-  \item \textbf{Segmentation:} \RSegmentationSpecialists{} specialist models propose group boundaries from color, numbers
-    and physical features, scored against the catalog with QU-grouped cross-validation (\RSegmentationFolds{} folds).
+    \item \textbf{Segmentation (side experiment, used by no result):} \RSegmentationSpecialists{} specialist models
+    predict the catalog's group boundaries from color, numbers and physical features, scored with QU-grouped
+    cross-validation (\RSegmentationFolds{} folds).
 \end{itemize}
 
-\subsection{Reconstruction and visualization}
-Each record is rebuilt procedurally from the curated tables into a scene (cords, knots, colors along the cord, broken
-or cut ends), then rendered as print-friendly SVG/PNG layouts where every knot can be counted, an illustrated 2D view,
-and a glTF 3D model with an inspector that shows the source cord and knot IDs. Measured and inferred geometry are
-always labelled; recto/verso depth is an interpretation \cite{conklin1982}. A corpus-wide validation rebuilds every
-record and checks the reconstruction against the source.
+\subsection{How the 3D models are built}
+\label{sec:models}
+No model is drawn by hand. Each one is computed from the source tables in four steps (Fig.~\ref{fig:models}), and the
+same code builds all \RCorpusRecordsReconstructed{} records.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=.36cm,
+    stage/.style={draw=ink, sketch, align=center, text width=2.45cm, minimum height=1.5cm, inner sep=3pt},
+    result/.style={stage, fill=coingold!14},
+    flow/.style={->, ink, thick}]
+  \node[stage] (src) {\textbf{Source tables}\\cords, knots, colors, attachments (Large edition)};
+  \node[stage, right=of src] (scene) {\textbf{Scene}\\one JSON per record; every field labelled measured or inferred};
+  \node[stage, right=of scene] (layout) {\textbf{Layout}\\where each cord hangs and each knot sits, in metres};
+  \node[stage, right=of layout] (mesh) {\textbf{Meshes}\\tubes, tie loops and knot wraps, colored in bands};
+  \node[result, right=of mesh] (glb) {\textbf{glTF model}\\one node per cord, carrying its source record};
+  \draw[flow] (src) -- (scene); \draw[flow] (scene) -- (layout); \draw[flow] (layout) -- (mesh); \draw[flow] (mesh) -- (glb);
+\end{tikzpicture}
+\caption{From database rows to a 3D model. Every step is deterministic and uses only the standard library; the
+viewer reads the last box.}
+\label{fig:models}
+\end{figure}
+
+\textbf{Scene.} A builder reads one record from the Large edition and writes a scene: the primary cord, every cord
+with its parent, order, group, value, color expression, length and attachment, and every knot with its type, turns,
+direction and position. Each geometric field carries a label, measured or schematic, that survives to the screen.
+
+\textbf{Layout.} The scene is placed in space. Recorded quantities are kept exactly: a knot's distance from the tie,
+a cord's length along its drawn path, cord and group order, and which cord hangs from which. Two layouts exist. The
+\emph{measured} one uses recorded attachment positions; the \emph{expanded} one gives every cord its own column so
+none hides another, and says that horizontal spacing is not to scale.
+
+\textbf{Meshes.} Each cord is a tube swept along its path. A knot is made of wraps of the cord's own color, tilted by
+its recorded S or Z direction, and a long knot gets as many wraps as its turns: \RReconstructionTurnsRecorded{} recorded,
+\RReconstructionTurnsFromValue{} read from the knot's value, \RReconstructionTurnsUnknown{} unknown and drawn as such.
+Color follows the cord: \RReconstructionColorChangingCords{} cords change color along their length, and the
+\RReconstructionColorChangesWithRanges{} changes with a recorded range are placed there; the rest are shown in gray
+rather than guessed. Broken and cut ends (\RReconstructionBrokenOrCutCords{} cords) are drawn as recorded, as are
+\RReconstructionKnotsPastCordEnd{} knots the source places beyond the end of their cord.
+
+\textbf{Model and viewer.} The meshes are written as one binary glTF file with a node per cord, and each node carries
+its scene record. The viewer therefore needs no second lookup: clicking a cord or a knot shows its source
+identifier, and playback ties the quipu cord by cord in recorded order. A scene takes a median of
+\RReconstructionSceneMedianMs\,ms and its model \RReconstructionModelMedianMs\,ms; the largest record,
+\RReconstructionLargestRecordCords{} cords, takes \RReconstructionLargestRecordSeconds\,s. The same scene also yields
+print layouts in which every knot can be counted. Recto and verso depth is an interpretation \cite{conklin1982}.
+
+\textbf{Checks.} A corpus-wide validation rebuilds every record and compares cords, values and knots with the source.
+An early version loaded its 3D library from the network and failed without it; the library is now bundled. A picture
+from the viewer is evidence for what a cord records, never for similarity, which only the statistics can assess.
 
 % ----------------------------------------------------------------------------------------------------
 \section{Results}
-\begin{table}[h]
+\label{sec:results}
+\begin{table}[t]
 \centering\small
-\caption{Pair rule and placebos against the within-record shuffle (\RTestsPermutations{} permutations, seed \RTestsSeed).}
+\caption{Pair rule and placebos against the within-record shuffle (\RTestsPermutations{} permutations, seed \RTestsSeed).
+Ratio: observed over null mean. Null 95\,\%: central interval of the shuffled counts.}
 \label{tab:tests}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Test (windows) & Observed & Null mean & Null 95\,\% & $p$ \\
+Test (windows) & Observed & Null mean & Null 95\,\% & Ratio & $p$ \\
 \midrule
-Huánuco pair $\pm4$ & \RTestsPairFourWindowsObserved & \RTestsPairFourWindowsNullMean & \RTestsPairFourWindowsNullLow--\RTestsPairFourWindowsNullHigh & \RTestsPairFourWindowsP \\
-Huánuco pair $\pm4$, records & \RTestsPairFourRecordsObserved & \RTestsPairFourRecordsNullMean & \RTestsPairFourRecordsNullLow--\RTestsPairFourRecordsNullHigh & \RTestsPairFourRecordsP \\
-Huánuco pair $\pm2$ & \RTestsPairTwoWindowsObserved & \RTestsPairTwoWindowsNullMean & \RTestsPairTwoWindowsNullLow--\RTestsPairTwoWindowsNullHigh & \RTestsPairTwoWindowsP \\
-Huánuco pair $\pm6$ & \RTestsPairSixWindowsObserved & \RTestsPairSixWindowsNullMean & \RTestsPairSixWindowsNullLow--\RTestsPairSixWindowsNullHigh & \RTestsPairSixWindowsP \\
-Huánuco pair $\pm4$, color-preserving null & \RTestsPairFourWindowsColorNullObserved & \RTestsPairFourWindowsColorNullNullMean & -- & \RTestsPairFourWindowsColorNullP \\
-Placebo 50/50 & \RTestsPlaceboFiveZeroWindowsObserved & \RTestsPlaceboFiveZeroWindowsNullMean & \RTestsPlaceboFiveZeroWindowsNullLow--\RTestsPlaceboFiveZeroWindowsNullHigh & \RTestsPlaceboFiveZeroWindowsP \\
-Placebo 70/30 & \RTestsPlaceboSevenZeroWindowsObserved & \RTestsPlaceboSevenZeroWindowsNullMean & \RTestsPlaceboSevenZeroWindowsNullLow--\RTestsPlaceboSevenZeroWindowsNullHigh & \RTestsPlaceboSevenZeroWindowsP \\
-Full six-group template & \RTestsFullWindowsObserved & \RTestsFullWindowsNullMean & -- & \RTestsFullWindowsP \\
+Huánuco pair $\pm4$ & \RTestsPairFourWindowsObserved & \RTestsPairFourWindowsNullMean & \RTestsPairFourWindowsNullLow--\RTestsPairFourWindowsNullHigh & \RTestsPairFourWindowsExcess & \RTestsPairFourWindowsP \\
+Huánuco pair $\pm4$, records & \RTestsPairFourRecordsObserved & \RTestsPairFourRecordsNullMean & \RTestsPairFourRecordsNullLow--\RTestsPairFourRecordsNullHigh & \RTestsPairFourRecordsExcess & \RTestsPairFourRecordsP \\
+Huánuco pair $\pm2$ & \RTestsPairTwoWindowsObserved & \RTestsPairTwoWindowsNullMean & \RTestsPairTwoWindowsNullLow--\RTestsPairTwoWindowsNullHigh & \RTestsPairTwoWindowsExcess & \RTestsPairTwoWindowsP \\
+Huánuco pair $\pm6$ & \RTestsPairSixWindowsObserved & \RTestsPairSixWindowsNullMean & \RTestsPairSixWindowsNullLow--\RTestsPairSixWindowsNullHigh & \RTestsPairSixWindowsExcess & \RTestsPairSixWindowsP \\
+Huánuco pair $\pm4$, color-preserving null & \RTestsPairFourWindowsColorNullObserved & \RTestsPairFourWindowsColorNullNullMean & -- & \RTestsPairFourWindowsColorNullExcess & \RTestsPairFourWindowsColorNullP \\
+Placebo 50/50 & \RTestsPlaceboFiveZeroWindowsObserved & \RTestsPlaceboFiveZeroWindowsNullMean & \RTestsPlaceboFiveZeroWindowsNullLow--\RTestsPlaceboFiveZeroWindowsNullHigh & \RTestsPlaceboFiveZeroWindowsExcess & \RTestsPlaceboFiveZeroWindowsP \\
+Placebo 70/30 & \RTestsPlaceboSevenZeroWindowsObserved & \RTestsPlaceboSevenZeroWindowsNullMean & \RTestsPlaceboSevenZeroWindowsNullLow--\RTestsPlaceboSevenZeroWindowsNullHigh & \RTestsPlaceboSevenZeroWindowsExcess & \RTestsPlaceboSevenZeroWindowsP \\
+Full six-group template & \RTestsFullWindowsObserved & \RTestsFullWindowsNullMean & -- & -- & \RTestsFullWindowsP \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{The pair shape is more common than chance} at every tolerance and under both nulls. \textbf{It is not
 specific:} the 50/50 placebo shows a larger excess, while the 70/30 placebo shows none. What the corpus favors is
-adjacent groups of similar size. \textbf{The full template is absent}: no evaluable window matches, and only four
-windows could be evaluated at all.
+adjacent groups of similar size. \textbf{The full template is absent}: no evaluable window matches, and only \RFunnelFullWindowsComplete{}
+windows could be evaluated at all. Figure~\ref{fig:tests} shows the same comparison on one scale.
 
-\begin{table}[h]
+\textbf{Where the excess is.} Of the \RTestsPairFourWindowsObserved{} Huánuco-band windows,
+\RSpecificityPairAlsoPlacebo{} also lie in the 50/50 placebo band. Figure~\ref{fig:profile} shows the full profile: the
+excess is a symmetric peak centered on 50\,\%, and neither model proportion stands out. In the part of the Huánuco band
+that the placebo does not cover, the count is at chance (\RSpecificityHuanucoOnlyObserved{} vs.\
+\RSpecificityHuanucoOnlyNullMean, \pv{\RSpecificityHuanucoOnlyP}; Table~\ref{tab:specificity}). Windows with exactly
+equal totals are \RSpecificityExactlyEqualExcess{} times as common as chance.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.022cm, y=.62cm, font=\footnotesize]
+  \draw[inkmuted!50] (0,.6) -- (0,-6.6);
+  \foreach \v in {100,200,300,400} {
+    \draw[inkmuted!35] (\v,.6) -- (\v,-6.6);
+    \node[below, color=inkmuted] at (\v,-6.6) {\v};
+  }
+  \node[below, color=inkmuted] at (0,-6.6) {0};
+  \node at (200,-7.6) {windows matching the rule};
+  \foreach \y/\lab/\obs/\mean/\lo/\hi in {
+      0/{Huánuco pair $\pm2$}/\RTestsPairTwoWindowsObserved/\RTestsPairTwoWindowsNullMean/\RTestsPairTwoWindowsNullLow/\RTestsPairTwoWindowsNullHigh,
+      -1/{Huánuco pair $\pm4$}/\RTestsPairFourWindowsObserved/\RTestsPairFourWindowsNullMean/\RTestsPairFourWindowsNullLow/\RTestsPairFourWindowsNullHigh,
+      -2/{Huánuco pair $\pm6$}/\RTestsPairSixWindowsObserved/\RTestsPairSixWindowsNullMean/\RTestsPairSixWindowsNullLow/\RTestsPairSixWindowsNullHigh,
+      -3.4/{Placebo 50/50}/\RTestsPlaceboFiveZeroWindowsObserved/\RTestsPlaceboFiveZeroWindowsNullMean/\RTestsPlaceboFiveZeroWindowsNullLow/\RTestsPlaceboFiveZeroWindowsNullHigh,
+      -4.4/{Placebo 70/30}/\RTestsPlaceboSevenZeroWindowsObserved/\RTestsPlaceboSevenZeroWindowsNullMean/\RTestsPlaceboSevenZeroWindowsNullLow/\RTestsPlaceboSevenZeroWindowsNullHigh} {
+    \node[anchor=east] at (-8,\y) {\lab};
+    \fill[coingold!35] (\lo,\y-.2) rectangle (\hi,\y+.2);
+    \draw[coingold!80!black, thick] (\mean,\y-.26) -- (\mean,\y+.26);
+    \fill[ink] (\obs,\y) circle (2.6pt);
+  }
+  \node[anchor=east] at (-8,-5.8) {Full template};
+  \fill[ink] (\RTestsFullWindowsObserved,-5.8) circle (2.6pt);
+  \node[anchor=west, color=inkmuted] at (10,-5.8) {\RTestsFullWindowsObserved{} of \RFunnelFullWindowsComplete{} evaluable};
+  % legend
+  \fill[ink] (300,-4.9) circle (2.6pt); \node[anchor=west] at (310,-4.9) {observed};
+  \fill[coingold!35] (294,-5.55) rectangle (306,-5.25); \draw[coingold!80!black, thick] (300,-5.6) -- (300,-5.2);
+  \node[anchor=west] at (310,-5.4) {null mean and 95\,\%};
+\end{tikzpicture}
+\caption{Observed matches (dots) against \RTestsPermutations{} within-record shuffles (band: central 95\,\%; tick:
+mean). The Huánuco band exceeds chance at every tolerance (H1), but the 50/50 placebo exceeds it by more (H2 not
+supported); the 70/30 placebo does not. The six-group template has no match (H3 not supported). Same data as
+Table~\ref{tab:tests}.}
+\label{fig:tests}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.3cm, y=.036cm, font=\footnotesize]
+  \foreach \v in {0,40,80,120} {
+    \draw[inkmuted!30] (30,\v) -- (70,\v);
+    \node[left, color=inkmuted] at (30,\v) {\v};
+  }
+  \foreach \v in {30,40,50,60,70} \node[below, color=inkmuted] at (\v,0) {\v};
+  \foreach \x/\obs/\mean/\lo/\hi in \RSpecificityProfileBins {
+    \fill[coingold!35] (\x+.15,\lo) rectangle (\x+1.85,\hi);
+    \draw[coingold!80!black, thick] (\x+.15,\mean) -- (\x+1.85,\mean);
+    \fill[ink] (\x+1,\obs) circle (2.4pt);
+  }
+  \foreach \v/\lab in {53.33/53, 57.97/58} {
+    \draw[terracotta, densely dashed] (\v,0) -- (\v,128);
+    \node[above, color=terracotta] at (\v,128) {\lab\,\%};
+  }
+  \node at (50,-22) {first group's share of the pair total (\%)};
+  \node[rotate=90] at (25.5,60) {windows};
+  \fill[ink] (62,112) circle (2.4pt); \node[anchor=west] at (63,112) {observed};
+  \fill[coingold!35] (61.3,92) rectangle (62.7,104); \draw[coingold!80!black, thick] (61.3,98) -- (62.7,98);
+  \node[anchor=west] at (63,98) {null mean and 95\,\%};
+  \draw[terracotta, densely dashed] (62,78) -- (62,90); \node[anchor=west] at (63,84) {model proportions};
+\end{tikzpicture}
+\caption{Share profile of the \RFunnelPairWindowsEvaluable{} evaluable pair windows, in two-point bins, against
+\RSpecificityPermutations{} within-record shuffles. The excess is centered on 50\,\% and symmetric; the bins holding
+the model's \RModelShareStatePct\,\% and \RModelShareLocalPct\,\% behave like their mirror images.}
+\label{fig:profile}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Specificity follow-up (\RSpecificityPermutations{} shuffles, seed \RSpecificitySeed). Bands are disjoint parts
+of the first-group share. Shapes: catalog groups within L2 distance \RSpecificityShapeThreshold{} of a reference group's
+proportions.}
+\label{tab:specificity}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Measurement & Observed & Null mean & Ratio & $p$ \\
+\midrule
+Below Huánuco band, placebo only (\RSpecificityPlaceboLowPct--\RSpecificityBandLowPct\,\%) & \RSpecificityPlaceboOnlyObserved & \RSpecificityPlaceboOnlyNullMean & \RSpecificityPlaceboOnlyExcess & \RSpecificityPlaceboOnlyP \\
+Overlap (\RSpecificityBandLowPct--\RSpecificityPlaceboHighPct\,\%) & \RSpecificityOverlapObserved & \RSpecificityOverlapNullMean & \RSpecificityOverlapExcess & \RSpecificityOverlapP \\
+Huánuco band only (\RSpecificityPlaceboHighPct--\RSpecificityBandHighPct\,\%) & \RSpecificityHuanucoOnlyObserved & \RSpecificityHuanucoOnlyNullMean & \RSpecificityHuanucoOnlyExcess & \RSpecificityHuanucoOnlyP \\
+Mirror of Huánuco band only & \RSpecificityMirrorObserved & \RSpecificityMirrorNullMean & \RSpecificityMirrorExcess & \RSpecificityMirrorP \\
+Exactly equal totals & \RSpecificityExactlyEqualObserved & \RSpecificityExactlyEqualNullMean & \RSpecificityExactlyEqualExcess & \RSpecificityExactlyEqualP \\
+\midrule
+Two-block template, either order & \RSpecificityTwoBlockGenericObserved & \RSpecificityTwoBlockGenericNullMean & \RSpecificityTwoBlockGenericExcess & \RSpecificityTwoBlockGenericP \\
+Two-block template, state then local & \RSpecificityTwoBlockOrderedObserved & \RSpecificityTwoBlockOrderedNullMean & \RSpecificityTwoBlockOrderedExcess & \RSpecificityTwoBlockOrderedP \\
+\midrule
+Shape of G1 (400, 400), \RSpecificityShapeGOneEligible{} groups of 2 & \RSpecificityShapeGOneObserved & \RSpecificityShapeGOneNullMean & \RSpecificityShapeGOneExcess & \RSpecificityShapeGOneP \\
+Shape of G2, \RSpecificityShapeGTwoEligible{} groups of 4 & \RSpecificityShapeGTwoObserved & \RSpecificityShapeGTwoNullMean & -- & \RSpecificityShapeGTwoP \\
+Shape of G3, \RSpecificityShapeGThreeEligible{} groups of 6 & \RSpecificityShapeGThreeObserved & \RSpecificityShapeGThreeNullMean & -- & \RSpecificityShapeGThreeP \\
+Shape of G4, \RSpecificityShapeGFourEligible{} groups of 9 & \RSpecificityShapeGFourObserved & \RSpecificityShapeGFourNullMean & -- & \RSpecificityShapeGFourP \\
+Shape of G5, \RSpecificityShapeGFiveEligible{} groups of 3 & \RSpecificityShapeGFiveObserved & \RSpecificityShapeGFiveNullMean & -- & \RSpecificityShapeGFiveP \\
+Records repeating two or more reference shapes & \RSpecificityMultiTwoObserved & \RSpecificityMultiTwoNullMean & -- & \RSpecificityMultiTwoP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{The \RSpecificityTwoBlockOrderedObserved{} windows that fit the ordered two-block template: four consecutive
+catalog groups, their totals, the first-group share of each pair and the first pair's share of the four (\%).
+Places to inspect, not findings.}
+\label{tab:twoblock}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Quipu & Pendants & Group totals & Pair 1 & Pair 2 & Block \\
+\midrule
+\RTwoBlockRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
 \centering\small
 \caption{Five provisional candidates for question~2. Score blends structure (Str.), numbers (Num.) and color (Col.),
 \RRankingWeights. Control: how many of \RRankingShuffles{} shuffles of the same record score at least as high (lower is
@@ -180,18 +478,28 @@ better).}
 \end{tabular}
 \end{table}
 
-\textbf{Candidates.} Only QU0124\,/\,KH0127 clearly beats its own shuffles (1 of \RRankingShuffles); the others are
+\textbf{Two blocks and group shapes.} The two-block template is \RSpecificityTwoBlockGenericExcess{} times as common
+as chance (\RSpecificityTwoBlockGenericObserved{} of \RSpecificityFourEvaluable{} evaluable windows,
+\pv{\RSpecificityTwoBlockGenericP}): balanced pairs tend to sit next to another balanced pair of similar size. The
+ordered variant has \RSpecificityTwoBlockOrderedObserved{} windows against \RSpecificityTwoBlockOrderedNullMean{}
+expected (\pv{\RSpecificityTwoBlockOrderedP}; Table~\ref{tab:twoblock}). Group by group, only the trivial shape of G1,
+two equal cords, is common. One group of nine comes close to G4, and six do at a looser distance of 0.10, all with a
+large first cord; G2, G3 and G5 are at or below chance. \RSpecificityMultiTwoObserved{} records repeat two reference
+shapes at once, as many as chance gives (\pv{\RSpecificityMultiTwoP}), and none repeats three.
+
+\textbf{Candidates.} Figure~\ref{fig:candidate} shows the leading window. Only QU0124\,/\,KH0127 clearly beats its own shuffles (1 of \RRankingShuffles); the others are
 nominations for inspection, not findings. On held-out synthetic trials the blend put the planted pattern first in
 \RRankingSyntheticTopOneBlend{} of \RRankingSyntheticTrials{} cases against \RRankingSyntheticTopOneNumbers{} for numbers
 alone; the top-five metric is saturated (\RRankingSyntheticTopFiveBlend/\RRankingSyntheticTrials) and does not discriminate.
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \corpusfigure{width=.48\linewidth}{top-candidate-window.png}\hfill
 \corpusfigure{width=.48\linewidth, height=7cm, keepaspectratio}{top-candidate-illustrated.png}
 \caption{QU0124\,/\,KH0127, pendants \#82--107 and their subsidiaries: print layout with every knot countable (left)
 and the illustrated view drawn from the same scene as the 3D model (right). Drawn from the corpus by
 \texttt{build.py}; not redistributed.}
+\label{fig:candidate}
 \end{figure}
 
 \textbf{Controls.} The three published Incahuasi pairs rank first in both directions (\pv{\RControlsIncahuasiP} each).
@@ -201,24 +509,47 @@ Santa, \RControlsSantaPeakSeries{} of \RControlsSantaSeries{} color-delimited se
 segmentation ensemble reaches F1 \RSegmentationFOnePct\,\% (precision \RSegmentationPrecisionPct\,\%, recall
 \RSegmentationRecallPct\,\%) against a \RSegmentationBaselineFOnePct\,\% baseline, a gain of \RSegmentationGainPp{} points
 (95\,\% CI \RSegmentationGainCiLowPp--\RSegmentationGainCiHighPp) over \RSegmentationPairs{} adjacent pairs in
-\RSegmentationRecords{} records. A closure test (the model's matching opening and closing pairs) found no excess over
-shuffles ($p$ = 1.0, 0.901, 0.937 for three ending rules).
+\RSegmentationRecords{} records. A closure test (the model's matching opening and closing color pairs; \RControlsClosurePermutations{}
+shuffles, seed \RControlsClosureSeed) found no excess under any of three ending rules: final singleton groups
+\RControlsClosureSingletonEndObserved{} vs.\ \RControlsClosureSingletonEndNullMean{} expected (\pv{\RControlsClosureSingletonEndP}),
+final pair \RControlsClosureFinalPairObserved{} vs.\ \RControlsClosureFinalPairNullMean{} (\pv{\RControlsClosureFinalPairP}),
+any pair in the last four \RControlsClosureFinalFourObserved{} vs.\ \RControlsClosureFinalFourNullMean{} (\pv{\RControlsClosureFinalFourP}).
 
 \textbf{Reconstruction.} All \RCorpusRecordsReconstructed{} records rebuild with \RReconstructionRecordsFailed{} failures in
 \RReconstructionValidationSeconds\,s; \RReconstructionColorChangingCords{} cords change color along their length and
-\RReconstructionBrokenOrCutCords{} are broken or cut, and both are drawn as recorded. \RReconstructionPythonTests{} Python
-and \RReconstructionNodeTests{} Node tests pass on \texttt{main}.
+\RReconstructionBrokenOrCutCords{} are broken or cut, and both are drawn as recorded. On the merged tree, \RReconstructionAnalysisTests{} analysis tests,
+\RReconstructionPythonTests{} reconstruction tests and \RReconstructionNodeTests{} Node tests pass.
 
 % ----------------------------------------------------------------------------------------------------
 \section{Discussion}
 The corpus contains many pairs of adjacent groups in a 53--58\,\% balance, more than a shuffle of the same values
-produces. That is consistent with accounts built from paired, comparable categories, as the model proposes, but the
-stronger 50/50 excess means the same evidence fits any convention of balanced neighbouring groups. Duplicate or
+produces. That is consistent with accounts built from paired, comparable categories, as the model proposes, but the share profile (Fig.~\ref{fig:profile}) shows a symmetric peak at 50\,\% with nothing at the model's own
+proportions, so the same evidence fits any convention of balanced neighbouring groups. The two-block result adds that
+this balance is nested: pairs of balanced pairs. Duplicate or
 paired accounts \cite{urton2005} and hierarchical sums \cite{urtonbrezine2005} are alternatives the data cannot rule out.
 The absence of the full template is informative: if the 1549 account were a common recording genre with this exact
-shape, a few complete examples would be expected among the evaluable windows. With only four, the test has little
-power, so absence is weak evidence of absence. The candidates are therefore places to look, ranked transparently,
-with every cord traceable to the source.
+shape, a few complete examples would be expected among the evaluable windows. With only \RFunnelFullWindowsComplete, the test has little
+power, so absence is weak evidence of absence. The candidates are therefore places
+to look, ranked transparently, with every cord traceable to the source.
+
+\subsection{What the instrument makes possible}
+The models are the part of this work that outlasts the Huánuco question. Because
+they are computed, any record opens in well under a second, any catalog group can be isolated, and any claim about a
+cord can be checked by clicking it. Three uses follow that we did not pursue. A published reading of a quipu can be
+checked against its model, cord by cord. A new hypothesis, not only the Huánuco one, can mark its windows in the same
+viewer. And a museum or a classroom can show an object's structure without handling it. None of this decodes a quipu;
+it makes disagreements about one concrete and checkable.
+
+\subsection{Interpretation}
+What could a preference for equal neighbours mean? We see three readings and cannot choose among them. \emph{Paired
+accounts:} two groups record the same quantity twice, or two parties to one transaction, as in the duplicate and
+matching quipus described for other sites \cite{urton2005,urtonchu2015}. \emph{Comparable categories:} neighbouring
+groups hold items of the same kind and scale, such as the model's own service categories, which would be similar in
+size without being equal. \emph{Recording habit:} a cord-maker lays out a count in groups of even size for legibility,
+with no accounting meaning. The \RSpecificityExactlyEqualObserved{} windows with exactly equal totals favor the first
+reading for those cases; the broad peak around 50\,\% is what the second and third predict. The Huánuco model is
+one instance of the second reading, not a pattern the corpus singles out. Telling the readings apart needs what this
+corpus lacks for most records: provenance, a date, and a document to read beside the cords.
 
 \section{Limitations}
 \begin{itemize}
@@ -228,19 +559,41 @@ with every cord traceable to the source.
   \item The synthetic benchmark rewards multi-channel evidence by construction; its top-five metric is saturated.
   \item Segmentation figures come from the branch documentation and were not re-run for this snapshot (they need
     scikit-learn and XGBoost); catalog groups may themselves reflect color changes.
-  \item At snapshot time the evidence work lives on branches \texttt{\RSourceEvidenceBranch} (\texttt{\RSourceEvidenceCommit})
-    and \texttt{evidence-viewer}, not yet merged into \texttt{main}.
+    \item The team's three lines of work were merged into one tree on the snapshot date. Tests, controls, ranking,
+    closure and reconstruction were re-run there and gave the values reported; the Incahuasi, Santa and color
+    figures are quoted from the analysis notes.
+  \item The follow-up tests of Section~\ref{sec:specificity} were defined after the pair results were known. The
+    two-block template shares its excess with the pair rule, and nine ordered windows are too few to rank.
+    \item The 3D viewer's group-similarity scores come from a script, \texttt{group\_patterns.py}, that is not in the
+    repository; only its output is. We reproduced its Huánuco shape
+    distances independently, not its five-part score.
   \item The corpus is a curated collection; it is not a random sample of Andean quipus.
 \end{itemize}
+
+\section{Conclusions}
+\label{sec:conclusions}
+\textbf{H1 is supported}: the Huánuco balance between adjacent groups is more common than chance at every tolerance and
+under both nulls (ratio \RTestsPairFourWindowsExcess, \pv{\RTestsPairFourWindowsP}). \textbf{H2 is not supported}: the excess is a symmetric peak at 50\,\%, and the part of the Huánuco band that a
+50/50 band does not cover is at chance (ratio \RSpecificityHuanucoOnlyExcess, \pv{\RSpecificityHuanucoOnlyP}). The
+corpus favors balanced neighbouring groups in general, not the Huánuco proportions. \textbf{H3 is not supported}, with little power: none of
+the \RFunnelFullWindowsComplete{} evaluable windows matches the complete template. A weaker, four-group version of
+the template is \RSpecificityTwoBlockGenericExcess{} times as common as chance, which points to nested balance rather
+than to Huánuco. For question~2 we therefore offer
+five provisional candidates, of which only QU0124\,/\,KH0127 beats its own shuffles, together with the tools to inspect
+every cord behind them. The next tests are colonial-era records from Santa and the Huánuco region, and a correction for
+multiple comparisons.
 
 \section{Reproducibility}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
 \toprule
 Result & Command (repository root) \\
 \midrule
-Tests and controls (\texttt{\RSourceEvidenceBranch}, \texttt{\RSourceEvidenceCommit}) & \texttt{python3 analysis/run.py --permutations 999 --seed 1549} \\
-Ranking (same branch) & \texttt{python3 analysis/rank\_experiment.py} \\
-Reconstruction (\texttt{main}, \texttt{\RSourceReconstructionCommit}) & \texttt{python3 analysis/reconstruction/validate\_corpus.py} \\
+Tests and controls & \texttt{python3 analysis/run.py --permutations 999 --seed 1549} \\
+Ranking & \texttt{python3 analysis/rank\_experiment.py} \\
+Closure test & \texttt{python3 analysis/closure\_study.py} \\
+Specificity follow-up & \texttt{python3 analysis/huanuco\_specificity.py} \\
+Reconstruction & \texttt{python3 analysis/reconstruction/validate\_corpus.py} \\
+3D catalog and group matching & \texttt{python3 visualization/serve\_3d.py} \\
 This paper, pitch and progress log & \texttt{python3 presentation/build.py} \\
 \bottomrule
 \end{tabular}
@@ -255,7 +608,8 @@ source branch, commit and command for each value.
   \item \textbf{Renzo Josimar Felix Aponte:} Spanish evidence viewer and its metrics (\texttt{evidence-viewer}).
   \item \textbf{Gabriel Eduardo Romero Diez:} repository and documentation, quipu reconstruction, 2D and print renderer,
     3D viewer, pipeline audit, these deliverables.
-  \item \textbf{Juan Aquino Espinoza:} \emph{[to be completed by the team]}.
+      \item \textbf{Juan Aquino Espinoza:} group-by-group similarity and its families (Approach~2,
+    Section~\ref{sec:approach2}).
 \end{itemize}
 The commit-by-commit history is in Appendix~\ref{app:progress}.
 
