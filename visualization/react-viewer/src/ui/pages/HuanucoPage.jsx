@@ -8,6 +8,17 @@ import { useCarousel, useHuanuco } from "../hooks/useHuanuco.js";
 const total = (values) => values.reduce((a, b) => a + b, 0).toLocaleString("en");
 const pendants = (n) => `${n} ${n === 1 ? "pendant" : "pendants"}`;
 
+// What the big number means for this reference group. A single-pendant group has one value, so its distance is the
+// difference of totals, not a share distance; and groups with equal proportions tie at exactly 0.
+function scoreCaption(entry, hit) {
+  if (entry.single) return "difference of totals · lower is closer";
+  if (hit?.distance === 0) {
+    const ties = entry.matches.filter((m) => m.distance === 0).length;
+    return `same proportions · ${ties} groups tie at 0 and are listed by name, not by merit`;
+  }
+  return "distance · lower is closer";
+}
+
 // The Huánuco reference group as the first side of the comparison.
 function referenceSide(group, entry) {
   const number = Number(group.slice(1));
@@ -75,7 +86,7 @@ export default function HuanucoPage({ dark, onToggleTheme }) {
           <ComparisonGrid
             a={referenceSide(group, entry)}
             b={hit && matchSide(hit)}
-            score={{ value: hit ? hit.distance.toFixed(3) : "—", caption: "distance · lower is closer" }}
+            score={{ value: hit ? hit.distance.toFixed(3) : "—", caption: scoreCaption(entry, hit) }}
             dark={dark}
           />
         )}

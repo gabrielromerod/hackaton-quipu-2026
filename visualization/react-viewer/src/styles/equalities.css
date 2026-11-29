@@ -205,11 +205,19 @@
 .hv-frame {
   position: relative;
 }
-.hv-eq .hv-model.hv-inset {
+/* One big frame per group: its cords fill it, and the whole quipu is a small window in the same frame, bottom left. */
+.hv-eq .hv-frame {
+  position: relative;
+  height: clamp(400px, 70vh, 740px);
+}
+.hv-eq .hv-frame > .hv-model {
+  height: 100%;
+}
+.hv-eq .hv-frame > .hv-model.hv-inset {
   position: absolute;
   left: 10px;
   bottom: 10px;
-  width: clamp(34%, calc(var(--aspect, 1) * 12%), 88%); /* a very wide quipu gets a wide miniature */
+  width: clamp(34%, calc(var(--aspect, 1) * 12%), 62%); /* a very wide quipu gets a wider window, never most of the frame */
   height: 22%;
   min-height: 0;
   background: color-mix(in srgb, var(--surface) 92%, transparent);

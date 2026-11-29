@@ -14,7 +14,7 @@ export default function ModelCard({ side, dark, children }) {
         <span>{detail}</span>
       </header>
       <div className="hv-frame">
-        {model && <Preview url={model.url} label={model.label} dark={dark} />}
+        {model && <Preview url={model.url} label={model.label} dark={dark} group={model.group ?? null} shade={Boolean(model.shade)} fade={model.fade} groupLabel={model.groupLabel} />}
         {whole && (
           <Preview url={whole.url} label={`${whole.label} (whole quipu)`} dark={dark} group={whole.group} groupLabel={whole.groupLabel} shade className="hv-inset" />
         )}

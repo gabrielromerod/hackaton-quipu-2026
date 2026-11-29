@@ -5,7 +5,8 @@ import { useServices } from "../services.jsx";
 // A small 3D preview: one model, framed to fit its box, no opening shot and no wall (the page background shows).
 // `group` (a catalog group number) dims every cord outside that group, so the part being compared stands out.
 // `shade` also draws a shaded box over that group, named `groupLabel`; `className` sizes the frame.
-export default function Preview({ url, label, dark, group = null, shade = false, groupLabel = null, className = "" }) {
+// `fade` dims every cord outside `group` (by default only when no box is drawn).
+export default function Preview({ url, label, dark, group = null, shade = false, fade = group !== null && !shade, groupLabel = null, className = "" }) {
   const { createScene } = useServices();
   const canvas = useRef(null);
   const [scene, setScene] = useState(null);
@@ -41,9 +42,9 @@ export default function Preview({ url, label, dark, group = null, shade = false,
   useEffect(() => {
     if (!world || !scene) return;
     const ids = new Set(group === null ? [] : world.nodes.filter((n) => n.userData.group_id === group).map((n) => n.userData.cord_id));
-    scene.setDim(group !== null && !shade); // a shaded box already marks the group; do not also hide the rest of the quipu
+    scene.setDim(fade);
     scene.highlight(ids.size ? world.primary : null, ids);
-  }, [scene, world, group, shade]);
+  }, [scene, world, group, fade]);
 
   // The shaded box marks where the group sits: boxes are drawn once per model, then one is chosen.
   useEffect(() => {
