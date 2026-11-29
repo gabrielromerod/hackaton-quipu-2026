@@ -3,15 +3,17 @@
 
 The React viewer lets a reader select an existing Large-edition catalog group and compare it with groups in other
 quipus. It reads a precomputed export, \texttt{group-patterns.json}, which describes ordered proportions, knot
-notation and cord construction, subsidiary branches, relative color repetition, and numerical scale. The export
-uses a weighted combination for its overall ordering. It describes relative color as repetition within a group
+notation and cord construction, subsidiary branches, relative color repetition, and numerical scale. Its overall
+ordering is a weighted mean of five distances: the order of the cords' shares (equal within $\pm25\,\%$), the pattern
+of equal neighbouring cords, round values (multiples of 10, 20, 40 and 100), scale, and relative color, with weights
+1, 1, 1, 0.5 and 0.25. It describes relative color as repetition within a group
 and provides a separate view for local hues.
 
 In the live demo, a reader opens QU0124\,/\,KH0127, picks a catalog group and inspects a suggested match in 3D.
 The comparison exposes recorded values and physical features so the reader can check which features agree.
 The Huánuco page also shows the reference group, its suggested neighbour, and their ordered values.
 
-The export names \texttt{analysis/group\_patterns.py} as its generator. The source and its tests are missing from
-this checkout, so the combined ranking and family counts remain unverified here. The paper's candidate ranking
+The export names \texttt{src/quipu/front\_export.py} as its generator. That source and its tests are not in the
+repository, so the combined ranking and family counts remain unverified here. The paper's candidate ranking
 comes from Approach~1. Section~\ref{sec:specificity} independently tests ordered shapes from the Huánuco
 reference. Those tests establish the baseline for interpreting that feature in a visual match.
