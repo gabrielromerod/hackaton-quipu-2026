@@ -136,9 +136,9 @@ class Quipu:
         _check(layout, self.LAYOUTS_3D, "layout")
         return to_glb(self.scene, layout, self.quality)
 
-    def html(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True,
-             *, catalog: list[dict] | None = None, previews: bool = False, model_url: str | None = None) -> str:
-        """Standalone 3D viewer page (one file: page, styles, script and model).
+    def viewer_data(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True,
+                    *, catalog: list[dict] | None = None, previews: bool = False, model_url: str | None = None) -> dict:
+        """The data a 3D viewer page needs (the ``QUIPU`` object of ``html()``), as a JSON-ready dict.
 
         ``highlights`` preloads similarity sets: ``{"Block A": "1-6, 9", "Pair": ["2.1", "9.1"]}``.
         Cords are named by dotted order path ("2.1" is subsidiary 1 of cord 2); ranges cover
@@ -154,7 +154,7 @@ class Quipu:
         pages = {item["href"] for item in catalog or []}
         has_similarity = attach_similarity(self.scene, groups, load_similarity(REPO_ROOT / "dataset/processed"),
                                            pages, previews)
-        data = {
+        return {
             "layout": layout,
             **({"model_url": model_url} if model_url else {"glb": base64.b64encode(self.glb(layout)).decode("ascii")}),
             "highlights": {"include_subsidiaries": include_subsidiaries, "sets": sets},
@@ -163,6 +163,17 @@ class Quipu:
             "catalog": catalog or [],
             "active_page": active_page,
         }
+
+    def html(self, layout: str = "expanded", highlights: dict | None = None, include_subsidiaries: bool = True,
+             *, catalog: list[dict] | None = None, previews: bool = False, model_url: str | None = None) -> str:
+        """Standalone 3D viewer page (one file: page, styles, script and model).
+
+        ``highlights`` preloads similarity sets: ``{"Block A": "1-6, 9", "Pair": ["2.1", "9.1"]}``.
+        Cords are named by dotted order path ("2.1" is subsidiary 1 of cord 2); ranges cover
+        level-one cords. With ``include_subsidiaries`` a set also colors its cords' subsidiaries.
+        """
+        data = self.viewer_data(layout, highlights, include_subsidiaries, catalog=catalog, previews=previews,
+                                model_url=model_url)
         page = (WEB / "viewer.html").read_text(encoding="utf-8")
         page = page.replace("__CSS__", (WEB / "viewer.css").read_text(encoding="utf-8").strip())
         script = "\n".join((WEB / name).read_text(encoding="utf-8").strip() for name in VIEWER_SCRIPTS)
