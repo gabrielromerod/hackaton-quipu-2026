@@ -1,6 +1,8 @@
 // Tests for the viewer's playback model. Run from the repository root: npm run test:viewer
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { runInNewContext } = require("node:vm");
 const {
   buildSequence,
   stepPhase,
@@ -8,6 +10,13 @@ const {
   createTimeline,
   GROW_SHARE,
 } = require("../quipu_renderer/web/timeline.js");
+
+test("playback is available on window even when a browser bundle supplies CommonJS exports", () => {
+  const context = { window: {}, module: { exports: {} } };
+  runInNewContext(readFileSync(require.resolve("../quipu_renderer/web/timeline.js"), "utf8"), context);
+  assert.equal(typeof context.window.QuipuTimeline.buildSequence, "function");
+  assert.equal(context.window.QuipuTimeline, context.module.exports);
+});
 
 const cord = (cord_id, parent_cord_id, order, x, pos = 0) => ({
   cord_id,

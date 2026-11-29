@@ -119,6 +119,6 @@
   }
 
   const api = { buildSequence, stepSeconds, stepPhase, createTimeline, GROW_SHARE };
+  if (typeof window !== "undefined") root.QuipuTimeline = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.QuipuTimeline = api;
 })(typeof window !== "undefined" ? window : globalThis);

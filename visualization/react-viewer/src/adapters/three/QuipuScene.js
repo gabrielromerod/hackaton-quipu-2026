@@ -73,7 +73,14 @@ export class QuipuScene {
   // opts: { still } no opening shot, { bare } no wall (small previews), { expanded } the layout the model was built with.
   load(url, groups, opts = {}) {
     return new Promise((resolve, reject) => {
-      const done = (gltf) => (this.#disposed ? reject(new Error("disposed")) : resolve(this.#show(gltf, groups, opts)));
+      const done = (gltf) => {
+        try {
+          if (this.#disposed) throw new Error("disposed");
+          resolve(this.#show(gltf, groups, opts));
+        } catch (error) {
+          reject(error);
+        }
+      };
       this.#loader.load(url, done, undefined, reject);
     });
   }
