@@ -1,0 +1,24 @@
+/* Style entry. Order is the cascade: later files refine earlier ones, so do not reorder.
+   original/  the stylesheet of the catalog page this viewer was ported from (tokens, panels, chips, cord list...).
+              Rules the React viewer no longer uses can be deleted from there; do it with the page open, one file at a time.
+   the rest   the black-and-white skin and the stage-first layout, one concern per file. */
+@import "./original/tokens.css";
+@import "./original/header.css";
+@import "./original/layout.css";
+@import "./original/controls.css";
+@import "./original/canvas.css";
+@import "./original/panels.css";
+@import "./original/groups-similarity.css";
+@import "./original/small-screens.css";
+
+@import "./theme.css";
+@import "./chrome.css";
+@import "./stage-hud.css";
+@import "./responsive-hud.css";
+@import "./huanuco-page.css";
+@import "./compact-header.css";
+@import "./compare.css";
+@import "./equalities.css";
+@import "./buttons.css";
+@import "./page-buttons.css";
+@import "./records.css";

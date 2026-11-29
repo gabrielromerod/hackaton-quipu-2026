@@ -1,0 +1,98 @@
+/* ---- Side-by-side comparison of a group with a similar group ---------------------------------------------------- */
+.sim-compare {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.cmp {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0 clamp(14px, 4vw, 56px) 36px;
+}
+.cmp-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--fg);
+}
+.cmp-top h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 52px);
+}
+.cmp-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.cmp-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.cmp .hv-card h3 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 26px;
+}
+.cmp .hv-card .hv-model {
+  height: clamp(260px, 46vh, 520px);
+}
+.cmp-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 14px 0;
+}
+.cmp-values {
+  display: grid;
+  max-width: 560px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.cmp-values > div {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  gap: 10px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.cmp-values > div > span:nth-child(n + 2) {
+  text-align: right;
+}
+.cmp-values .cmp-head {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cmp-values .same {
+  font-weight: 700;
+  background: var(--sunk);
+}
+.cmp-note {
+  max-width: 560px;
+}
+@media (max-width: 800px) {
+  .cmp-panes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The full-screen pages (comparison, Huánuco) sit above every HUD piece. */
+.app > .cmp,
+.app > .hv {
+  z-index: 30;
+}

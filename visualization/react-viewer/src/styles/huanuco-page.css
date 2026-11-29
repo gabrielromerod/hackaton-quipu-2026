@@ -1,0 +1,120 @@
+/* ---- Huánuco comparison view (a full-screen page over the viewer) --------------------------------------------- */
+.hv {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0 clamp(14px, 4vw, 56px) 40px;
+}
+.hv-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 12px;
+  border-bottom: 1px solid var(--fg);
+}
+.hv-top a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.hv-top h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1;
+}
+.hv-top .theme-toggle {
+  justify-self: end;
+}
+.hv-error {
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.hv-overview {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hv-model {
+  position: relative;
+  height: clamp(220px, 34vh, 380px);
+  background: radial-gradient(ellipse at 50% 40%, var(--surface), var(--sunk));
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.hv-model canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hv-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.hv-groups {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hv-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hv-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.hv-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.hv-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+.hv-card h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 30px;
+}
+.hv-card header span {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hv-card footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.hv-card .hv-model {
+  height: clamp(240px, 42vh, 460px);
+}
+@media (max-width: 800px) {
+  .hv-compare {
+    grid-template-columns: 1fr;
+  }
+}

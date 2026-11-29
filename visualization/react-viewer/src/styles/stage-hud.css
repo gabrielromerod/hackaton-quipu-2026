@@ -1,0 +1,304 @@
+/* ---- Stage-first layout: the quipu fills the screen, everything else floats over it ---------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.app {
+  position: fixed;
+  inset: 0;
+  background: var(--sunk);
+  --hud: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 38%, color-mix(in srgb, var(--fg) 22%, transparent) 135%);
+}
+.app > *:not(.stage-canvas):not(.vignette) {
+  z-index: 2;
+}
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* HUD pieces: frosted flat panels, one-pixel ink rules. */
+.hud-top,
+.hud-bar,
+.hud-groups,
+.hud-transport,
+.hud-nav,
+.drawer,
+.drawer-toggle,
+.hud-legend,
+.tip {
+  position: absolute;
+}
+.hud-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  pointer-events: none;
+}
+.hud-top > * {
+  pointer-events: auto;
+}
+.brand h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1;
+  text-shadow: 0 0 18px var(--bg);
+}
+.brand p {
+  margin: 6px 0 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.switcher-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 62vw;
+}
+.switcher-wrap input,
+.switcher-wrap select,
+.switcher-wrap button {
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+}
+.switcher-wrap select {
+  max-width: 260px;
+}
+.hud-bar {
+  top: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--hud);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+}
+.hud-bar .sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 0 4px;
+}
+.hud-groups {
+  top: 146px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(900px, calc(100vw - 28px));
+}
+.hud-groups .group-pill {
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+}
+.hud-nav {
+  left: 22px;
+  bottom: 96px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.hud-nav .zoom,
+.hud-nav .nav-pad {
+  position: static;
+  display: grid;
+  gap: 4px;
+}
+.hud-nav .nav-pad {
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(3, 34px);
+}
+.hud-nav .np-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.hud-nav .np-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.hud-nav .np-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.hud-nav .np-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+.hud-nav button {
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.hud-transport {
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  width: min(760px, calc(100vw - 28px));
+  background: var(--hud);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.hud-transport input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+}
+.hud-legend {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: calc(100vw - 28px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Data drawer: slides in from the right when something is selected or when asked for. */
+.drawer-toggle {
+  top: 96px;
+  right: 22px;
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  padding: 8px 14px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(430px, 40vw);
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-left: 1px solid var(--fg);
+  transform: translateX(104%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+.app[data-drawer="open"] .drawer {
+  transform: none;
+}
+.app[data-drawer="open"] .drawer-toggle {
+  right: calc(min(430px, 40vw) + 14px);
+  z-index: 4;
+}
+.drawer-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 62px 12px 0;
+  gap: 4px;
+}
+.drawer-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 10px;
+  color: var(--muted);
+}
+.drawer-tabs button[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.drawer-body .panel {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.drawer-body .cord-list {
+  max-height: none;
+}
+.drawer-body > * {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Hover label that follows the pointer over a cord. */
+.tip {
+  display: grid;
+  gap: 2px;
+  pointer-events: none;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 6px 9px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  border-radius: var(--radius);
+  z-index: 5;
+}
+.tip span {
+  opacity: 0.7;
+}
+
+/* Phone: the drawer becomes a bottom sheet and the HUD stacks. */

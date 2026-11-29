@@ -1,0 +1,451 @@
+/* =====================================================================================================================
+   Button system. One family for the whole interface: square, outlined, 34px tall, ink on paper. The active one is solid
+   ink. Related controls are joined into segments; icons are line icons drawn in the button's own ink.
+   ===================================================================================================================== */
+.btn,
+.sim-open,
+.sim-compare,
+.cmp-nav button,
+.cmp-top > button,
+.hv-top button,
+.hv-ranks button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  font: 500 13px/1 var(--f-body);
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s,
+    transform 0.06s;
+}
+.btn:hover:not(:disabled),
+.sim-compare:hover,
+.cmp-nav button:hover:not(:disabled),
+.cmp-top > button:hover,
+.hv-top button:hover,
+.hv-ranks button:hover {
+  border-color: var(--fg);
+  background: var(--sunk);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled,
+.cmp-nav button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.btn[aria-pressed="true"],
+.btn.solid,
+.btn.primary,
+.cmp-nav button[aria-pressed="true"],
+.hv-ranks button[aria-pressed="true"],
+.sim-open {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
+}
+.btn[aria-pressed="true"]:hover:not(:disabled),
+.btn.solid:hover:not(:disabled),
+.btn.primary:hover:not(:disabled),
+.sim-open:hover {
+  background: color-mix(in srgb, var(--fg) 82%, var(--bg));
+}
+.btn.icon-only {
+  width: 34px;
+  padding: 0;
+}
+.btn.primary {
+  width: 42px;
+}
+.icon {
+  flex: none;
+}
+.btn svg:not(.icon),
+.transport .btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.sim-open,
+.sim-compare {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sim-compare {
+  background: transparent;
+}
+
+/* Segments: neighbouring buttons share one border. */
+.seg {
+  display: inline-flex;
+}
+.seg > * {
+  border-radius: 0;
+  margin-left: -1px;
+}
+.seg > :first-child {
+  margin-left: 0;
+  border-radius: 2px 0 0 2px;
+}
+.seg > :last-child {
+  border-radius: 0 2px 2px 0;
+}
+.seg > .btn[aria-pressed="true"],
+.seg > .btn:hover:not(:disabled),
+.seg > .select-field:hover {
+  position: relative;
+  z-index: 1;
+}
+.seg.vertical {
+  flex-direction: column;
+}
+.seg.vertical > * {
+  margin-left: 0;
+  margin-top: -1px;
+  border-radius: 0;
+}
+.seg.vertical > :first-child {
+  margin-top: 0;
+  border-radius: 2px 2px 0 0;
+}
+.seg.vertical > :last-child {
+  border-radius: 0 0 2px 2px;
+}
+
+/* A select that looks like a button of the same family. */
+.select-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 4px 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--fg);
+}
+.select-field:hover {
+  border-color: var(--fg);
+}
+.select-field select {
+  height: 30px;
+  min-width: 0;
+  padding: 0 22px 0 2px;
+  font: 500 13px/1 var(--f-body);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 11px) 52%,
+    calc(100% - 6px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.select-field select:focus-visible {
+  outline: none;
+}
+.select-field:focus-within {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.select-field.compact select {
+  padding-right: 20px;
+}
+
+/* The toolbar: two segments on one frosted strip. */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  flex-wrap: nowrap;
+}
+.hud-bar .sep {
+  display: none;
+}
+
+/* Group pills: same square family, the group colour is a dot. */
+.hud-groups .group-pill,
+.hv-groups .group-pill {
+  height: 30px;
+  min-height: 0;
+  padding: 0 11px;
+  border-radius: 2px;
+  font: 500 12px/1 var(--f-body);
+  gap: 7px;
+  border: 1px solid var(--line);
+}
+.group-pill:hover:not([aria-pressed="true"]) {
+  border-color: var(--fg);
+}
+.group-pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Camera pad: a cross of joined squares. */
+.hud-nav .btn {
+  width: 34px;
+  height: 34px;
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+}
+.hud-nav .nav-pad {
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(3, 34px);
+  gap: 0;
+}
+.hud-nav .nav-pad .btn {
+  border-radius: 0;
+  margin: 0 -1px -1px 0;
+}
+.hud-nav .nav-pad .btn:hover {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transport: joined icon buttons, a thin slider with a square thumb. */
+.hud-transport {
+  gap: 14px;
+  padding: 7px 10px;
+}
+.hud-transport .seg .btn {
+  background: var(--surface);
+}
+.hud-transport .seg .btn.primary {
+  width: 44px;
+  background: var(--fg);
+}
+.hud-transport .count {
+  font: 500 12px var(--f-mono);
+  color: var(--muted);
+  min-width: 64px;
+  text-align: right;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--fg);
+}
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--fg);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 16px;
+  margin-top: -7px;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  border-radius: 1px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 14px;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  border-radius: 1px;
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* Data: a tab fixed to the right edge, riding on the drawer when it opens. */
+.drawer-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  top: 50%;
+  bottom: auto;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 14px 8px;
+  writing-mode: vertical-rl;
+  font: 600 12px/1 var(--f-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--fg);
+  border: 1px solid var(--fg);
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+  transition: right 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer-toggle svg {
+  writing-mode: horizontal-tb;
+}
+.app[data-drawer="open"] .drawer-toggle {
+  right: min(430px, 40vw);
+}
+@media (max-width: 800px) {
+  .drawer-toggle {
+    top: auto;
+    bottom: 110px;
+    transform: none;
+    flex-direction: row;
+    writing-mode: horizontal-tb;
+    padding: 8px 12px;
+  }
+  .app[data-drawer="open"] .drawer-toggle {
+    right: 0;
+    bottom: calc(56vh + 8px);
+  }
+}
+
+/* Drawer tabs and the metric tabs: the same segmented family. */
+.drawer-tabs button {
+  height: 40px;
+}
+.sim-tabs {
+  display: inline-flex;
+  gap: 0;
+}
+.sim-tabs button {
+  height: 30px;
+  padding: 0 11px;
+  font: 500 12px/1 var(--f-body);
+  border-radius: 0;
+  margin-left: -1px;
+}
+.sim-tabs button:first-child {
+  margin-left: 0;
+  border-radius: 2px 0 0 2px;
+}
+.sim-tabs button:last-child {
+  border-radius: 0 2px 2px 0;
+}
+.links button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 2px;
+}
+
+/* Sets tab and keyboard list. */
+.sets textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 10px;
+  resize: vertical;
+  font: 12px/1.5 var(--f-mono);
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.sets textarea:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.sets .row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.check input {
+  accent-color: var(--fg);
+  width: 15px;
+  height: 15px;
+}
+.set-legend {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.set-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.set-legend small {
+  color: var(--muted);
+}
+.keys {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.keys summary {
+  cursor: pointer;
+  font: 500 11px var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.keys dl {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+.keys dl > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.keys dt,
+.keys dd {
+  margin: 0;
+}
+.keys dt {
+  text-transform: none;
+  letter-spacing: 0;
+}
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  font: 500 11px var(--f-mono);
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+}
+.keys dd {
+  font-size: 13px;
+  color: var(--muted);
+}

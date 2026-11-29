@@ -1,0 +1,43 @@
+/* Black-and-white skin over viewer.css. Chrome is ink on paper (or paper on ink); the only hues on screen are the
+   recorded cord colors and the per-group colors, which are data. Surfaces are flat: one-pixel rules, no shadows. */
+:root,
+:root[data-theme="light"] {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --sunk: #f0f0ee;
+  --fg: #0a0a0a;
+  --muted: #6a6a67;
+  --line: #d4d4d0;
+  --accent: #0a0a0a;
+  --accent-soft: #ececea;
+  --ok: #0a0a0a;
+  --ok-soft: #ececea;
+  --warn: #0a0a0a;
+  --warn-soft: #ececea;
+  --f-display: "UnifrakturMaguntia", "IM Fell English", Georgia, serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius: 2px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --surface: #121212;
+  --sunk: #1a1a1a;
+  --fg: #f4f4f1;
+  --muted: #9a9a96;
+  --line: #2f2f2d;
+  --accent: #f4f4f1;
+  --accent-soft: #242422;
+  --ok: #f4f4f1;
+  --ok-soft: #242422;
+  --warn: #f4f4f1;
+  --warn-soft: #242422;
+  color-scheme: dark;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+}

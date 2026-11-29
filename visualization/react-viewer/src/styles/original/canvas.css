@@ -1,0 +1,57 @@
+/* --- canvas -------------------------------------------------------------------------------- */
+.canvas-box {
+  position: relative;
+  background: linear-gradient(180deg, var(--surface), var(--sunk));
+}
+#view {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 52vh, 580px);
+  touch-action: none;
+  cursor: grab;
+}
+#view:active {
+  cursor: grabbing;
+}
+.zoom {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.zoom button {
+  width: var(--tap);
+  padding: 0;
+  font-size: 1.1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+}
+.status[hidden] {
+  display: none;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+.legend i {
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 6px;
+}

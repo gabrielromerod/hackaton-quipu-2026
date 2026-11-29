@@ -1,0 +1,228 @@
+/* ---- Huánuco: the equalities on top, the whole quipu below ------------------------------------------------------ */
+.group-pill small {
+  font-family: var(--f-body);
+  font-variant-numeric: tabular-nums;
+}
+.hv-eq {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.hv-eq-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hv-eq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.hv-eq .hv-model {
+  height: clamp(300px, 46vh, 520px);
+}
+.hv-table {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.hv-score {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--fg);
+}
+.hv-score b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+}
+.hv-score span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hv-score small {
+  font-size: 12px;
+}
+.eq {
+  display: grid;
+  grid-template-columns: 28px 64px 1fr 1fr 64px 52px;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 2px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.eq.head {
+  color: var(--muted);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.eq-body {
+  max-height: calc(46vh - 40px);
+  overflow-y: auto;
+}
+.eq .n {
+  color: var(--muted);
+}
+.eq .v,
+.eq .d {
+  text-align: right;
+}
+.eq .sh {
+  display: block;
+  height: 8px;
+  background: var(--sunk);
+  position: relative;
+}
+.eq .sh.a {
+  direction: rtl;
+}
+.eq .sh i {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+}
+.eq .sh.b i {
+  background: color-mix(in srgb, var(--fg) 55%, var(--bg));
+}
+.eq.head .sh {
+  height: auto;
+  background: none;
+  direction: ltr;
+}
+.eq.close {
+  font-weight: 700;
+  background: var(--sunk);
+}
+.hv-ranks {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 2px 0 8px;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.hv-ranks button {
+  white-space: nowrap;
+  font-size: 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hv-ranks small {
+  font-family: var(--f-body);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.hv-where {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+}
+.hv-where header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hv-where h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 28px;
+}
+.hv-where header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hv-where .hv-model {
+  height: clamp(260px, 42vh, 460px);
+}
+@media (max-width: 900px) {
+  .hv-eq-grid {
+    grid-template-columns: 1fr;
+  }
+  .hv-eq .hv-model {
+    height: 38vh;
+  }
+  .eq-body {
+    max-height: none;
+  }
+}
+
+.hv-eq .hv-card header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.hv-eq .hv-card h2 {
+  font-size: 24px;
+}
+
+/* Which side is which: a solid black square is the first group, a grey square the second, everywhere they appear. */
+.key {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  font-style: normal;
+}
+.key.a {
+  background: var(--fg);
+}
+.key.b {
+  background: color-mix(in srgb, var(--fg) 55%, var(--bg));
+}
+.eq-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 2px 52px 0 36px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.eq-keys .k.a {
+  text-align: right;
+}
+.eq-keys .k.b {
+  text-align: left;
+}
+.eq-keys .key {
+  margin: 0 6px;
+}
+.eq .sh.a {
+  border-right: 2px solid var(--fg);
+}
+.eq.head .sh.a {
+  text-align: right;
+}
+.eq.head .sh.b {
+  text-align: left;
+}
+.cmp-values .cmp-head .key,
+.hv-card h2 .key,
+.cmp .hv-card h3 .key {
+  margin-right: 8px;
+}
+
+.eq.head .sh {
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.eq-keys .k {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

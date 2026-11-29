@@ -1,0 +1,208 @@
+/* Header: blackletter title like the event page, hairline underneath. */
+.head {
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.head h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.catalog-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.theme-toggle {
+  min-width: 64px;
+}
+
+/* Flat surfaces. */
+.panel,
+.stage,
+.canvas-box,
+.transport,
+.bar,
+.group-bar,
+.sim-card,
+.cord-list,
+details.help {
+  box-shadow: none !important;
+}
+.panel,
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel h2 {
+  font-family: var(--f-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Controls: square, outlined; the active one is solid ink. */
+button,
+select,
+input[type="search"],
+input[type="text"] {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--f-body);
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--fg);
+}
+button[aria-pressed="true"],
+.tool-seg button[aria-pressed="true"],
+.sim-tabs button[aria-pressed="true"],
+.group-pill[aria-pressed="true"],
+.transport .primary {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.group-pill[aria-pressed="true"] small,
+.group-pill[aria-pressed="true"] i {
+  color: var(--bg);
+  opacity: 0.75;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.transport svg {
+  fill: currentColor;
+}
+input[type="range"] {
+  accent-color: var(--fg);
+}
+
+/* The stage reads as a gallery wall: a calm backdrop with soft vignette. */
+.canvas-box {
+  background: radial-gradient(ellipse at 50% 35%, var(--surface) 0%, var(--sunk) 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.status {
+  color: var(--muted);
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.legend {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Status chips by fill and outline, not by hue. */
+.chip {
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  border: 1px solid var(--fg);
+}
+.chip.m {
+  background: var(--fg);
+  color: var(--bg);
+}
+.chip.i {
+  background: transparent;
+  color: var(--fg);
+}
+.chip.w {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--line) 3px 4px);
+  color: var(--fg);
+  border-style: dashed;
+}
+
+/* Similar quipus: ink score tags. */
+.sim-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.sim-card.is-strong {
+  border-color: var(--fg);
+}
+.sim-score {
+  font-family: var(--f-mono);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+}
+.sim-score.strong {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.sim-score.moderate {
+  border-color: var(--fg);
+}
+.sim-open {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sim-notice {
+  border: 1px dashed var(--fg);
+  background: transparent;
+  color: var(--fg);
+}
+
+/* Cord list: rules and alignment; the cord being read is inverted. */
+.cord-list button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.cord-list button[aria-current="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.cord-list .kind {
+  color: var(--muted);
+}
+.cord-list button[aria-current="true"] .kind {
+  color: var(--bg);
+  opacity: 0.7;
+}
+dl dt {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.links button {
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.warn {
+  color: var(--fg);
+}

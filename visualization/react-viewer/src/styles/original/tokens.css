@@ -1,0 +1,93 @@
+/* Quipu viewer. Stage (toolbar, canvas, transport, legend) beside a side column (record, cord list, sets).
+   Every control sits in normal flow except the zoom buttons, which float inside the canvas box only. */
+:root {
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --sunk: #eceee9;
+  --fg: #1c2220;
+  --muted: #5d6661;
+  --line: #d6d9d3;
+  --accent: #a3273f;
+  --accent-soft: #f6e3e6;
+  --ok: #2f6b46;
+  --ok-soft: #e1efe5;
+  --warn: #8a5a00;
+  --warn-soft: #f8ecd3;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --radius: 10px;
+  --gap: 14px;
+  --tap: 36px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141817;
+    --surface: #1c2220;
+    --sunk: #232a28;
+    --fg: #e8ebe8;
+    --muted: #a2aba6;
+    --line: #343c39;
+    --accent: #e2687f;
+    --accent-soft: #3a1d24;
+    --ok: #7cc499;
+    --ok-soft: #1c3226;
+    --warn: #e7b85a;
+    --warn-soft: #3a2e14;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141817;
+  --surface: #1c2220;
+  --sunk: #232a28;
+  --fg: #e8ebe8;
+  --muted: #a2aba6;
+  --line: #343c39;
+  --accent: #e2687f;
+  --accent-soft: #3a1d24;
+  --ok: #7cc499;
+  --ok-soft: #1c3226;
+  --warn: #e7b85a;
+  --warn-soft: #3a2e14;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+.wrap {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--gap);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 8px;
+  z-index: 10;
+  background: var(--surface);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

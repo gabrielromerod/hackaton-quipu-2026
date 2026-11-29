@@ -1,0 +1,45 @@
+/* --- small screens ------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --tap: 44px;
+    --gap: 10px;
+  }
+  body {
+    padding-block: 12px 24px;
+  }
+  #view {
+    height: clamp(270px, 46vh, 400px);
+  }
+  .bar .sep {
+    display: none;
+  }
+  .switcher-wrap {
+    margin-left: 0;
+  }
+  .transport .buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .transport .buttons button {
+    flex: 1;
+  }
+  #scrub {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .count {
+    order: 3;
+    text-align: left;
+  }
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspector {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
