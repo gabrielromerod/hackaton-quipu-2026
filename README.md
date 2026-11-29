@@ -125,6 +125,8 @@ Preserve these distinctions throughout the work:
 
 ## Get started
 
+**Portable Windows ZIP:** extract the folder and open `START-HERE.cmd`. See the [portable viewer instructions](visualization/README.md#portable-windows-package).
+
 ### 1. Read the project context
 
 Start with the [documentation index](docs/README.md), [reference model](docs/reference/huanuco-model.md), and [working instructions](AGENTS.md). Select the primary research question and record a short plan before implementation.
@@ -237,6 +239,8 @@ Project documentation is written in English. Translated references are unofficia
 This work builds on **Alejo Rojas's ethnohistorical model**, the **Open Quipu** research editions, and **Open Khipu Repository 2.1.0** and its contributors. The reference library also points to the Khipu Field Guide and historical research collections.
 
 **AI assistance:** OpenAI Codex assisted with resource acquisition, PDF-to-Markdown conversion, English translation, repository organization, contributor guidance, and README presentation. Claude Code (Anthropic) assisted with the dataset profiling, literature review, inference experiments, reconstruction scene builder, SVG and PNG renderer (including printable and illustrated layouts), glTF 3D exporter and viewer (including its playback, inspector and keyboard controls), the pipeline accuracy audit and corpus-wide validation, Prettier formatting setup, tests, and related documentation in `analysis/reconstruction/`, `visualization/quipu_renderer/`, `visualization/tests/`, `docs/research/`, and `docs/decisions/`. The team is responsible for reviewing and explaining these modules.
+
+OpenAI Codex also assisted with the SQLite-backed 3D catalog, catalog group overlays, source color display, full-record match previews, and their validation.
 
 Project code is released under the [MIT License](LICENSE). Source materials retain their own licenses and the event's applicable [data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness). The repository's code license does not replace those conditions.
 

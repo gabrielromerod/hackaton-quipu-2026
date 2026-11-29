@@ -50,4 +50,33 @@ The additions carry source observations that the 0.1 builder read but dropped. N
 | `cords[].knots[].axis`               | `AXU`, `AXD`, null   | Recorded `AXIS_ORIENTATION`; other or blank codes are null                                                                                                                                                                                                                                                                        |
 | `cords[].knots[].cluster_ordinal`    | int or null          | Recorded ordinal of the knot's cluster on the cord                                                                                                                                                                                                                                                                                |
 
-How the renderer reads knots (`visualization/quipu_renderer/knots.py`) is not part of the scene, but it fixes what every drawing shows. A knot's decimal place is `value_type` divided by its turns (1 for single and figure-eight knots) when the quotient is a power of ten; otherwise the place is unknown and is not guessed. A long knot without recorded turns whose `value_type` is 1–9 is drawn with that many turns and labelled as drawn from the value. Color bands along a cord use `range_cm` when every interval has one; otherwise the cord is split evenly and the band is labelled `even_split`.
+How the renderer reads knots (`visualization/quipu_renderer/knots.py`) is not part of the scene, but it fixes what every drawing shows. A knot's decimal place is `value_type` divided by its turns (1 for single and figure-eight knots) when the quotient is a power of ten; otherwise the place is unknown. A long knot without recorded turns whose `value_type` is 1–9 is drawn with that many turns and labelled as drawn from the value. In the 3D viewer and match previews, disjoint `range_cm` values determine visible color bands. Gray marks gaps, unlocated transitions and unresolved or complex expressions. glTF extras retain the original expression and `color_intervals` with the source ranges and component palette. The existing illustrated SVG export can show even splits labelled `even_split`.
+
+## 3D catalog navigation and match previews
+
+The viewer builds catalog groups from the level-one cords' `group_id` and assigns descendants through `parent_cord_id`.
+Display numbers follow the first occurrence in reading order. A repeated source group ID has one selector and separate
+outlines where its cords are discontiguous. The viewer never derives a group from colors or numerical similarity.
+
+The hosted viewer enumerates QU/KH pairs with cords in the Large SQLite edition. It joins `visual-search.json` and
+`group-patterns.json` by their input digest, revision, QU/KH record and exact group membership. Neighbor scores and
+ranking come from those reports. Match routes use `#group-<source_group_id>` and preview routes use
+`<QU>_<KH>_G<source_group_id>.glb`, with SVG as a fallback. Previews reuse the 3D meshes and recorded properties of
+the matched group and its descendants. Their neutral hanging rail represents the cropped primary cord. The linked
+full 3D record opens with that group selected. `/huanuco.html` presents the precomputed `huanuco_queries` and
+`huanuco_multi_matches` entries and links their group IDs to the models.
+
+The Huánuco carousel lists all eligible, renderable catalog groups of the same size. Multi-cord groups use ordered L2
+on values normalized by their group total. G6 and G7 are single cords, so they use the absolute difference between
+the recorded values. The carousel labels these two distances separately and deep-links to the source group.
+
+The comparison workbench loads the full QU1001 reference via `/huanuco-all.glb` or an individual group via
+`/huanuco-<group_number>.glb`. These are schematic scenes from the event reference in `visual-search.json`.
+They preserve cord order, color expressions, group membership, subsidiaries and values. Lengths and ties are
+schematic, and decimal knot shapes illustrate the known values. The model on the catalog side uses its recorded scene.
+
+`/palette.html` shows the 64 stored Large RGB swatches without 3D lighting. When a compact code has no dictionary
+entry, the reconstruction can use explicit components from matching raw color rows. If the operator is missing, the
+3D uses an average swatch where a band can be placed, and the inspector labels the arrangement uncertain. The
+original expression stays intact. The inspector displays these components separately. The blue display swatch in the
+modern Huánuco reference is specific to QU1001.

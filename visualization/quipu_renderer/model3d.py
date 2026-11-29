@@ -26,7 +26,7 @@ import math
 import zlib
 from types import SimpleNamespace
 
-from .geometry import CM, Mesh, Path3, add, band_at, color_bands, frange, knot, length, mul, sub, sweep, torus
+from .geometry import ABSENT_RGB, CM, Mesh, Path3, add, band_at, color_bands, frange, knot, length, mul, sub, sweep, torus
 from .knots import knot_place, knot_turns
 
 PRIMARY_RGB = (0.36, 0.26, 0.19)  # drawn when the record gives no primary-cord colour
@@ -49,7 +49,7 @@ def _style(**kw):
 
 # r: cord radius; lane: column pitch (expanded) or depth-lane pitch (measured).
 STYLES = {
-    "expanded": _style(r=0.17 * CM, primary_r=0.45 * CM, lane=1.4 * CM, group_gap=1.6 * CM, corner_r=0.5 * CM,
+    "expanded": _style(r=0.17 * CM, primary_r=0.45 * CM, lane=1.4 * CM, group_gap=2.4 * CM, corner_r=0.5 * CM,
                        tip=0.5 * CM, sway_x=0.13 * CM, sway_z=0.9 * CM, sway_rise=7.0 * CM,
                        wave_x=17.0 * CM, wave_z=29.0 * CM),
     "measured": _style(r=0.10 * CM, primary_r=0.24 * CM, lane=0.34 * CM, corner_r=0.16 * CM, tip=0.35 * CM),
@@ -97,6 +97,17 @@ def _phase(cord_id):
     return (zlib.crc32(cord_id.encode()) % 6283) / 1000.0
 
 
+def _strand_color(band, s, j, hand, quality):
+    _, _, mode, rgbs, _ = band
+    if mode == "barber_pole":
+        phase = (j / quality.sides + hand * s / BARBER_PITCH) * len(rgbs)
+        return rgbs[int(math.floor(phase)) % len(rgbs)]
+    if mode == "mottled":
+        h = (int(s / quality.ring_step * 7) * 73856093) ^ (j * 19349663)
+        return rgbs[0] if h % 5 < 2 else rgbs[1 + h % (len(rgbs) - 1)]
+    return rgbs[0]
+
+
 def _hand(cord):
     """Recorded ply direction: +1 Z, -1 S, 0 when not recorded (drawn without a lean)."""
     return {"Z": 1.0, "S": -1.0}.get(cord.get("twist"), 0.0)
@@ -138,7 +149,7 @@ class _Builder:
         else:
             xs, trees, cursor, prev_group = {}, {}, 0.0, None
             for c in self.roots:
-                if prev_group is not None and c["group_id"] != prev_group:
+                if xs and c["group_id"] != prev_group:
                     cursor += st.group_gap
                 prev_group = c["group_id"]
                 trees[c["cord_id"]] = self._tree(c)
@@ -221,13 +232,11 @@ class _Builder:
     def _place_root(self, root, x, disp, lanes):
         st, r = self.st, self.st.r
         gi = self.group_index[root["group_id"]]
-        z0 = 0.0
-        if self.layout == "measured":
-            side = (root["attachment"].get("side") or "").upper()
-            z0 = st.side_offset if side == "R" else -st.side_offset if side == "V" else 0.0
+        side = root["attachment"].get("side")
+        z0 = {"R": st.side_offset, "V": -st.side_offset}.get(side, 0.0)
         dy = 1.0 if root["direction"] == "up" else -1.0
         start = (x, dy * st.primary_r * 0.9, z0)
-        loops = [((x, 0.0, z0), (1.0, 0.0, 0.0), st.primary_r + 0.55 * r)]
+        loops = [] if root["parent_cord_id"] else [((x, 0.0, 0.0), (1.0, 0.0, 0.0), st.primary_r + 0.55 * r)]
         path = self._emit(root, self._hang(start, dy, root["length_cm"] * CM, _phase(root["cord_id"])), _hand(root),
                           loops, x - root["attachment"]["position_cm"] * CM, gi)
         runs = {root["cord_id"]: 0.0}  # length of each cord's run from its tie to where it starts hanging
@@ -276,22 +285,15 @@ class _Builder:
         st, q, r = self.st, self.q, self.st.r
         path = Path3(list(path_pts))
         total = path.total
-        bands = color_bands(c["color"], total / CM)
-        if any(b[2] in ("barber_pole", "mottled", "other") for b in bands):  # denser rings so stripes show
+        bands = color_bands(c["color"], c["length_cm"], recorded_only=True)
+        if any(b[2] in ("barber_pole", "mottled") for b in bands):  # denser rings so stripes show
             path = Path3([path.at(s)[0] for s in frange(0.0, total, q.ring_step)] + [path.pts[-1]])
         term = c.get("termination") or {}
         shortened = bool(term.get("length_is_minimum"))  # broken or cut: no tapered tip
         top = bands[0][3][0]
 
         def color_at(s, j):
-            _, _, mode, rgbs, _ = band_at(bands, s / CM)
-            if mode == "barber_pole":  # helical stripes following the S/Z ply
-                phase = (j / q.sides + hand * s / BARBER_PITCH) * len(rgbs)
-                return rgbs[int(math.floor(phase)) % len(rgbs)]
-            if mode in ("mottled", "other"):  # deterministic speckle
-                h = (int(s / q.ring_step * 7) * 73856093) ^ (j * 19349663)
-                return rgbs[0] if h % 5 < 2 else rgbs[1 + h % (len(rgbs) - 1)]
-            return rgbs[0]
+            return _strand_color(band_at(bands, s / CM), s, j, hand, q)
 
         def radius_at(s):  # constant radius, tapered tip unless the end is broken or cut
             if shortened or s < total - st.tip:
@@ -312,7 +314,7 @@ class _Builder:
             draw["loops"] = len(cord.idx)
             for b in bands[1:]:  # sharp colour change: two rings either side of the boundary
                 for s in (b[0] * CM - 1e-4, b[0] * CM + 1e-4):
-                    if 0 < s < total:
+                    if 0 < s < path.total:
                         path.add_ring_at(s)
             if total > st.tip * 1.2 and not shortened:
                 for frac in (1.0, 0.5):
@@ -334,6 +336,7 @@ class _Builder:
         extras["termination"] = c.get("termination")
         extras["color"] = c["color"].get("expression")
         extras["color_status"] = c["color"].get("status")
+        extras["color_intervals"] = c["color"]["intervals"]
         extras["color_bands"] = [
             {"from_cm": round(lo, 3), "to_cm": round(hi, 3), "mode": mode, "source": source,
              "hex": ["#%02x%02x%02x" % tuple(round(x * 255) for x in rgb) for rgb in rgbs]}
@@ -362,19 +365,28 @@ class _Builder:
             hi = max([xs[c["cord_id"]] + st.lane * len(trees[c["cord_id"]][1]) for c in self.roots], default=0.0) + 2 * CM
         path = Path3([(lo, 0.0, 0.0)] + [(x, 0.0, 0.0) for x in frange(lo + CM, hi - CM, 2 * CM)] + [(hi, 0.0, 0.0)])
         recorded = pc.get("color")
-        bands = color_bands(recorded, pc["length_cm"]) if recorded else [(0.0, pc["length_cm"], "solid", [PRIMARY_RGB], None)]
+        bands = (color_bands(recorded, pc["length_cm"], recorded_only=True) if recorded
+                 else [(0.0, pc["length_cm"], "absent", [ABSENT_RGB], None)])
         # Measured: x is the recorded position along the primary cord. Expanded: columns are not to
         # scale, so recorded colour ranges are stretched over the drawn span.
         to_cm = (lambda x: x / CM) if self.layout == "measured" else (lambda x: (x - lo) / ((hi - lo) or 1) * pc["length_cm"])
         hand = _hand(pc)
         mesh = Mesh(MAT["primary_cord"])
         if self.make_meshes:
+            if any(b[2] in ("barber_pole", "mottled") for b in bands):
+                path = Path3([(x, 0.0, 0.0) for x in frange(lo, hi, self.q.ring_step)] + [(hi, 0.0, 0.0)])
+            for band in bands[1:]:
+                x = band[0] * CM if self.layout == "measured" else lo + (hi - lo) * band[0] / pc["length_cm"]
+                for offset in (-1e-4, 1e-4):
+                    if 0 < x - lo + offset < path.total:
+                        path.add_ring_at(x - lo + offset)
             sweep(mesh, path, lambda s: st.primary_r if 0.6 * CM < s < path.total - 0.6 * CM else st.primary_r * 0.75,
-                  lambda s, j: band_at(bands, to_cm(lo + s))[3][0], hand, self.q.sides)
+                  lambda s, j: _strand_color(band_at(bands, to_cm(lo + s)), s, j, hand, self.q), hand, self.q.sides)
         self.meshes.insert(0, ("primary_cord", {
             "length_cm": pc["length_cm"], "length_source": pc["length_source"], "group_count": len(self.group_index),
             "layout": self.layout, "twist": pc.get("twist"),
             "color": recorded.get("expression") if recorded else None,
+            "color_intervals": recorded["intervals"] if recorded else [],
             "color_bands": [{"from_cm": round(b[0], 3), "to_cm": round(b[1], 3), "mode": b[2], "source": b[4],
                              "hex": ["#%02x%02x%02x" % tuple(round(x * 255) for x in rgb) for rgb in b[3]]}
                             for b in bands] if recorded else [],

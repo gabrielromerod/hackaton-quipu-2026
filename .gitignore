@@ -224,6 +224,8 @@ __marimo__/
 
 # Generated research outputs; original datasets and guides are tracked
 /dataset/processed/
+/runtime/python/
+/visualization/quipu_renderer/web/vendor/
 
 # Operating system and frontend build artifacts
 .DS_Store
