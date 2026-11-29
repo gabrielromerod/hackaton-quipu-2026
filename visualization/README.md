@@ -2,6 +2,8 @@
 
 Own charts, quipu drawings, interaction, and the demonstration interface here. A standard-library quipu renderer (`quipu_renderer/`) draws SVG, glTF 3D models and a standalone 3D viewer. No frontend framework has been selected; web and Markdown files are formatted with Prettier from the repository root (see [Formatting](#formatting)).
 
+The local visual search draws level-one cords in recorded order and links directly to group and cord evidence. Color expresses source Ascher codes where a palette value is available. A dashed numeric marker indicates a missing value. Group backgrounds identify rule matches and incomplete windows. The selected cord panel exposes subsidiary links and source fields.
+
 Consume analysis outputs through the [data contract](../docs/data-contract.md). Keep scoring and scientific transformations in [analysis](../analysis/README.md); label missing values, assumptions, and uncertainty in the interface. Never present a compatible structural pattern as a decoded historical meaning.
 
 Use English interface copy and accessible labels. Preserve QU and KH identifiers so users can trace results to source records. Avoid exposing restricted corpus files through public bundles or deployment assets.
@@ -240,3 +242,45 @@ python3 analysis/reconstruction/validate_corpus.py                       # every
 ```
 
 The Node tests use only `node:test` (checked with Node 24.14.1). The interaction checks in a browser are manual; the report lists what was checked.
+
+## Offline visual search
+
+Build from the repository root. Python 3.11 or later is sufficient, and an ordinary browser opens the generated HTML directly.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/archive_retrieval.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
+python visualization/build.py
+```
+
+Open `dataset/processed/visual-search.html`. For a quick demo, start with QU0448 / KH0463 and its highlighted 70 + 61 pair, then open its incomplete G1–G2 window and inspect cord #1. Open the modern reference and inspect the six highlighted groups. The [results and demo script](../docs/visual-search-findings.md) lists the exact demonstration path and the empirical controls.
+
+Use the [segmentation environment](../docs/refined-segmentation.md#show-and-reproduce) for `analysis/ensemble_segmentation.py`. With its report present, **14 specialists · learned weights** is the default boundary overlay. The **Huánuco ratios on proposed blocks** filter finds records with a compatible pair under that overlay. Select a result to highlight its cords and inspect the known subtotals, missing values, distance to the reference ratio, and the number of blocks recorded with exactly those cords in the catalog. The boundary selector also offers **14 specialists · review** and **Catalog only**. Solid marks agree with a catalog boundary, dashed marks fall inside a catalog group, and dotted marks are proposals where the catalog grouping is unavailable.
+
+The sidebar buttons **Pachacamac · paired values** and **Incahuasi · subtotal audit** open the two [follow-up cases](../docs/pair-rule-audit.md) with their corresponding visual rules selected.
+
+Search **KH0009** and select the ruled-out window covering #78–81 and #82–85. The selected evidence shows its first-share bound alongside the missing-value markers.
+
+Open **Compare documents and cord patterns**, expand **KH0327**, and select the first six-cord run. The selection highlights the exact cord IDs and displays the recorded values, attachment codes, and position of the unique maximum. The panel includes the modern Huánuco reference segment and the archaeological windows with the same extractor proportions. See [documentary research](../docs/documentary-research.md) for the sources and tests.
+
+Switch **Display colors** to **Minimum contrast palette** to see the smallest set of display colors preserving all known adjacent color changes in those pendants. The current highlights and the recorded expressions remain inspectable. In KH0327, compare eight recorded expressions with three display colors. See the [analysis of color contrasts](../docs/color-contrast.md) for the historical limits and corpus results.
+
+Open **Totals and partials** to switch between ascending sums and descending constraints. The Huánuco examples show the reconstructed 3,880 and the proposed 4,000. Pachacamac shows the conditional 50 at one unavailable detail and the joint residual of 104 across two unavailable details. Puruchuco shows agreement and disagreement between two quipus. [Sources and calculations](../docs/nested-totals.md)
+
+Use the guided examples at the top to open the main cases directly. The Incahuasi panel lists paired recorded positions side by side and lets the user highlight either cord. The closure panel shows what changes when the ending rule is relaxed. The ranking panel reports simulated retrieval separately from the candidate evidence. [Controls and interpretation](../docs/ranking-and-closure.md)
+
+The optional **Texts, names, and what each quipu may record** panel is generated after the recitation cache with `python analysis/documentary_crosswalk.py`. It links each named list to the numbered source lines and distinguishes direct object testimony, proposed interpretations, and archive context. [Text and object comparisons](../docs/documentary-crosswalk.md)
+
+Run `python analysis/segmentation.py` to also show the earlier color and linear model comparisons and the recurring Puruchuco blocks under **Automatic segmentation and repeated blocks**. [Segmentation validation](../docs/segmentation-validation.md)
+
+If the [refined segmentation report](../docs/refined-segmentation.md) is also available, the same control offers **Refined segmentation** and **Fewer cuts for review**. The demo opens KH0385, with its complete and review overlays visible in the boundary selector.
+
+With `cross-calibrated-segmentation.json`, **Compare ensemble cuts** opens held-out record KH0220. Switch between **Cross-calibrated ensemble**, **Ensemble review cuts**, and **Catalog only** to inspect the three views. [Setup and measured agreement](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)

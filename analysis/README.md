@@ -1,6 +1,6 @@
 # Analysis workspace
 
-Own data preparation, model comparison, candidate ranking, and validation here. The first implemented module is visual reconstruction; model comparison and ranking are not implemented yet.
+This workspace audits the three Open Quipu editions, evaluates Huánuco rules on Medium, compares documentary evidence with recorded cords, and produces reconstruction scenes and visual search data.
 
 Before implementing an experiment, identify its primary research question, input revision, expected output, assumptions, and validation procedure. Consult the [reference model](../docs/reference/huanuco-model.md) and [dataset guide](../dataset/README.md).
 
@@ -32,3 +32,46 @@ python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 | `validate_corpus.py`        | Corpus-wide check: cords, values and knots against the source, scene validity, 3D draw ranges, coverage counts and timings            |
 | `test_reconstruction.py`    | Regression tests against the organizers' KH0002 example                                                                               |
 | `test_pipeline_fidelity.py` | Five records checked against independent SQL; knot reading, color bands, scene validation, scene-to-model consistency                 |
+
+## Huánuco visual search
+
+Run from the repository root. The corpus preparation and visualization build use the standard library. Use the [segmentation environment](../docs/refined-segmentation.md#show-and-reproduce) for the default boundary proposal step. The completed run used Python 3.14.
+
+```sh
+python analysis/run.py --permutations 999 --seed 1549
+python analysis/audit_pair_matches.py
+python analysis/nested_totals.py
+python analysis/archive_retrieval.py
+python analysis/branch_similarity.py
+python analysis/documentary_patterns.py
+python analysis/color_contrast.py
+python analysis/closure_study.py
+python analysis/rank_experiment.py
+python analysis/ensemble_segmentation.py
+python -m unittest discover -s analysis -v
+python visualization/build.py
+```
+
+The first command writes `dataset/processed/findings.json` and `dataset/processed/visual-search.json`. The audit writes `pair-audit.json` with the two follow-up cases. The final command builds an offline HTML file. Read the [results and demo script](../docs/visual-search-findings.md), [pair-rule audit](../docs/pair-rule-audit.md), and [data contract](../docs/data-contract.md).
+
+The archive benchmark writes ranked published pairs and their cord alignments to `archive-retrieval.json`. See the [Incahuasi validation](../docs/incahuasi-sequence-validation.md).
+
+The documentary comparison writes `documentary-patterns.json`. To audit the public paper recitations, run `python analysis/paper_khipus.py dataset/processed/recitation-cache --download` once and repeat without `--download` to reproduce from the cache. The [documentary research report](../docs/documentary-research.md) describes provenance, comparisons, and controls.
+
+The minimum palette study writes `color-contrast.json` for the optional display mode. See [color contrast](../docs/color-contrast.md) for the definitions, the order control, and the distinction between display colors and recorded color components.
+
+The nested totals study uses the pair audit to identify the published Pachacamac grouping. It writes `nested-totals.json` with the Huánuco comparison, conditional values and ranges, and the published alignment checked against the pinned Puruchuco records. [Method and examples](../docs/nested-totals.md)
+
+The closure and ranking studies write `closure-study.json` and `rank-experiment.json`. The former compares opening and ending color motifs against within-record shuffles. The latter evaluates a fixed blend and a training-selected blend on held-out simulated matches. [Results and benchmark scope](../docs/ranking-and-closure.md)
+
+After building the recitation cache, run `python analysis/documentary_crosswalk.py` to produce the text-and-object comparison for the viewer. It stores recitation hashes and line locators, selected evidence on units and names, and portable archive statistics. [Documentary crosswalk](../docs/documentary-crosswalk.md)
+
+Run `python analysis/segmentation.py` after the primary corpus build to compare boundary detection methods and expose their held-out predictions. [Automatic segmentation validation](../docs/segmentation-validation.md)
+
+The optional refined segmentation experiment uses scikit-learn for boosted trees and grouped cross-validation. It adds source cord and knot features and writes `refined-segmentation.json`. [Dependency setup and results](../docs/refined-segmentation.md)
+
+With the same environment, run `python analysis/context_segmentation.py --cross-calibrate` to compare the held-out four-model ensemble and generate its viewer overlays. Run without the flag to reproduce the wider-context comparison. [Cross-calibration results](../docs/refined-segmentation.md#cross-calibration-and-how-much-segmentation-is-needed)
+
+Run `python analysis/stack_segmentation.py` with the [optional XGBoost dependency](../docs/refined-segmentation.md#show-and-reproduce) to reproduce the nested comparison of six expert signals and confidence tiers. It verifies the existing ensemble's input hash and writes `stacked-segmentation.json`. [Stacking benchmark](../docs/refined-segmentation.md#stacked-expert-scores-and-decision-tiers)
+
+Run `python analysis/ensemble_segmentation.py` to generate the viewer's default boundary proposals. It exports the learned-weight and review overlays, Huánuco pair evidence, and the comparison with equal weights and earlier models. [Specialist comparison and reproduction](../docs/refined-segmentation.md#fourteen-specialists-and-learned-weights)
