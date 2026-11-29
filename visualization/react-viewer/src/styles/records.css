@@ -1,0 +1,4 @@
+/* Record cards: Facts wraps each label/value pair in a div for React's keys; the wrapper must not take part in the layout. */
+.fact {
+  display: contents;
+}

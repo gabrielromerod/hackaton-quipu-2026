@@ -15,6 +15,7 @@ Last updated: 2026-11-28.
 - [Prettier formatting decision](decisions/2026-11-28-prettier-formatting.md)
 - [Viewer animation and pipeline audit decision](decisions/2026-11-28-viewer-animation-and-pipeline-audit.md)
 - [3D catalog, group navigation and color display decision](decisions/2026-11-28-catalog-3d-viewer.md)
+- [React viewer: hexagonal structure, small modules decision](decisions/2026-11-29-react-viewer-architecture.md)
 
 ## Research notes
 

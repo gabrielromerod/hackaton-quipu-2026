@@ -271,4 +271,4 @@ When the local scripts are present, standalone viewer exports also embed them di
 ## React viewer (`react-viewer/`)
 
 A React + Vite port of the 3D catalog page, started 2026-11-29. It reads the same data through `GET /api/<QU>_<KH>.json`
-served by `serve_3d.py`. See its [README](react-viewer/README.md) for commands, the data input and what is not ported yet.
+served by `serve_3d.py`. Its structure is hexagonal (domain, ports, adapters, interface; see the [decision](../docs/decisions/2026-11-29-react-viewer-architecture.md)). See its [README](react-viewer/README.md) for commands, the data input and what is not ported yet.
