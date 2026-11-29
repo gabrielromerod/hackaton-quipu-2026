@@ -1,4 +1,4 @@
-"""2D SVG drawing of a ``quipu-scene/0.1`` scene. Deterministic; standard library only.
+"""2D SVG drawing of a ``quipu-scene`` (0.1 or 0.2) scene. Deterministic; standard library only.
 
 It draws only what the scene states. Every recorded/inferred distinction comes from
 the scene's ``*_source`` fields and is encoded visually (see the legend in the output).
@@ -28,7 +28,8 @@ import math
 from collections import defaultdict
 from html import escape
 
-from .geometry import ABSENT_RGB, CM, UNRESOLVED_RGB, Path3, cord_palette
+from .geometry import ABSENT_RGB, CM, UNRESOLVED_RGB, Path3, band_at, color_bands
+from .knots import COIL_TYPES, knot_place, knot_turns  # noqa: F401  (knot_place is part of this module's API)
 from .model3d import PRIMARY_RGB, STYLES, build_meshes
 
 LAYOUTS = ("measured", "schematic", "spaced", "stretched", "illustrated")
@@ -102,14 +103,21 @@ def _plural(n, word):
     return f"{n} {word}" + ("" if n == 1 else "s")
 
 
-def caveats(scene, unpositioned_knots=None, clamps_knots=False):
+def caveats(scene, unpositioned_knots=None, clamps_knots=False, draws_color_changes=False):
     """Footer lines for what a drawing cannot show. ``unpositioned_knots`` says what happens to
     knots without a recorded position (None: the layout does not use knot positions);
-    ``clamps_knots``: knots past the recorded cord end are drawn at the end."""
+    ``clamps_knots``: knots past the recorded cord end are drawn at the end;
+    ``draws_color_changes``: colour intervals along a cord are drawn as bands."""
     cords = scene["cords"]
     lines = []
     multi = sum(len(c["color"].get("intervals") or []) > 1 for c in cords)
-    if multi:
+    unranged = sum(len(c["color"].get("intervals") or []) > 1
+                   and not all(iv.get("range_cm") for iv in c["color"]["intervals"]) for c in cords)
+    if multi and draws_color_changes:
+        if unranged:
+            lines.append(f"{_plural(unranged, 'cord')} {'changes' if unranged == 1 else 'change'} color with no "
+                         f"recorded range; the colors are drawn as equal parts.")
+    elif multi:
         lines.append(f"{_plural(multi, 'cord')} {'changes' if multi == 1 else 'change'} color along the cord; "
                      f"only the first color is drawn "
                      f"(the tooltip gives the full color expression).")
@@ -152,13 +160,15 @@ def _footer(svg, x, bottom, lines, fill):
         svg.add(f'<text x="{x}" y="{bottom - 13 * (len(lines) - 1 - i)}" font-size="9" fill="{fill}">{escape(line)}</text>')
 
 
-def value_label(c):
+def value_label(c: dict) -> str:
+    """The cord value as printed: the number, ``?`` when missing (never 0), ``–`` when no knots."""
     if c["value"] is not None:
         return str(c["value"])
     return "–" if c["value_status"] == "no_knots" else "?"
 
 
-def cord_tooltip(c):
+def cord_tooltip(c: dict) -> str:
+    """Hover text with the cord's full record and the source of each inferred field."""
     a = c["attachment"]
     lines = [
         f"{c['cord_id']}  level {c['level']}  order #{order_label(c)}",
@@ -166,7 +176,7 @@ def cord_tooltip(c):
         f"color: {c['color'].get('expression') or 'absent'} [{c['color'].get('status')}]",
         f"attachment: {a['position_cm']} cm ({a['position_source']}), side {a['side'] or 'unknown'}",
         f"length: {c['length_cm']} cm ({c['length_source']}), twist {c['twist'] or 'unknown'}",
-        f"knots: " + (", ".join(f"{k['type'] or '?'}{k['turns'] or ''}{('/' + k['direction']) if k['direction'] else ''}"
+        f"knots: " + (", ".join(f"{k['type'] or '?'}{knot_turns(k)[0] or ''}{('/' + k['direction']) if k['direction'] else ''}"
                                 f"@{k['position_cm']}" for k in c["knots"]) or "none recorded"),
     ]
     if c.get("sum_check"):
@@ -175,7 +185,8 @@ def cord_tooltip(c):
     return escape("\n".join(lines))
 
 
-def draw_knot(svg, x, y, k):
+def draw_knot(svg: Svg, x: float, y: float, k: dict) -> None:
+    """Draw one knot in the measured and schematic layouts (hollow when its position is inferred)."""
     hollow = k["position_source"] != "recorded"
     fill = PAPER if hollow else INK
     t = k["type"]
@@ -186,8 +197,8 @@ def draw_knot(svg, x, y, k):
             svg.add(f'<line x1="{x - 3.2 * s:.1f}" y1="{y + 3.2:.1f}" x2="{x + 3.2 * s:.1f}" y2="{y - 3.2:.1f}" stroke="{INK}" stroke-width="0.8"/>')
     elif t == "L":
         svg.add(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="2.4" ry="5" fill="{fill}" stroke="{INK}" stroke-width="1"/>')
-        if k["turns"]:
-            svg.add(f'<text x="{x + 4:.1f}" y="{y + 3:.1f}" font-size="7" fill="{INK}">{k["turns"]}</text>')
+        if knot_turns(k)[0]:
+            svg.add(f'<text x="{x + 4:.1f}" y="{y + 3:.1f}" font-size="7" fill="{INK}">{knot_turns(k)[0]}</text>')
     elif t == "E":
         svg.add(f'<circle cx="{x:.1f}" cy="{y - 2.2:.1f}" r="2" fill="{fill}" stroke="{INK}" stroke-width="0.9"/>'
                 f'<circle cx="{x:.1f}" cy="{y + 2.2:.1f}" r="2" fill="{fill}" stroke="{INK}" stroke-width="0.9"/>')
@@ -197,6 +208,8 @@ def draw_knot(svg, x, y, k):
 
 def render(scene: dict, layout: str = "measured", xs: float | None = None, ys: float | None = None,
            per_row: int = 28, theme: str = "dark") -> str:
+    """SVG text of a scene in one of ``LAYOUTS``; ``xs``/``ys`` are px per cm, the rest go to the print
+    and illustrated layouts."""
     if layout == "illustrated":
         return render_illustrated(scene, ys, theme)
     if layout in ("spaced", "stretched"):
@@ -337,26 +350,13 @@ MARGIN_L, MARGIN_R = 74.0, 40.0
 PLACE_NAMES = {0: "units", 1: "tens", 2: "hundreds", 3: "thousands", 4: "ten thousands"}
 
 
-def knot_place(k):
-    """Decimal place a knot counts in, or None when the record does not say.
-
-    Single knots carry their place value in ``value_type`` (10 = tens); long and
-    figure-eight knots are units (their ``value_type`` is the number of turns)."""
-    t, v = k["type"], k["value_type"]
-    if t == "S":
-        if isinstance(v, int) and v > 0 and 10 ** (len(str(v)) - 1) == v:
-            return len(str(v)) - 1
-        return None
-    return 0 if t else None
-
-
 def knot_height(k):
     """Vertical space one knot takes on paper."""
     t = k["type"] or ""
     if t == "S":
         return DOT_PITCH - KNOT_GAP  # dot plus its outline; dots end up DOT_PITCH apart
-    if "L" in t:
-        return (k["turns"] or 1) * TURN_PITCH + 5
+    if t in COIL_TYPES:
+        return (knot_turns(k)[0] or 1) * TURN_PITCH + 5
     if "E" in t:
         return 16.0
     return 8.0
@@ -364,8 +364,8 @@ def knot_height(k):
 
 def knot_marks(k):
     """How many marks a reader counts on this knot: dots, bars (turns) or figure-eights."""
-    if "L" in (k["type"] or ""):
-        return k["turns"]
+    if k["type"] in COIL_TYPES:
+        return knot_turns(k)[0]
     return 1
 
 
@@ -376,12 +376,12 @@ def draw_print_knot(svg, x, y, k):
     if t == "S":
         # Solid on purpose: the S/Z direction stays in the cord record so the dots count cleanly.
         svg.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{DOT_R}" fill="{INK}" stroke="{PAPER}" stroke-width="1.3"/>')
-    elif "L" in t:
+    elif t in COIL_TYPES:
         top = y - h / 2
         svg.add(f'<rect x="{x - 6:.1f}" y="{top:.1f}" width="12" height="{h:.1f}" rx="4" fill="{PAPER}" '
                 f'stroke="{INK}" stroke-width="1.3"/>')
-        if k["turns"]:
-            for i in range(k["turns"]):
+        if knot_turns(k)[0]:
+            for i in range(knot_turns(k)[0]):
                 svg.add(f'<rect x="{x - 4.3:.1f}" y="{top + 3.2 + i * TURN_PITCH:.1f}" width="8.6" height="4.6" '
                         f'rx="1" fill="{INK}"/>')
         else:
@@ -483,6 +483,7 @@ def _auto_scale(scene):
 
 
 def render_print(scene: dict, layout: str, ys: float | None = None, per_row: int = 28) -> str:
+    """The ``spaced`` or ``stretched`` layout: one column per cord, knots countable on paper."""
     if not isinstance(per_row, int) or per_row < 1:
         raise ValueError(f"per_row must be a positive integer, not {per_row!r}")
     rows, path, depth, parent = _columns(scene, per_row)
@@ -662,8 +663,8 @@ def render_print(scene: dict, layout: str, ys: float | None = None, per_row: int
     svg.add(f'<line x1="{MARGIN_L - 34}" y1="{ly - 10}" x2="{width - 40}" y2="{ly - 10}" stroke="#d8cbb8"/>')
     items = [
         ("S", "single knot: count the dots"),
-        ("L", "long knot: count the bars, one per turn (units)"),
-        ("E", "figure-eight knot: 1 (units)"),
+        ("L", "long knot: count the bars, one per turn (usually units)"),
+        ("E", "figure-eight knot: 1 (usually units)"),
         ("X", "other or unrecorded knot type: 1 mark, see the record"),
         ("place", "shaded rows: decimal places, highest next to the primary cord" if spaced
          else "dashed cord: length imputed, not measured"),
@@ -756,6 +757,7 @@ def _tag(svg, x, y, text, fs, fill, ink, stroke=None):
 
 
 def render_illustrated(scene: dict, ys: float | None = None, theme: str = "dark") -> str:
+    """Front view of the 3D expanded layout, drawn as plied rope with recorded color bands."""
     if theme not in THEMES:
         raise ValueError(f"theme must be one of {', '.join(map(repr, THEMES))}, not {theme!r}")
     ys = 20.0 if ys is None else ys
@@ -779,8 +781,8 @@ def render_illustrated(scene: dict, ys: float | None = None, theme: str = "dark"
     def P(p):
         return ox + p[0] * k, oy - p[1] * k
 
-    width = max((x_hi - x_lo) * k + 2 * pad + 20, 760)
-    notes = caveats(scene, "not drawn", clamps_knots=True)
+    width = max((x_hi - x_lo) * k + 2 * pad + 20, 940)  # the two-column legend needs about 900 px
+    notes = caveats(scene, "not drawn", clamps_knots=True, draws_color_changes=True)
     legend_h = 170.0 + 13 * len(notes)
     height = oy - min(ys_all + [0.0]) * k + 46 + legend_h
 
@@ -832,8 +834,10 @@ def render_illustrated(scene: dict, ys: float | None = None, theme: str = "dark"
                        f'fill="#fff" fill-opacity="0.3"/>')
         return "".join(out)
 
-    # Primary cord.
-    paint, edge = _ply_paint(svg, "solid", [PRIMARY_RGB], 0, primary_px)  # the scene records no primary-cord ply
+    # Primary cord: its recorded colour (first interval; columns are not to scale) and ply, if any.
+    pc = scene["primary_cord"]
+    p_mode, p_rgbs = (band_at(color_bands(pc["color"], 1.0), 0.0)[2:4] if pc.get("color") else ("solid", [PRIMARY_RGB]))
+    paint, edge = _ply_paint(svg, p_mode, p_rgbs, {"Z": 1, "S": -1}.get(pc.get("twist"), 0), primary_px)
     x0, _ = P((x_lo + CM, 0, 0))
     x1, _ = P((x_hi - CM, 0, 0))
     svg.add(rope(f"M{x0:.1f},{oy:.1f} H{x1:.1f}", paint, edge, 2 * primary_px))
@@ -841,36 +845,45 @@ def render_illustrated(scene: dict, ys: float | None = None, theme: str = "dark"
     tags, ties = [], []
     for cid, parent_id, pts in paths:  # pre-order: a subsidiary is drawn over its parent
         c, ex = by_id[cid], extras[cid]
-        mode, rgbs = cord_palette(c["color"])
-        paint, edge = _ply_paint(svg, mode, rgbs, {"Z": 1, "S": -1}.get(c["twist"], 0), 2 * r_px)
-        pp = [P(p) for p in pts]
-        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pp)
-        imputed = c["length_source"] != "recorded"
-        body = [f'<g><title>{cord_tooltip(c)}</title>', rope(d, paint, edge, 2 * r_px, 0.5 if imputed else 1.0)]
+        hand = {"Z": 1, "S": -1}.get(c["twist"], 0)
         path = Path3(pts)
-        ties.append((pts, parent_id, rgbs[0]))
+        bands = color_bands(c["color"], path.total / CM)
+        pp = [P(p) for p in pts]
+        imputed = c["length_source"] != "recorded"
+        body = [f'<g><title>{cord_tooltip(c)}</title>']
+        for lo, hi, mode, rgbs, _ in bands:  # one rope per colour interval along the cord
+            seg = [path.at(lo * CM)[0]] + [q for q, s in zip(path.pts, path.s) if lo * CM < s < hi * CM]
+            seg.append(path.at(hi * CM)[0])
+            d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in (P(q) for q in seg))
+            paint, edge = _ply_paint(svg, mode, rgbs, hand, 2 * r_px)
+            body.append(rope(d, paint, edge, 2 * r_px, 0.5 if imputed else 1.0))
+        top_rgb = bands[0][3][0]
+        ties.append((pts, parent_id, top_rgb))
         for kn in c["knots"]:
             if kn["position_cm"] is None:
                 continue
-            p, t = path.at(min(kn["position_cm"] * CM, path.total - st.tip))
+            at = min(kn["position_cm"] * CM, path.total - st.tip)
+            p, t = path.at(at)
+            k_rgb = band_at(bands, at / CM)[3][0]
             cx, cy = P(p)
             t2 = (t[0], -t[1])
             tilt = {"Z": 1, "S": -1}.get(kn.get("direction"), 0)
             alpha = 1.0 if kn["position_source"] == "recorded" and not _past_end(kn, c) else 0.75
             kind = kn["type"] or ""
             if kind == "S":
-                body.append(wrap(cx, cy, t2, 28 * tilt, rgbs[0], alpha=alpha))
-            elif "L" in kind:
-                n = max(2, int(kn.get("turns") or 2))
+                body.append(wrap(cx, cy, t2, 28 * tilt, k_rgb, alpha=alpha))
+            elif kind in COIL_TYPES:
+                n = max(2, knot_turns(kn)[0] or 2)
                 for i in range(n):
                     off = (i - (n - 1) / 2) * 0.95 * r_px
-                    body.append(wrap(cx + t2[0] * off, cy + t2[1] * off, t2, 16 * tilt, rgbs[0], 1.0, 0.5, alpha))
-            elif "E" in kind:
-                for off, a in ((-0.55, -32), (0.55, 32)):
-                    body.append(wrap(cx + t2[0] * off * r_px, cy + t2[1] * off * r_px, t2, a * (tilt or 1), rgbs[0],
-                                     alpha=alpha))
+                    body.append(wrap(cx + t2[0] * off, cy + t2[1] * off, t2, 16 * tilt, k_rgb, 1.0, 0.5, alpha))
+            elif kind in ("E", "EE"):
+                offs = (-0.55, 0.55) if kind == "E" else (-1.65, -0.55, 0.55, 1.65)
+                for i, off in enumerate(offs):
+                    body.append(wrap(cx + t2[0] * off * r_px, cy + t2[1] * off * r_px, t2,
+                                     (32 if i % 2 else -32) * (tilt or 1), k_rgb, alpha=alpha))
             else:
-                body.append(wrap(cx, cy, t2, 0, rgbs[0], 1.0, 0.6, alpha))
+                body.append(wrap(cx, cy, t2, 0, k_rgb, 1.0, 0.6, alpha))
         body.append("</g>")
         svg.add("".join(body))
         # Labels like the 3D viewer: order next to the primary cord or the tie, value past the tip.

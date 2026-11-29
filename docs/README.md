@@ -13,10 +13,12 @@ Last updated: 2026-11-28.
 - [Dataset inclusion decision](decisions/2026-11-27-dataset-in-version-control.md)
 - [Procedural quipu reconstruction decision](decisions/2026-11-27-procedural-quipu-reconstruction.md)
 - [Prettier formatting decision](decisions/2026-11-28-prettier-formatting.md)
+- [Viewer animation and pipeline audit decision](decisions/2026-11-28-viewer-animation-and-pipeline-audit.md)
 
 ## Research notes
 
 - [Automated visual reconstruction of quipu records](research/2026-11-27-quipu-visual-reconstruction.md): dataset profile, state of the art, inference experiments, and the proposed pipeline
+- [Pipeline and 3D viewer audit](research/2026-11-28-quipu-pipeline-audit.md): source-to-render accuracy, defects and fixes, literature with DOIs, test and performance results (2026-11-28)
 
 ## Reference library
 

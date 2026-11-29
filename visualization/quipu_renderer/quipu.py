@@ -13,8 +13,10 @@ from . import svg as _svg
 from .gltf import to_glb
 from .model3d import LAYOUTS as LAYOUTS_3D, QUALITY
 
-SCHEMA = "quipu-scene/0.1"
+SCHEMAS = ("quipu-scene/0.1", "quipu-scene/0.2")  # 0.2 adds optional fields; 0.1 scenes still draw
 HERE = Path(__file__).parent
+WEB = HERE / "web"
+VIEWER_SCRIPTS = ("timeline.js", "viewer.js")  # inlined in this order
 
 
 def _check(value, allowed, name):
@@ -22,8 +24,39 @@ def _check(value, allowed, name):
         raise ValueError(f"{name} must be one of {', '.join(map(repr, allowed))}, not {value!r}")
 
 
+def validate_scene(scene) -> None:
+    """Raise ``ValueError`` naming the first problem if ``scene`` cannot be drawn.
+
+    Checks the schema version, the top-level sections and, for every cord, the fields the
+    renderer reads; a parent that is missing from the record is allowed (it is drawn as a root).
+    """
+    if not isinstance(scene, dict):
+        raise ValueError("a scene must be a dict or the path of its JSON file")
+    if scene.get("schema_version") not in SCHEMAS:
+        raise ValueError(f"expected schema_version {' or '.join(SCHEMAS)}, not {scene.get('schema_version')!r}")
+    for key in ("record", "primary_cord", "cords", "corpus_revision", "generated_by", "provenance_counts"):
+        if key not in scene:
+            raise ValueError(f"scene has no {key!r}")
+    if not isinstance(scene["cords"], list) or not scene["cords"]:
+        raise ValueError("scene has no cords")
+    seen = set()
+    for i, c in enumerate(scene["cords"]):
+        missing = [k for k in ("cord_id", "parent_cord_id", "level", "order", "direction", "group_id", "value",
+                               "value_status", "color", "attachment", "length_cm", "length_source", "knots")
+                   if k not in c]
+        if missing:
+            raise ValueError(f"cord {i} ({c.get('cord_id')!r}) lacks {', '.join(missing)}")
+        if c["cord_id"] in seen:
+            raise ValueError(f"cord_id {c['cord_id']!r} appears twice")
+        seen.add(c["cord_id"])
+        if not (isinstance(c["length_cm"], (int, float)) and c["length_cm"] > 0):
+            raise ValueError(f"cord {c['cord_id']!r} has length_cm {c['length_cm']!r}; a drawn cord needs a positive length")
+        if c["direction"] not in ("up", "down"):
+            raise ValueError(f"cord {c['cord_id']!r} has direction {c['direction']!r}")
+
+
 class Quipu:
-    """One quipu record from a ``quipu-scene/0.1`` scene (see docs/data-contract.md).
+    """One quipu record from a ``quipu-scene`` 0.1 or 0.2 scene (see docs/data-contract.md).
 
     >>> quipu = Quipu("dataset/processed/reconstruction/scenes/QU0001_KH0002.json", quality="low")
     >>> quipu.save("kh0002.html", highlights={"Block A": "1-6, 9", "Pair": "2.1, 9.1"})
@@ -43,8 +76,7 @@ class Quipu:
     def __init__(self, scene: dict | str | Path, quality: str = "medium"):
         if isinstance(scene, (str, Path)):
             scene = json.loads(Path(scene).read_text(encoding="utf-8"))
-        if not isinstance(scene, dict) or scene.get("schema_version") != SCHEMA:
-            raise ValueError(f"expected a {SCHEMA} scene (a dict or the path of its JSON file)")
+        validate_scene(scene)
         _check(quality, self.QUALITIES, "quality")
         self.scene = scene
         self.quality = quality
@@ -114,10 +146,10 @@ class Quipu:
         sets = [{"label": name, "cords": cords} for name, cords in (highlights or {}).items()]
         data = {"layout": layout, "glb": base64.b64encode(self.glb(layout)).decode("ascii"),
                 "highlights": {"include_subsidiaries": include_subsidiaries, "sets": sets}}
-        web = HERE / "web"
-        page = (web / "viewer.html").read_text(encoding="utf-8")
-        page = page.replace("__CSS__", (web / "viewer.css").read_text(encoding="utf-8").strip())
-        page = page.replace("__JS__", (web / "viewer.js").read_text(encoding="utf-8").strip())
+        page = (WEB / "viewer.html").read_text(encoding="utf-8")
+        page = page.replace("__CSS__", (WEB / "viewer.css").read_text(encoding="utf-8").strip())
+        script = "\n".join((WEB / name).read_text(encoding="utf-8").strip() for name in VIEWER_SCRIPTS)
+        page = page.replace("__JS__", script)
         page = page.replace("__TITLE__", escape(self.title))
         return page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 

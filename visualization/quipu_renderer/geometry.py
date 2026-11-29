@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+from .knots import COIL_TYPES, knot_turns
+
 CM = 0.01  # scene centimetres -> glTF metres
 ABSENT_RGB = (0.80, 0.80, 0.78)      # no colour recorded
 UNRESOLVED_RGB = (0.50, 0.50, 0.50)  # colour code missing from the palette
@@ -56,16 +58,60 @@ def srgb_to_linear(c):
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
-def cord_palette(color):
-    """``(mode, [rgb, ...])`` for a scene colour: solid, barber_pole, mottled, other, absent or unresolved."""
-    intervals = color.get("intervals") or []
-    if not intervals:
-        return "absent", [ABSENT_RGB]
-    comps = intervals[0]["components"]
+def interval_palette(interval):
+    """``(mode, [rgb, ...])`` for one colour interval: solid, barber_pole, mottled, other or unresolved."""
+    comps = interval["components"]
     if not comps or any(c["hex"] is None for c in comps):
         return "unresolved", [UNRESOLVED_RGB]
     rgbs = [hex_rgb(c["hex"]) for c in comps]
-    return (intervals[0]["mode"] if len(rgbs) > 1 else "solid"), rgbs
+    return (interval["mode"] if len(rgbs) > 1 else "solid"), rgbs
+
+
+def cord_palette(color):
+    """``(mode, [rgb, ...])`` of a scene colour's first interval, or ``("absent", ...)`` when none is recorded."""
+    intervals = (color or {}).get("intervals") or []
+    return interval_palette(intervals[0]) if intervals else ("absent", [ABSENT_RGB])
+
+
+def color_bands(color, length_cm):
+    """Colour intervals along a cord as ``[(start_cm, end_cm, mode, rgbs, source), ...]``.
+
+    ``source`` is ``"recorded"`` when the interval carries a recorded ``range_cm`` and
+    ``"even_split"`` when a cord with several intervals has no recorded ranges, so they are
+    drawn as equal parts. Bands cover ``[0, length_cm]``: a recorded range is clipped to the
+    drawn cord, and the first and last bands extend to its ends.
+    """
+    intervals = (color or {}).get("intervals") or []
+    if not intervals:
+        return [(0.0, length_cm, "absent", [ABSENT_RGB], None)]
+    if len(intervals) == 1:
+        return [(0.0, length_cm, *interval_palette(intervals[0]), "recorded")]
+    ranged = all(iv.get("range_cm") for iv in intervals)
+    ordered = ranged and all(a["range_cm"][1] <= b["range_cm"][0] + 1e-9 for a, b in zip(intervals, intervals[1:]))
+    bands = []
+    n = len(intervals)
+    for i, iv in enumerate(intervals):
+        if ordered:
+            lo, hi, source = iv["range_cm"][0], iv["range_cm"][1], "recorded"
+        else:  # ranges missing or overlapping: equal parts in recorded order
+            lo, hi, source = length_cm * i / n, length_cm * (i + 1) / n, "even_split"
+        if i == 0:
+            lo = 0.0
+        if i == n - 1:
+            hi = max(hi, length_cm)
+        bands.append((min(lo, length_cm), min(hi, length_cm), *interval_palette(iv), source))
+    for i in range(1, n):  # a gap between recorded ranges keeps the earlier colour until the next starts
+        if bands[i - 1][1] < bands[i][0]:
+            bands[i - 1] = (bands[i - 1][0], bands[i][0], *bands[i - 1][2:])
+    return [b for b in bands if b[1] > b[0]] or [bands[-1]]
+
+
+def band_at(bands, s_cm):
+    """The band covering ``s_cm`` (the last band past the end)."""
+    for b in bands:
+        if s_cm < b[1]:
+            return b
+    return bands[-1]
 
 
 # --- meshes ------------------------------------------------------------------------------
@@ -120,13 +166,14 @@ class Path3:
             self.s.insert(i, s)
 
 
-def sweep(mesh, path: Path3, radius_at, color_at, hand, sides, cap_end=True):
+def sweep(mesh, path: Path3, radius_at, color_at, hand, sides, cap_end=True, cap_bulge=0.6):
     """Tube along ``path`` with parallel-transported frames.
 
     ``radius_at(s)`` gives the radius at arc length ``s`` (metres); ``color_at(s, j)``
     the colour of side ``j``. ``hand`` (+1 Z, -1 S) mirrors the texture u coordinate
     so a ply texture twists the recorded way; with ``hand`` 0 (ply not recorded) u is
-    held at 0, so the texture shows level bands that lean neither way.
+    held at 0, so the texture shows level bands that lean neither way. The end cap
+    bulges ``cap_bulge`` times the end radius (0: a flat, cut-looking end).
     """
     pts = path.pts
     tangents = []
@@ -152,7 +199,7 @@ def sweep(mesh, path: Path3, radius_at, color_at, hand, sides, cap_end=True):
             mesh.idx += [a, b, a + 1, a + 1, b, b + 1]
     if cap_end:
         last = base + (len(pts) - 1) * row
-        tip = mesh.vertex(add(pts[-1], mul(tangents[-1], radius_at(path.total) * 0.6)), tangents[-1],
+        tip = mesh.vertex(add(pts[-1], mul(tangents[-1], radius_at(path.total) * cap_bulge)), tangents[-1],
                           color_at(path.total, 0), (0.5, path.total / CM))
         for j in range(sides):
             mesh.idx += [last + j, tip, last + j + 1]
@@ -182,8 +229,10 @@ def torus(mesh, center, axis, major, minor, rgb, ring):
 def knot(mesh, center, t, k, rgb, r, ring):
     """Knot made of wraps of the cord's own colour, tilted by its recorded S/Z direction.
 
-    S (single): a tilted wrap; L (long): a coil with the recorded number of turns;
-    E (figure-eight): two crossed wraps. ``r`` is the cord radius.
+    S (single): a tilted wrap; L, LL, BL, SP (coils): one wrap per turn (see
+    ``knots.knot_turns``; two when the turns are unknown); E (figure-eight): two
+    crossed wraps, EE (double figure-eight) four. Any other type: one plain wrap.
+    ``r`` is the cord radius.
     """
     kind = k.get("type")
     tilt_sign = {"Z": 1.0, "S": -1.0}.get(k.get("direction"), 0.0)
@@ -196,14 +245,16 @@ def knot(mesh, center, t, k, rgb, r, ring):
     if kind == "S":
         wrap(center, math.radians(28) * tilt_sign)
         wrap(center, math.radians(-10) * tilt_sign, major=0.95 * r, minor=0.45 * r)
-    elif kind == "L":
-        turns = max(2, int(k.get("turns") or 2))
+    elif kind in COIL_TYPES:
+        turns = max(2, knot_turns(k)[0] or 2)
         step = 0.95 * r
         for i in range(turns):
             wrap(add(center, mul(t, (i - (turns - 1) / 2) * step)), math.radians(16) * tilt_sign,
                  major=1.0 * r, minor=0.5 * r)
-    elif kind == "E":
-        wrap(add(center, mul(t, -0.55 * r)), math.radians(32) * (tilt_sign or 1))
-        wrap(add(center, mul(t, 0.55 * r)), math.radians(-32) * (tilt_sign or 1))
+    elif kind in ("E", "EE"):
+        offsets = (-0.55, 0.55) if kind == "E" else (-1.65, -0.55, 0.55, 1.65)
+        sign = tilt_sign or 1.0
+        for i, off in enumerate(offsets):  # crossed wraps
+            wrap(add(center, mul(t, off * r)), math.radians(-32 if i % 2 else 32) * sign)
     else:
         wrap(center, 0.0, major=1.0 * r, minor=0.6 * r)

@@ -26,9 +26,10 @@ import math
 import zlib
 from types import SimpleNamespace
 
-from .geometry import CM, Mesh, Path3, add, cord_palette, frange, knot, length, mul, sub, sweep, torus
+from .geometry import CM, Mesh, Path3, add, band_at, color_bands, frange, knot, length, mul, sub, sweep, torus
+from .knots import knot_place, knot_turns
 
-PRIMARY_RGB = (0.36, 0.26, 0.19)
+PRIMARY_RGB = (0.36, 0.26, 0.19)  # drawn when the record gives no primary-cord colour
 BARBER_PITCH = 1.0 * CM  # length of one helical turn of barber-pole stripes
 
 # Mesh resolution only; the layout is the same at every quality.
@@ -266,15 +267,24 @@ class _Builder:
 
     # --- meshes ----------------------------------------------------------------------------
     def _emit(self, c, path_pts, hand, loops, shift, group_index):
-        """Tube, loops and knots for one cord; returns its centre-line path."""
+        """Tube, tie loops and knots for one cord; returns its centre-line path.
+
+        Index order inside the cord primitive is loops, then tube, so the viewer can show the
+        tie first and grow the cord from it (``extras["draw"]``). Each knot records where its
+        triangles are in the knot primitive and where it sits (``extras["knots"][i]["display"]``).
+        """
         st, q, r = self.st, self.q, self.st.r
-        mode, rgbs = cord_palette(c["color"])
-        path = Path3(path_pts)
+        path = Path3(list(path_pts))
         total = path.total
-        if mode in ("barber_pole", "mottled", "other"):  # denser rings so stripes and speckle show
+        bands = color_bands(c["color"], total / CM)
+        if any(b[2] in ("barber_pole", "mottled", "other") for b in bands):  # denser rings so stripes show
             path = Path3([path.at(s)[0] for s in frange(0.0, total, q.ring_step)] + [path.pts[-1]])
+        term = c.get("termination") or {}
+        shortened = bool(term.get("length_is_minimum"))  # broken or cut: no tapered tip
+        top = bands[0][3][0]
 
         def color_at(s, j):
+            _, _, mode, rgbs, _ = band_at(bands, s / CM)
             if mode == "barber_pole":  # helical stripes following the S/Z ply
                 phase = (j / q.sides + hand * s / BARBER_PITCH) * len(rgbs)
                 return rgbs[int(math.floor(phase)) % len(rgbs)]
@@ -283,29 +293,53 @@ class _Builder:
                 return rgbs[0] if h % 5 < 2 else rgbs[1 + h % (len(rgbs) - 1)]
             return rgbs[0]
 
-        def radius_at(s):  # constant radius, tapered tip
-            return r if s < total - st.tip else r * (0.45 + 0.55 * (total - s) / st.tip)
+        def radius_at(s):  # constant radius, tapered tip unless the end is broken or cut
+            if shortened or s < total - st.tip:
+                return r
+            return r * (0.45 + 0.55 * (total - s) / st.tip)
 
         cord = Mesh(MAT["cord_recorded_length" if c["length_source"] == "recorded" else "cord_imputed_length"])
         known, inferred = Mesh(MAT["knot_recorded_position"]), Mesh(MAT["knot_inferred_position"])
+        knot_extras = []
+        draw = {"loops": 0, "tube": 0}
+        for k in c["knots"]:
+            turns, turns_source = knot_turns(k)
+            entry = {**k, "drawn_turns": turns, "turns_source": turns_source, "place": knot_place(k), "display": None}
+            knot_extras.append(entry)
         if self.make_meshes:
-            if total > st.tip * 1.2:
+            for center, axis, major in loops:
+                torus(cord, center, axis, major, 0.62 * r, top, q.ring)
+            draw["loops"] = len(cord.idx)
+            for b in bands[1:]:  # sharp colour change: two rings either side of the boundary
+                for s in (b[0] * CM - 1e-4, b[0] * CM + 1e-4):
+                    if 0 < s < total:
+                        path.add_ring_at(s)
+            if total > st.tip * 1.2 and not shortened:
                 for frac in (1.0, 0.5):
                     path.add_ring_at(total - st.tip * frac)
-            sweep(cord, path, radius_at, color_at, hand, q.sides)
-            for center, axis, major in loops:
-                torus(cord, center, axis, major, 0.62 * r, rgbs[0], q.ring)
-            for k in c["knots"]:
+            sweep(cord, path, radius_at, color_at, hand, q.sides, cap_bulge=0.0 if shortened else 0.6)
+            draw["tube"] = len(cord.idx) - draw["loops"]
+            for k, entry in zip(c["knots"], knot_extras):
                 if k["position_cm"] is None:
                     continue
-                p, t = path.at(min(k["position_cm"] * CM, total - st.tip))
+                at = min(k["position_cm"] * CM, total - (0.0 if shortened else st.tip))
+                p, t = path.at(at)
                 exact = k["position_source"] == "recorded" and k["position_cm"] <= c["length_cm"]
-                knot(known if exact else inferred, p, t, k, rgbs[0], r, q.ring)  # past the cord end: moved, so inferred
+                mesh = known if exact else inferred  # past the cord end: moved, so inferred
+                first = len(mesh.idx)
+                knot(mesh, p, t, k, band_at(bands, at / CM)[3][0], r, q.ring)
+                entry["display"] = {"at": [round(v, 5) for v in p], "part": "recorded" if exact else "inferred",
+                                    "first": first, "count": len(mesh.idx) - first}
         extras = {key: c[key] for key in EXTRA_KEYS}
+        extras["termination"] = c.get("termination")
         extras["color"] = c["color"].get("expression")
         extras["color_status"] = c["color"].get("status")
-        extras["knots"] = [{key: k[key] for key in ("type", "direction", "turns", "position_cm", "position_source")}
-                           for k in c["knots"]]
+        extras["color_bands"] = [
+            {"from_cm": round(lo, 3), "to_cm": round(hi, 3), "mode": mode, "source": source,
+             "hex": ["#%02x%02x%02x" % tuple(round(x * 255) for x in rgb) for rgb in rgbs]}
+            for lo, hi, mode, rgbs, source in bands]
+        extras["knots"] = knot_extras
+        extras["draw"] = draw
         extras["display_shift_cm"] = round(shift / CM, 3)
         extras["label"] = self.labels[c["cord_id"]]
         extras["root_group_index"] = group_index
@@ -319,18 +353,29 @@ class _Builder:
 
     def _primary_cord(self, xs, trees):
         st = self.st
+        pc = self.scene["primary_cord"]
         if self.layout == "measured":
             lo = min(0.0, min(xs.values(), default=0.0) - 2 * CM)
-            hi = max(self.scene["primary_cord"]["length_cm"] * CM, max(xs.values(), default=0.0) + 2 * CM)
+            hi = max(pc["length_cm"] * CM, max(xs.values(), default=0.0) + 2 * CM)
         else:  # spans the columns; the recorded length is in extras
             lo = -2 * CM
             hi = max([xs[c["cord_id"]] + st.lane * len(trees[c["cord_id"]][1]) for c in self.roots], default=0.0) + 2 * CM
         path = Path3([(lo, 0.0, 0.0)] + [(x, 0.0, 0.0) for x in frange(lo + CM, hi - CM, 2 * CM)] + [(hi, 0.0, 0.0)])
+        recorded = pc.get("color")
+        bands = color_bands(recorded, pc["length_cm"]) if recorded else [(0.0, pc["length_cm"], "solid", [PRIMARY_RGB], None)]
+        # Measured: x is the recorded position along the primary cord. Expanded: columns are not to
+        # scale, so recorded colour ranges are stretched over the drawn span.
+        to_cm = (lambda x: x / CM) if self.layout == "measured" else (lambda x: (x - lo) / ((hi - lo) or 1) * pc["length_cm"])
+        hand = _hand(pc)
         mesh = Mesh(MAT["primary_cord"])
         if self.make_meshes:
             sweep(mesh, path, lambda s: st.primary_r if 0.6 * CM < s < path.total - 0.6 * CM else st.primary_r * 0.75,
-                  lambda s, j: PRIMARY_RGB, 0.0, self.q.sides)  # the scene records no primary-cord ply
-        pc = self.scene["primary_cord"]
-        self.meshes.insert(0, ("primary_cord", {"length_cm": pc["length_cm"], "length_source": pc["length_source"],
-                                                "group_count": len(self.group_index), "layout": self.layout},
-                               [mesh] if self.make_meshes else []))
+                  lambda s, j: band_at(bands, to_cm(lo + s))[3][0], hand, self.q.sides)
+        self.meshes.insert(0, ("primary_cord", {
+            "length_cm": pc["length_cm"], "length_source": pc["length_source"], "group_count": len(self.group_index),
+            "layout": self.layout, "twist": pc.get("twist"),
+            "color": recorded.get("expression") if recorded else None,
+            "color_bands": [{"from_cm": round(b[0], 3), "to_cm": round(b[1], 3), "mode": b[2], "source": b[4],
+                             "hex": ["#%02x%02x%02x" % tuple(round(x * 255) for x in rgb) for rgb in b[3]]}
+                            for b in bands] if recorded else [],
+        }, [mesh] if self.make_meshes else []))
