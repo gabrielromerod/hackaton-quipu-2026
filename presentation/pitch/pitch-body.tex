@@ -201,19 +201,20 @@
       \draw[flow] (a) -- (b); \draw[flow] (b) -- (c); \draw[flow] (c) -- (d); \draw[flow] (d) -- (e);
     \end{tikzpicture}
   \end{center}
-  \vspace{-.3em}
+  \vspace{-.7em}
   \begin{columns}[T]
-    \begin{column}{.56\textwidth}
+    \begin{column}{.62\textwidth}
       \begin{itemize}
-        \item \tr{\textbf{Nothing drawn by hand:} one program builds all \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} failures.}
-                 {\textbf{Nada a mano:} un programa construye los \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} fallas.}
-        \item \tr{Each knot keeps its recorded type, turns and direction; a click shows its source ID.}
-                 {Cada nudo conserva su tipo, vueltas y dirección; un clic muestra su ID de origen.}
-        \item \tr{\textbf{Both approaches meet here:} flagged windows and look-alike groups, one viewer.}
-                 {\textbf{Aquí se juntan los dos enfoques:} ventanas marcadas y grupos parecidos, un solo visor.}
+        \item \tr{\textbf{Two open libraries}, Python standard library only: \texttt{reconstruction} (database to scene) and \texttt{quipu\_renderer} (scene to SVG, print, glTF, 3D viewer).}
+                 {\textbf{Dos librerías abiertas}, solo Python estándar: \texttt{reconstruction} (base de datos a escena) y \texttt{quipu\_renderer} (escena a SVG, impresión, glTF, visor 3D).}
+        \item \tr{All \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} failures, \RReconstructionPythonTests{} tests; each knot keeps its source ID.}
+                 {Los \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} fallas, \RReconstructionPythonTests{} pruebas; cada nudo conserva su ID de origen.}
+        \item \tr{\textbf{Both approaches meet here}, in one viewer.}{\textbf{Aquí se juntan los dos enfoques}, en un solo visor.}
       \end{itemize}
+      \vspace{.1em}
+      \tikz\node[draw=ink, sketch, inner sep=4pt, font=\ttfamily\scriptsize]{Quipu("QU0124\_KH0127.json").save("kh0127.html")};
     \end{column}
-    \begin{column}{.41\textwidth}
+    \begin{column}{.35\textwidth}
       \centering
       \corpusfigure{width=\linewidth, height=2.9cm, keepaspectratio}{top-candidate-illustrated.png}\par
       {\scriptsize\color{inkmuted}KH0127 \#82--107 \textperiodcentered{} \tr{live demo: 3D viewer}{demo en vivo: visor 3D}}
@@ -237,7 +238,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------- 9. Answer
-\begin{frame}{\tr{Our answer}{Nuestra respuesta}}
+\begin{frame}{\tr{Our answer to question 2}{Nuestra respuesta a la pregunta 2}}
   \begin{itemize}
     \item \tr{\textbf{Five provisional candidates}, led by \textbf{QU0124\,/\,KH0127}, the only one that beats its own shuffles.}
              {\textbf{Cinco candidatos provisionales}, encabezados por \textbf{QU0124\,/\,KH0127}, el único que supera a sus barajas.}
@@ -267,11 +268,12 @@
       \begin{tabular}{@{}l@{}}
         \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}\tr{evidence viewer, React front}{visor de evidencia, front en React} \textperiodcentered{} github.com/RenzoFelixAponte} \\[.45em]
         \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}\tr{windows against chance, 3D catalog}{ventanas contra el azar, catálogo 3D} \textperiodcentered{} github.com/ChristianFrisancho} \\[.45em]
-        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}\tr{reconstruction, 3D viewer, paper}{reconstrucción, visor 3D, paper} \textperiodcentered{} github.com/gabrielromerod} \\[.45em]
+        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}\tr{reconstruction and \texttt{quipu\_renderer} libraries, 3D models and viewer,}{librerías de reconstrucción y \texttt{quipu\_renderer}, modelos y visor 3D,}}\\[-.1em]
+        {\footnotesize\color{inkmuted}\tr{specificity study, integration, paper}{estudio de especificidad, integración, paper} \textperiodcentered{} github.com/gabrielromerod} \\[.45em]
         \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}\tr{which groups look alike}{qué grupos se parecen} \textperiodcentered{} github.com/Lavacacharles} \\[.45em]
       \end{tabular}
-      \par\vspace{1em}
-      {\small \tr{Code, data provenance, paper and progress log:}{Código, procedencia de datos, paper y bitácora:}\\
+      \par\vspace{.3em}
+      {\small \tr{Public code (MIT), corpus use, AI-use declaration:}{Código público (MIT), uso del corpus, declaración de IA:}\\
        \texttt{github.com/gabrielromerod/hackaton-quipu-2026}}
     \end{column}
   \end{columns}

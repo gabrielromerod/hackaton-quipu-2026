@@ -83,6 +83,8 @@ A later commit on `react-viewer` (`37527a2`, a React and Vite port of the 3D vie
 
 On 2026-11-29 the paper gained a section on how the 3D models are built (scene, layout, meshes, glTF, with counts and timings from the corpus validation) and a paragraph on what the instrument makes possible. The pitch was updated to match: two sizes of reading, the model pipeline on the viewer slide, the group-by-group base rate in place of the segmentation bullet, the three readings of the balance result, and each member's part on the team slide.
 
+A further revision on 2026-11-29 aligned both documents with the event rules: the paper has a table mapping the six deliverables and four evaluation criteria to its sections, a paragraph presenting the reconstruction library and the `quipu_renderer` package (standard library only, one public class), and a fuller statement of each member's contribution; the pitch names the two libraries on the viewer slide, states that the answer is to question 2 with question 3 as control, and points to the public repository, license and AI-use declaration.
+
 ## Tradeoffs
 
 - The PDFs and corpus-derived figures are not tracked (`presentation/dist/`, `presentation/generated/`): the corpus
