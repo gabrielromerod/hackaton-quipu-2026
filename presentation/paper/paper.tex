@@ -65,6 +65,7 @@ rebuilt in 2D and 3D with each knot traceable to its source ID (\RCorpusRecordsR
 
 % ----------------------------------------------------------------------------------------------------
 \section{Question, gap and hypotheses}
+\label{sec:question}
 The event asks three guiding questions \cite{rules}. We declare \textbf{question~2} as primary: \emph{which five
 archaeological quipus best represent the genre of the ethnohistorical model, and what evidence supports their
 selection?} We also address \textbf{question~3} (controls and uncertainty), because a ranking without controls cannot
@@ -181,6 +182,7 @@ in \RFunnelPairRecordsEvaluable{} records. For the full template, only \RFunnelF
 
 % ----------------------------------------------------------------------------------------------------
 \section{Formalizing the Huánuco model}
+\label{sec:model}
 The reference record (QU1001, a modern reproduction with no KH code) groups cords into a state segment and a local
 segment \cite{huanuco}. Its first-group shares are $800/1500=\RModelShareStatePct\,\%$ and
 $800/1380=\RModelShareLocalPct\,\%$. We derived two operational rules; both are choices, stated before running.
@@ -312,6 +314,17 @@ identifier, and playback ties the quipu cord by cord in recorded order. A scene 
 \RReconstructionSceneMedianMs\,ms and its model \RReconstructionModelMedianMs\,ms; the largest record,
 \RReconstructionLargestRecordCords{} cords, takes \RReconstructionLargestRecordSeconds\,s. The same scene also yields
 print layouts in which every knot can be counted. Recto and verso depth is an interpretation \cite{conklin1982}.
+
+\textbf{Two libraries.} The work is packaged as two small libraries that use only the Python standard library: no
+numerical, graphics or 3D dependency is installed. \texttt{analysis/reconstruction} turns the database into scenes
+under a documented schema (\texttt{quipu-scene/0.2}) and validates them against the source. \texttt{quipu\_renderer}
+turns a scene into any of its drawings: measured, schematic, printable and illustrated 2D layouts as SVG or PNG, a
+binary glTF model written by its own exporter, and a standalone 3D page. One class is the whole interface:
+\begin{center}
+\texttt{Quipu("QU0124\_KH0127.json").save("kh0127.html")}
+\end{center}
+The file extension selects the output. Because the renderer performs no inference, anything it shows can be traced
+to a labelled field of the scene, and the same scene gives the same drawing on any machine.
 
 \textbf{Checks.} A corpus-wide validation rebuilds every record and compares cords, values and knots with the source.
 An early version loaded its 3D library from the network and failed without it; the library is now bundled. A picture
@@ -583,7 +596,37 @@ five provisional candidates, of which only QU0124\,/\,KH0127 beats its own shuff
 every cord behind them. The next tests are colonial-era records from Santa and the Huánuco region, and a correction for
 multiple comparisons.
 
+\newpage
+\section{Compliance with the event rules}
+\label{sec:rules}
+Table~\ref{tab:rules} maps what the rules ask for \cite{rules} to where this submission provides it.
+
+\begin{table}[h]
+\centering\small
+\caption{Deliverables (rules, section 11) and evaluation criteria (section 13), with where each is addressed.}
+\label{tab:rules}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.62\linewidth}@{}}
+\toprule
+Requirement & Where \\
+\midrule
+Public repository, README, reproduction steps & Repository under the MIT license; commands in Section~\ref{sec:repro} and in each workspace README \\
+AI-use declaration & Section~\ref{sec:ai} and the root README \\
+Live demo & Local execution of the 3D catalog (\texttt{visualization/serve\_3d.py}); no deployed URL \\
+Presentation with an accessible link & Slides in Spanish and English, attached to a public release of the repository \\
+Live pitch, 5 minutes & Timed scripts in both languages, with a 3-minute cut \\
+Corpus use: which quipus, how filtered, evidence & Section~\ref{sec:data}: revision, editions, counts, exclusions and the evaluable funnel \\
+Question answered & Question~2 primary, question~3 secondary (Section~\ref{sec:question}); answers in Section~\ref{sec:conclusions} \\
+\midrule
+Ethnohistorical coherence and use of the model (25) & Section~\ref{sec:model} derives every rule from the reference record; Section~\ref{sec:story} and the Interpretation keep structure apart from meaning \\
+Computational solution (25) & Sections~\ref{sec:models} and~\ref{sec:specificity}: two libraries, the analysis scripts and their tests \\
+Results and answer to the question (35) & Section~\ref{sec:results} and Section~\ref{sec:conclusions}: H1 supported, H2 and H3 not, five candidates \\
+Validation, documentation, transparency (15) & Nulls, placebos and positive controls; Limitations; seeds and commands for every number \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Reproducibility}
+\label{sec:repro}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
 \toprule
 Result & Command (repository root) \\
@@ -604,16 +647,19 @@ source branch, commit and command for each value.
 \section{Team and contributions}
 \begin{itemize}
   \item \textbf{Christian M. R. Frisancho Mayorga:} visual search, permutation and placebo controls, Incahuasi and Santa
-    validation, ranking experiment, segmentation.
-  \item \textbf{Renzo Josimar Felix Aponte:} Spanish evidence viewer and its metrics (\texttt{evidence-viewer}).
-  \item \textbf{Gabriel Eduardo Romero Diez:} repository and documentation, quipu reconstruction, 2D and print renderer,
-    3D viewer, pipeline audit, these deliverables.
+    validation, ranking experiment, segmentation, and the 3D catalog server with group outlines and match cards.
+  \item \textbf{Renzo Josimar Felix Aponte:} Spanish evidence viewer and its metrics, and the React port of the 3D viewer.
+    \item \textbf{Gabriel Eduardo Romero Diez:} repository design and documentation; the reconstruction library and its
+    scene schema; the \texttt{quipu\_renderer} package (2D, print and illustrated layouts, glTF exporter, 3D viewer with
+    playback and inspector); the pipeline audit and corpus-wide validation; the specificity study; integration of the
+    team's branches; this paper and the pitch.
       \item \textbf{Juan Aquino Espinoza:} group-by-group similarity and its families (Approach~2,
     Section~\ref{sec:approach2}).
 \end{itemize}
 The commit-by-commit history is in Appendix~\ref{app:progress}.
 
 \section{AI-use declaration}
+\label{sec:ai}
 OpenAI Codex assisted with resource acquisition, PDF conversion, translation and repository organization. Claude Code
 (Anthropic) assisted with dataset profiling, literature review, inference experiments, the reconstruction and rendering
 pipeline, the 3D viewer, the pipeline audit, tests, documentation, and the preparation of this paper and the pitch.
