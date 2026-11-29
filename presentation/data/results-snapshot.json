@@ -1,0 +1,225 @@
+{
+  "description": "Numbers quoted in the paper and the pitch, with where each comes from. build.py turns them into LaTeX macros (presentation/generated/results.tex). Edit here, never in the .tex files.",
+  "snapshot_date": "2026-11-28",
+  "corpus_revision": "00f56d77fd021ead55177dd046c34340638c2609",
+  "sources": {
+    "evidence": {
+      "branch": "quipu-evidence-handoff",
+      "commit": "a62f7e3",
+      "status": "not merged into main at snapshot time",
+      "commands": ["python3 analysis/run.py --permutations 999 --seed 1549", "python3 analysis/rank_experiment.py"],
+      "outputs": ["dataset/processed/findings.json", "dataset/processed/rank-experiment.json"],
+      "docs": [
+        "docs/visual-search-findings.md",
+        "docs/ranking-and-closure.md",
+        "docs/refined-segmentation.md",
+        "docs/incahuasi-sequence-validation.md"
+      ],
+      "note": "Re-run on 2026-11-28 from a clean export of the branch: findings.json and rank-experiment.json match these values, and findings.json matches analysis/fixtures/findings.json committed on evidence-viewer (8453aa5). Value coverage and the evaluable funnel come from docs/visual-search-findings.md; segmentation from docs/refined-segmentation.md (needs scikit-learn and XGBoost, not re-run); Incahuasi from docs/incahuasi-sequence-validation.md; Santa from docs/visual-search-handoff.md."
+    },
+    "reconstruction": {
+      "branch": "main",
+      "commit": "94d7f90",
+      "commands": ["python3 analysis/reconstruction/validate_corpus.py"],
+      "outputs": ["dataset/processed/reconstruction/validation.json"],
+      "docs": ["docs/research/2026-11-28-quipu-pipeline-audit.md"]
+    }
+  },
+  "corpus": {
+    "records": 600,
+    "records_with_pendants": 587,
+    "records_reconstructed": 588,
+    "records_without_cords": 17,
+    "cords": 52706,
+    "knots": 107862,
+    "pendant_values_known": 24802,
+    "pendant_values_total": 37526,
+    "pendant_values_known_pct": 66.09
+  },
+  "model": {
+    "state_block": "(800 + 700) + 500 = 2000",
+    "local_block": "(800 + 580) + 500 = 1880",
+    "share_state_pct": 53.33,
+    "share_local_pct": 57.97,
+    "pair_tolerance_pp": 4,
+    "pair_band_low_pct": 49.33,
+    "pair_band_high_pct": 61.97,
+    "pair_min_groups_pendants": 2,
+    "pair_min_total": 20,
+    "full_tolerance_pp": 3.5
+  },
+  "funnel": {
+    "pair_windows": 3756,
+    "pair_windows_complete": 1040,
+    "pair_windows_evaluable": 972,
+    "pair_records_evaluable": 241,
+    "full_windows_complete": 4,
+    "full_records_complete": 2
+  },
+  "tests": {
+    "permutations": 999,
+    "seed": 1549,
+    "pair4_windows": {
+      "observed": 344,
+      "null_mean": 226.74,
+      "null_low": 203,
+      "null_high": 251,
+      "p": 0.001
+    },
+    "pair4_records": {
+      "observed": 130,
+      "null_mean": 114.53,
+      "null_low": 103,
+      "null_high": 126,
+      "p": 0.01
+    },
+    "pair2_windows": {
+      "observed": 183,
+      "null_mean": 137.34,
+      "null_low": 116,
+      "null_high": 159,
+      "p": 0.001
+    },
+    "pair6_windows": {
+      "observed": 413,
+      "null_mean": 292.62,
+      "null_low": 266,
+      "null_high": 317,
+      "p": 0.001
+    },
+    "placebo50_windows": {
+      "observed": 396,
+      "null_mean": 242.12,
+      "null_low": 219,
+      "null_high": 267,
+      "p": 0.001
+    },
+    "placebo70_windows": {
+      "observed": 110,
+      "null_mean": 131.22,
+      "null_low": 112,
+      "null_high": 150,
+      "p": 0.984
+    },
+    "full_windows": {
+      "observed": 0,
+      "null_mean": 0.001,
+      "p": 1.0
+    },
+    "pair4_windows_color_null": {
+      "observed": 344,
+      "null_mean": 239.16,
+      "p": 0.001
+    },
+    "color_within_pct": 53.64,
+    "color_across_pct": 25.97,
+    "color_gap_pp": 27.68,
+    "color_gap_null_pp": -2.86,
+    "color_gap_p": 0.001,
+    "closure_p": [1.0, 0.901, 0.937]
+  },
+  "ranking": {
+    "weights": "30 % structure, 40 % numbers, 30 % color",
+    "window_width": 26,
+    "cohort": 445,
+    "eligible_records": 303,
+    "shuffles": 50,
+    "synthetic_trials": 120,
+    "synthetic_top1_blend": 118,
+    "synthetic_top1_numbers": 34,
+    "synthetic_top5_blend": 120,
+    "candidates": [
+      {
+        "rank": 1,
+        "quipu_id": "QU0124",
+        "okr_id": "KH0127",
+        "score": 0.658,
+        "structure": 0.75,
+        "numbers": 0.6,
+        "color": 0.65,
+        "first": 82,
+        "last": 107,
+        "control": 1
+      },
+      {
+        "rank": 2,
+        "quipu_id": "QU0488",
+        "okr_id": "KH0503",
+        "score": 0.61,
+        "structure": 0.81,
+        "numbers": 0.37,
+        "color": 0.72,
+        "first": 56,
+        "last": 81,
+        "control": 14
+      },
+      {
+        "rank": 3,
+        "quipu_id": "QU0098",
+        "okr_id": "KH0101",
+        "score": 0.594,
+        "structure": 0.84,
+        "numbers": 0.48,
+        "color": 0.5,
+        "first": 53,
+        "last": 78,
+        "control": 32
+      },
+      {
+        "rank": 4,
+        "quipu_id": "QU0110",
+        "okr_id": "KH0113",
+        "score": 0.591,
+        "structure": 0.64,
+        "numbers": 0.54,
+        "color": 0.61,
+        "first": 6,
+        "last": 31,
+        "control": 9
+      },
+      {
+        "rank": 5,
+        "quipu_id": "QU0424",
+        "okr_id": "KH0439",
+        "score": 0.588,
+        "structure": 0.75,
+        "numbers": 0.45,
+        "color": 0.62,
+        "first": 2,
+        "last": 27,
+        "control": 15
+      }
+    ]
+  },
+  "controls": {
+    "incahuasi_pairs": 3,
+    "incahuasi_p": 0.001,
+    "santa_peak_series": 61,
+    "santa_series": 69
+  },
+  "segmentation": {
+    "specialists": 14,
+    "pairs": 36674,
+    "records": 583,
+    "folds": 5,
+    "f1_pct": 48.63,
+    "precision_pct": 47.16,
+    "recall_pct": 50.19,
+    "baseline_f1_pct": 46.41,
+    "gain_pp": 2.22,
+    "gain_ci_low_pp": 0.44,
+    "gain_ci_high_pp": 3.8,
+    "band_pairs": 161,
+    "band_records": 89,
+    "band_pairs_on_catalog_groups": 18
+  },
+  "reconstruction": {
+    "records_failed": 0,
+    "validation_seconds": 82.5,
+    "python_tests": 45,
+    "node_tests": 7,
+    "color_changing_cords": 1790,
+    "broken_or_cut_cords": 8707,
+    "kh0083_fps": 120
+  }
+}

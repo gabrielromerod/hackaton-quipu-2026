@@ -230,3 +230,7 @@ __marimo__/
 node_modules/
 .next/
 .vite/
+
+# Presentation builds: figures and tables generated from the corpus and Git, and the compiled PDFs
+/presentation/generated/
+/presentation/dist/

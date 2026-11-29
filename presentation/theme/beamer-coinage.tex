@@ -1,0 +1,62 @@
+% Beamer layout for the Coinage pitch (16:9). Load after \documentclass[aspectratio=169]{beamer}.
+\input{../theme/coinage-common.tex}
+\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink, bg=paper}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{alerted text}{fg=terracotta}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\LARGE, family=\fellfamily}
+\setbeamertemplate{itemize item}{\raisebox{.25ex}{\tikz\fill[ink] (0,0) ellipse (.07 and .05);}}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setlength{\leftmargini}{1.2em}
+
+% Ages: each part of the talk "advances an age", the way strategy games mark progress.
+\newcounter{age}
+\newcommand{\agename}[1]{\ifcase#1\or\tr{Dark Age}{Edad Oscura}\or\tr{Feudal Age}{Edad Feudal}\or
+  \tr{Castle Age}{Edad de los Castillos}\or\tr{Imperial Age}{Edad Imperial}\or\tr{Wonder}{Maravilla}\fi}
+\newcommand{\setage}[1]{\setcounter{age}{#1}}
+% \cut at the start of a frame title marks the slide to skip when the pitch must fit 3 minutes (the rules
+% give both 5 and 3). The title is boxed before the age label is printed, so the label can see the mark.
+\newif\ifcutslide
+\newcommand{\cut}{\global\cutslidetrue}
+\newsavebox{\coinagetitlebox}
+
+% Page frame: four hand-drawn strokes overshooting the corners, as on the hackathon site.
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \pgfmathsetseed{1549}
+    \draw[sketch] ($(current page.north west)+(.25,-.28)$) -- ($(current page.north east)+(-.15,-.24)$);
+    \draw[sketch] ($(current page.south west)+(.18,.26)$) -- ($(current page.south east)+(-.25,.3)$);
+    \draw[sketch] ($(current page.north west)+(.3,-.12)$) -- ($(current page.south west)+(.33,.14)$);
+    \draw[sketch] ($(current page.north east)+(-.3,-.15)$) -- ($(current page.south east)+(-.32,.12)$);
+  \end{tikzpicture}}
+
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace*{.55em}%
+  \sbox{\coinagetitlebox}{\usebeamerfont{frametitle}\insertframetitle}%
+  \ifnum\value{age}>0{\color{inkmuted}\small\chronicle{\agename{\value{age}}}%
+    \ifcutslide\hfill{\footnotesize\color{inkmuted}\tr{skip at 3 min}{omitir en 3 min}}\fi
+    \par\vspace{.1em}}\fi
+  \usebox{\coinagetitlebox}\par\global\cutslidefalse
+  \vspace{-.15em}\tikz\draw[sketch] (0,0) -- (\textwidth-1pt,0);}
+\makeatother
+
+% Footline: official symbol and team, the age track (four ages and the wonder), slide number.
+\setbeamertemplate{footline}{%
+  \hspace*{1.1cm}\raisebox{.42cm}{%
+  \begin{minipage}{\dimexpr\paperwidth-2.25cm}
+    \footnotesize\color{inkmuted}%
+    \raisebox{-.22em}{\includegraphics[height=1.15em]{quipu-symbol-black.pdf}}\,
+    Coinage \textperiodcentered{} Global Quipu Hackathon 2026\hfill
+    \begin{tikzpicture}[baseline=-.6ex]
+      \foreach \i in {1,...,5} {
+        \ifnum\i>1 \draw[inkfaint, line width=.6pt] ({(\i-1)*.55-.42},0) -- ({\i*.55-.68},0); \fi
+        \ifnum\i<\numexpr\value{age}+1\relax
+          \fill[coingold!35] (\i*.55-.55,0) circle (.12); \draw[coingold, line width=.7pt] (\i*.55-.55,0) circle (.12);
+        \else \draw[inkfaint, line width=.7pt] (\i*.55-.55,0) circle (.12); \fi
+      }
+    \end{tikzpicture}\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{minipage}}}

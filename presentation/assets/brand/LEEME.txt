@@ -1,0 +1,8 @@
+Quipu · Hackatón Global del Quipu 2026
+
+Papel #FFFFFF, tinta #111111 y terracota #AA4935 para el símbolo.
+IM Fell English para la palabra Quipu, títulos y texto; UnifrakturMaguntia para rótulos breves.
+Los SVG contienen trazados; no requieren instalar fuentes. No estirar el logo.
+SVG, PNG, AVIF y WebP: fondo transparente para las variantes de logo.
+JPG: papel para la variante tinta; tinta para la blanca.
+Incluye el dibujo del quipu en PNG transparente y las portadas Open Graph y Luma en español e inglés.

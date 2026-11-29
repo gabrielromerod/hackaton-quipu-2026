@@ -14,6 +14,8 @@ Last updated: 2026-11-28.
 - [Procedural quipu reconstruction decision](decisions/2026-11-27-procedural-quipu-reconstruction.md)
 - [Prettier formatting decision](decisions/2026-11-28-prettier-formatting.md)
 - [Viewer animation and pipeline audit decision](decisions/2026-11-28-viewer-animation-and-pipeline-audit.md)
+- [Final deliverables decision](decisions/2026-11-28-final-deliverables.md)
+- [Final deliverables: paper, pitch and progress log](../presentation/README.md)
 
 ## Research notes
 

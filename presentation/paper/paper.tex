@@ -1,0 +1,299 @@
+% Coinage: final paper for the Global Quipu Hackathon 2026.
+% Every number comes from data/results-snapshot.json through generated/results.tex (python3 presentation/build.py).
+\documentclass[11pt, a4paper]{article}
+\input{../theme/coinage-common.tex}
+\usepackage[margin=2.4cm, headheight=14pt]{geometry}
+\usepackage{booktabs, longtable, array, tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{nosep, leftmargin=1.4em}
+\setlength{\parskip}{.35em}
+\titleformat{\section}{\fellfamily\Large}{\thesection}{.7em}{}[{\vspace{-.4em}\tikz\draw[sketch] (0,0) -- (\linewidth-1pt,0);}]
+\titlespacing*{\section}{0pt}{1.3em}{.6em}
+\titleformat{\subsection}{\fellfamily\large}{\thesubsection}{.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{inkmuted}\raisebox{-.2em}{\includegraphics[height=1.1em]{quipu-symbol-black.pdf}}\, Coinage \textperiodcentered{} Global Quipu Hackathon 2026}
+\fancyhead[R]{\small\color{inkmuted}\thepage}
+\newcommand{\pp}{\,pp}
+\emergencystretch=3em
+% The primitive \input is expandable, so \bottomrule can follow the rows inside longtable.
+\makeatletter\newcommand{\progressrows}{\@@input ../generated/progress-table.tex }\makeatother
+\newcommand{\pv}[1]{$p = #1$}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north west, inner sep=0] at ($(current page.north west)+(2.4,-1.6)$) {\includegraphics[height=1.3cm]{quipu-logo.pdf}};
+  \node[anchor=north east, inner sep=0] at ($(current page.north east)+(-2.4,-1.45)$) {\coinageemblem[.65]};
+\end{tikzpicture}
+\vspace*{2.2cm}
+
+{\color{inkmuted}\chronicle{Global Quipu Hackathon 2026 \textperiodcentered{} Team Coinage}}\par\vspace{.3em}
+{\fellfamily\fontsize{26}{30}\selectfont Patterns in the knots\par}
+\vspace{.3em}
+{\large Which archaeological quipus best keep the shape of the 1549 Huánuco account,\\ and does that shape survive chance?\par}
+\vspace{.8em}
+{\normalsize Renzo Josimar Felix Aponte \textperiodcentered{} Christian M. R. Frisancho Mayorga \textperiodcentered{} Gabriel Eduardo Romero Diez \textperiodcentered{} Juan Aquino Espinoza\par}
+{\small\color{inkmuted}Lima, 27--29 November 2026 \textperiodcentered{} Snapshot \RSnapshotDate{} \textperiodcentered{} Open Quipu revision \texttt{\RCorpusRevision}\\ \url{https://github.com/gabrielromerod/hackaton-quipu-2026}\par}
+\vspace{.4em}
+\noindent\tikz\draw[sketch] (0,0) -- (\linewidth-1pt,0);
+
+\begin{abstract}\noindent
+The hackathon's reference model reads a 1549 colonial account from Huánuco as two blocks of services,
+$(800+700)+500=2{,}000$ and $(800+580)+500=1{,}880$. We turned the model into two testable rules and ran them
+over the \RCorpusRecords{} records of the Open Quipu corpus. The two-group \emph{pair rule} (first-group share
+within $\pm\RModelPairTolerancePp$ points of \RModelShareStatePct\,\% or \RModelShareLocalPct\,\%) matches
+\RTestsPairFourWindowsObserved{} windows against \RTestsPairFourWindowsNullMean{} expected under a within-record shuffle
+(\pv{\RTestsPairFourWindowsP}, \RTestsPermutations{} permutations). A generic 50/50 balance band, however, gives a stronger
+excess (\RTestsPlaceboFiveZeroWindowsObserved{} vs.\ \RTestsPlaceboFiveZeroWindowsNullMean), so the signal is numeric balance,
+not something specific to Huánuco; the complete six-group template matches \RTestsFullWindowsObserved{} windows. A
+blended structure--numbers--color ranking nominates five provisional candidates for guiding question~2, led by
+QU0124\,/\,KH0127, the only one that clearly beats its own shuffles. Positive controls (published
+Incahuasi duplicates, Santa series, color--group agreement) show the methods can see real patterns. Every record is
+rebuilt in 2D and 3D with each knot traceable to its source ID (\RCorpusRecordsReconstructed{} records,
+\RReconstructionRecordsFailed{} failures). A compatible structure is evidence, not a translation.
+\end{abstract}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Question and answer in one paragraph}
+The event asks three guiding questions \cite{rules}. We declare \textbf{question~2} as primary: \emph{which five
+archaeological quipus best represent the genre of the ethnohistorical model, and what evidence supports their
+selection?} We also address \textbf{question~3} (controls and uncertainty), because a ranking without controls cannot
+say whether its top five is better than chance. Our answer: five provisional candidates
+(Table~\ref{tab:candidates}); the two-block balance the model describes is common and real in the corpus but not
+specific to it; the exact six-group shape is absent. We report the absence rather than relax the rule until something
+fits.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Data and corpus use}
+\label{sec:data}
+\textbf{Source.} Open Quipu, pinned at revision \texttt{00f56d77fd021ead55177dd046c34340638c2609}, derived from the Open
+Khipu Repository v2.1.0 \cite{okr}. The snapshot is stored unchanged under \texttt{dataset/raw/} with its SHA-256
+manifest. We used the Medium edition for numbers and grouping and the Large edition for colors, knots and physical
+attributes; QU and KH identifiers are kept on every output \cite{brezine2024}.
+
+\textbf{Size.} \RCorpusRecords{} catalog records, \RCorpusRecordsReconstructed{} with at least one cord
+(\RCorpusRecordsWithPendants{} with pendant cords; \RCorpusRecordsWithoutCords{} without cords), \RCorpusCords{} cords and
+\RCorpusKnots{} knots. Of \RCorpusPendantValuesTotal{} level-one pendants, \RCorpusPendantValuesKnown{}
+(\RCorpusPendantValuesKnownPct\,\%) have a recorded value.
+
+\textbf{Rules we keep.} A missing value is never a zero: a window that needs an unknown cord is not evaluable. Group
+spacing repeats on every cord of a group and is read once per group. Knots are read with Locke's decimal rule
+\cite{locke1912}; anomalous knots stay as recorded \cite{hyland2024}. Group boundaries come from the catalog.
+
+\textbf{Funnel.} The pair rule scans pairs of consecutive groups: \RFunnelPairWindows{} positional windows,
+\RFunnelPairWindowsComplete{} with all values known, \RFunnelPairWindowsEvaluable{} evaluable after the minimum-total gate,
+in \RFunnelPairRecordsEvaluable{} records. For the full template, only \RFunnelFullWindowsComplete{} windows in
+\RFunnelFullRecordsComplete{} records have all six sums.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Formalizing the Huánuco model}
+The reference record (QU1001, a modern reproduction with no KH code) groups cords into a state segment and a local
+segment \cite{huanuco}. Its first-group shares are $800/1500=\RModelShareStatePct\,\%$ and
+$800/1380=\RModelShareLocalPct\,\%$. We derived two operational rules; both are choices, stated before running.
+\begin{itemize}
+  \item \textbf{Pair rule.} Two consecutive valid groups, each with at least \RModelPairMinGroupsPendants{} pendants,
+    both sums known and combined total at least \RModelPairMinTotal. The first group's share must be within
+    $\pm\RModelPairTolerancePp$ points of either target (band \RModelPairBandLowPct--\RModelPairBandHighPct\,\%).
+    Bands of $\pm2$ and $\pm6$ are sensitivity checks.
+  \item \textbf{Full template.} Runs shaped \texttt{A B C D [gap] E F}, pairing $A+B+E$ against $C+D+F$; every group
+    share within \RModelFullTolerancePp{} points of its counterpart and the combined share within 4 points.
+\end{itemize}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Methods}
+\subsection{Permutation controls}
+The numeric null shuffles the known values \emph{within each record} while keeping group boundaries, positions, the
+multiset of values and the positions of missing values fixed. The same rules are rerun on \RTestsPermutations{}
+assignments (seed \RTestsSeed). The upper-tail probability is $(1+\#\{\mathrm{null}\ge\mathrm{observed}\})/1000$, so
+\pv{0.001} is the smallest reportable value. Two \emph{placebo} bands with the same width as the main band, centered at
+50\,\% and 70\,\%, ask whether any balance would do. A second null shuffles values only among cords of the same color
+expression, so color-linked value distributions cannot explain the result.
+
+\subsection{Ranking five candidates}
+Windows of \RRankingWindowWidth{} consecutive pendants are scored on three channels: \emph{structure} (agreement of
+catalog group boundaries with the model), \emph{numbers} (scale-adjusted log-ratio similarity) and \emph{color}
+(agreement of adjacent color changes), blended \RRankingWeights. Of \RRankingCohort{} records with at least ten level-one
+values, \RRankingEligibleRecords{} have an eligible window. The blend was checked on held-out synthetic trials, and each
+displayed candidate is compared with \RRankingShuffles{} shuffles of its own values that keep group totals.
+
+\subsection{Positive controls}
+\begin{itemize}
+  \item \textbf{Incahuasi:} three published matching pairs \cite{urtonchu2015} must be recovered by numeric search.
+  \item \textbf{Color and groups:} same-color neighbours should be more common inside recorded groups than across them.
+  \item \textbf{Santa:} in six Santa Valley quipus (cf.\ \cite{fitzpatrick2024}), each color change may start a new six-cord series; we test whether those series share a peak position.
+  \item \textbf{Segmentation:} \RSegmentationSpecialists{} specialist models propose group boundaries from color, numbers
+    and physical features, scored against the catalog with QU-grouped cross-validation (\RSegmentationFolds{} folds).
+\end{itemize}
+
+\subsection{Reconstruction and visualization}
+Each record is rebuilt procedurally from the curated tables into a scene (cords, knots, colors along the cord, broken
+or cut ends), then rendered as print-friendly SVG/PNG layouts where every knot can be counted, an illustrated 2D view,
+and a glTF 3D model with an inspector that shows the source cord and knot IDs. Measured and inferred geometry are
+always labelled; recto/verso depth is an interpretation \cite{conklin1982}. A corpus-wide validation rebuilds every
+record and checks the reconstruction against the source.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Results}
+\begin{table}[h]
+\centering\small
+\caption{Pair rule and placebos against the within-record shuffle (\RTestsPermutations{} permutations, seed \RTestsSeed).}
+\label{tab:tests}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test (windows) & Observed & Null mean & Null 95\,\% & $p$ \\
+\midrule
+Huánuco pair $\pm4$ & \RTestsPairFourWindowsObserved & \RTestsPairFourWindowsNullMean & \RTestsPairFourWindowsNullLow--\RTestsPairFourWindowsNullHigh & \RTestsPairFourWindowsP \\
+Huánuco pair $\pm4$, records & \RTestsPairFourRecordsObserved & \RTestsPairFourRecordsNullMean & \RTestsPairFourRecordsNullLow--\RTestsPairFourRecordsNullHigh & \RTestsPairFourRecordsP \\
+Huánuco pair $\pm2$ & \RTestsPairTwoWindowsObserved & \RTestsPairTwoWindowsNullMean & \RTestsPairTwoWindowsNullLow--\RTestsPairTwoWindowsNullHigh & \RTestsPairTwoWindowsP \\
+Huánuco pair $\pm6$ & \RTestsPairSixWindowsObserved & \RTestsPairSixWindowsNullMean & \RTestsPairSixWindowsNullLow--\RTestsPairSixWindowsNullHigh & \RTestsPairSixWindowsP \\
+Huánuco pair $\pm4$, color-preserving null & \RTestsPairFourWindowsColorNullObserved & \RTestsPairFourWindowsColorNullNullMean & -- & \RTestsPairFourWindowsColorNullP \\
+Placebo 50/50 & \RTestsPlaceboFiveZeroWindowsObserved & \RTestsPlaceboFiveZeroWindowsNullMean & \RTestsPlaceboFiveZeroWindowsNullLow--\RTestsPlaceboFiveZeroWindowsNullHigh & \RTestsPlaceboFiveZeroWindowsP \\
+Placebo 70/30 & \RTestsPlaceboSevenZeroWindowsObserved & \RTestsPlaceboSevenZeroWindowsNullMean & \RTestsPlaceboSevenZeroWindowsNullLow--\RTestsPlaceboSevenZeroWindowsNullHigh & \RTestsPlaceboSevenZeroWindowsP \\
+Full six-group template & \RTestsFullWindowsObserved & \RTestsFullWindowsNullMean & -- & \RTestsFullWindowsP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The pair shape is more common than chance} at every tolerance and under both nulls. \textbf{It is not
+specific:} the 50/50 placebo shows a larger excess, while the 70/30 placebo shows none. What the corpus favors is
+adjacent groups of similar size. \textbf{The full template is absent}: no evaluable window matches, and only four
+windows could be evaluated at all.
+
+\begin{table}[h]
+\centering\small
+\caption{Five provisional candidates for question~2. Score blends structure (Str.), numbers (Num.) and color (Col.),
+\RRankingWeights. Control: how many of \RRankingShuffles{} shuffles of the same record score at least as high (lower is
+better).}
+\label{tab:candidates}
+\begin{tabular}{@{}rlcccccr@{}}
+\toprule
+\# & Quipu & Score & Str. & Num. & Col. & Cords & Control \\
+\midrule
+\RCandidateRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Candidates.} Only QU0124\,/\,KH0127 clearly beats its own shuffles (1 of \RRankingShuffles); the others are
+nominations for inspection, not findings. On held-out synthetic trials the blend put the planted pattern first in
+\RRankingSyntheticTopOneBlend{} of \RRankingSyntheticTrials{} cases against \RRankingSyntheticTopOneNumbers{} for numbers
+alone; the top-five metric is saturated (\RRankingSyntheticTopFiveBlend/\RRankingSyntheticTrials) and does not discriminate.
+
+\begin{figure}[h]
+\centering
+\corpusfigure{width=.48\linewidth}{top-candidate-window.png}\hfill
+\corpusfigure{width=.48\linewidth, height=7cm, keepaspectratio}{top-candidate-illustrated.png}
+\caption{QU0124\,/\,KH0127, pendants \#82--107 and their subsidiaries: print layout with every knot countable (left)
+and the illustrated view drawn from the same scene as the 3D model (right). Drawn from the corpus by
+\texttt{build.py}; not redistributed.}
+\end{figure}
+
+\textbf{Controls.} The three published Incahuasi pairs rank first in both directions (\pv{\RControlsIncahuasiP} each).
+Exact color expressions repeat at \RTestsColorWithinPct\,\% of adjacent pairs inside groups and \RTestsColorAcrossPct\,\%
+across boundaries (gap \RTestsColorGapPp\pp{} vs.\ \RTestsColorGapNullPp\pp{} under shuffling, \pv{\RTestsColorGapP}). In
+Santa, \RControlsSantaPeakSeries{} of \RControlsSantaSeries{} color-delimited series peak at the fourth cord. The
+segmentation ensemble reaches F1 \RSegmentationFOnePct\,\% (precision \RSegmentationPrecisionPct\,\%, recall
+\RSegmentationRecallPct\,\%) against a \RSegmentationBaselineFOnePct\,\% baseline, a gain of \RSegmentationGainPp{} points
+(95\,\% CI \RSegmentationGainCiLowPp--\RSegmentationGainCiHighPp) over \RSegmentationPairs{} adjacent pairs in
+\RSegmentationRecords{} records. A closure test (the model's matching opening and closing pairs) found no excess over
+shuffles ($p$ = 1.0, 0.901, 0.937 for three ending rules).
+
+\textbf{Reconstruction.} All \RCorpusRecordsReconstructed{} records rebuild with \RReconstructionRecordsFailed{} failures in
+\RReconstructionValidationSeconds\,s; \RReconstructionColorChangingCords{} cords change color along their length and
+\RReconstructionBrokenOrCutCords{} are broken or cut, and both are drawn as recorded. \RReconstructionPythonTests{} Python
+and \RReconstructionNodeTests{} Node tests pass on \texttt{main}.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Discussion}
+The corpus contains many pairs of adjacent groups in a 53--58\,\% balance, more than a shuffle of the same values
+produces. That is consistent with accounts built from paired, comparable categories, as the model proposes, but the
+stronger 50/50 excess means the same evidence fits any convention of balanced neighbouring groups. Duplicate or
+paired accounts \cite{urton2005} and hierarchical sums \cite{urtonbrezine2005} are alternatives the data cannot rule out.
+The absence of the full template is informative: if the 1549 account were a common recording genre with this exact
+shape, a few complete examples would be expected among the evaluable windows. With only four, the test has little
+power, so absence is weak evidence of absence. The candidates are therefore places to look, ranked transparently,
+with every cord traceable to the source.
+
+\section{Limitations}
+\begin{itemize}
+  \item No correction for multiple comparisons across bands, placebos and channels; $p$-values are exploratory.
+  \item Windows overlap and large records contribute more windows; record-level counts are weaker (\pv{\RTestsPairFourRecordsP}).
+  \item The candidate controls use \RRankingShuffles{} shuffles each and are not calibrated for selection across the corpus.
+  \item The synthetic benchmark rewards multi-channel evidence by construction; its top-five metric is saturated.
+  \item Segmentation figures come from the branch documentation and were not re-run for this snapshot (they need
+    scikit-learn and XGBoost); catalog groups may themselves reflect color changes.
+  \item At snapshot time the evidence work lives on branches \texttt{\RSourceEvidenceBranch} (\texttt{\RSourceEvidenceCommit})
+    and \texttt{evidence-viewer}, not yet merged into \texttt{main}.
+  \item The corpus is a curated collection; it is not a random sample of Andean quipus.
+\end{itemize}
+
+\section{Reproducibility}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\toprule
+Result & Command (repository root) \\
+\midrule
+Tests and controls (\texttt{\RSourceEvidenceBranch}, \texttt{\RSourceEvidenceCommit}) & \texttt{python3 analysis/run.py --permutations 999 --seed 1549} \\
+Ranking (same branch) & \texttt{python3 analysis/rank\_experiment.py} \\
+Reconstruction (\texttt{main}, \texttt{\RSourceReconstructionCommit}) & \texttt{python3 analysis/reconstruction/validate\_corpus.py} \\
+This paper, pitch and progress log & \texttt{python3 presentation/build.py} \\
+\bottomrule
+\end{tabular}
+
+\noindent All numbers here are generated from \texttt{presentation/data/results-snapshot.json}, which records the
+source branch, commit and command for each value.
+
+\section{Team and contributions}
+\begin{itemize}
+  \item \textbf{Christian M. R. Frisancho Mayorga:} visual search, permutation and placebo controls, Incahuasi and Santa
+    validation, ranking experiment, segmentation.
+  \item \textbf{Renzo Josimar Felix Aponte:} Spanish evidence viewer and its metrics (\texttt{evidence-viewer}).
+  \item \textbf{Gabriel Eduardo Romero Diez:} repository and documentation, quipu reconstruction, 2D and print renderer,
+    3D viewer, pipeline audit, these deliverables.
+  \item \textbf{Juan Aquino Espinoza:} \emph{[to be completed by the team]}.
+\end{itemize}
+The commit-by-commit history is in Appendix~\ref{app:progress}.
+
+\section{AI-use declaration}
+OpenAI Codex assisted with resource acquisition, PDF conversion, translation and repository organization. Claude Code
+(Anthropic) assisted with dataset profiling, literature review, inference experiments, the reconstruction and rendering
+pipeline, the 3D viewer, the pipeline audit, tests, documentation, and the preparation of this paper and the pitch.
+The team reviewed the outputs and is responsible for them; see the repository README for the full declaration.
+
+\begin{thebibliography}{99}\small
+\bibitem{rules} Global Quipu Hackathon 2026. Rules and guiding questions. \url{https://hackatonquipu.com/bases}.
+\bibitem{huanuco} Global Quipu Hackathon 2026. The Huánuco reference model. \url{https://hackatonquipu.com/bases\#modelo}.
+\bibitem{okr} OKR Team (2025). \emph{The Open Khipu Repository} v2.1.0 [dataset]. Zenodo. \url{https://doi.org/10.5281/zenodo.18025748}.
+\bibitem{locke1912} Locke, L. L. (1912). The ancient quipu, a Peruvian knot record. \emph{American Anthropologist} 14(2), 325--332. \url{https://doi.org/10.1525/aa.1912.14.2.02a00070}.
+\bibitem{ascher1972} Ascher, M., \& Ascher, R. (1972). Numbers and relations from ancient Andean quipus. \emph{Archive for History of Exact Sciences} 8(4), 288--320. \url{https://doi.org/10.1007/bf00328435}.
+\bibitem{conklin1982} Conklin, W. J. (1982). The information system of Middle Horizon quipus. \emph{Annals of the New York Academy of Sciences} 385, 261--281. \url{https://doi.org/10.1111/j.1749-6632.1982.tb34269.x}.
+\bibitem{urtonbrezine2005} Urton, G., \& Brezine, C. J. (2005). Khipu accounting in ancient Peru. \emph{Science} 309, 1065--1067. \url{https://doi.org/10.1126/science.1113426}.
+\bibitem{urton2005} Urton, G. (2005). Khipu archives: duplicate accounts and identity labels in the Inka knotted string records. \emph{Latin American Antiquity} 16(2), 147--167. \url{https://doi.org/10.2307/30042809}.
+\bibitem{urtonchu2015} Urton, G., \& Chu, A. (2015). \emph{Latin American Antiquity} 26(4). \url{https://doi.org/10.7183/1045-6635.26.4.512}.
+\bibitem{hyland2024} Hyland, S. (2024). \emph{Knot anomalies on Inka khipus: revising Locke's knot typology.} Zea Books. \url{https://doi.org/10.32873/unl.dc.zea.1617}.
+\bibitem{brezine2024} Brezine, C. J., Clindaniel, J., Ghezzi, I., Hyland, S., \& Medrano, M. (2024). A new naming convention for Andean khipus. \emph{Latin American Antiquity} 35(4), 1039--1044. \url{https://doi.org/10.1017/laq.2023.71}.
+\bibitem{fitzpatrick2024} FitzPatrick, M. (2024). New insights on cord attachment and social hierarchy in six khipus from the Santa Valley, Peru. \emph{Ethnohistory} 71(4), 443--469. \url{https://doi.org/10.1215/00141801-11266328}.
+\bibitem{medrano2024} Medrano, M., \& Khosla, A. (2024). How can data science contribute to understanding the khipu code? \emph{Latin American Antiquity}. \url{https://doi.org/10.1017/laq.2024.5}.
+\end{thebibliography}
+
+\appendix
+\section{Progress log}
+\label{app:progress}
+Generated from Git across all team branches by \nolinkurl{presentation/progress/build_progress.py}; times in America/Lima,
+merge commits omitted. The Markdown version with daily summaries is \nolinkurl{presentation/progress/progress-log.md}.
+\IfFileExists{../generated/progress-table.tex}{%
+{\scriptsize
+\begin{longtable}{@{}p{.085\linewidth}p{.075\linewidth}p{.13\linewidth}p{.215\linewidth}>{\raggedright\arraybackslash}p{.375\linewidth}@{}}
+\toprule
+Time & Commit & Author & Branch & Subject \\
+\midrule
+\endhead
+\progressrows
+\bottomrule
+\end{longtable}}}{\fbox{Run \texttt{python3 presentation/build.py} to generate the progress table.}}
+\end{document}
