@@ -1,0 +1,54 @@
+/* Header controls share the height of the buttons. */
+.switcher-wrap input[type="search"],
+.switcher-wrap select {
+  height: 34px;
+  border-radius: 2px;
+  font: 500 13px var(--f-body);
+}
+.switcher-wrap .btn {
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+}
+.switcher-wrap .btn[aria-pressed="true"] {
+  background: var(--fg);
+}
+
+/* Other pages: the same buttons. */
+.hv-groups .group-pill,
+.cmp-nav button {
+  min-width: 0;
+}
+.cmp-nav button {
+  width: 34px;
+  padding: 0;
+}
+.cmp-top > button,
+.hv-top > a {
+  justify-self: start;
+}
+.hv-top button {
+  width: 34px;
+  padding: 0;
+}
+.hv-ranks button {
+  height: 30px;
+  font-size: 12px;
+}
+.hv-ranks button[aria-pressed="true"] small {
+  opacity: 0.8;
+}
+.cmp-top > button {
+  width: auto;
+}
+
+.hv-top > button,
+.hv-top > .btn:last-child {
+  justify-self: end;
+}
+.eq {
+  grid-template-columns: 22px 54px 1fr 1fr 54px 46px;
+  gap: 6px;
+}
+.hv-eq-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 1.1fr) minmax(0, 1fr);
+}
