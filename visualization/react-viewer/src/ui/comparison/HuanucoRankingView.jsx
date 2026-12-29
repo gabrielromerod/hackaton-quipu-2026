@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { resolveCriterionHighlight } from "../../domain/criterionHighlight.js";
 import {
-  BLOCK_NAMES,
-  VARIABLE_LABELS,
-  WEIGHT_PRESETS,
+  computeCategoryLeaders,
+  computeCorpusMedians,
+  familyPresetWeights,
   filterRanking,
   presetWeights,
   recomputeRanking,
@@ -10,301 +11,19 @@ import {
 } from "../../domain/huanucoRanking.js";
 import { recordHref } from "../../domain/routes.js";
 import Preview from "../common/Preview.jsx";
+import CategoryLeaders from "./CategoryLeaders.jsx";
+import CriterionPanel from "./CriterionPanel.jsx";
+import { CordAlignmentTable, ServiceBlocksTable } from "./EvidenceTables.jsx";
+import RankingBar from "./RankingBar.jsx";
+import VariablesBreakdown from "./VariablesBreakdown.jsx";
+import { CorpusDistributionChart, FamilyRadarChart, ServiceBlocksChart } from "./VisualCharts.jsx";
 
-const fmt = (n, digits = 3) => (typeof n === "number" && Number.isFinite(n) ? n.toFixed(digits) : "∅");
-const fmtPct = (n) => (typeof n === "number" && Number.isFinite(n) ? `${(n * 100).toFixed(1)}%` : "∅");
+const fmt = (n) => (typeof n === "number" && Number.isFinite(n) ? n.toFixed(3) : "—");
+const labelOf = (r) => `${r.quipu_id || r.record_key.split(":")[0]} / ${r.okr_id}`;
+const scrollStageTop = () => document.querySelector(".hv")?.scrollTo({ top: 0, behavior: "smooth" });
 
-function rankDelta(row, customWeights) {
-  if (!customWeights || row.rank == null || row.defaultRank == null) return null;
-  const diff = row.defaultRank - row.rank;
-  if (diff === 0) return { text: "=", cls: "flat" };
-  return diff > 0 ? { text: `↑${diff}`, cls: "up" } : { text: `↓${Math.abs(diff)}`, cls: "down" };
-}
-
-function WeightPanel({ varsMeta, weights, preset, onPreset, onWeightChange, onReset }) {
-  const [open, setOpen] = useState(false);
-  const groups = [
-    ["A", "Core (A · default 1.0)"],
-    ["A/2", "Alt block levels (A/2 · default 0.5)"],
-    ["B", "Support (B · default 0.5)"],
-    ["Cr", "Relative color (Cr · default 0.25)"],
-  ];
-  return (
-    <section className="hr-weights" aria-label="Explainable weights and sensitivity presets">
-      <div className="hr-weights-bar">
-        <div className="hr-presets" role="group" aria-label="Sensitivity presets">
-          <span className="hud-label">Sensitivity</span>
-          <div className="seg hr-preset-seg">
-            {WEIGHT_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className="btn"
-                aria-pressed={preset === p.id}
-                onClick={() => onPreset(p.id)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="hr-weight-actions">
-          <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            {open ? "Hide 15 sliders" : "Adjust 15 weights"}
-          </button>
-          {preset !== "default" && (
-            <button type="button" className="btn" onClick={onReset}>
-              Reset
-            </button>
-          )}
-        </div>
-      </div>
-
-      {open && (
-        <div className="hr-sliders-grid">
-          {groups.map(([code, title]) => {
-            const items = varsMeta.filter((v) => v.fuerza === code);
-            if (!items.length) return null;
-            return (
-              <div className="hr-slider-group" key={code}>
-                <h3>{title}</h3>
-                {items.map((v) => {
-                  const val = weights[v.key] ?? 0;
-                  return (
-                    <label className="hr-slider-row" key={v.key}>
-                      <span className="hr-slider-meta">
-                        <code>{v.patron}</code>
-                        <span>{v.label}</span>
-                      </span>
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={val}
-                        onChange={(e) => onWeightChange(v.key, Number(e.target.value))}
-                      />
-                      <span className="hr-slider-val">{val.toFixed(2)}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
-  );
-}
-
-function GatesBar({ gates }) {
-  if (!gates) return null;
-  return (
-    <div className="hr-gates" aria-label="Transparency gates C1 to C4">
-      <span className={`chip ${gates.C1_evaluable ? "m" : "w"}`} title="C1 evaluability: ≥50% known values and ≥5 cords">
-        {gates.C1_evaluable ? (gates.C1_fuerte ? "C1 strong (≥80% values)" : "C1 evaluable") : "C1 excluded"}
-      </span>
-      <span className={`chip ${gates.C3_contable ? "m" : "i"}`} title="C3 accounting signal: Benford leading-digit cosine ≥ 0.6">
-        {gates.C3_contable ? "C3 accounting (Benford)" : "C3 non-Benford"}
-      </span>
-      {gates.C2_advertencia && (
-        <span className="chip w" title="C2 duplicate / data warning">
-          C2 note: {gates.C2_advertencia}
-        </span>
-      )}
-      <span className="chip i" title="C4 recorded provenance (never scored)">
-        C4 {gates.C4_procedencia || "no provenance"}
-      </span>
-    </div>
-  );
-}
-
-function VariablesBreakdown({ selected, varsMeta, weights }) {
-  const maxContrib = Math.max(
-    0.001,
-    ...varsMeta.map((v) => selected.contrib?.[v.key] ?? 0),
-  );
-  return (
-    <section className="hr-section" aria-label="15 explainable variables">
-      <header className="hr-section-head">
-        <h3>15 Explainable Variables (S_f = Σ w · s / Σ w)</h3>
-        <span>
-          Missing values: {selected.n_missing} of {varsMeta.length} (never imputed as zero)
-        </span>
-      </header>
-      <div className="hr-var-table" role="table">
-        <div className="hr-var-row head" role="row">
-          <span>Var</span>
-          <span>Feature</span>
-          <span className="num">w</span>
-          <span>s_j</span>
-          <span className="num">contrib</span>
-        </div>
-        {varsMeta.map((v) => {
-          const raw = selected.s?.[v.key];
-          const missing = raw == null || !Number.isFinite(raw);
-          const w = weights[v.key] ?? 0;
-          const c = selected.contrib?.[v.key] ?? 0;
-          const helps = selected.suman?.includes(v.key);
-          const hurts = selected.restan?.includes(v.key);
-          return (
-            <div
-              className={`hr-var-row${helps ? " is-help" : hurts ? " is-hurt" : ""}${w === 0 ? " is-muted" : ""}`}
-              role="row"
-              key={v.key}
-            >
-              <span className="hr-var-code">
-                <code>{v.patron}</code>
-                <small>{v.fuerza}</small>
-              </span>
-              <span className="hr-var-name" title={v.nota || v.label}>
-                <strong>{v.label}</strong>
-                {v.nota && <small>{v.nota}</small>}
-              </span>
-              <span className="num mono">{w.toFixed(2)}</span>
-              <span className="hr-bar-cell">
-                <span className="hr-bar">
-                  <i style={{ width: `${missing ? 0 : Math.min(100, raw * 100)}%` }} />
-                </span>
-                <span className="mono">{missing ? "∅" : raw.toFixed(2)}</span>
-              </span>
-              <span className="num mono" title={`Contribution to S_f (${((c / maxContrib) * 100).toFixed(0)}% of max)`}>
-                {w === 0 || missing ? "—" : `+${c.toFixed(3)}`}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function EvidenceTables({ evidence, recordTitle }) {
-  const [tab, setTab] = useState("align");
-  if (!evidence) {
-    return (
-      <section className="hr-section">
-        <p className="foot">
-          Cord-by-cord alignment (<code>s_align</code>) and 12-block breakdown (<code>s_blocks12</code>) tables are
-          bundled for the default Top 50 candidates; all 15 variable scores and contributions for {recordTitle} are
-          shown above.
-        </p>
-      </section>
-    );
-  }
-  const align = evidence.s_align;
-  const blocks = evidence.s_blocks12;
-  return (
-    <section className="hr-section" aria-label="Deep structural evidence">
-      <header className="hr-section-head">
-        <h3>Structural Evidence</h3>
-        <div className="seg">
-          <button type="button" className="btn" aria-pressed={tab === "align"} onClick={() => setTab("align")}>
-            Cord alignment (P01 · {align?.pairs?.length ?? 0} pairs)
-          </button>
-          <button type="button" className="btn" aria-pressed={tab === "blocks"} onClick={() => setTab("blocks")}>
-            12 Huánuco blocks (B01–B12)
-          </button>
-        </div>
-      </header>
-
-      {tab === "align" && align && (
-        <div className="hr-evidence-box">
-          <p className="hr-evidence-summary">
-            Direction: <strong>{align.direction}</strong> · Candidate span:{" "}
-            <code>
-              [{align.cand_span?.[0]}–{align.cand_span?.[1]}]
-            </code>{" "}
-            · Model span:{" "}
-            <code>
-              [{align.model_span?.[0]}–{align.model_span?.[1]}]
-            </code>{" "}
-            · Within ±25% (T9):{" "}
-            <strong>
-              {align.n_within_T9} / {align.n_aligned}
-            </strong>{" "}
-            · Model coverage: <strong>{fmtPct(align.coverage_model)}</strong>
-          </p>
-          <div className="hr-data-table-wrap">
-            <table className="hr-data-table">
-              <thead>
-                <tr>
-                  <th>Cand #</th>
-                  <th className="num">Cand value</th>
-                  <th>Model #</th>
-                  <th className="num">Model value</th>
-                  <th>Block</th>
-                  <th>Huánuco service</th>
-                  <th className="num">Match</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(align.pairs || []).map((p, idx) => (
-                  <tr key={`${p.cand_pos}-${p.model_cord}-${idx}`} className={p.match >= 0.99 ? "is-exact" : ""}>
-                    <td className="mono">{p.cand_pos}</td>
-                    <td className="num mono">{p.cand_value == null ? "∅" : p.cand_value}</td>
-                    <td className="mono">{p.model_cord}</td>
-                    <td className="num mono">{p.model_value == null ? "∅" : p.model_value}</td>
-                    <td className="mono">{p.block}</td>
-                    <td>{p.service}</td>
-                    <td className="num mono">{fmt(p.match, 2)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {tab === "blocks" && blocks && (
-        <div className="hr-evidence-box">
-          <p className="hr-evidence-summary">
-            L1 distance: <strong>{fmt(blocks.L1, 4)}</strong> · Known total:{" "}
-            <strong>{blocks.total != null ? blocks.total.toLocaleString("en") : "—"}</strong> · Incomplete blocks (with
-            NULL cords): <strong>{blocks.n_incomplete}</strong>
-            {blocks.n_incomplete > 0 && " (sums marked ≥ are lower bounds)"}
-          </p>
-          <div className="hr-data-table-wrap">
-            <table className="hr-data-table">
-              <thead>
-                <tr>
-                  <th>Block</th>
-                  <th>Cords</th>
-                  <th className="num">Sum</th>
-                  <th className="num">Cand %</th>
-                  <th className="num">Model %</th>
-                  <th className="num">Δ pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(blocks.blocks || []).map((b) => {
-                  const diffPts = typeof b.diff === "number" ? b.diff * 100 : null;
-                  return (
-                    <tr key={b.block} className={b.incomplete ? "is-incomplete" : ""}>
-                      <td>
-                        <code className="hr-blk">{b.block}</code> {BLOCK_NAMES[b.block] || ""}
-                      </td>
-                      <td className="mono">
-                        {b.cand_cords?.[0]}–{b.cand_cords?.[1]} <small>({b.n_cords})</small>
-                      </td>
-                      <td className="num mono">{b.sum_text}</td>
-                      <td className="num mono">{fmtPct(b.prop)}</td>
-                      <td className="num mono">{fmtPct(b.prop_model)}</td>
-                      <td className="num mono">
-                        {diffPts == null ? "—" : `${diffPts > 0 ? "+" : ""}${diffPts.toFixed(1)}`}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
-
+// Gallery-style Huánuco comparison: two tall 3D quipu frames side by side with full-quipu insets,
+// interactive criteria that light up both 3D models live, shareable URL, ←/→ navigation, and rich visual sections.
 export default function HuanucoRankingView({ data, error, dark, initialKey = null }) {
   const [preset, setPreset] = useState("default");
   const [weights, setWeights] = useState(null);
@@ -314,7 +33,11 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
   const [onlyAccounting, setOnlyAccounting] = useState(false);
   const [onlyWithEvidence, setOnlyWithEvidence] = useState(false);
   const [selectedKey, setSelectedKey] = useState(null);
-  const [limit, setLimit] = useState(80);
+  const [criterion, setCriterion] = useState("s_align");
+  const [activeBlock, setActiveBlock] = useState(null);
+  const [activePair, setActivePair] = useState(null);
+  const [evidenceTab, setEvidenceTab] = useState("align");
+  const detailsRef = useRef(null);
 
   useEffect(() => {
     if (data?.weights && !weights) setWeights({ ...data.weights });
@@ -322,19 +45,23 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
 
   const activeWeights = weights || data?.weights || {};
   const varsMeta = useMemo(() => variableList(data?.variables || {}), [data]);
-
-  const ranked = useMemo(() => {
-    if (!data?.records) return [];
-    return recomputeRanking(data.records, activeWeights, data.weights);
-  }, [data, activeWeights]);
+  const ranked = useMemo(
+    () => (data?.records ? recomputeRanking(data.records, activeWeights, data.weights) : []),
+    [data, activeWeights],
+  );
+  const medians = useMemo(() => computeCorpusMedians(ranked), [ranked]);
 
   useEffect(() => {
     if (!initialKey || !ranked.length) return;
     const hit = ranked.find((r) => r.key === initialKey);
     if (!hit) return;
     if (!hit.gates?.C1_evaluable) setOnlyEvaluable(false);
+    setOnlyStrong(false);
+    setOnlyAccounting(false);
+    setOnlyWithEvidence(false);
+    setQuery("");
     setSelectedKey(hit.record_key);
-  }, [initialKey, ranked.length]);
+  }, [initialKey, ranked]);
 
   const filtered = useMemo(
     () => filterRanking(ranked, { query, onlyEvaluable, onlyStrong, onlyAccounting, onlyWithEvidence }),
@@ -348,238 +75,349 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
     }
   }, [filtered, selectedKey]);
 
-  const selected = filtered.find((r) => r.record_key === selectedKey) || filtered[0] || null;
+  const index = Math.max(
+    0,
+    filtered.findIndex((r) => r.record_key === selectedKey),
+  );
+  const selected = filtered[index] || filtered[0] || null;
   const customWeights = preset !== "default";
+
+  // Keep the URL hash synced to the selected candidate so any comparison can be shared directly.
+  useEffect(() => {
+    if (!selected?.key) return;
+    const target = `#/huanuco/${selected.key}`;
+    if (location.hash !== target) history.replaceState(null, "", target);
+  }, [selected?.key]);
+
+  // Clear per-cord/per-block spotlights whenever the user switches to a different quipu.
+  useEffect(() => {
+    setActiveBlock(null);
+    setActivePair(null);
+  }, [selected?.record_key]);
+
+  const step = useCallback(
+    (delta) => {
+      if (!filtered.length) return;
+      const next = (index + delta + filtered.length) % filtered.length;
+      setSelectedKey(filtered[next].record_key);
+    },
+    [filtered, index],
+  );
+
+  // Keyboard navigation (Left/Right arrow) when not typing in an input or select.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        step(1);
+      }
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [step]);
+
+  const categories = useMemo(
+    () => computeCategoryLeaders(ranked, data?.weights || activeWeights, selected?.record_key, 3),
+    [ranked, data?.weights, activeWeights, selected?.record_key],
+  );
 
   const handlePreset = (id) => {
     setPreset(id);
     setWeights(presetWeights(id, data?.variables || {}, data?.weights || {}));
   };
-
+  const handleSortByFamily = (familyId) => {
+    if (preset === `family:${familyId}`) {
+      handleReset();
+      return;
+    }
+    setPreset(`family:${familyId}`);
+    setWeights(familyPresetWeights(familyId, data?.weights || {}));
+  };
   const handleWeightChange = (key, value) => {
     setPreset("custom");
     setWeights((prev) => ({ ...(prev || data?.weights || {}), [key]: value }));
   };
-
   const handleReset = () => {
     setPreset("default");
     setWeights({ ...(data?.weights || {}) });
   };
+  const handleSelectCriterion = (id) => {
+    setCriterion(id);
+    if (id !== "s_blocks12") setActiveBlock(null);
+    if (id !== "s_align") setActivePair(null);
+  };
 
-  if (error) {
-    return <p className="hv-error">The Level 1 Huánuco ranking is unavailable: {error}</p>;
-  }
-  if (!data) {
-    return <p className="hv-note">Loading Level 1 explainable ranking (586 quipus · 15 variables)…</p>;
-  }
+  const resolveModel = useCallback(
+    (world) =>
+      resolveCriterionHighlight(world.nodes, criterion, {
+        side: "model",
+        evidence: selected?.evidence ?? null,
+        activeBlock,
+        activePair,
+      }),
+    [criterion, selected?.evidence, activeBlock, activePair],
+  );
+
+  const resolveCandidate = useCallback(
+    (world) =>
+      resolveCriterionHighlight(world.nodes, criterion, {
+        side: "candidate",
+        evidence: selected?.evidence ?? null,
+        activeBlock,
+        activePair,
+      }),
+    [criterion, selected?.evidence, activeBlock, activePair],
+  );
+
+  if (error) return <p className="hv-error">The Level 1 Huánuco ranking is unavailable: {error}</p>;
+  if (!data) return <p className="hv-note">Loading Huánuco comparison…</p>;
 
   const evaluableCount = ranked.filter((r) => r.gates?.C1_evaluable).length;
-  const selectedTitle = selected
-    ? `${selected.quipu_id || selected.record_key.split(":")[0]} / ${selected.okr_id}`
-    : "";
+  const selectedTitle = selected ? labelOf(selected) : "";
+  const align = selected?.evidence?.s_align;
+  const blocks = selected?.evidence?.s_blocks12;
 
   return (
-    <div className="hr-root">
-      <div className="hr-intro">
-        <div>
-          <strong>Level 1 Explainable Ranking</strong> · Model: <code>{data.model}</code> · Method:{" "}
-          <code>{data.method}</code>
-        </div>
-        <p className="hv-note">
-          {evaluableCount} evaluable records (C1) of {ranked.length} catalogued · 15 transparent variables · Missing
-          values never count as zero · C1–C4 gates are flags, never scores.
-        </p>
-      </div>
-
-      <WeightPanel
-        varsMeta={varsMeta}
-        weights={activeWeights}
+    <section className="hv-eq hc-root" aria-label="Full-quipu comparison against Huánuco">
+      <RankingBar
+        query={query}
+        setQuery={setQuery}
         preset={preset}
         onPreset={handlePreset}
-        onWeightChange={handleWeightChange}
-        onReset={handleReset}
+        onSortByFamily={handleSortByFamily}
+        index={index}
+        total={filtered.length}
+        onStep={step}
+        filters={{
+          onlyEvaluable,
+          setOnlyEvaluable,
+          onlyStrong,
+          setOnlyStrong,
+          onlyAccounting,
+          setOnlyAccounting,
+          onlyWithEvidence,
+          setOnlyWithEvidence,
+        }}
       />
 
-      <div className="hr-layout">
-        <aside className="hr-list-col" aria-label="Ranked catalog quipus">
-          <div className="hr-filters">
-            <label className="sr-only" htmlFor="hr-search">
-              Filter ranking by QU, KH, alias or provenance
-            </label>
-            <input
-              id="hr-search"
-              type="search"
-              placeholder="Search QU, KH, alias, place or #rank"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+      {!selected ? (
+        <p className="hr-empty-note">No quipus match the current search or filters.</p>
+      ) : (
+        <>
+          <div className="hv-eq-grid">
+            <article className="hv-card">
+              <header>
+                <h2>
+                  <i className="key a" aria-hidden="true" />
+                  Huánuco · QU1001
+                </h2>
+                <span>26 pendants · total 4,028 · 1549 reference</span>
+              </header>
+              <div className="hv-frame">
+                <Preview
+                  url="/huanuco-all.glb"
+                  label="Huánuco reference quipu"
+                  dark={dark}
+                  resolveHighlight={resolveModel}
+                  fitFocus
+                />
+                <Preview
+                  url="/huanuco-all.glb"
+                  label="Huánuco (whole quipu)"
+                  dark={dark}
+                  resolveHighlight={resolveModel}
+                  shade
+                  className="hv-inset"
+                />
+              </div>
+            </article>
+
+            <article className="hv-card">
+              <header>
+                <h2>
+                  <i className="key b" aria-hidden="true" />
+                  {selectedTitle}
+                </h2>
+                <span>
+                  {[
+                    selected.cord_count != null ? `${selected.cord_count} cords` : null,
+                    selected.provenance || "Provenance not recorded",
+                    selected.alias,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </header>
+              <div className="hv-frame">
+                {selected.key && (
+                  <>
+                    <Preview
+                      url={`/${selected.key}.glb`}
+                      label={`3D model of ${selectedTitle}`}
+                      dark={dark}
+                      resolveHighlight={resolveCandidate}
+                      fitFocus
+                    />
+                    <Preview
+                      url={`/${selected.key}.glb`}
+                      label={`${selectedTitle} (whole quipu)`}
+                      dark={dark}
+                      resolveHighlight={resolveCandidate}
+                      shade
+                      className="hv-inset"
+                    />
+                  </>
+                )}
+              </div>
+              {selected.key && (
+                <a className="sim-open" href={recordHref({ key: selected.key, group: null })}>
+                  Open {selected.okr_id} in 3D →
+                </a>
+              )}
+            </article>
+
+            <CriterionPanel
+              selected={selected}
+              evaluableCount={evaluableCount}
+              corpusMedian={medians.S_f}
+              weights={activeWeights}
+              criterion={criterion}
+              onSelectCriterion={handleSelectCriterion}
+              activeBlock={activeBlock}
+              onSelectBlock={setActiveBlock}
+              activePair={activePair}
+              onSelectPair={setActivePair}
+              onJumpDown={() => detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              customWeights={customWeights}
             />
-            <div className="hr-filter-pills">
-              <button
-                type="button"
-                className="btn"
-                aria-pressed={onlyEvaluable}
-                onClick={() => setOnlyEvaluable((v) => !v)}
-              >
-                C1 evaluable
-              </button>
-              <button
-                type="button"
-                className="btn"
-                aria-pressed={onlyStrong}
-                onClick={() => setOnlyStrong((v) => !v)}
-              >
-                C1 strong
-              </button>
-              <button
-                type="button"
-                className="btn"
-                aria-pressed={onlyAccounting}
-                onClick={() => setOnlyAccounting((v) => !v)}
-              >
-                C3 Benford
-              </button>
-              <button
-                type="button"
-                className="btn"
-                aria-pressed={onlyWithEvidence}
-                onClick={() => setOnlyWithEvidence((v) => !v)}
-              >
-                Top-50 evidence
-              </button>
-            </div>
-            <p className="hr-count">
-              Showing {Math.min(limit, filtered.length)} of {filtered.length} records
-            </p>
           </div>
 
-          <ol className="hr-list">
-            {filtered.slice(0, limit).map((row) => {
-              const delta = rankDelta(row, customWeights);
-              const isSelected = selected?.record_key === row.record_key;
-              return (
-                <li key={row.record_key}>
+          <div className="hc-top-strip" aria-label="Top ranked candidates">
+            <span className="hc-strip-label">Top matches</span>
+            <ol className="hc-top-pills">
+              {filtered.slice(0, 10).map((row) => {
+                const active = row.record_key === selected.record_key;
+                return (
+                  <li key={row.record_key}>
+                    <button
+                      type="button"
+                      className={`hc-top-pill${active ? " is-active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => setSelectedKey(row.record_key)}
+                    >
+                      <span className="mono">#{row.rank ?? "—"}</span>
+                      <strong>{row.okr_id}</strong>
+                      <small className="mono">{fmt(row.S_f)}</small>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="hc-below" ref={detailsRef}>
+            <section className="hc-charts-row" aria-label="Visual similarity summary">
+              <FamilyRadarChart
+                selected={selected}
+                medians={medians}
+                weights={activeWeights}
+                onSelectFamily={handleSortByFamily}
+              />
+              <CorpusDistributionChart ranked={ranked} selected={selected} corpusMedian={medians.S_f} />
+            </section>
+
+            <CategoryLeaders
+              categories={categories}
+              selectedKey={selected.record_key}
+              activeSort={preset}
+              onPickQuipu={(key) => {
+                setSelectedKey(key);
+                scrollStageTop();
+              }}
+              onSortByFamily={handleSortByFamily}
+            />
+
+            <VariablesBreakdown
+              selected={selected}
+              varsMeta={varsMeta}
+              weights={activeWeights}
+              medians={medians.byVar}
+              preset={preset}
+              onPreset={handlePreset}
+              onWeightChange={handleWeightChange}
+              onReset={handleReset}
+            />
+
+            <section className="hc-section" aria-labelledby="deep-evidence-title">
+              <header className="hc-section-head">
+                <div>
+                  <h2 id="deep-evidence-title">Structural evidence for {selectedTitle}</h2>
+                  <p>
+                    Exact cord-by-cord alignment and 12-block segmentation comparing {selectedTitle} against Huánuco
+                    1549.
+                  </p>
+                </div>
+                <div className="hr-tabs" role="tablist" aria-label="Structural evidence tables">
                   <button
                     type="button"
-                    className={`hr-row${isSelected ? " is-active" : ""}`}
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedKey(row.record_key)}
+                    role="tab"
+                    aria-selected={evidenceTab === "align"}
+                    onClick={() => setEvidenceTab("align")}
                   >
-                    <span className="hr-row-rank mono">
-                      {row.rank != null ? `#${row.rank}` : "excl."}
-                      {delta && <small className={`hr-delta ${delta.cls}`}>{delta.text}</small>}
-                    </span>
-                    <span className="hr-row-main">
-                      <strong>
-                        {row.quipu_id || row.record_key.split(":")[0]} / {row.okr_id}
-                      </strong>
-                      <small>
-                        {[row.alias, row.provenance || "no provenance"].filter(Boolean).join(" · ")}
+                    Cord alignment
+                    {align && align.n_aligned > 0 && (
+                      <small className="mono">
+                        {align.n_within_T9}/{align.n_aligned}
                       </small>
-                    </span>
-                    <span className="hr-row-score mono">
-                      <b>{fmt(row.S_f, 3)}</b>
-                      <span className="hr-mini-bar">
-                        <i style={{ width: `${Math.min(100, (row.S_f || 0) * 100)}%` }} />
-                      </span>
-                    </span>
+                    )}
                   </button>
-                </li>
-              );
-            })}
-          </ol>
-          {filtered.length > limit && (
-            <button type="button" className="btn hr-more" onClick={() => setLimit((n) => n + 150)}>
-              Show more ({filtered.length - limit} remaining)
-            </button>
-          )}
-        </aside>
-
-        <main className="hr-detail-col" aria-label="Selected candidate dossier">
-          {!selected ? (
-            <p className="hv-note">No records match the current filter.</p>
-          ) : (
-            <>
-              <header className="hr-dossier-head">
-                <div>
-                  <p className="eyebrow">
-                    {selected.rank != null ? `Rank #${selected.rank} of ${evaluableCount}` : "Excluded by C1"}
-                    {customWeights && selected.defaultRank != null && ` · default #${selected.defaultRank}`}
-                    {selected.cord_count != null && ` · ${selected.cord_count} cords`}
-                  </p>
-                  <h2>
-                    {selectedTitle}
-                    {selected.alias && <small> · {selected.alias}</small>}
-                  </h2>
-                  <GatesBar gates={selected.gates} />
-                </div>
-                <div className="hr-dossier-score">
-                  <b>{fmt(selected.S_f, 3)}</b>
-                  <span>S_f explainable score</span>
-                  {selected.key && (
-                    <a className="sim-open" href={recordHref({ key: selected.key, group: null })}>
-                      Open {selected.okr_id} in 3D →
-                    </a>
-                  )}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={evidenceTab === "blocks"}
+                    onClick={() => setEvidenceTab("blocks")}
+                  >
+                    12 service blocks
+                    {blocks && <small className="mono">B01–B12</small>}
+                  </button>
                 </div>
               </header>
 
-              {(selected.suman?.length > 0 || selected.restan?.length > 0) && (
-                <div className="hr-drivers">
-                  {selected.suman?.length > 0 && (
-                    <div>
-                      <span className="hud-label">Above corpus median</span>
-                      <div className="hr-driver-chips">
-                        {selected.suman.map((k) => (
-                          <span className="chip m" key={k} title={VARIABLE_LABELS[k]}>
-                            + {k} ({fmt(selected.s?.[k], 2)})
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {selected.restan?.length > 0 && (
-                    <div>
-                      <span className="hud-label">Below corpus median</span>
-                      <div className="hr-driver-chips">
-                        {selected.restan.map((k) => (
-                          <span className="chip i" key={k} title={VARIABLE_LABELS[k]}>
-                            − {k} ({fmt(selected.s?.[k], 2)})
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+              {evidenceTab === "align" ? (
+                <CordAlignmentTable
+                  align={align}
+                  recordTitle={selectedTitle}
+                  activePair={activePair}
+                  onSelectPair={(pair) => {
+                    setCriterion("s_align");
+                    setActivePair(pair);
+                    if (pair) scrollStageTop();
+                  }}
+                />
+              ) : (
+                <>
+                  <ServiceBlocksChart
+                    blocks={blocks}
+                    activeBlock={activeBlock}
+                    onSelectBlock={(blk) => {
+                      setCriterion("s_blocks12");
+                      setActiveBlock(blk);
+                      scrollStageTop();
+                    }}
+                  />
+                  <ServiceBlocksTable blocks={blocks} recordTitle={selectedTitle} />
+                </>
               )}
-
-              <div className="hr-previews">
-                <figure className="hr-preview-card">
-                  <figcaption>
-                    <strong>Huánuco Reference Model</strong>
-                    <span>QU1001 · 26 pendants · 12 blocks (B01–B12)</span>
-                  </figcaption>
-                  <Preview url="/huanuco-all.glb" label="Huánuco reference model" dark={dark} />
-                </figure>
-                {selected.key && (
-                  <figure className="hr-preview-card">
-                    <figcaption>
-                      <strong>{selectedTitle}</strong>
-                      <span>
-                        {selected.provenance || "Provenance not recorded"}
-                        {selected.cord_count != null ? ` · ${selected.cord_count} cords` : ""}
-                      </span>
-                    </figcaption>
-                    <Preview url={`/${selected.key}.glb`} label={`3D model of ${selectedTitle}`} dark={dark} />
-                  </figure>
-                )}
-              </div>
-
-              <VariablesBreakdown selected={selected} varsMeta={varsMeta} weights={activeWeights} />
-              <EvidenceTables evidence={selected.evidence} recordTitle={selectedTitle} />
-            </>
-          )}
-        </main>
-      </div>
-    </div>
+            </section>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

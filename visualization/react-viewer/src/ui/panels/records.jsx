@@ -1,7 +1,10 @@
 import { PLACES, SIDES, kindOf, knotShort, knotTitle, valueText } from "../../domain/cords.js";
+import { VARIABLE_SHORT_LABELS } from "../../domain/huanucoRanking.js";
 import { childrenOf } from "../../domain/selection.js";
 import { Card, Chip, Facts, mono } from "../common/Facts.jsx";
 import ColorDetails from "./ColorDetails.jsx";
+
+const driverNames = (keys) => keys.map((k) => VARIABLE_SHORT_LABELS[k] || k).join(", ");
 
 function HuanucoSummary({ huanuco, activeKey }) {
   if (!huanuco) return null;
@@ -9,21 +12,21 @@ function HuanucoSummary({ huanuco, activeKey }) {
   return (
     <Card
       eyebrow="Huánuco Level 1 (explainable)"
-      title={huanuco.rank != null ? `Rank #${huanuco.rank} · S_f ${Number(huanuco.S_f).toFixed(3)}` : "Excluded by C1"}
+      title={huanuco.rank != null ? `Rank #${huanuco.rank} · ${Number(huanuco.S_f).toFixed(3)}` : "Excluded by C1"}
     >
       <Facts
         rows={[
-          ["Score S_f", `${Number(huanuco.S_f).toFixed(4)} (${huanuco.n_missing ?? 0} missing vars)`],
-          ["C1 gate", g.C1_evaluable ? (g.C1_fuerte ? "Evaluable · strong (≥80%)" : "Evaluable") : "Excluded"],
-          ["C3 accounting", g.C3_contable ? "Benford consistent (≥0.6)" : "Non-Benford"],
-          ["C2 warning", g.C2_advertencia || false],
-          ["Above median", huanuco.suman?.length ? huanuco.suman.join(", ") : false],
-          ["Below median", huanuco.restan?.length ? huanuco.restan.join(", ") : false],
+          ["Similarity", `${Number(huanuco.S_f).toFixed(4)} (${huanuco.n_missing ?? 0} missing vars)`],
+          ["Data quality", g.C1_evaluable ? (g.C1_fuerte ? "Strong (≥80% values)" : "Evaluable (≥50%)") : "Excluded"],
+          ["Accounting", g.C3_contable ? "Benford consistent (≥0.6)" : "Non-Benford"],
+          ["Data note", g.C2_advertencia || false],
+          ["Strongest", huanuco.suman?.length ? driverNames(huanuco.suman) : false],
+          ["Weakest", huanuco.restan?.length ? driverNames(huanuco.restan) : false],
         ]}
       />
       <div className="links">
         <a className="sim-open" href={activeKey ? `#/huanuco/${activeKey}` : "#/huanuco"}>
-          Inspect all 15 variables →
+          Compare with Huánuco →
         </a>
       </div>
     </Card>
@@ -36,8 +39,8 @@ export function EmptyRecord({ huanuco, activeKey }) {
       <HuanucoSummary huanuco={huanuco} activeKey={activeKey} />
       <Card eyebrow="Record" title="Select a cord or knot">
         <p className="foot">
-          Click it in the model or pick it from the cord list. The panel shows what the source records, where each number
-          comes from, and how the element relates to the rest of the quipu.
+          Click it in the model or pick it from the cord list. The panel shows what the source records, where each
+          number comes from, and how the element relates to the rest of the quipu.
         </p>
       </Card>
     </>

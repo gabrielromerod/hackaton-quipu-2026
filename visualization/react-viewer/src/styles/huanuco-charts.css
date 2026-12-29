@@ -1,0 +1,218 @@
+/* ---- Interactive SVG charts (5-Dimension Radar, Corpus Distribution Histogram, 12 Service Blocks) -------------- */
+.hc-charts-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.hc-chart-card {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.hc-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hc-chart-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hc-chart-head span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hc-legend {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.hc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.hc-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+}
+.hc-legend .sw-cand {
+  background: var(--data-strong);
+}
+.hc-legend .sw-med {
+  background: var(--fg);
+  opacity: 0.35;
+}
+.hc-pct-badge {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--data-strong);
+  background: var(--data-strong-soft);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.hc-radar-wrap {
+  display: grid;
+  place-items: center;
+}
+.hc-radar-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  overflow: visible;
+}
+.hc-radar-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.hc-radar-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.hc-radar-med {
+  fill: color-mix(in srgb, var(--fg) 8%, transparent);
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+.hc-radar-cand {
+  fill: color-mix(in srgb, var(--data-strong) 22%, transparent);
+  stroke: var(--data-strong);
+  stroke-width: 2;
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hc-radar-node {
+  cursor: pointer;
+}
+.hc-radar-dot {
+  fill: var(--data-strong);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  transition: r 0.14s;
+}
+.hc-radar-node:hover .hc-radar-dot {
+  r: 6;
+}
+.hc-radar-lbl {
+  fill: var(--fg);
+  font: 600 10.5px var(--f-body);
+}
+.hc-radar-val {
+  fill: var(--muted);
+  font: 500 10px var(--f-mono);
+}
+
+.hc-hist-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hc-grid-line {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.hc-axis-base {
+  stroke: var(--fg);
+  stroke-width: 1.2;
+}
+.hc-hist-bar {
+  fill: color-mix(in srgb, var(--fg) 16%, transparent);
+  transition: fill 0.25s;
+}
+.hc-hist-bar.is-below {
+  fill: color-mix(in srgb, var(--data-strong) 34%, transparent);
+}
+.hc-med-line {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.hc-sel-line {
+  stroke: var(--data-strong);
+  stroke-width: 2;
+}
+.hc-sel-dot {
+  fill: var(--data-strong);
+}
+.hc-sel-lbl {
+  fill: var(--data-strong);
+  font: 700 10.5px var(--f-body);
+}
+.hc-axis-lbl {
+  fill: var(--muted);
+  font: 500 10px var(--f-mono);
+}
+
+.hc-blocks-chart-wrap {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.hc-blocks-chart-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hc-blocks-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hc-blk-group {
+  cursor: pointer;
+}
+.hc-blk-cand {
+  fill: var(--data-strong);
+  transition: opacity 0.14s;
+}
+.hc-blk-model {
+  fill: var(--fg);
+  opacity: 0.38;
+  transition: opacity 0.14s;
+}
+.hc-blk-group:hover .hc-blk-cand,
+.hc-blk-group.is-active .hc-blk-cand {
+  opacity: 1;
+}
+.hc-blk-group:hover .hc-blk-model,
+.hc-blk-group.is-active .hc-blk-model {
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .hc-charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-radar-cand,
+  .hc-hist-bar {
+    transition: none;
+  }
+}

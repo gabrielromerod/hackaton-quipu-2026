@@ -17,7 +17,15 @@ import { pageKey, parseHref, parseRoute, recordHref } from "../src/domain/routes
 import { catalogGroupOf, groupsFromCords, relatedIds, stepFrom } from "../src/domain/selection.js";
 import { parseSets } from "../src/domain/sets.js";
 import { comparable, isClose, pickPack, scoreChips, scoreOf, shares } from "../src/domain/similarity.js";
-import { filterRanking, presetWeights, recomputeRanking } from "../src/domain/huanucoRanking.js";
+import {
+  computeCategoryLeaders,
+  computeCorpusMedians,
+  familyPresetWeights,
+  filterRanking,
+  presetWeights,
+  recomputeRanking,
+} from "../src/domain/huanucoRanking.js";
+import { resolveCriterionHighlight } from "../src/domain/criterionHighlight.js";
 
 const cord = (id, extra = {}) => ({ userData: { cord_id: id, label: id, ...extra } });
 const primary = { userData: {} };
@@ -263,4 +271,100 @@ test("framing: a large quipu hangs off the bottom but never goes under the toolb
   const centre = 800 / 2 + centreDrop(screen) + alignDrop({ ...screen }, content);
   assert.ok(Math.abs(centre - content / 2 - screen.top) < 1e-9);
   assert.equal(alignDrop(screen, 400), 0); // a quipu that fits stays centred
+});
+
+test("resolveCriterionHighlight maps each criterion to exact level-1 pendant cord_ids and color modes", () => {
+  const nodes = [
+    { userData: { cord_id: "c1", level: 1, order: 1, value: 160, color_bands: [{ hex: "#aa0000" }] } },
+    { userData: { cord_id: "c2", level: 1, order: 2, value: 160, color_bands: [{ hex: "#aa0000" }] } },
+    { userData: { cord_id: "c2s", level: 2, order: 1, value: 10, color_bands: [{ hex: "#00aa00" }] } }, // subsidiary ignored
+    { userData: { cord_id: "c3", level: 1, order: 3, value: 45, color_bands: [{ hex: "#0000aa" }] } },
+    { userData: { cord_id: "c4", level: 1, order: 4, value: 500, color_bands: [{ hex: "#0000aa" }] } },
+  ];
+  const evidence = {
+    s_align: {
+      cand_span: [1, 3],
+      model_span: [5, 7],
+      pairs: [
+        { cand_pos: 1, model_cord: 5, match: 1.0 },
+        { cand_pos: 2, model_cord: 6, match: 1.0 },
+      ],
+    },
+    s_blocks12: {
+      blocks: [{ block: "B03", cand_cords: [1, 2] }],
+    },
+  };
+
+  const align = resolveCriterionHighlight(nodes, "s_align", { side: "candidate", evidence });
+  assert.deepEqual(align.highlightIds, ["c1", "c2"]);
+  assert.deepEqual(align.boxIds, ["c1", "c2", "c3"]);
+  assert.equal(align.fitFocus, true);
+
+  const singlePair = resolveCriterionHighlight(nodes, "s_align", {
+    side: "candidate",
+    evidence,
+    activePair: { cand_pos: 2, model_cord: 6 },
+  });
+  assert.deepEqual(singlePair.highlightIds, ["c2"]);
+  assert.equal(singlePair.boxLabel, "#2");
+
+  const blk = resolveCriterionHighlight(nodes, "s_blocks12", { side: "candidate", evidence, activeBlock: "B03" });
+  assert.deepEqual(blk.highlightIds, ["c1", "c2"]);
+  assert.equal(blk.boxLabel, "B03");
+
+  const pairs = resolveCriterionHighlight(nodes, "s_pairs", { side: "candidate" });
+  assert.deepEqual(pairs.highlightIds, ["c1", "c2"]);
+
+  const round = resolveCriterionHighlight(nodes, "s_round", { side: "candidate" });
+  assert.deepEqual(round.highlightIds, ["c1", "c2", "c4"]);
+
+  const color = resolveCriterionHighlight(nodes, "color", { side: "candidate" });
+  assert.equal(color.colorMode, "vivid");
+  assert.deepEqual(color.highlightIds, ["c3"]);
+});
+
+test("computeCategoryLeaders, computeCorpusMedians, and familyPresetWeights identify per-dimension winners", () => {
+  const recs = [
+    {
+      record_key: "QU0150:1",
+      okr_id: "KH0154",
+      rank: 1,
+      S_f: 0.65,
+      gates: { C1_evaluable: true },
+      s: { s_align: 0.8, s_blocks12: 0.5, s_round: 0.9, s_color_bound: 0.2 },
+    },
+    {
+      record_key: "QU0120:1",
+      okr_id: "KH0123",
+      rank: 2,
+      S_f: 0.55,
+      gates: { C1_evaluable: true },
+      s: { s_align: 0.2, s_blocks12: 0.95, s_round: 0.4, s_color_bound: 0.85 },
+    },
+    {
+      record_key: "QU0580:1",
+      okr_id: "KH0595",
+      rank: null,
+      S_f: 0.0,
+      gates: { C1_evaluable: false },
+      s: { s_align: 1.0, s_blocks12: 1.0, s_round: 1.0, s_color_bound: 1.0 },
+    },
+  ];
+  const weights = { s_align: 1, s_blocks12: 1, s_round: 1, s_color_bound: 0.25 };
+  const leaders = computeCategoryLeaders(recs, weights, "QU0150:1", 2);
+  const seq = leaders.find((c) => c.id === "sequence");
+  const blk = leaders.find((c) => c.id === "blocks");
+  const col = leaders.find((c) => c.id === "color");
+
+  assert.equal(seq.leaders[0].rec.okr_id, "KH0154");
+  assert.equal(blk.leaders[0].rec.okr_id, "KH0123"); // KH0123 wins Service blocks
+  assert.equal(blk.selectedRank, 2); // KH0154 is #2 in Service blocks
+  assert.equal(col.leaders[0].rec.okr_id, "KH0123"); // KH0123 wins Relative color
+
+  const med = computeCorpusMedians(recs);
+  assert.ok(Math.abs(med.S_f - 0.6) < 1e-9); // median of evaluable [0.55, 0.65]
+
+  const blkOnly = familyPresetWeights("blocks", weights);
+  assert.equal(blkOnly.s_blocks12, 1);
+  assert.equal(blkOnly.s_align, 0);
 });

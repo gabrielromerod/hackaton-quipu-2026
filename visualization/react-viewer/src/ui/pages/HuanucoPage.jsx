@@ -89,20 +89,18 @@ export default function HuanucoPage({ dark, onToggleTheme, initialKey = null }) 
               className="btn"
               role="tab"
               aria-selected={view === "ranking"}
-              aria-pressed={view === "ranking"}
               onClick={() => setView("ranking")}
             >
-              Explainable ranking (Level 1)
+              Full-quipu ranking
             </button>
             <button
               type="button"
               className="btn"
               role="tab"
               aria-selected={view === "groups"}
-              aria-pressed={view === "groups"}
               onClick={() => setView("groups")}
             >
-              Group-to-group (G1–G7)
+              Group proportions (G1–G7)
             </button>
           </div>
           <button

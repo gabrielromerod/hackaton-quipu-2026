@@ -16,6 +16,9 @@
 @import "./stage-hud.css";
 @import "./responsive-hud.css";
 @import "./huanuco-page.css";
+@import "./huanuco-ranking.css";
+@import "./huanuco-charts.css";
+@import "./license.css";
 @import "./compact-header.css";
 @import "./compare.css";
 @import "./equalities.css";

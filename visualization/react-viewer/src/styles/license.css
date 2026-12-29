@@ -1,0 +1,128 @@
+/* ---- Apache-2.0 License & Citation UI (3D stage badge, modal, drawer & Huánuco footer) ----------------------- */
+.hud-license {
+  position: absolute;
+  left: 18px;
+  bottom: 10px;
+  height: 24px;
+  padding: 0 9px;
+  font: 500 11px/1 var(--f-mono);
+  color: var(--muted);
+  background: var(--hud);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hud-license:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+@media (max-width: 1180px) {
+  .hud-license {
+    display: none;
+  }
+}
+.lic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--fg) 42%, transparent);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.lic-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+}
+.lic-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lic-modal-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+}
+.lic-modal-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lic-cite-block {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.lic-cite-block p,
+.lic-cite-block pre {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.lic-cite-block pre {
+  font-family: var(--f-mono);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lic-actions .btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.lic-drawer p {
+  margin: 8px 0;
+}
+.lic-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lic-footer-text {
+  max-width: 720px;
+  color: var(--muted);
+}
+.lic-footer-text strong {
+  color: var(--fg);
+}
+.lic-footer-text code {
+  font-family: var(--f-mono);
+  font-size: 11px;
+}
+.lic-author {
+  white-space: nowrap;
+  color: var(--fg);
+}
+.lic-sep {
+  color: var(--muted);
+}

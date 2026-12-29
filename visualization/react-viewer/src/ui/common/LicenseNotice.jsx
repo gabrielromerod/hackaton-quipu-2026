@@ -57,14 +57,38 @@ function CitationActions({ copied, copy }) {
   );
 }
 
+const AUTHORS = [
+  "Juan Aquino Espinoza",
+  "Gabriel Eduardo Romero Diez",
+  "Renzo Josimar Felix Aponte",
+  "Christian Maxim Ricardo Frisancho Mayorga",
+];
+
+function AuthorList() {
+  return (
+    <span className="lic-authors">
+      {AUTHORS.map((name, i) => (
+        <span key={name}>
+          {i > 0 && (
+            <span className="lic-sep" aria-hidden="true">
+              {" "}
+              ·{" "}
+            </span>
+          )}
+          <span className="lic-author">{name}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // Full editorial footer rendered at the bottom of the Huánuco page.
 export function LicenseFooter() {
   const { copied, copy } = useCopyState();
   return (
     <footer className="lic-footer" aria-label="License and attribution">
       <div className="lic-footer-text">
-        <strong>Apache License 2.0</strong> · Copyright © 2026 Team Coinage (Juan Aquino Espinoza, Gabriel Eduardo
-        Romero Diez, Renzo Josimar Felix Aponte, Christian M. R. Frisancho Mayorga).
+        <strong>Apache License 2.0</strong> · Copyright © 2026 Team Coinage: <AuthorList />.
         <span>
           {" "}
           Any use, redistribution, or derivative work must retain attribution (<code>NOTICE</code> /{" "}
@@ -137,9 +161,9 @@ export function StageLicenseBadge() {
             </header>
             <p className="lic-modal-note">
               All original code, analysis, and 3D viewer components are released under the{" "}
-              <strong>Apache License, Version 2.0</strong> (Copyright © 2026 <strong>Team Coinage</strong>: Juan Aquino
-              Espinoza, Gabriel Eduardo Romero Diez, Renzo Josimar Felix Aponte, Christian M. R. Frisancho Mayorga).
-              Under Section 4(d), redistributions and derivative works must retain the attribution in{" "}
+              <strong>Apache License, Version 2.0</strong> (Copyright © 2026 <strong>Team Coinage</strong>:{" "}
+              <AuthorList />
+              ). Under Section 4(d), redistributions and derivative works must retain the attribution in{" "}
               <code>NOTICE</code>.
             </p>
             <div className="lic-cite-block">
