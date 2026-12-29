@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" modified="2026-12-29T17:10:00.000Z" agent="Team Coinage" version="24.7.17" type="device">
+  <diagram id="aws-serverless-quipu" name="AWS Serverless Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:18px&quot;&gt;100% AWS Serverless Architecture — Global Quipu Hackathon 2026 (Team Coinage)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#545B64&quot;&gt;Region us-east-1 · React 19 + Three.js on AWS Amplify · Python 3.12 3D &amp;amp; Ranking API on AWS Lambda Container Image&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="250" y="16" width="780" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Dev & Deploy Group -->
+        <mxCell id="dev-group" value="Development &amp; Deployment" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=12;fillColor=#F8F9FA;strokeColor=#AAB7B8;dashed=1;dashPattern=6 4;fontColor=#232F3E;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="210" height="390" as="geometry" />
+        </mxCell>
+
+        <mxCell id="github" value="&lt;b&gt;GitHub Repository&lt;/b&gt;&lt;br&gt;hackaton-quipu-2026&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;React 19 · Python 3.12 · Level 1&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#24292F;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="dev-group">
+          <mxGeometry x="20" y="48" width="170" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="github-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#24292F;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.source_code;" vertex="1" parent="dev-group">
+          <mxGeometry x="83" y="60" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="build" value="&lt;b&gt;Build &amp;amp; CI Pipeline&lt;/b&gt;&lt;br&gt;amplify.yml · Dockerfile.lambda&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;Vite 7 · Docker · AWS CLI&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#545B64;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="dev-group">
+          <mxGeometry x="20" y="220" width="170" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="build-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.command_line_interface;" vertex="1" parent="dev-group">
+          <mxGeometry x="83" y="232" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-gh-build" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#545B64;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="dev-group" source="github" target="build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Cloud Group -->
+        <mxCell id="aws-cloud" value="AWS Cloud (us-east-1)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=32;fontColor=#232F3E;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="300" y="90" width="690" height="530" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Amplify -->
+        <mxCell id="amplify-box" value="&lt;b&gt;AWS Amplify + CloudFront CDN&lt;/b&gt;&lt;br&gt;main.d2cqf1ir62zffl.amplifyapp.com&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;React 19 · Three.js · Vite 7 · 15 live weights · Apache-2.0&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="190" y="42" width="310" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="amplify-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.amplify;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="323" y="54" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Amazon ECR -->
+        <mxCell id="ecr-box" value="&lt;b&gt;Amazon ECR&lt;/b&gt;&lt;br&gt;quipu-3d-api:latest&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;linux/amd64 image&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F0;strokeColor=#ED7100;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=12;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="26" y="210" width="136" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="ecr-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.ecr;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="72" y="228" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Lambda Container Image -->
+        <mxCell id="lambda-box" value="&lt;b&gt;AWS Lambda Container Image&lt;/b&gt;&lt;br&gt;quipu-3d-api · 2 GB RAM · 60 s timeout&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;AWS Lambda Web Adapter 0.9.0 · Python 3.12 (serve_3d.py:8766)&lt;br&gt;Read-only data: quipus.sqlite (588) · huanuco-ranking.json · group-patterns.json (5,086)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F0;strokeColor=#ED7100;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="192" y="210" width="310" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.lambda;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="325" y="224" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Lambda Function URL -->
+        <mxCell id="fnurl-box" value="&lt;b&gt;Lambda Function URL&lt;/b&gt;&lt;br&gt;HTTPS · CORS&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;RESPONSE_STREAM&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6F2FF;strokeColor=#8C4FFF;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=12;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="532" y="228" width="136" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fnurl-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.lambda_function;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="578" y="242" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- IAM Role -->
+        <mxCell id="iam-box" value="&lt;b&gt;AWS IAM&lt;/b&gt;&lt;br&gt;QuipuLambdaRole&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;Least-privilege execution role&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="192" y="408" width="146" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="247" y="418" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- CloudWatch Logs -->
+        <mxCell id="cw-box" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;/aws/lambda/quipu-3d-api&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;Structured logs &amp;amp; /healthz&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F7;strokeColor=#E7157B;strokeWidth=1.5;fontColor=#232F3E;fontSize=11;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="356" y="408" width="146" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cw-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="411" y="418" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Internal AWS edges -->
+        <mxCell id="e-ecr-lambda" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#ED7100;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="aws-cloud" source="ecr-box" target="lambda-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lambda-fnurl" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="aws-cloud" source="lambda-box" target="fnurl-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-iam-lambda" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#DD344C;strokeWidth=1.2;dashed=1;endArrow=block;endFill=1;" edge="1" parent="aws-cloud" source="iam-box" target="lambda-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lambda-cw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#E7157B;strokeWidth=1.2;dashed=1;endArrow=block;endFill=1;" edge="1" parent="aws-cloud" source="lambda-box" target="cw-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User / Browser -->
+        <mxCell id="user-box" value="&lt;b&gt;User / WebGL Browser&lt;/b&gt;&lt;br&gt;Desktop &amp;amp; Mobile&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#545B64&quot;&gt;Three.js 3D + Interactive UI&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;fontSize=11;verticalAlign=bottom;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="250" width="185" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="user-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#FFFFFF;gradientColor=none;fillColor=#FFFFFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.client;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="264" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-boundary edges -->
+        <mxCell id="e-build-amp" value="Static bundle&#xa;(VITE_API_BASE)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=10;fontColor=#232F3E;endArrow=block;endFill=1;" edge="1" parent="1" source="build" target="amplify-box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="340" />
+              <mxPoint x="270" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-build-ecr" value="Docker push&#xa;(linux/amd64)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=10;fontColor=#232F3E;endArrow=block;endFill=1;" edge="1" parent="1" source="build" target="ecr-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-amp-user" value="1. Loads React app (HTTPS)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#DD344C;strokeWidth=1.6;fontSize=10;fontColor=#232F3E;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="amplify-box" target="user-box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1152" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-fn-user" value="2. JSON API + 3D glTF&#xa;(streaming)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#8C4FFF;strokeWidth=1.6;fontSize=10;fontColor=#232F3E;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="fnurl-box" target="user-box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1025" y="383" />
+              <mxPoint x="1025" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

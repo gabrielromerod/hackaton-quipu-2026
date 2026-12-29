@@ -29,9 +29,6 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
   const [weights, setWeights] = useState(null);
   const [query, setQuery] = useState("");
   const [onlyEvaluable, setOnlyEvaluable] = useState(true);
-  const [onlyStrong, setOnlyStrong] = useState(false);
-  const [onlyAccounting, setOnlyAccounting] = useState(false);
-  const [onlyWithEvidence, setOnlyWithEvidence] = useState(false);
   const [selectedKey, setSelectedKey] = useState(null);
   const [criterion, setCriterion] = useState("s_align");
   const [activeBlock, setActiveBlock] = useState(null);
@@ -56,17 +53,11 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
     const hit = ranked.find((r) => r.key === initialKey);
     if (!hit) return;
     if (!hit.gates?.C1_evaluable) setOnlyEvaluable(false);
-    setOnlyStrong(false);
-    setOnlyAccounting(false);
-    setOnlyWithEvidence(false);
     setQuery("");
     setSelectedKey(hit.record_key);
   }, [initialKey, ranked]);
 
-  const filtered = useMemo(
-    () => filterRanking(ranked, { query, onlyEvaluable, onlyStrong, onlyAccounting, onlyWithEvidence }),
-    [ranked, query, onlyEvaluable, onlyStrong, onlyAccounting, onlyWithEvidence],
-  );
+  const filtered = useMemo(() => filterRanking(ranked, { query, onlyEvaluable }), [ranked, query, onlyEvaluable]);
 
   useEffect(() => {
     if (!filtered.length) return;
@@ -194,16 +185,6 @@ export default function HuanucoRankingView({ data, error, dark, initialKey = nul
         index={index}
         total={filtered.length}
         onStep={step}
-        filters={{
-          onlyEvaluable,
-          setOnlyEvaluable,
-          onlyStrong,
-          setOnlyStrong,
-          onlyAccounting,
-          setOnlyAccounting,
-          onlyWithEvidence,
-          setOnlyWithEvidence,
-        }}
       />
 
       {!selected ? (

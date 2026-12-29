@@ -10,6 +10,9 @@ export function parseHref(href) {
 export const pageKey = (page) => page.replace(/_3d\.html$/, "");
 
 export function parseRoute(hash) {
+  if (/^#\/architecture(?:\/|$)/.test(hash || "")) {
+    return { key: DEFAULT_KEY, group: null, page: "architecture" };
+  }
   const huanucoMatch = /^#\/huanuco(?:\/(QU\d+_[A-Z]+\d+))?/.exec(hash || "");
   if (huanucoMatch) {
     return { key: DEFAULT_KEY, group: null, page: "huanuco", huanucoKey: huanucoMatch[1] ?? null };

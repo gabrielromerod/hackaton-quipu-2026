@@ -38,6 +38,9 @@ export default function Header({ title, subtitle, catalog, activeKey, huanuco, d
         <a className="btn" href="#/huanuco">
           {huanucoLabel}
         </a>
+        <a className="btn" href="#/architecture">
+          Architecture
+        </a>
         <button
           type="button"
           className="btn icon-only"

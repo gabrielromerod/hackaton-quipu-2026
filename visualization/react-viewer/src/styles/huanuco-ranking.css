@@ -24,24 +24,8 @@
   color: var(--fg);
 }
 
-.hc-toolbar-stack {
-  display: grid;
-  gap: 8px;
-}
 .hc-bar {
-  padding-bottom: 0;
-}
-.hc-filter-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
   padding-bottom: 4px;
-}
-.hc-kbd-hint {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--muted);
 }
 .hc-search-group {
   display: flex;

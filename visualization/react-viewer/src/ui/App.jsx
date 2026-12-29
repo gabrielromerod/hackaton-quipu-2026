@@ -1,9 +1,10 @@
 import { useRoute } from "./hooks/useRoute.js";
 import { useTheme } from "./hooks/useTheme.js";
+import ArchitecturePage from "./pages/ArchitecturePage.jsx";
 import HuanucoPage from "./pages/HuanucoPage.jsx";
 import ViewerPage from "./viewer/ViewerPage.jsx";
 
-// Two pages: the quipu viewer (always mounted, so its 3D scene survives) and the Huánuco comparison drawn over it.
+// Three pages: the quipu viewer (always mounted, so its 3D scene survives), Huánuco comparison, and Architecture.
 export default function App() {
   const route = useRoute();
   const theme = useTheme();
@@ -13,6 +14,7 @@ export default function App() {
       {route.page === "huanuco" && (
         <HuanucoPage dark={theme.dark} onToggleTheme={theme.toggle} initialKey={route.huanucoKey} />
       )}
+      {route.page === "architecture" && <ArchitecturePage dark={theme.dark} onToggleTheme={theme.toggle} />}
     </>
   );
 }

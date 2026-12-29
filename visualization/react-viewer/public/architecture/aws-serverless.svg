@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="100% AWS Serverless Architecture — Patterns in the Knots">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00A4A6"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7100"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C4FFF"/>
+    </marker>
+  </defs>
+
+  <style>
+    .canvas { fill: #FAFAF8; }
+    .hdr-title { font: 700 18px "IBM Plex Sans", system-ui, sans-serif; fill: #181614; }
+    .hdr-sub { font: 400 12px "IBM Plex Sans", system-ui, sans-serif; fill: #545B64; }
+    .box-cloud { fill: #FFFFFF; stroke: #232F3E; stroke-width: 1.6; }
+    .box-region { fill: #F4FAFA; stroke: #00A4A6; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .box-sub { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .box-dev { fill: #FFFFFF; stroke: #879596; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .grp-title { font: 700 13px "IBM Plex Sans", system-ui, sans-serif; fill: #232F3E; }
+    .reg-title { font: 700 12.5px "IBM Plex Sans", system-ui, sans-serif; fill: #007E80; }
+    .sub-title { font: 600 11px "IBM Plex Sans", system-ui, sans-serif; fill: #475569; }
+    .svc-name { font: 600 12px "IBM Plex Sans", system-ui, sans-serif; fill: #181614; }
+    .svc-meta { font: 500 10.5px "IBM Plex Mono", ui-monospace, monospace; fill: #545B64; }
+    .svc-note { font: 400 10.5px "IBM Plex Sans", system-ui, sans-serif; fill: #64748B; }
+    .edge { fill: none; stroke: #4B5563; stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .edge-solid { fill: none; stroke: #4B5563; stroke-width: 1.5; }
+    .edge-lbl { font: 600 10.5px "IBM Plex Sans", system-ui, sans-serif; fill: #232F3E; }
+    .edge-bg { fill: #FFFFFF; opacity: 0.92; }
+  </style>
+
+  <rect width="1200" height="620" class="canvas"/>
+
+  <!-- Diagram Header -->
+  <text x="600" y="32" text-anchor="middle" class="hdr-title">100% AWS Serverless Architecture — Patterns in the Knots (Team Coinage)</text>
+  <text x="600" y="51" text-anchor="middle" class="hdr-sub">Official AWS Architecture Layout · Static React 19 + Three.js on AWS Amplify · On-Demand 3D &amp; Explainable Ranking API on AWS Lambda</text>
+
+  <!-- Left External: Development & CI/CD -->
+  <rect x="24" y="84" width="196" height="496" rx="3" class="box-dev"/>
+  <rect x="24" y="84" width="28" height="28" fill="#545B64"/>
+  <path d="M31 94 L37 98 L31 102 M39 102 L45 102" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="103" class="grp-title">CI / CD Source</text>
+
+  <!-- GitHub Official Mark -->
+  <g transform="translate(96, 150)">
+    <rect width="52" height="52" rx="6" fill="#24292F"/>
+    <g transform="translate(10, 10) scale(0.325)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/>
+    </g>
+  </g>
+  <text x="122" y="220" text-anchor="middle" class="svc-name">GitHub</text>
+  <text x="122" y="236" text-anchor="middle" class="svc-meta">hackaton-quipu-2026</text>
+  <text x="122" y="252" text-anchor="middle" class="svc-note">React 19 · Python 3.12</text>
+
+  <!-- Docker / Build Icon -->
+  <g transform="translate(96, 360)">
+    <rect width="52" height="52" rx="6" fill="#0D6EFD"/>
+    <rect x="11" y="24" width="7" height="6" fill="#FFFFFF"/>
+    <rect x="20" y="24" width="7" height="6" fill="#FFFFFF"/>
+    <rect x="29" y="24" width="7" height="6" fill="#FFFFFF"/>
+    <rect x="20" y="16" width="7" height="6" fill="#FFFFFF"/>
+    <rect x="29" y="16" width="7" height="6" fill="#FFFFFF"/>
+    <path d="M9 32 C9 38 16 41 26 41 C36 41 43 37 44 31 L9 31 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="122" y="430" text-anchor="middle" class="svc-name">Build &amp; Container</text>
+  <text x="122" y="446" text-anchor="middle" class="svc-meta">amplify.yml · Docker</text>
+  <text x="122" y="462" text-anchor="middle" class="svc-note">Vite 7 · linux/amd64</text>
+
+  <line x1="122" y1="262" x2="122" y2="352" class="edge" marker-end="url(#arr)"/>
+
+  <!-- AWS Cloud Outer Container (Official AWS style) -->
+  <rect x="268" y="84" width="724" height="496" class="box-cloud"/>
+  <rect x="268" y="84" width="32" height="32" fill="#232F3E"/>
+  <text x="284" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">aws</text>
+  <path d="M274 108 Q284 113 294 108" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="310" y="105" class="grp-title">AWS Cloud</text>
+
+  <!-- AWS Region Container (Official Teal Dashed) -->
+  <rect x="292" y="128" width="676" height="430" class="box-region"/>
+  <rect x="292" y="128" width="28" height="28" fill="#00A4A6"/>
+  <path d="M300 135 L300 150 M300 136 L312 136 L309 140 L312 144 L300 144" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="330" y="147" class="reg-title">Region · us-east-1</text>
+
+  <!-- Tier 1: Frontend Edge Hosting -->
+  <rect x="316" y="168" width="628" height="122" rx="4" class="box-sub"/>
+  <text x="330" y="186" class="sub-title">Frontend Edge Delivery (HTTPS · Static SPA)</text>
+
+  <!-- AWS Amplify Icon -->
+  <g transform="translate(464, 198)">
+    <rect width="52" height="52" rx="4" fill="#DD344C"/>
+    <path d="M11 39 L22.5 19 L26.5 26 L19 39 Z M24.5 16 L28.5 9.5 L41 39 L34.5 39 Z M23 33 L30.5 33 L32.8 39 L20.8 39 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="490" y="266" text-anchor="middle" class="svc-name">AWS Amplify</text>
+  <text x="490" y="281" text-anchor="middle" class="svc-meta">React 19 · Vite 7 · Three.js</text>
+
+  <!-- Amazon CloudFront Icon -->
+  <g transform="translate(736, 198)">
+    <rect width="52" height="52" rx="4" fill="#8C4FFF"/>
+    <circle cx="26" cy="26" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <ellipse cx="26" cy="26" rx="7" ry="14" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="12" y1="26" x2="40" y2="26" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="26" cy="12" r="2.2" fill="#FFFFFF"/>
+    <circle cx="40" cy="26" r="2.2" fill="#FFFFFF"/>
+    <circle cx="12" cy="26" r="2.2" fill="#FFFFFF"/>
+  </g>
+  <text x="762" y="266" text-anchor="middle" class="svc-name">Amazon CloudFront</text>
+  <text x="762" y="281" text-anchor="middle" class="svc-meta">main.d2cqf1ir62zffl.amplifyapp.com</text>
+
+  <line x1="520" y1="224" x2="730" y2="224" class="edge-solid" marker-end="url(#arr)"/>
+  <text x="625" y="216" text-anchor="middle" class="edge-lbl">Global CDN distribution</text>
+
+  <!-- Tier 2: Serverless 3D & Ranking Compute -->
+  <rect x="316" y="308" width="628" height="148" rx="4" class="box-sub"/>
+  <text x="330" y="326" class="sub-title">Serverless 3D Reconstruction &amp; Level 1 Ranking API</text>
+
+  <!-- Amazon ECR Icon -->
+  <g transform="translate(360, 342)">
+    <rect width="52" height="52" rx="4" fill="#ED7100"/>
+    <polygon points="26,10 40,18 40,34 26,42 12,34 12,18" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+    <polyline points="12,18 26,26 40,18" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+    <line x1="26" y1="26" x2="26" y2="42" stroke="#FFFFFF" stroke-width="1.9"/>
+  </g>
+  <text x="386" y="412" text-anchor="middle" class="svc-name">Amazon ECR</text>
+  <text x="386" y="427" text-anchor="middle" class="svc-meta">quipu-3d-api:latest</text>
+  <text x="386" y="442" text-anchor="middle" class="svc-note">Container registry</text>
+
+  <!-- AWS Lambda Icon -->
+  <g transform="translate(566, 342)">
+    <rect width="52" height="52" rx="4" fill="#ED7100"/>
+    <path d="M17 40 L25.5 23 L21.5 14 L17 14 L17 11 L24 11 L36 40 L31.2 40 L27.2 29.5 L21.5 40 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="592" y="412" text-anchor="middle" class="svc-name">AWS Lambda Container</text>
+  <text x="592" y="427" text-anchor="middle" class="svc-meta">2 GB RAM · Web Adapter 0.9 · Py 3.12</text>
+  <text x="592" y="442" text-anchor="middle" class="svc-note">Read-only SQLite (588) + JSON (5,086 groups)</text>
+
+  <!-- Lambda Function URL Icon -->
+  <g transform="translate(808, 342)">
+    <rect width="52" height="52" rx="4" fill="#8C4FFF"/>
+    <circle cx="16" cy="26" r="3.5" fill="#FFFFFF"/>
+    <circle cx="35" cy="17" r="3.5" fill="#FFFFFF"/>
+    <circle cx="35" cy="35" r="3.5" fill="#FFFFFF"/>
+    <line x1="20" y1="24" x2="31" y2="18.5" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="20" y1="28" x2="31" y2="33.5" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <text x="834" y="412" text-anchor="middle" class="svc-name">Function URL</text>
+  <text x="834" y="427" text-anchor="middle" class="svc-meta">RESPONSE_STREAM</text>
+  <text x="834" y="442" text-anchor="middle" class="svc-note">HTTPS · /healthz · CORS</text>
+
+  <line x1="416" y1="368" x2="560" y2="368" class="edge-solid" style="stroke:#ED7100" marker-end="url(#arr-orange)"/>
+  <text x="488" y="360" text-anchor="middle" class="edge-lbl">Pull image</text>
+
+  <line x1="622" y1="368" x2="802" y2="368" class="edge-solid" style="stroke:#8C4FFF" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="712" y="360" text-anchor="middle" class="edge-lbl">serve_3d.py:8766</text>
+
+  <!-- Tier 3: Security & Observability (IAM + CloudWatch) -->
+  <!-- AWS IAM -->
+  <g transform="translate(464, 482)">
+    <rect width="46" height="46" rx="4" fill="#DD344C"/>
+    <path d="M23 10 L34 14.5 L34 23.5 C34 30 29.4 34.5 23 36.8 C16.6 34.5 12 30 12 23.5 L12 14.5 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="23" cy="22" r="2.8" fill="#FFFFFF"/>
+  </g>
+  <text x="487" y="544" text-anchor="middle" class="svc-name">AWS IAM</text>
+  <text x="487" y="556" text-anchor="middle" class="svc-meta">QuipuLambdaRole</text>
+
+  <!-- Amazon CloudWatch -->
+  <g transform="translate(684, 482)">
+    <rect width="46" height="46" rx="4" fill="#E7157B"/>
+    <circle cx="21" cy="21" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="28" y1="28" x2="35" y2="35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <polyline points="15.5,22 19.5,18 22.5,21 26.5,16" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  </g>
+  <text x="707" y="544" text-anchor="middle" class="svc-name">Amazon CloudWatch</text>
+  <text x="707" y="556" text-anchor="middle" class="svc-meta">/aws/lambda/quipu-3d-api</text>
+
+  <!-- Dashed IAM & CloudWatch connectors -->
+  <path d="M 487 482 L 487 464 L 580 464 L 580 458" class="edge" marker-end="url(#arr)"/>
+  <path d="M 604 456 L 604 464 L 707 464 L 707 478" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Right External: Users / WebGL Browser -->
+  <g transform="translate(1078, 260)">
+    <rect width="58" height="58" rx="8" fill="#232F3E"/>
+    <rect x="11" y="14" width="36" height="25" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="11" y1="21" x2="47" y2="21" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="22" y1="45" x2="36" y2="45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="29" y1="39" x2="29" y2="45" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <text x="1107" y="336" text-anchor="middle" class="svc-name">Users / Researchers</text>
+  <text x="1107" y="352" text-anchor="middle" class="svc-note">WebGL Browser</text>
+  <text x="1107" y="366" text-anchor="middle" class="svc-note">Desktop &amp; Mobile</text>
+
+  <!-- Cross-boundary edges -->
+  <!-- CI -> Amplify -->
+  <path d="M 148 378 L 244 378 L 244 224 L 458 224" class="edge" marker-end="url(#arr)"/>
+  <rect x="292" y="212" width="136" height="18" class="edge-bg"/>
+  <text x="360" y="225" text-anchor="middle" class="edge-lbl">Deploy static bundle</text>
+
+  <!-- CI -> ECR -->
+  <path d="M 148 394 L 354 394" class="edge" marker-end="url(#arr)"/>
+  <rect x="228" y="382" width="96" height="18" class="edge-bg"/>
+  <text x="276" y="395" text-anchor="middle" class="edge-lbl">docker push</text>
+
+  <!-- CloudFront <-> Users -->
+  <path d="M 792 224 L 1107 224 L 1107 254" class="edge-solid" style="stroke:#00A4A6" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <text x="995" y="215" text-anchor="middle" class="edge-lbl">1. Static SPA (HTTPS)</text>
+
+  <!-- Function URL <-> Users -->
+  <path d="M 864 368 L 1036 368 L 1036 290 L 1072 290" class="edge-solid" style="stroke:#8C4FFF" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="1018" y="386" text-anchor="middle" class="edge-lbl">2. JSON + 3D .glb</text>
+  <text x="1018" y="400" text-anchor="middle" class="svc-note">(streaming)</text>
+</svg>

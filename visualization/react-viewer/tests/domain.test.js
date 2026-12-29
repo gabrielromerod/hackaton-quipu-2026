@@ -63,6 +63,7 @@ test("routes: addresses become pages and back", () => {
   assert.deepEqual(parseHref("QU0399_KH0001_3d.html"), { key: "QU0399_KH0001", group: null });
   assert.equal(parseHref("elsewhere.html"), null);
   assert.equal(pageKey("QU0001_KH0002_3d.html"), "QU0001_KH0002");
+  assert.deepEqual(parseRoute("#/architecture"), { key: "QU0150_KH0154", group: null, page: "architecture" });
   assert.deepEqual(parseRoute("#/QU0001_KH0002/group-77"), { key: "QU0001_KH0002", group: "77", page: "viewer" });
   assert.equal(parseRoute("#/huanuco").page, "huanuco");
   assert.equal(parseRoute("#/huanuco/QU0442_KH0457").huanucoKey, "QU0442_KH0457");

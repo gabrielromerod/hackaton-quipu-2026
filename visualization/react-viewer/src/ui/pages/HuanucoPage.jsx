@@ -103,6 +103,9 @@ export default function HuanucoPage({ dark, onToggleTheme, initialKey = null }) 
               Group proportions (G1–G7)
             </button>
           </div>
+          <a className="btn" href="#/architecture">
+            Architecture
+          </a>
           <button
             type="button"
             className="btn icon-only"
