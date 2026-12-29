@@ -1,215 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="100% AWS Serverless Architecture — Patterns in the Knots">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 540" role="img" aria-label="AWS Serverless Architecture">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4B5563"/>
-    </marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00A4A6"/>
-    </marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ED7100"/>
-    </marker>
-    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C4FFF"/>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#545B64"/>
     </marker>
   </defs>
-
   <style>
-    .canvas { fill: #FAFAF8; }
-    .hdr-title { font: 700 18px "IBM Plex Sans", system-ui, sans-serif; fill: #181614; }
-    .hdr-sub { font: 400 12px "IBM Plex Sans", system-ui, sans-serif; fill: #545B64; }
-    .box-cloud { fill: #FFFFFF; stroke: #232F3E; stroke-width: 1.6; }
-    .box-region { fill: #F4FAFA; stroke: #00A4A6; stroke-width: 1.4; stroke-dasharray: 5 4; }
-    .box-sub { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; stroke-dasharray: 4 3; }
-    .box-dev { fill: #FFFFFF; stroke: #879596; stroke-width: 1.3; stroke-dasharray: 5 4; }
-    .grp-title { font: 700 13px "IBM Plex Sans", system-ui, sans-serif; fill: #232F3E; }
-    .reg-title { font: 700 12.5px "IBM Plex Sans", system-ui, sans-serif; fill: #007E80; }
-    .sub-title { font: 600 11px "IBM Plex Sans", system-ui, sans-serif; fill: #475569; }
-    .svc-name { font: 600 12px "IBM Plex Sans", system-ui, sans-serif; fill: #181614; }
-    .svc-meta { font: 500 10.5px "IBM Plex Mono", ui-monospace, monospace; fill: #545B64; }
-    .svc-note { font: 400 10.5px "IBM Plex Sans", system-ui, sans-serif; fill: #64748B; }
-    .edge { fill: none; stroke: #4B5563; stroke-width: 1.4; stroke-dasharray: 4 3; }
-    .edge-solid { fill: none; stroke: #4B5563; stroke-width: 1.5; }
-    .edge-lbl { font: 600 10.5px "IBM Plex Sans", system-ui, sans-serif; fill: #232F3E; }
-    .edge-bg { fill: #FFFFFF; opacity: 0.92; }
+    .bg { fill: #FFFFFF; }
+    .cloud { fill: #FFFFFF; stroke: #232F3E; stroke-width: 1.5; }
+    .region { fill: #F7FBFB; stroke: #147EBA; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .zone { fill: #FFFFFF; stroke: #D5DBDB; stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .dev { fill: #FAFAFA; stroke: #AAB7B8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .hdr { font: 700 12.5px Helvetica, Arial, sans-serif; fill: #232F3E; }
+    .reg { font: 700 12px Helvetica, Arial, sans-serif; fill: #147EBA; }
+    .zn { font: 600 10.5px Helvetica, Arial, sans-serif; fill: #687078; }
+    .lbl { font: 600 11.5px Helvetica, Arial, sans-serif; fill: #232F3E; }
+    .sub { font: 400 10px Helvetica, Arial, sans-serif; fill: #545B64; }
+    .edge { fill: none; stroke: #545B64; stroke-width: 1.35; }
+    .edge-d { fill: none; stroke: #545B64; stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .elbl { font: 400 10px Helvetica, Arial, sans-serif; fill: #3B4248; }
+    .ebg { fill: #FFFFFF; }
   </style>
 
-  <rect width="1200" height="620" class="canvas"/>
+  <rect width="1120" height="540" class="bg"/>
 
-  <!-- Diagram Header -->
-  <text x="600" y="32" text-anchor="middle" class="hdr-title">100% AWS Serverless Architecture — Patterns in the Knots (Team Coinage)</text>
-  <text x="600" y="51" text-anchor="middle" class="hdr-sub">Official AWS Architecture Layout · Static React 19 + Three.js on AWS Amplify · On-Demand 3D &amp; Explainable Ranking API on AWS Lambda</text>
+  <!-- Source / Build -->
+  <rect x="24" y="28" width="176" height="484" rx="2" class="dev"/>
+  <text x="38" y="50" class="hdr">Source &amp; CI</text>
 
-  <!-- Left External: Development & CI/CD -->
-  <rect x="24" y="84" width="196" height="496" rx="3" class="box-dev"/>
-  <rect x="24" y="84" width="28" height="28" fill="#545B64"/>
-  <path d="M31 94 L37 98 L31 102 M39 102 L45 102" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="62" y="103" class="grp-title">CI / CD Source</text>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjAzZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1MCI+PHBhdGggZmlsbD0iIzE2MTYxNCIgZD0iTTEyOC4wMDEgMEM1Ny4zMTcgMCAwIDU3LjMwNyAwIDEyOC4wMDFjMCA1Ni41NTQgMzYuNjc2IDEwNC41MzUgODcuNTM1IDEyMS40NmM2LjM5NyAxLjE4NSA4Ljc0Ni0yLjc3NyA4Ljc0Ni02LjE1OGMwLTMuMDUyLS4xMi0xMy4xMzUtLjE3NC0yMy44M2MtMzUuNjEgNy43NDItNDMuMTI0LTE1LjEwMy00My4xMjQtMTUuMTAzYy01LjgyMy0xNC43OTUtMTQuMjEzLTE4LjczLTE0LjIxMy0xOC43M2MtMTEuNjEzLTcuOTQ0Ljg3Ni03Ljc4Ljg3Ni03Ljc4YzEyLjg1My45MDIgMTkuNjIxIDEzLjE5IDE5LjYyMSAxMy4xOWMxMS40MTcgMTkuNTY4IDI5Ljk0NSAxMy45MTEgMzcuMjQ5IDEwLjY0YzEuMTQ5LTguMjcyIDQuNDY2LTEzLjkyIDguMTI3LTE3LjExNmMtMjguNDMxLTMuMjM2LTU4LjMxOC0xNC4yMTItNTguMzE4LTYzLjI1OGMwLTEzLjk3NSA1LTI1LjM5NCAxMy4xODgtMzQuMzU4Yy0xLjMyOS0zLjIyNC01LjcxLTE2LjI0MiAxLjI0LTMzLjg3NGMwIDAgMTAuNzQ5LTMuNDQgMzUuMjEgMTMuMTIxYzEwLjIxLTIuODM2IDIxLjE2LTQuMjU4IDMyLjAzOC00LjMwN2MxMC44NzguMDQ5IDIxLjgzNyAxLjQ3IDMyLjA2NiA0LjMwN2MyNC40MzEtMTYuNTYgMzUuMTY1LTEzLjEyIDM1LjE2NS0xMy4xMmM2Ljk2NyAxNy42MyAyLjU4NCAzMC42NSAxLjI1NSAzMy44NzNjOC4yMDcgOC45NjQgMTMuMTczIDIwLjM4MyAxMy4xNzMgMzQuMzU4YzAgNDkuMTYzLTI5Ljk0NCA1OS45ODgtNTguNDQ3IDYzLjE1N2M0LjU5MSAzLjk3MiA4LjY4MiAxMS43NjIgOC42ODIgMjMuNzA0YzAgMTcuMTI2LS4xNDggMzAuOTEtLjE0OCAzNS4xMjZjMCAzLjQwNyAyLjMwNCA3LjM5OCA4Ljc5MiA2LjE0QzIxOS4zNyAyMzIuNSAyNTYgMTg0LjUzNyAyNTYgMTI4LjAwMkMyNTYgNTcuMzA3IDE5OC42OTEgMCAxMjguMDAxIDBtLTgwLjA2IDE4Mi4zNGMtLjI4Mi42MzYtMS4yODMuODI3LTIuMTk0LjM5Yy0uOTI5LS40MTctMS40NS0xLjI4NC0xLjE1LTEuOTIyYy4yNzYtLjY1NSAxLjI3OS0uODM4IDIuMjA1LS4zOTljLjkzLjQxOCAxLjQ2IDEuMjkzIDEuMTM5IDEuOTMxbTYuMjk2IDUuNjE4Yy0uNjEuNTY2LTEuODA0LjMwMy0yLjYxNC0uNTkxYy0uODM3LS44OTItLjk5NC0yLjA4Ni0uMzc1LTIuNjZjLjYzLS41NjYgMS43ODctLjMwMSAyLjYyNi41OTFjLjgzOC45MDMgMSAyLjA4OC4zNjMgMi42Nm00LjMyIDcuMTg4Yy0uNzg1LjU0NS0yLjA2Ny4wMzQtMi44Ni0xLjEwNGMtLjc4NC0xLjEzOC0uNzg0LTIuNTAzLjAxNy0zLjA1Yy43OTUtLjU0NyAyLjA1OC0uMDU1IDIuODYxIDEuMDc1Yy43ODIgMS4xNTcuNzgyIDIuNTIyLS4wMTkgMy4wOG03LjMwNCA4LjMyNWMtLjcwMS43NzQtMi4xOTYuNTY2LTMuMjktLjQ5Yy0xLjExOS0xLjAzMi0xLjQzLTIuNDk2LS43MjYtMy4yN2MuNzEtLjc3NiAyLjIxMy0uNTU4IDMuMzE1LjQ5YzEuMTEgMS4wMyAxLjQ1IDIuNTA1LjcwMSAzLjI3bTkuNDQyIDIuODFjLS4zMSAxLjAwMy0xLjc1IDEuNDU5LTMuMTk5IDEuMDMzYy0xLjQ0OC0uNDM5LTIuMzk1LTEuNjEzLTIuMTAzLTIuNjI2Yy4zMDEtMS4wMSAxLjc0Ny0xLjQ4NCAzLjIwNy0xLjAyOGMxLjQ0Ni40MzYgMi4zOTYgMS42MDIgMi4wOTUgMi42MjJtMTAuNzQ0IDEuMTkzYy4wMzYgMS4wNTUtMS4xOTMgMS45My0yLjcxNSAxLjk1Yy0xLjUzLjAzNC0yLjc2OS0uODItMi43ODYtMS44NmMwLTEuMDY1IDEuMjAyLTEuOTMyIDIuNzMzLTEuOTU4YzEuNTIyLS4wMyAyLjc2OC44MTggMi43NjggMS44NjhtMTAuNTU1LS40MDVjLjE4MiAxLjAzLS44NzUgMi4wODgtMi4zODcgMi4zN2MtMS40ODUuMjcxLTIuODYxLS4zNjUtMy4wNS0xLjM4NmMtLjE4NC0xLjA1Ni44OTMtMi4xMTQgMi4zNzYtMi4zODdjMS41MTQtLjI2MyAyLjg2OC4zNTYgMy4wNjEgMS40MDMiLz48L3N2Zz4=" x="88" y="108" width="48" height="48"/>
+  <text x="112" y="174" text-anchor="middle" class="lbl">GitHub</text>
+  <text x="112" y="188" text-anchor="middle" class="sub">hackaton-quipu-2026</text>
 
-  <!-- GitHub Official Mark -->
-  <g transform="translate(96, 150)">
-    <rect width="52" height="52" rx="6" fill="#24292F"/>
-    <g transform="translate(10, 10) scale(0.325)">
-      <path fill="#FFFFFF" fill-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/>
-    </g>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjM5ZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDE4NSI+PHBhdGggZmlsbD0iIzIzOTZlZCIgZD0iTTI1MC43MTYgNzAuNDk3Yy01Ljc2NS00LTE4Ljk3Ni01LjUtMjkuMzA0LTMuNWMtMS4yLTEwLTYuNzI1LTE4Ljc0OS0xNi4zMzMtMjYuNDk5bC01LjUyNC00bC0zLjg0NCA1Ljc1Yy00LjgwMyA3LjUtNy4yMDUgMTgtNi40ODUgMjhjLjI0IDMuNDk5IDEuNDQxIDkuNzQ5IDUuMDQ0IDE1LjI0OWMtMy4zNjIgMi0xMC4zMjggNC41LTE5LjQ1NSA0LjVIMS4xNTVsLS40OCAyYy0xLjY4MiA5Ljk5OS0xLjY4MiA0MS4yNDggMTguMDE0IDY1LjI0N2MxNC44OTIgMTguMjQ5IDM2Ljk5IDI3LjQ5OSA2Ni4wNTMgMjcuNDk5YzYyLjkzIDAgMTA5LjUyOC0zMC4yNSAxMzEuMzg2LTg0Ljk5N2M4LjY0Ny4yNSAyNy4xNDIgMCAzNi41MS0xOC43NWMuMjQtLjUuNzItMS41IDIuNDAxLTUuMjQ5bC45NjEtMnpNMTM5Ljk4NiAwaC0yNi40MnYyNC45OTloMjYuNDJ6bTAgMjkuOTk5aC0yNi40MnYyNC45OTloMjYuNDJ6bS0zMS4yMjUgMGgtMjYuNDJ2MjQuOTk5aDI2LjQyem0tMzEuMjI1IDBINTEuMTE1djI0Ljk5OWgyNi40MjF6TTQ2LjMxMSA1OS45OThIMTkuODl2MjQuOTk5aDI2LjQyem0zMS4yMjUgMEg1MS4xMTV2MjQuOTk5aDI2LjQyMXptMzEuMjI1IDBoLTI2LjQydjI0Ljk5OWgyNi40MnptMzEuMjI2IDBoLTI2LjQyMnYyNC45OTloMjYuNDIyem0zMS4yMjUgMEgxNDQuNzl2MjQuOTk5aDI2LjQyMnoiLz48L3N2Zz4=" x="86" y="312" width="52" height="44"/>
+  <text x="112" y="374" text-anchor="middle" class="lbl">Build &amp; Docker</text>
+  <text x="112" y="388" text-anchor="middle" class="sub">amplify.yml · linux/amd64</text>
+
+  <line x1="112" y1="198" x2="112" y2="302" class="edge-d" marker-end="url(#a)"/>
+
+  <!-- AWS Cloud -->
+  <rect x="244" y="28" width="692" height="484" class="cloud"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjY4ZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDE1MyI+PHBhdGggZmlsbD0iIzI1MmYzZSIgZD0iTTcyLjM5MiA1NS40MzhjMCAzLjEzNy4zNCA1LjY4LjkzMyA3LjU0NWE0NS40IDQ1LjQgMCAwIDAgMi43MTIgNi4xMDNjLjQyNC42NzguNTkzIDEuMzU2LjU5MyAxLjk1YzAgLjg0Ny0uNTA4IDEuNjk1LTEuNjEgMi41NDNsLTUuMzQgMy41NmMtLjc2My41MDktMS41MjYuNzYzLTIuMjA1Ljc2M2MtLjg0NyAwLTEuNjk1LS40MjQtMi41NDMtMS4xODdhMjYgMjYgMCAwIDEtMy4wNTEtMy45ODRjLS44NDgtMS40NC0xLjY5Ni0zLjA1Mi0yLjYyOC01LjAwMXEtOS45MTkgMTEuNjk3LTI0LjkyMiAxMS42OThjLTcuMTIgMC0xMi44LTIuMDM1LTE2Ljk1NC02LjEwM2MtNC4xNTMtNC4wNy02LjI3Mi05LjQ5NS02LjI3Mi0xNi4yNzZjMC03LjIwNSAyLjU0My0xMy4wNTQgNy43MTQtMTcuNDYyYzUuMTctNC40MDggMTIuMDM3LTYuNjEyIDIwLjc2OC02LjYxMmMyLjg4MiAwIDUuODQ5LjI1NCA4Ljk4NS42NzhjMy4xMzcuNDI0IDYuMzU4IDEuMTAyIDkuNzQ5IDEuODY1VjI5LjMzYzAtNi40NDMtMS4zNTctMTAuOTM1LTMuOTg1LTEzLjU2M2MtMi43MTItMi42MjgtNy4yOS0zLjktMTMuODE3LTMuOWMtMi45NjcgMC02LjAxOC4zNC05LjE1NSAxLjEwM3MtNi4xODggMS42OTUtOS4xNTUgMi44ODJjLTEuMzU2LjU5My0yLjM3My45MzItMi45NjcgMS4xMDJzLTEuMDE3LjI1NC0xLjM1Ni4yNTRjLTEuMTg3IDAtMS43OC0uODQ4LTEuNzgtMi42Mjh2LTQuMTU0YzAtMS4zNTYuMTctMi4zNzMuNTkzLTIuOTY2Yy40MjQtLjU5NCAxLjE4Ny0xLjE4NyAyLjM3NC0xLjc4cTQuNDUtMi4yOSAxMC42OC0zLjgxNUMzMy45MDguNzYzIDM4LjMxNi4yNTUgNDIuOTc4LjI1NWMxMC4wODggMCAxNy40NjMgMi4yODggMjIuMjEgNi44NjZjNC42NjIgNC41NzcgNy4wMzYgMTEuNTI4IDcuMDM2IDIwLjg1M3YyNy40NjR6TTM3Ljk3NiA2OC4zMjNjMi43OTggMCA1LjY4LS41MDggOC43MzEtMS41MjZjMy4wNTItMS4wMTcgNS43NjUtMi44ODIgOC4wNTMtNS40MjVjMS4zNTctMS42MSAyLjM3NC0zLjM5IDIuODgyLTUuNDI1Yy41MDktMi4wMzQuODQ4LTQuNDkzLjg0OC03LjM3NXYtMy41NmE3MSA3MSAwIDAgMC03Ljc5OS0xLjQ0MWE2NCA2NCAwIDAgMC03Ljk2OC0uNTA5Yy01LjY4IDAtOS44MzMgMS4xMDItMTIuNjMgMy4zOTFzLTQuMTU0IDUuNTEtNC4xNTQgOS43NDhjMCAzLjk4NCAxLjAxNyA2Ljk1MSAzLjEzNiA4Ljk4NmMyLjAzNSAyLjExOSA1LjAwMiAzLjEzNiA4LjkwMSAzLjEzNm02OC4wNjkgOS4xNTVjLTEuNTI2IDAtMi41NDMtLjI1NC0zLjIyMS0uODQ4Yy0uNjc4LS41MDgtMS4yNzItMS42OTUtMS43OC0zLjMwNUw4MS4xMjQgNy43OTljLS41MS0xLjY5Ni0uNzY0LTIuNzk4LS43NjQtMy4zOTFjMC0xLjM1Ni42NzgtMi4xMiAyLjAzNS0yLjEyaDguMzA3YzEuNjEgMCAyLjcxMy4yNTUgMy4zMDYuODQ4Yy42NzguNTA5IDEuMTg3IDEuNjk2IDEuNjk1IDMuMzA2bDE0LjI0MSA1Ni4xMTdsMTMuMjI0LTU2LjExN2MuNDI0LTEuNjk1LjkzMy0yLjc5NyAxLjYxLTMuMzA2Yy42NzktLjUwOCAxLjg2Ni0uODQ3IDMuMzkyLS44NDdoNi43ODFjMS42MSAwIDIuNzEzLjI1NCAzLjM5Ljg0N2MuNjc5LjUwOSAxLjI3MiAxLjY5NiAxLjYxMSAzLjMwNmwxMy4zOTQgNTYuNzk1TDE2OC4wMSA2LjQ0MmMuNTA4LTEuNjk1IDEuMTAyLTIuNzk3IDEuNjk1LTMuMzA2Yy42NzgtLjUwOCAxLjc4LS44NDcgMy4zMDYtLjg0N2g3Ljg4M2MxLjM1NyAwIDIuMTIuNjc4IDIuMTIgMi4xMTljMCAuNDI0LS4wODUuODQ4LS4xNyAxLjM1NnMtLjI1NCAxLjE4Ny0uNTkzIDIuMTJsLTIwLjQzIDY1LjUyNXEtLjc2MiAyLjU0NC0xLjc4IDMuMzA2Yy0uNjc4LjUwOS0xLjc4Ljg0OC0zLjIyLjg0OGgtNy4yOWMtMS42MTEgMC0yLjcxMy0uMjU0LTMuMzkyLS44NDhjLS42NzgtLjU5My0xLjI3MS0xLjY5NS0xLjYxLTMuMzlsLTEzLjE0LTU0LjY3NmwtMTMuMDU0IDU0LjU5Yy0uNDIzIDEuNjk2LS45MzIgMi43OTgtMS42MSAzLjM5MWMtLjY3OC41OTQtMS44NjUuODQ4LTMuMzkuODQ4em0xMDguOTI3IDIuMjg5Yy00LjQwOCAwLTguODE2LS41MDktMTMuMDU0LTEuNTI2Yy00LjIzOS0xLjAxNy03LjU0NC0yLjEyLTkuNzQ4LTMuMzljLTEuMzU3LS43NjQtMi4yOS0xLjYxMS0yLjYyOC0yLjM3NGE2IDYgMCAwIDEtLjUwOS0yLjM3NFY2NS43OGMwLTEuNzguNjc4LTIuNjI4IDEuOTUtMi42MjhhNC44IDQuOCAwIDAgMSAxLjUyNi4yNTVjLjUwOC4xNyAxLjI3MS41MDggMi4xMTkuODQ3YTQ2IDQ2IDAgMCAwIDkuMzI0IDIuOTY3YTUxIDUxIDAgMCAwIDEwLjA4OCAxLjAxN2M1LjM0IDAgOS40OTQtLjkzMiAxMi4zNzYtMi43OTdzNC40MDgtNC41NzcgNC40MDgtOC4wNTNjMC0yLjM3My0uNzYzLTQuMzIzLTIuMjg5LTUuOTM0cy00LjQwOC0zLjA1MS04LjU2MS00LjQwOGwtMTIuMjkyLTMuODE0Yy02LjE4OC0xLjk1LTEwLjc2NS00LjgzMi0xMy41NjMtOC42NDdjLTIuNzk3LTMuNzMtNC4yMzgtNy44ODMtNC4yMzgtMTIuMjkxcTAtNS4zNCAyLjI4OS05LjQxYzEuNTI1LTIuNzEyIDMuNTYtNS4wODUgNi4xMDMtNi45NWMyLjU0My0xLjk1IDUuNDI1LTMuMzkxIDguODE2LTQuNDA4YzMuMzktMS4wMTcgNi45NS0xLjQ0MSAxMC42OC0xLjQ0MWMxLjg2NSAwIDMuODE1LjA4NSA1LjY4LjMzOWMxLjk1LjI1NCAzLjczLjU5MyA1LjUxLjkzMmMxLjY5NS40MjQgMy4zMDYuODQ4IDQuODMyIDEuMzU3cTIuMjg4Ljc2MiAzLjU2IDEuNTI1YzEuMTg3LjY3OSAyLjAzNCAxLjM1NyAyLjU0MyAyLjEycS43NjMgMS4wMTcuNzYzIDIuNzk3djMuOTg0YzAgMS43OC0uNjc4IDIuNzEzLTEuOTUgMi43MTNjLS42NzggMC0xLjc4LS4zNC0zLjIyLTEuMDE4cS03LjI1LTMuMzA2LTE2LjI3Ni0zLjMwNmMtNC44MzIgMC04LjY0Ny43NjMtMTEuMjc1IDIuMzc0Yy0yLjYyNyAxLjYxLTMuOTg0IDQuMDY5LTMuOTg0IDcuNTQ0YzAgMi4zNzQuODQ4IDQuNDA4IDIuNTQzIDYuMDE5czQuODMyIDMuMjIxIDkuMzI1IDQuNjYybDEyLjAzNyAzLjgxNWM2LjEwMyAxLjk1IDEwLjUxMSA0LjY2MiAxMy4xMzkgOC4xMzdzMy45IDcuNDYgMy45IDExLjg2OGMwIDMuNjQ1LS43NjQgNi45NTEtMi4yMDUgOS44MzNjLTEuNTI1IDIuODgyLTMuNTYgNS40MjUtNi4xODggNy40NmMtMi42MjggMi4xMTktNS43NjQgMy42NDUtOS40MDkgNC43NDdjLTMuODE1IDEuMTg3LTcuNzk5IDEuNzgtMTIuMTIyIDEuNzgiLz48cGF0aCBmaWxsPSIjZjkwIiBkPSJNMjMwLjk5MyAxMjAuOTY0Yy0yNy44ODggMjAuNTk5LTY4LjQwOCAzMS41MzQtMTAzLjI0NyAzMS41MzRjLTQ4LjgyNyAwLTkyLjgyMS0xOC4wNTYtMTI2LjA1LTQ4LjA2NGMtMi42MjgtMi4zNzMtLjI1NS01LjU5NCAyLjg4MS0zLjczYzM1Ljk0MiAyMC44NTQgODAuMjc2IDMzLjQ4NCAxMjYuMTM2IDMzLjQ4NGMzMC45NCAwIDY0LjkzMi02LjQ0MiA5Ni4yMTItMTkuNjY2YzQuNjYyLTIuMTIgOC42NDYgMy4wNTIgNC4wNjggNi40NDJtMTEuNjE0LTEzLjIyNGMtMy41Ni00LjU3Ny0yMy41NjYtMi4yMDQtMzIuNjM2LTEuMTAyYy0yLjcxMy4zNC0zLjEzNy0yLjAzNC0uNjc4LTMuODE0YzE1LjkzNi0xMS4xOSA0Mi4xMy03Ljk2OCA0NS4xODEtNC4yMzljMy4wNTIgMy44MTUtLjg0OCAzMC4wMDgtMTUuNzY3IDQyLjU1NGMtMi4yODggMS45NS00LjQ5Mi45MzMtMy40NzUtMS42MWMzLjM5LTguMzkzIDEwLjkzNS0yNy4yOTYgNy4zNzUtMzEuNzg5Ii8+PC9zdmc+" x="256" y="38" width="34" height="22"/>
+  <text x="298" y="53" class="hdr">AWS Cloud</text>
+
+  <!-- Region us-east-1 -->
+  <rect x="266" y="72" width="648" height="420" class="region"/>
+  <text x="280" y="92" class="reg">Region: us-east-1</text>
+
+  <!-- Frontend Edge Zone -->
+  <rect x="286" y="108" width="608" height="124" class="zone"/>
+  <text x="298" y="124" class="zn">Frontend Hosting (Static SPA)</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjM1ZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDE5MSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdFMVBkSWRSeCIgeDE9IjEwMCUiIHgyPSIwJSIgeTE9IjIyLjE3MiUiIHkyPSI3Ny44MjglIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjkwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZjMzAwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNTVkdFMVBkSWRSeCkiIGQ9Ik01NS43MSAxNTguNDc2aDcyLjEwNmwxOC40NyAzMi41MDhIMGw1MS4zNjQtODkuMDA2TDcyLjg5IDY0LjcwNmwxOC40OCAzMi4wMjJ6TTgyLjYgNDcuODVsMTcuNzQ0LTMwLjc0NmwxMDAuNDIgMTczLjg4aC0zNS41NjJ6TTExMC4yMjEgMGgzNS41MTZMMjU2IDE5MC45ODRoLTM1LjU2eiIvPjwvc3ZnPg==" x="408" y="138" width="48" height="48"/>
+  <text x="432" y="203" text-anchor="middle" class="lbl">AWS Amplify</text>
+  <text x="432" y="217" text-anchor="middle" class="sub">React 19 · Three.js · Vite</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkd1c2ViRGV1eSIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRkMjdhOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ExNjZmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHdXNlYkRldXkpIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTc2LjM5IDE2Ni43OTRjMC01LjI5My00LjMwNy05LjYtOS42LTkuNnMtOS42IDQuMzA3LTkuNiA5LjZzNC4zMDggOS42IDkuNiA5LjZjNS4yOTMgMCA5LjYtNC4zMDggOS42LTkuNm02LjQgMGMwIDguODIyLTcuMTc3IDE2LTE2IDE2Yy04LjgyMiAwLTE2LTcuMTc4LTE2LTE2YzAtOC44MjMgNy4xNzgtMTYgMTYtMTZjOC44MjMgMCAxNiA3LjE3NyAxNiAxNm0tODUuNTM2LTQ2LjE4YzAtNS4yOTItNC4zMDctOS42LTkuNi05LjZjLTUuMjk2IDAtOS42IDQuMzA4LTkuNiA5LjZjMCA1LjI5MyA0LjMwNCA5LjYgOS42IDkuNmM1LjI5MyAwIDkuNi00LjMwNyA5LjYtOS42bTYuNCAwYzAgOC44MjMtNy4xOCAxNi0xNiAxNmMtOC44MjIgMC0xNi03LjE3Ny0xNi0xNmMwLTguODIyIDcuMTc4LTE2IDE2LTE2YzguODIgMCAxNiA3LjE3OCAxNiAxNm0yMy40ODItNTAuMTkyYzAgNS4yOTMgNC4zMDcgOS42IDkuNiA5LjZjNS4yOTYgMCA5LjYtNC4zMDcgOS42LTkuNmMwLTUuMjk2LTQuMzA0LTkuNi05LjYtOS42Yy01LjI5MyAwLTkuNiA0LjMwNC05LjYgOS42bS02LjQgMGMwLTguODIyIDcuMTgtMTYgMTYtMTZjOC44MjIgMCAxNiA3LjE3OCAxNiAxNmMwIDguODIzLTcuMTc4IDE2LTE2IDE2Yy04LjgyIDAtMTYtNy4xNzctMTYtMTZNMjExLjIgMTI4YzAtMjkuNjc0LTE1LjkxLTU3LjEyNi00MS41NjItNzEuOTcxYy00LjU5OC45MjgtOS4wNDYgMi4xOTgtMTQuNTk1IDQuMjA1bC0yLjE3Ni02LjAyYTEzMSAxMzEgMCAwIDEgNy45ODQtMi42MUE4MyA4MyAwIDAgMCAxMjggNDQuOGMtNS40MDUgMC0xMC43MjMuNTYtMTUuOTIgMS41NzRjMy43NjMgMi4yMDIgNy4xIDQuMzk3IDEwLjM0MiA2Ljg1NWwtMy44NjggNS4wOTdjLTQuNTctMy40NjItOS4zMDYtNi4zOTYtMTUuNTI0LTkuNjU0Yy0zMS40MiA5Ljg4Mi01NC4wNSAzNy41OTQtNTcuNjQ0IDcwLjEzOGM2LjU4OC0xLjMzNSAxMi45MTUtMi4wNjEgMTkuOTM5LTIuMjM0bC4xNTcgNi4zOTdjLTcuMzYuMTgyLTEzLjY4NC45NjMtMjAuNTk2IDIuNDgzYy0uMDI4Ljg0OC0uMDg2IDEuNzA2LS4wODYgMi41NDRjMCAyNy43MDYgMTMuNzA2IDUzLjIzNSAzNi4yNDYgNjguNjNjLTQuMDEtMTEuOTM5LTYuMDA2LTIzLjIyMi02LjAwNi0zNC4yNDNjMC02LjI4NSAxLjA4Mi0xMS40NDYgMi4yMjQtMTYuOTA5Yy4yNjYtMS4yNjQuNTM0LTIuNTUuNzk3LTMuODg0bDYuMjgxIDEuMjM4Yy0uMjY4IDEuMzU3LS41NDQgMi42NzItLjgxMiAzLjk2MmMtMS4xMiA1LjM1LTIuMDkgOS45Ny0yLjA5IDE1LjU5M2MwIDEyLjUwNiAyLjc0NiAyNS40MzcgOC4zMzMgMzkuNDc5YzExLjkgNi4xNzkgMjQuNzUyIDkuMzM0IDM4LjIyNyA5LjMzNGM4LjgyIDAgMTcuNDI3LTEuNDA4IDI1LjYzOC00LjExNWMzLjIyMy02LjM1OSA1LjYxMy0xMi4zNTkgNy42MS0xOS4yNDhsNi4xNDcgMS43ODJhMTE0IDExNCAwIDAgMS01LjEyNiAxNC4xNDdjNS4xNjUtMi4zMjMgMTAuMDUxLTUuMTk2IDE0LjYzNy04LjU1Yy0xLjEwNC0yLjcwNy0yLjI4OC01LjM5OC0zLjU5Ny04LjAybDUuNzI1LTIuODYzYzEuMTEzIDIuMjI3IDIuMTM0IDQuNTA1IDMuMTEgNi43OTdDMjAwLjY1NiAxNzUuMjggMjExLjIgMTUyLjUxMiAyMTEuMiAxMjhtNi40IDBjMCAyNy45MjYtMTIuNjkxIDUzLjc1Ny0zNC44MTMgNzAuODc3Yy01LjQ3OCA0LjI1Ni0xMS40MiA3Ljc4OS0xNy43MDIgMTAuNjMzYy0yLjY2NiAxLjIxLTUuMzggMi4zMy04LjE3IDMuMjdjLTkuMjE2IDMuMTk4LTE4Ljk1MyA0LjgyLTI4LjkxNSA0LjgyYy0xNC43MiAwLTI5LjMzOC0zLjY2Ny00Mi4yNzgtMTAuNjA1QzU2LjUzNCAxOTEuMzggMzguNCAxNjEuMTEgMzguNCAxMjhjMC0yLjE5NS4wNTgtMy44NjYuMTg5LTUuNDExYzIuMTc5LTM3LjM4OSAyNy44My02OS43NSA2My44MTQtODAuNDU4QzExMC41OTggMzkuNjU4IDExOS4yMTYgMzguNCAxMjggMzguNGMxNS4zODYgMCAzMC41MjUgMy45NjIgNDMuNzg5IDExLjQ1M0MyMDAuMDQyIDY1LjY4IDIxNy42IDk1LjYyOSAyMTcuNiAxMjhtLTk4LjE5NS00Ni41MThsLTQuMjA1LTQuODIzYy03LjE3NCA2LjI2LTEyLjc1NSAxMi45MDYtMTkuMjc0IDIyLjk0NGw1LjM3IDMuNDg1YzYuMTctOS41MDcgMTEuNDE4LTE1Ljc2NiAxOC4xMDktMjEuNjA2bS05LjcyNSA0MS40ODRsLTIuMDggNi4wNTJjMTQuNjk4IDUuMDQ2IDI3LjUyIDEzLjA5NyA0MC4zNDkgMjUuMzM3bDQuNDE5LTQuNjNjLTEzLjUyMy0xMi45LTI3LjA4OC0yMS40MDItNDIuNjg4LTI2Ljc1OW00Mi43ODctMzcuNjI4YzEyLjAwNyAxOC4zMSAxOC43NjggMzguNDEgMjAuMDkzIDU5Ljc0NGwtNi4zODcuMzk2Yy0xLjI1OC0yMC4yMS03LjY2Ny0zOS4yNjQtMTkuMDUzLTU2LjYzeiIvPjwvc3ZnPg==" x="694" y="138" width="48" height="48"/>
+  <text x="718" y="203" text-anchor="middle" class="lbl">Amazon CloudFront</text>
+  <text x="718" y="217" text-anchor="middle" class="sub">amplifyapp.com (HTTPS)</text>
+
+  <line x1="464" y1="162" x2="686" y2="162" class="edge" marker-end="url(#a)"/>
+  <rect x="534" y="148" width="82" height="16" class="ebg"/>
+  <text x="575" y="160" text-anchor="middle" class="elbl">CDN edge</text>
+
+  <!-- Serverless Compute Zone -->
+  <rect x="286" y="248" width="608" height="134" class="zone"/>
+  <text x="298" y="264" class="zn">Serverless 3D &amp; Ranking API</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdleWNpVmN2SCIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2M4NTExYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y5MCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHZXljaVZjdkgpIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMjA0LjggMTU0LjM0OWwtMjUuNi0xNS4zNjNWMTAyLjRjMC0xLjE0LS42MDItMi4xOTItMS41ODctMi43NjVMMTQwLjggNzguMTYzVjQ3LjIwNmw2NCAzNy44MjF6bTQuODI5LTczLjkwNGwtNzAuNC00MS42YTMuMjEgMy4yMSAwIDAgMC0zLjIxNi0uMDI2QTMuMjEgMy4yMSAwIDAgMCAxMzQuNCA0MS42VjgwYzAgMS4xMzYuNjA1IDIuMTg5IDEuNTg3IDIuNzY1bDM2LjgxMyAyMS40NzJWMTQwLjhjMCAxLjEyMy41OTIgMi4xNjYgMS41NTUgMi43NDJsMzIgMTkuMmEzLjE5IDMuMTkgMCAwIDAgMy4yMjMuMDQyQTMuMiAzLjIgMCAwIDAgMjExLjIgMTYwVjgzLjJjMC0xLjEzMy0uNTk1LTIuMTgtMS41NzEtMi43NTVtLTgwLjIwNSAxMzMuNTE3TDU0LjQgMTc0LjA3N3YtODkuMDVsNjQtMzcuODJ2MzEuMDM2TDg0LjY4MiA5OS43YTMuMiAzLjIgMCAwIDAtMS40ODIgMi43djU0LjRjMCAxLjE5NC42NjYgMi4yODggMS43MjIgMi44MzhsNDMuMDUgMjIuNGMuOTI0LjQ4IDIuMDI1LjQ4NCAyLjk0Ni4wMDRsNDEuNzY3LTIxLjU4MWwyNS43MDIgMTUuNDI0em03Ny4wMjQtNDAuNzA4bC0zMi0xOS4yYTMuMiAzLjIgMCAwIDAtMy4xMTctLjA5NmwtNDEuODc1IDIxLjYzNkw4OS42IDE1NC44NTh2LTUwLjcwMUwxMjMuMzE4IDgyLjdBMy4yIDMuMiAwIDAgMCAxMjQuOCA4MFY0MS42YTMuMiAzLjIgMCAwIDAtMS42MTMtMi43ODJhMy4yMSAzLjIxIDAgMCAwLTMuMjE2LjAyNmwtNzAuNCA0MS42QTMuMiAzLjIgMCAwIDAgNDggODMuMlYxNzZjMCAxLjE4LjY1MyAyLjI2OSAxLjY5NiAyLjgyNmw3OC4yNTMgNDEuNmEzLjIgMy4yIDAgMCAwIDMuMDUtLjAyNmw3NS4zNS00MS42YTMuMiAzLjIgMCAwIDAgMS42NTItMi43NDJhMy4yMSAzLjIxIDAgMCAwLTEuNTUzLTIuODA0Ii8+PC9zdmc+" x="328" y="280" width="48" height="48"/>
+  <text x="352" y="345" text-anchor="middle" class="lbl">Amazon ECR</text>
+  <text x="352" y="359" text-anchor="middle" class="sub">quipu-3d-api:latest</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdleWNpVmN2SCIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2M4NTExYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y5MCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHZXljaVZjdkgpIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNODkuNjI0IDIxMS4ySDQ5Ljg5bDQzLjk0NS05MS44NTNsMTkuOTEyIDQwLjk5MnptNy4wNzktMTAwLjYzYTMuMjIgMy4yMiAwIDAgMC0yLjg4Ny0xLjgwNWgtLjAxYTMuMiAzLjIgMCAwIDAtMi44ODYgMS44Mkw0MS45MTMgMjEzLjAyMmEzLjIwMyAzLjIwMyAwIDAgMCAyLjg5MyA0LjU4bDQ2Ljg0OC0uMDAxYTMuMjEgMy4yMSAwIDAgMCAyLjktMS44M2wyNS42NS01NC4wOGEzLjE4IDMuMTggMCAwIDAtLjAxNi0yLjc2MnpNMjA3Ljk4NSAyMTEuMmgtMzkuNDc3TDEwNS4xNzQgNzguNjI0YTMuMjEgMy4yMSAwIDAgMC0yLjg5Ny0xLjgyNGgtMjUuODNsLjAzLTMyaDUwLjYyNmw2My4wNDIgMTMyLjU3M2EzLjIxIDMuMjEgMCAwIDAgMi44OTcgMS44MjdoMTQuOTQzem0zLjIwOC0zOC40aC0xNi4xMjFMMTMyLjAzIDQwLjIyN2EzLjIxIDMuMjEgMCAwIDAtMi45LTEuODI3SDczLjI3M2EzLjIwNiAzLjIwNiAwIDAgMC0zLjIwOCAzLjE5N2wtLjAzNSAzOC40YzAgLjg1MS4zMzMgMS42NjQuOTQgMi4yNjVjLjYuNjAyIDEuNDE0LjkzOCAyLjI2Ny45MzhoMjcuMDE3bDYzLjMzNyAxMzIuNTc2YTMuMiAzLjIgMCAwIDAgMi44OTMgMS44MjRoNDQuNzA5YTMuMjAzIDMuMjAzIDAgMCAwIDMuMjA3LTMuMlYxNzZjMC0xLjc2Ni0xLjQzNC0zLjItMy4yMDctMy4yIi8+PC9zdmc+" x="534" y="280" width="48" height="48"/>
+  <text x="558" y="345" text-anchor="middle" class="lbl">AWS Lambda</text>
+  <text x="558" y="359" text-anchor="middle" class="sub">2 GB · Py 3.12 · SQLite (588)</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkd5RHJuSmJoRSIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2IwMDg0ZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmNGY4YiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHeURybkpiaEUpIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTA5LjAwOCAxNzguMDI0aDkuMzkydi02LjQ1NWgtOS4zOTJ6bTE1Ljc5MiAwaDkuNnYtNi40NTVoLTkuNnpNODYuNCA0Ni44MTRMNDQuOCA2Ny40NjN2MTI4LjM1Nmw0MS42IDE0LjA2OHptNi40IDQwLjg0NXY4My45MWg5LjZ2Ni40NTVoLTkuNnYzNi4zNDlhMy4yNCAzLjI0IDAgMCAxLTEuMzMxIDIuNjJhMy4xOCAzLjE4IDAgMCAxLTIuODg3LjQ0bC00OC0xNi4yM2EzLjIzIDMuMjMgMCAwIDEtMi4xODItMy4wNlY2NS40NTJjMC0xLjIyNi42OTQtMi4zNTMgMS43ODktMi44OTVsNDgtMjMuODI0YTMuMTYgMy4xNiAwIDAgMSAzLjEuMTU1YTMuMjMgMy4yMyAwIDAgMSAxLjUxMSAyLjc0djM5LjU3Nmg5LjZ2Ni40NTV6bTQ4IDkwLjM2NWg5LjZ2LTYuNDU1aC05LjZ6bS4yMDgtOTAuMzY1aDkuMzkydi02LjQ1NWgtOS4zOTJ6bS0xNiAwaDkuMzkydi02LjQ1NWgtOS4zOTJ6bS0xNiAwaDkuMzkydi02LjQ1NWgtOS4zOTJ6TTIxMS4yIDY3LjQ2M2wtNDEuNi0yMC42NDl2MTYzLjA3M2w0MS42LTE0LjA2OHptNi40IDEzMC42OGEzLjIzIDMuMjMgMCAwIDEtMi4xODIgMy4wNmwtNDggMTYuMjNhMy4xNyAzLjE3IDAgMCAxLTIuODg3LS40NGEzLjI0IDMuMjQgMCAwIDEtMS4zMzEtMi42MnYtMzYuMzVoLTYuMTkydi02LjQ1NGg2LjE5MnYtODMuOTFoLTYuMTkydi02LjQ1NWg2LjE5MlY0MS42MjhjMC0xLjExNy41NzMtMi4xNTMgMS41MS0yLjc0YTMuMTYgMy4xNiAwIDAgMSAzLjEwMS0uMTU1bDQ4IDIzLjgyNGEzLjIzIDMuMjMgMCAwIDEgMS43ODkgMi44OTV6bS04MC4yMTEtODkuOTYybC01Ljk3OC0yLjMxN2wtMTYgNDEuOTU1bDUuOTc4IDIuMzE3em0yMS42NzMgMjAuNDg3YTMuMjQzIDMuMjQzIDAgMCAwIDAtNC41NjNsLTEyLjgtMTIuOTFsLTQuNTI0IDQuNTY0bDEwLjUzNyAxMC42MjhsLTEwLjUzNyAxMC42MjdsNC41MjQgNC41NjR6bS00OS4zMjQgMTIuOTFsLTEyLjgtMTIuOTFhMy4yNDMgMy4yNDMgMCAwIDEgMC00LjU2M2wxMi44LTEyLjkxbDQuNTI0IDQuNTY0bC0xMC41MzcgMTAuNjI4bDEwLjUzNyAxMC42Mjd6Ii8+PC9zdmc+" x="752" y="280" width="48" height="48"/>
+  <text x="776" y="345" text-anchor="middle" class="lbl">Function URL</text>
+  <text x="776" y="359" text-anchor="middle" class="sub">RESPONSE_STREAM · CORS</text>
+
+  <line x1="384" y1="304" x2="526" y2="304" class="edge" marker-end="url(#a)"/>
+  <rect x="424" y="290" width="62" height="16" class="ebg"/>
+  <text x="455" y="302" text-anchor="middle" class="elbl">Pull image</text>
+
+  <line x1="590" y1="304" x2="744" y2="304" class="edge" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="622" y="290" width="90" height="16" class="ebg"/>
+  <text x="667" y="302" text-anchor="middle" class="elbl">Web Adapter 0.9</text>
+
+  <!-- IAM & CloudWatch -->
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdZUG5vcmNQbiIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2JkMDgxNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmNTI1MiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHWVBub3JjUG4pIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDQuOCAxODguOGgxNjYuNFY2Ny4ySDQ0Ljh6TTIxNy42IDY0djEyOGEzLjIgMy4yIDAgMCAxLTMuMiAzLjJINDEuNmEzLjIgMy4yIDAgMCAxLTMuMi0zLjJWNjRhMy4yIDMuMiAwIDAgMSAzLjItMy4yaDE3Mi44YTMuMiAzLjIgMCAwIDEgMy4yIDMuMm0tNzYuOCA4OS42aDQ4di02LjRoLTQ4em00MS42LTE5LjJoMTZWMTI4aC0xNnptLTQxLjYgMGgyNS42VjEyOGgtMjUuNnptLTQ4IDEyLjhjMC0xLjc2My0xLjQzNC0zLjItMy4yLTMuMmEzLjIwMyAzLjIwMyAwIDAgMC0zLjIgMy4yYzAgMS43NjMgMS40MzQgMy4yIDMuMiAzLjJzMy4yLTEuNDM3IDMuMi0zLjJtNi40IDBjMCA0LjE2Ni0yLjY4NSA3LjY4My02LjQgOS4wMTF2Ni45ODloLTYuNHYtNi45OTJjLTMuNzE1LTEuMzI1LTYuNC00Ljg0Mi02LjQtOS4wMDhjMC01LjI5MyA0LjMwNy05LjYgOS42LTkuNnM5LjYgNC4zMDcgOS42IDkuNm0tMzguNCAyNS41NzhsNTcuNTguMDIybC4wMDctMTIuOEgxMDUuNnYtNi40aDEyLjc4N2wuMDA3LTkuNkgxMDUuNnYtNi40aDEyLjc5N2wuMDAzLTkuNTc4TDYwLjgyIDEyOHptOS42LTUxLjE3NWwzOC40LjAxNlY5OS4yYy4wMDMtNy4zNy04Ljk3LTEzLjgzNC0xOS4yLTEzLjg0aC0uMDEzYy0xMC4yMTQgMC0xOS4xNzQgNi40NjctMTkuMTggMTMuODR6bS0xNiA1NC4zNzFsLjAyLTUxLjE3NGEzLjIgMy4yIDAgMCAxIDMuMi0zLjJsNi4zOC4wMDNsLjAwNi0yMi40MDNjLjAwNy0xMS4xNjIgMTEuNDgyLTIwLjI0IDI1LjU4MS0yMC4yNGguMDEzYzE0LjExOC4wMDYgMjUuNjAzIDkuMDg4IDI1LjYgMjAuMjR2MjIuNDIybDYuNC4wMDRhMy4yIDMuMiAwIDAgMSAzLjIgMy4yTDEyNC43OCAxNzZhMy4yIDMuMiAwIDAgMS0zLjIgMy4ybC02My45OC0uMDI2YTMuMiAzLjIgMCAwIDEtMy4yLTMuMk0xOTIgMTE1LjJoNi40di02LjRIMTkyem0tNTEuMiAwSDE3NnYtNi40aC0zNS4yeiIvPjwvc3ZnPg==" x="432" y="404" width="42" height="42"/>
+  <text x="453" y="462" text-anchor="middle" class="lbl">AWS IAM</text>
+  <text x="453" y="476" text-anchor="middle" class="sub">QuipuLambdaRole</text>
+
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkd5RHJuSmJoRSIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2IwMDg0ZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmNGY4YiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHeURybkpiaEUpIiBkPSJNMCAwaDI1NnYyNTZIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTc2LjE5IDE0OS42ODhjMC0xMi41MS0xMC4yNDYtMjIuNjg4LTIyLjg0LTIyLjY4OHMtMjIuODM1IDEwLjE3OC0yMi44MzUgMjIuNjg4czEwLjI0MiAyMi42ODcgMjIuODM2IDIyLjY4N3MyMi44MzktMTAuMTc4IDIyLjgzOS0yMi42ODdtNi40MzMgMGMwIDE2LjAzNC0xMy4xMyAyOS4wNzgtMjkuMjcyIDI5LjA3OGMtMTYuMTM5IDAtMjkuMjctMTMuMDQ0LTI5LjI3LTI5LjA3OGMwLTE2LjAzNSAxMy4xMzEtMjkuMDc4IDI5LjI3LTI5LjA3OGMxNi4xNDEgMCAyOS4yNzIgMTMuMDQzIDI5LjI3MiAyOS4wNzhtMjcuMDA4IDQzLjgyN2wtMjIuNDI3LTIwLjA2N2E0MS43IDQxLjcgMCAwIDEtNi4yMzEgNi45MTVsMjIuMzk1IDIwLjA2NGMxLjkxIDEuNzEzIDQuODgzIDEuNTUzIDYuNjEtLjM0NWMxLjcxOC0xLjg5OCAxLjU2NC00Ljg0OC0uMzQ3LTYuNTY3bS01Ni4yOC04Ljk5OGMxOS4zMzUgMCAzNS4wNjUtMTUuNjI1IDM1LjA2NS0zNC44M2MwLTE5LjIwNy0xNS43My0zNC44MjktMzUuMDY1LTM0LjgyOWMtMTkuMzMzIDAtMzUuMDYzIDE1LjYyMi0zNS4wNjMgMzQuODNjMCAxOS4yMDQgMTUuNzMgMzQuODMgMzUuMDYzIDM0LjgzbTYxLjQwNyAxOS44NDJhMTEuMTUgMTEuMTUgMCAwIDEtOC4yNjcgMy42NGExMS4xMiAxMS4xMiAwIDAgMS03LjQyNy0yLjgyNWwtMjMuMjg2LTIwLjg2Yy02LjQ3NiA0LjE1NS0xNC4xNiA2LjU5My0yMi40MjcgNi41OTNjLTIyLjg4MSAwLTQxLjQ5Ni0xOC40OTItNDEuNDk2LTQxLjIyYzAtMjIuNzMgMTguNjE1LTQxLjIyIDQxLjQ5Ni00MS4yMmMyMi44ODQgMCA0MS40OTkgMTguNDkgNDEuNDk5IDQxLjIyYzAgNi41MjEtMS41NzMgMTIuNjctNC4zIDE4LjE1NmwyMy4zODggMjAuOTI2YzQuNTQyIDQuMDggNC45MDkgMTEuMDY5LjgyIDE1LjU5TTY4LjA5NyA5NC4wNTZjMCAxLjY2Mi4xMDMgMy4zMTcuMyA0LjkxOGEzLjE5NCAzLjE5NCAwIDAgMS0yLjYzNSAzLjUzN2MtNy45MSAyLjAzLTIwLjkyOCA4LjE3LTIwLjkyOCAyNi41OTVjMCAxMy45MTMgNy43MjMgMjEuNTkxIDE0LjIwNSAyNS41ODZjMi4yMTMgMS4zODYgNC44MzEgMi4xMjQgNy41OTQgMi4xNTNsMzguNzkxLjAzNWwtLjAwNiA2LjM5MWwtMzguODItLjAzNWMtMy45ODYtLjA0Mi03Ljc2OC0xLjEyMi0xMC45Ny0zLjEyNWMtNi40MjMtMy45Ni0xNy4yMjgtMTMuMjY0LTE3LjIyOC0zMS4wMDVjMC0yMS4zODYgMTQuNzItMjkuMjkyIDIzLjM2LTMyLjA4NWE0NiA0NiAwIDAgMS0uMDk2LTIuOTY1YzAtMTcuNDcyIDExLjkzLTM1LjU5MyAyNy43NS00Mi4xNDdjMTguNTAzLTcuNyAzOC4xMDYtMy44ODIgNTIuNDMgMTAuMjA2YzQuNDQgNC4zNjUgOC4wOSA5LjY2NiAxMC44OTIgMTUuNzk4YzMuNzY0LTMuMDk2IDguNDAyLTQuODA2IDEzLjI5Mi00LjgwNmM5LjYwOCAwIDIwLjQyMyA3LjI0NCAyMi4zNSAyMy4wODdjOC45OTcgMi4wNiAyOC4wMDggOS4yNjMgMjguMDA4IDMzLjE1OGMwIDkuNTQyLTMuMDEgMTcuNDIxLTguOTUyIDIzLjQyMmwtNC41ODctNC40ODNjNC43MTYtNC43NiA3LjEwNi0xMS4xMzIgNy4xMDYtMTguOTM5YzAtMjAuOS0xNy42MTUtMjYuMS0yNS4xOTQtMjcuMzYyYTMuMiAzLjIgMCAwIDEtMi4xMTctMS4zNDVhMy4xNyAzLjE3IDAgMCAxLS41MTgtMi4zNThjLTEuMDUxLTEyLjk3My04LjgxLTE4Ljc4OS0xNi4wOTYtMTguNzg5Yy00LjU5NyAwLTguOTA3IDIuMjI0LTExLjgyOCA2LjEwM2EzLjIyIDMuMjIgMCAwIDEtMy4wNSAxLjI0NmEzLjIyIDMuMjIgMCAwIDEtMi41NS0yLjA3M2MtMi42MzUtNy4yNS02LjQzLTEzLjM0OC0xMS4yODItMTguMTE1Yy0xMi40MTMtMTIuMjEtMjkuMzg4LTE1LjUyLTQ1LjQyMy04Ljg1MWMtMTMuMzQ3IDUuNTI4LTIzLjc5OCAyMS40NDctMjMuNzk4IDM2LjI0OCIvPjwvc3ZnPg==" x="644" y="404" width="42" height="42"/>
+  <text x="665" y="462" text-anchor="middle" class="lbl">Amazon CloudWatch</text>
+  <text x="665" y="476" text-anchor="middle" class="sub">/aws/lambda/quipu-3d-api</text>
+
+  <path d="M 453 400 L 453 388 L 548 388 L 548 366" class="edge-d" marker-end="url(#a)"/>
+  <path d="M 568 366 L 568 388 L 665 388 L 665 398" class="edge-d" marker-end="url(#a)"/>
+
+  <!-- End Users -->
+  <g transform="translate(1004, 210)">
+    <rect x="4" y="6" width="44" height="32" rx="3" fill="none" stroke="#232F3E" stroke-width="2"/>
+    <line x1="4" y1="14" x2="48" y2="14" stroke="#232F3E" stroke-width="1.6"/>
+    <line x1="18" y1="44" x2="34" y2="44" stroke="#232F3E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="26" y1="38" x2="26" y2="44" stroke="#232F3E" stroke-width="2"/>
   </g>
-  <text x="122" y="220" text-anchor="middle" class="svc-name">GitHub</text>
-  <text x="122" y="236" text-anchor="middle" class="svc-meta">hackaton-quipu-2026</text>
-  <text x="122" y="252" text-anchor="middle" class="svc-note">React 19 · Python 3.12</text>
-
-  <!-- Docker / Build Icon -->
-  <g transform="translate(96, 360)">
-    <rect width="52" height="52" rx="6" fill="#0D6EFD"/>
-    <rect x="11" y="24" width="7" height="6" fill="#FFFFFF"/>
-    <rect x="20" y="24" width="7" height="6" fill="#FFFFFF"/>
-    <rect x="29" y="24" width="7" height="6" fill="#FFFFFF"/>
-    <rect x="20" y="16" width="7" height="6" fill="#FFFFFF"/>
-    <rect x="29" y="16" width="7" height="6" fill="#FFFFFF"/>
-    <path d="M9 32 C9 38 16 41 26 41 C36 41 43 37 44 31 L9 31 Z" fill="#FFFFFF"/>
-  </g>
-  <text x="122" y="430" text-anchor="middle" class="svc-name">Build &amp; Container</text>
-  <text x="122" y="446" text-anchor="middle" class="svc-meta">amplify.yml · Docker</text>
-  <text x="122" y="462" text-anchor="middle" class="svc-note">Vite 7 · linux/amd64</text>
-
-  <line x1="122" y1="262" x2="122" y2="352" class="edge" marker-end="url(#arr)"/>
-
-  <!-- AWS Cloud Outer Container (Official AWS style) -->
-  <rect x="268" y="84" width="724" height="496" class="box-cloud"/>
-  <rect x="268" y="84" width="32" height="32" fill="#232F3E"/>
-  <text x="284" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">aws</text>
-  <path d="M274 108 Q284 113 294 108" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round"/>
-  <text x="310" y="105" class="grp-title">AWS Cloud</text>
-
-  <!-- AWS Region Container (Official Teal Dashed) -->
-  <rect x="292" y="128" width="676" height="430" class="box-region"/>
-  <rect x="292" y="128" width="28" height="28" fill="#00A4A6"/>
-  <path d="M300 135 L300 150 M300 136 L312 136 L309 140 L312 144 L300 144" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="330" y="147" class="reg-title">Region · us-east-1</text>
-
-  <!-- Tier 1: Frontend Edge Hosting -->
-  <rect x="316" y="168" width="628" height="122" rx="4" class="box-sub"/>
-  <text x="330" y="186" class="sub-title">Frontend Edge Delivery (HTTPS · Static SPA)</text>
-
-  <!-- AWS Amplify Icon -->
-  <g transform="translate(464, 198)">
-    <rect width="52" height="52" rx="4" fill="#DD344C"/>
-    <path d="M11 39 L22.5 19 L26.5 26 L19 39 Z M24.5 16 L28.5 9.5 L41 39 L34.5 39 Z M23 33 L30.5 33 L32.8 39 L20.8 39 Z" fill="#FFFFFF"/>
-  </g>
-  <text x="490" y="266" text-anchor="middle" class="svc-name">AWS Amplify</text>
-  <text x="490" y="281" text-anchor="middle" class="svc-meta">React 19 · Vite 7 · Three.js</text>
-
-  <!-- Amazon CloudFront Icon -->
-  <g transform="translate(736, 198)">
-    <rect width="52" height="52" rx="4" fill="#8C4FFF"/>
-    <circle cx="26" cy="26" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-    <ellipse cx="26" cy="26" rx="7" ry="14" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <line x1="12" y1="26" x2="40" y2="26" stroke="#FFFFFF" stroke-width="1.5"/>
-    <circle cx="26" cy="12" r="2.2" fill="#FFFFFF"/>
-    <circle cx="40" cy="26" r="2.2" fill="#FFFFFF"/>
-    <circle cx="12" cy="26" r="2.2" fill="#FFFFFF"/>
-  </g>
-  <text x="762" y="266" text-anchor="middle" class="svc-name">Amazon CloudFront</text>
-  <text x="762" y="281" text-anchor="middle" class="svc-meta">main.d2cqf1ir62zffl.amplifyapp.com</text>
-
-  <line x1="520" y1="224" x2="730" y2="224" class="edge-solid" marker-end="url(#arr)"/>
-  <text x="625" y="216" text-anchor="middle" class="edge-lbl">Global CDN distribution</text>
-
-  <!-- Tier 2: Serverless 3D & Ranking Compute -->
-  <rect x="316" y="308" width="628" height="148" rx="4" class="box-sub"/>
-  <text x="330" y="326" class="sub-title">Serverless 3D Reconstruction &amp; Level 1 Ranking API</text>
-
-  <!-- Amazon ECR Icon -->
-  <g transform="translate(360, 342)">
-    <rect width="52" height="52" rx="4" fill="#ED7100"/>
-    <polygon points="26,10 40,18 40,34 26,42 12,34 12,18" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-    <polyline points="12,18 26,26 40,18" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
-    <line x1="26" y1="26" x2="26" y2="42" stroke="#FFFFFF" stroke-width="1.9"/>
-  </g>
-  <text x="386" y="412" text-anchor="middle" class="svc-name">Amazon ECR</text>
-  <text x="386" y="427" text-anchor="middle" class="svc-meta">quipu-3d-api:latest</text>
-  <text x="386" y="442" text-anchor="middle" class="svc-note">Container registry</text>
-
-  <!-- AWS Lambda Icon -->
-  <g transform="translate(566, 342)">
-    <rect width="52" height="52" rx="4" fill="#ED7100"/>
-    <path d="M17 40 L25.5 23 L21.5 14 L17 14 L17 11 L24 11 L36 40 L31.2 40 L27.2 29.5 L21.5 40 Z" fill="#FFFFFF"/>
-  </g>
-  <text x="592" y="412" text-anchor="middle" class="svc-name">AWS Lambda Container</text>
-  <text x="592" y="427" text-anchor="middle" class="svc-meta">2 GB RAM · Web Adapter 0.9 · Py 3.12</text>
-  <text x="592" y="442" text-anchor="middle" class="svc-note">Read-only SQLite (588) + JSON (5,086 groups)</text>
-
-  <!-- Lambda Function URL Icon -->
-  <g transform="translate(808, 342)">
-    <rect width="52" height="52" rx="4" fill="#8C4FFF"/>
-    <circle cx="16" cy="26" r="3.5" fill="#FFFFFF"/>
-    <circle cx="35" cy="17" r="3.5" fill="#FFFFFF"/>
-    <circle cx="35" cy="35" r="3.5" fill="#FFFFFF"/>
-    <line x1="20" y1="24" x2="31" y2="18.5" stroke="#FFFFFF" stroke-width="2"/>
-    <line x1="20" y1="28" x2="31" y2="33.5" stroke="#FFFFFF" stroke-width="2"/>
-  </g>
-  <text x="834" y="412" text-anchor="middle" class="svc-name">Function URL</text>
-  <text x="834" y="427" text-anchor="middle" class="svc-meta">RESPONSE_STREAM</text>
-  <text x="834" y="442" text-anchor="middle" class="svc-note">HTTPS · /healthz · CORS</text>
-
-  <line x1="416" y1="368" x2="560" y2="368" class="edge-solid" style="stroke:#ED7100" marker-end="url(#arr-orange)"/>
-  <text x="488" y="360" text-anchor="middle" class="edge-lbl">Pull image</text>
-
-  <line x1="622" y1="368" x2="802" y2="368" class="edge-solid" style="stroke:#8C4FFF" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
-  <text x="712" y="360" text-anchor="middle" class="edge-lbl">serve_3d.py:8766</text>
-
-  <!-- Tier 3: Security & Observability (IAM + CloudWatch) -->
-  <!-- AWS IAM -->
-  <g transform="translate(464, 482)">
-    <rect width="46" height="46" rx="4" fill="#DD344C"/>
-    <path d="M23 10 L34 14.5 L34 23.5 C34 30 29.4 34.5 23 36.8 C16.6 34.5 12 30 12 23.5 L12 14.5 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-    <circle cx="23" cy="22" r="2.8" fill="#FFFFFF"/>
-  </g>
-  <text x="487" y="544" text-anchor="middle" class="svc-name">AWS IAM</text>
-  <text x="487" y="556" text-anchor="middle" class="svc-meta">QuipuLambdaRole</text>
-
-  <!-- Amazon CloudWatch -->
-  <g transform="translate(684, 482)">
-    <rect width="46" height="46" rx="4" fill="#E7157B"/>
-    <circle cx="21" cy="21" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-    <line x1="28" y1="28" x2="35" y2="35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-    <polyline points="15.5,22 19.5,18 22.5,21 26.5,16" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-  </g>
-  <text x="707" y="544" text-anchor="middle" class="svc-name">Amazon CloudWatch</text>
-  <text x="707" y="556" text-anchor="middle" class="svc-meta">/aws/lambda/quipu-3d-api</text>
-
-  <!-- Dashed IAM & CloudWatch connectors -->
-  <path d="M 487 482 L 487 464 L 580 464 L 580 458" class="edge" marker-end="url(#arr)"/>
-  <path d="M 604 456 L 604 464 L 707 464 L 707 478" class="edge" marker-end="url(#arr)"/>
-
-  <!-- Right External: Users / WebGL Browser -->
-  <g transform="translate(1078, 260)">
-    <rect width="58" height="58" rx="8" fill="#232F3E"/>
-    <rect x="11" y="14" width="36" height="25" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-    <line x1="11" y1="21" x2="47" y2="21" stroke="#FFFFFF" stroke-width="1.5"/>
-    <line x1="22" y1="45" x2="36" y2="45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-    <line x1="29" y1="39" x2="29" y2="45" stroke="#FFFFFF" stroke-width="2"/>
-  </g>
-  <text x="1107" y="336" text-anchor="middle" class="svc-name">Users / Researchers</text>
-  <text x="1107" y="352" text-anchor="middle" class="svc-note">WebGL Browser</text>
-  <text x="1107" y="366" text-anchor="middle" class="svc-note">Desktop &amp; Mobile</text>
+  <text x="1030" y="274" text-anchor="middle" class="lbl">WebGL Browser</text>
+  <text x="1030" y="288" text-anchor="middle" class="sub">Researchers &amp; Jury</text>
 
   <!-- Cross-boundary edges -->
-  <!-- CI -> Amplify -->
-  <path d="M 148 378 L 244 378 L 244 224 L 458 224" class="edge" marker-end="url(#arr)"/>
-  <rect x="292" y="212" width="136" height="18" class="edge-bg"/>
-  <text x="360" y="225" text-anchor="middle" class="edge-lbl">Deploy static bundle</text>
+  <path d="M 142 326 L 222 326 L 222 162 L 400 162" class="edge-d" marker-end="url(#a)"/>
+  <rect x="260" y="148" width="82" height="16" class="ebg"/>
+  <text x="301" y="160" text-anchor="middle" class="elbl">Static build</text>
 
-  <!-- CI -> ECR -->
-  <path d="M 148 394 L 354 394" class="edge" marker-end="url(#arr)"/>
-  <rect x="228" y="382" width="96" height="18" class="edge-bg"/>
-  <text x="276" y="395" text-anchor="middle" class="edge-lbl">docker push</text>
+  <path d="M 142 342 L 320 342" class="edge-d" marker-end="url(#a)"/>
+  <rect x="212" y="328" width="68" height="16" class="ebg"/>
+  <text x="246" y="340" text-anchor="middle" class="elbl">Docker push</text>
 
-  <!-- CloudFront <-> Users -->
-  <path d="M 792 224 L 1107 224 L 1107 254" class="edge-solid" style="stroke:#00A4A6" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
-  <text x="995" y="215" text-anchor="middle" class="edge-lbl">1. Static SPA (HTTPS)</text>
+  <path d="M 748 162 L 1030 162 L 1030 206" class="edge" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="846" y="148" width="118" height="16" class="ebg"/>
+  <text x="905" y="160" text-anchor="middle" class="elbl">1. React SPA (HTTPS)</text>
 
-  <!-- Function URL <-> Users -->
-  <path d="M 864 368 L 1036 368 L 1036 290 L 1072 290" class="edge-solid" style="stroke:#8C4FFF" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
-  <text x="1018" y="386" text-anchor="middle" class="edge-lbl">2. JSON + 3D .glb</text>
-  <text x="1018" y="400" text-anchor="middle" class="svc-note">(streaming)</text>
+  <path d="M 806 304 L 968 304 L 968 234 L 1002 234" class="edge" marker-start="url(#a)" marker-end="url(#a)"/>
+  <rect x="856" y="312" width="126" height="16" class="ebg"/>
+  <text x="919" y="324" text-anchor="middle" class="elbl">2. JSON + 3D .glb stream</text>
 </svg>
